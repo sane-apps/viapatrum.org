@@ -613,8 +613,27 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
         else:
             plan = reuse_plan(prev.get("sentences") or [], sentences)
     wavs = [tmpdir / ("%s_%04d.wav" % (eng_file.stem, i)) for i in range(len(sentences))]
+    # Sentences cut from the old recording are kept between stopped runs too (21 Nov 2026): on 20-21 Nov the
+    # night lane spent five of its nine hours re-cutting Le Blanc's 3,543 reusable sentences before it spoke
+    # one. A cut is reused only for the same recording (its size and R2 key) and the same span.
+    cuts = None
+    if plan and not cf_mode:
+        cuts = PartialCache(work, eng_file.stem + ".cuts", voice,
+                            {"cut_of": str((prev or {}).get("r2_key") or ""), "mp3_bytes": old_mp3.stat().st_size})
     for i, (start, end) in plan.items():
-        _cut_wav(old_mp3, start, end, wavs[i])
+        span = "%.3f-%.3f" % (start, end)
+        hit = cuts.get(span) if cuts is not None else None
+        if hit is not None:
+            wavs[i] = hit
+            continue
+        final = cuts.target(span) if cuts is not None else None
+        if final is None:
+            _cut_wav(old_mp3, start, end, wavs[i])
+            continue
+        scratch = PartialCache.scratch(final)
+        _cut_wav(old_mp3, start, end, scratch)
+        cuts.commit(scratch, final, span)
+        wavs[i] = final
     todo = [i for i in range(len(sentences)) if i not in plan]
     if plan:
         print("  %s reuse %d, speak %d of %d sentences"
@@ -694,6 +713,8 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
             raise RuntimeError("%s: assembled mp3 is %.1f s, sentences add up to %.1f s; resume cache kept at %s"
                                % (eng_file.stem, got, want, cache.dir))
         _PARTIAL_DONE.append(cache)
+    if cuts is not None:
+        _PARTIAL_DONE.append(cuts)  # removed with the sentence cache, after the manifest write
     manifest["passages"][eng_file.stem] = {
         "audio": "assets/audio/%s/%s.mp3" % (work, eng_file.stem),
         "voice": voice,

@@ -331,6 +331,50 @@ class ResumeCacheTests(unittest.TestCase):
         self.assertFalse(self.cache_dir().exists(), "removed after assembly")
         self.assertFalse((self.ba._partial_root() / "w").exists())
 
+    def test_cuts_from_the_old_recording_are_made_once(self):
+        # 21 Nov 2026: a stopped re-read cut every reusable sentence out of the old recording again each night.
+        ba = self.ba
+        self.write(self.SENTS)
+        v, _ = self.voice()
+        first = self.render(v)
+        prev = first["passages"]["w_english"]
+        ba._partial_cleanup()
+        changed = list(self.SENTS)
+        changed[5] = "Sixth sentence, now corrected."
+        self.write(changed)
+        calls = []
+        real_cut = ba._cut_wav
+
+        def counting(mp3, start, end, wav):
+            calls.append((round(start, 3), round(end, 3)))
+            return real_cut(mp3, start, end, wav)
+
+        def rerender(voice):
+            manifest = {"work": "w", "passages": {}}
+            work_tmp = self.tmp / ("run%d" % len(list(self.tmp.glob("run*"))))
+            work_tmp.mkdir()
+            ba._render_english_file(self.eng, None, None, voice, work_tmp, "w", manifest, prev, prev["voice"])
+            return manifest
+
+        with self.mock.patch.object(ba, "_cut_wav", counting), \
+             self.mock.patch.object(ba, "reread_block", lambda *a, **k: None):
+            self.spoken.clear()
+            v_stop, Stopped = self.voice(stop_after=0)       # the night ends before the one new sentence
+            with self.assertRaises(Stopped):
+                rerender(v_stop)
+            self.assertEqual(len(calls), 5, "five unchanged sentences cut from the old recording")
+            cut_dir = ba._partial_root() / "w" / "w_english.cuts"
+            self.assertEqual(len(list(cut_dir.glob("*.json"))), 5)
+            calls.clear()
+            v2, _ = self.voice()
+            m = rerender(v2)
+            self.assertEqual(calls, [], "the next night cuts nothing again")
+            self.assertEqual(self.spoken, [changed[5]])
+            self.assertEqual([r["t"] for r in m["passages"]["w_english"]["sentences"]], changed)
+            ba._partial_cleanup()
+            self.assertFalse(cut_dir.exists(), "cuts removed after assembly")
+            self.assertFalse((ba._partial_root() / "w").exists())
+
     def test_changed_sentence_is_spoken_again(self):
         self.write(self.SENTS)
         v, Stopped = self.voice(stop_after=3)
