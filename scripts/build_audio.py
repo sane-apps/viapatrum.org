@@ -448,6 +448,135 @@ def _reread_proof_ok(path: str) -> bool:
     return out == "OK"
 
 
+# --- Resume cache for local (Kokoro) reads (2026-11-20 audit) ----------------
+# The night lane is stopped at 7 AM. Its spoken sentences used to live in a
+# TemporaryDirectory, so a long re-read (Le Blanc: 7,968 sentences, about 900
+# a night) started from zero every night and never finished. Each spoken
+# sentence is now kept under outputs/audio-partial/<work>/<stem>/ (outputs is on
+# SaneBulk; not under outputs/audio, which backup_audio.py uploads) as
+# <key>.wav plus <key>.json, where key = sha256 of the spoken text, voice and
+# engine settings. A file is reused only when its sidecar names that same text,
+# voice and engine, and the wav reads back; anything else is spoken again. The
+# folder is removed once the passage's mp3 is assembled, checked against the
+# sentence timings and the manifest that points at it is written.
+PARTIAL_VERSION = "p1"  # bump when anything that shapes a sentence wav changes
+PARTIAL_FREE_FLOOR = 16 * 2**30  # write no new cache files below this much free space
+_PARTIAL_DONE: list = []  # caches whose passage is assembled, awaiting the manifest write
+
+
+def _partial_root() -> Path:
+    # Beside outputs/audio (OUT), never inside it: backup_audio.py uploads every .wav/.json there.
+    return Path(os.environ.get("AUDIO_PARTIAL_DIR") or (OUT.parent / "audio-partial"))
+
+
+def _engine_settings(mlx) -> dict:
+    """What, besides text and voice, shapes a spoken sentence on the local engine."""
+    if mlx is not None:
+        engine = {"engine": "mlx", "model": "mlx-community/Kokoro-82M-bf16"}
+    else:
+        engine = {"engine": "torch", "model": "hexgrad/Kokoro-82M",
+                  "device": os.environ.get("KOKORO_DEVICE", "cpu")}
+    return dict(engine, version=PARTIAL_VERSION, speed=SPEED, lang=LANG, rate=24000)
+
+
+class PartialCache:
+    """Spoken sentences of one passage that survive a stopped run."""
+
+    def __init__(self, work: str, stem: str, voice: str, settings: dict, root: Path | None = None):
+        self.dir = (root or _partial_root()) / work / stem
+        self.voice, self.settings = voice, settings
+        self.hits = self.writes = 0
+        self.writable = True
+
+    def key(self, say: str) -> str:
+        import hashlib
+        blob = json.dumps({"text": say, "voice": self.voice, "settings": self.settings},
+                          ensure_ascii=False, sort_keys=True)
+        return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:40]
+
+    def _meta(self, say: str) -> dict:
+        return {"text": say, "voice": self.voice, "settings": self.settings}
+
+    def get(self, say: str) -> Path | None:
+        """The cached wav for exactly this text, voice and engine, or None."""
+        k = self.key(say)
+        wav, side = self.dir / (k + ".wav"), self.dir / (k + ".json")
+        try:
+            if json.loads(side.read_text(encoding="utf-8")) != self._meta(say):
+                return None
+            import soundfile as sf
+            info = sf.info(str(wav))
+            if info.samplerate != 24000 or info.frames <= 0 or info.channels != 1:
+                return None
+        except Exception:  # missing, half-written or unreadable: speak it again
+            return None
+        self.hits += 1
+        return wav
+
+    def target(self, say: str) -> Path | None:
+        """Where to write a newly spoken sentence, or None when the disk is short (tmpdir then)."""
+        if not self.writable:
+            return None
+        try:
+            self.dir.mkdir(parents=True, exist_ok=True)
+            if shutil.disk_usage(self.dir).free < PARTIAL_FREE_FLOOR:
+                self.writable = False
+                _say("resume cache: under %d GB free at %s; this run keeps sentences in a temp folder"
+                     % (PARTIAL_FREE_FLOOR // 2**30, self.dir), err=True)
+                return None
+        except OSError as e:
+            self.writable = False
+            _say("resume cache unavailable (%s); this run keeps sentences in a temp folder" % e, err=True)
+            return None
+        return self.dir / (self.key(say) + ".wav")
+
+    @staticmethod
+    def scratch(final: Path) -> Path:
+        """Write here first (same folder, still a .wav for soundfile), then commit()."""
+        return final.with_name(final.stem + ".part%d.wav" % os.getpid())
+
+    def commit(self, scratch: Path, final: Path, say: str) -> None:
+        """The wav first, the sidecar last: a sidecar means a whole file."""
+        os.replace(scratch, final)
+        side = final.with_suffix(".json")
+        tmp = side.with_name(side.name + ".part%d" % os.getpid())
+        tmp.write_text(json.dumps(self._meta(say), ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        os.replace(tmp, side)
+        self.writes += 1
+
+    def remove(self) -> None:
+        """Delete this passage's cache folder (its own files only) and empty parents."""
+        if not self.dir.is_dir():
+            return
+        for f in self.dir.iterdir():
+            if f.is_file() and (f.suffix in (".wav", ".json") or ".part" in f.name):
+                try:
+                    f.unlink()
+                except OSError:
+                    pass
+        for d in (self.dir, self.dir.parent):
+            try:
+                d.rmdir()
+            except OSError:
+                break
+
+
+def _mp3_seconds(mp3: Path) -> float:
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                            "-of", "default=noprint_wrappers=1:nokey=1", str(mp3)],
+                           capture_output=True, text=True, check=True)
+    return float(probe.stdout.strip())
+
+
+def _partial_cleanup() -> None:
+    """After a manifest write: drop the resume caches of the passages it now records."""
+    while _PARTIAL_DONE:
+        try:
+            _PARTIAL_DONE.pop().remove()
+        except Exception as e:  # noqa: BLE001  a leftover cache costs disk, never audio
+            _say("resume cache cleanup failed: %s" % e, err=True)
+
+
 def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Path,
                          work: str, manifest: dict, prev: dict | None = None,
                          prev_voice: str | None = None) -> int:
@@ -516,30 +645,41 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
             render_all([t for t, _ in job], [w for _, w in job], speaker)
         for i, parts in pieces.items():
             _join_wavs(parts, wavs[i])
+    cache = None if cf_mode else PartialCache(work, eng_file.stem, voice, _engine_settings(mlx))
     for n, i in enumerate([] if cf_mode else todo):
         sentence = sentences[i]
         if n and n % 25 == 0:
             print("  %s sentence %d/%d" % (eng_file.stem, n, len(todo)), flush=True)
-        wav = wavs[i]
+        say = speak_text(sentence)
+        hit = cache.get(say)
+        if hit is not None:  # spoken on an earlier, stopped run: same text, voice and engine
+            wavs[i] = hit
+            continue
+        final = cache.target(say)
+        wav = PartialCache.scratch(final) if final is not None else wavs[i]
         if mlx is not None:
             parts = []
-            say = speak_text(sentence)
             for chunk in mlx.generate(text=say, voice=voice, speed=SPEED, lang_code=LANG):
                 parts.append(np.asarray(chunk.audio).squeeze())
             clip = np.concatenate(parts)
             assert np.isfinite(clip).all(), "non-finite mlx audio at sentence %d" % i
-            sf.write(str(wav), clip, 24000)
-            continue
-        audios = []
-        say = speak_text(sentence)
-        for _, _, audio in pipeline(say, voice=voice, speed=SPEED):
-            audios.append(audio)
-        clip = torch.cat(audios)
-        if cpu_fallback is not None and not bool(torch.isfinite(clip).all()):
-            print("mps fallback to cpu at sentence %d" % i)
-            audios = [a for _, _, a in cpu_fallback(say, voice=voice, speed=SPEED)]
+            sf.write(str(wav), clip, 24000, format="WAV")
+        else:
+            audios = []
+            for _, _, audio in pipeline(say, voice=voice, speed=SPEED):
+                audios.append(audio)
             clip = torch.cat(audios)
-        sf.write(str(wav), clip.numpy(), 24000)
+            if cpu_fallback is not None and not bool(torch.isfinite(clip).all()):
+                print("mps fallback to cpu at sentence %d" % i)
+                audios = [a for _, _, a in cpu_fallback(say, voice=voice, speed=SPEED)]
+                clip = torch.cat(audios)
+            sf.write(str(wav), clip.numpy(), 24000, format="WAV")
+        if final is not None:
+            cache.commit(wav, final, say)
+            wavs[i] = final
+    if cache is not None and cache.hits:
+        print("  %s resume cache: %d sentences from earlier runs, %d spoken now"
+              % (eng_file.stem, cache.hits, len(todo) - cache.hits), flush=True)
     offsets = sentence_offsets(wavs)
     concat_list = tmpdir / (eng_file.stem + ".txt")
     concat_list.write_text("".join("file '%s'\n" % w for w in wavs))
@@ -547,6 +687,13 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat",
                     "-safe", "0", "-i", str(concat_list), "-b:a",
                     _mp3_bitrate(), str(mp3)], check=True)
+    if cache is not None and (cache.hits or cache.writes):
+        # Keep the cache unless the joined mp3 is as long as the sentence timings say.
+        want, got = offsets[-1][1] if offsets else 0.0, _mp3_seconds(mp3)
+        if abs(got - want) > max(1.0, 0.005 * want):
+            raise RuntimeError("%s: assembled mp3 is %.1f s, sentences add up to %.1f s; resume cache kept at %s"
+                               % (eng_file.stem, got, want, cache.dir))
+        _PARTIAL_DONE.append(cache)
     manifest["passages"][eng_file.stem] = {
         "audio": "assets/audio/%s/%s.mp3" % (work, eng_file.stem),
         "voice": voice,
@@ -706,6 +853,7 @@ def render_book(work: str, voice: str | None = None, quote_voice=_UNSET) -> dict
     narrator, qv = work_voices(work, old, voice, quote_voice)
     manifest = {"work": work, "voice": narrator, "quote_voice": qv, "passages": {}}
     total_sentences = 0
+    _PARTIAL_DONE.clear()  # only passages this call assembles may be cleaned up after its manifest write
     with tempfile.TemporaryDirectory(prefix="fathers-audio-") as tmp:
         tmpdir = Path(tmp)
         for eng_file in english_files:
@@ -714,6 +862,7 @@ def render_book(work: str, voice: str | None = None, quote_voice=_UNSET) -> dict
                 eng_file, pipeline, cpu_fallback, mlx, tmpdir, work, manifest,
                 prev, (prev or {}).get("voice") or old.get("voice"))
     _write_manifest(work, manifest, total_sentences)
+    _partial_cleanup()
     return manifest
 
 
@@ -817,6 +966,7 @@ def _render_stems_locked(work: str, stems: list[str], quote_voice=_UNSET) -> int
     manifest = _stems_manifest(work, quote_voice=quote_voice)
     pipeline, cpu_fallback, mlx = _load_engine()
     total_sentences = 0
+    _PARTIAL_DONE.clear()
     with tempfile.TemporaryDirectory(prefix="fathers-audio-") as tmp:
         tmpdir = Path(tmp)
         for eng_file in files:
@@ -825,6 +975,7 @@ def _render_stems_locked(work: str, stems: list[str], quote_voice=_UNSET) -> int
                 eng_file, pipeline, cpu_fallback, mlx, tmpdir, work, manifest,
                 prev, (prev or {}).get("voice"))
             _write_manifest(work, manifest, total_sentences)
+            _partial_cleanup()
     return 0
 
 
@@ -1224,7 +1375,24 @@ FAIL_LIMIT = 2            # failures in a row before an item is set aside
 FAIL_SKIP_S = 6 * 3600    # how long it is set aside
 NARRATOR_BATCH = int(os.environ.get("NARRATOR_BATCH", "50"))  # passages sent together
 FAIL_KEEP_S = 7 * 86400   # a failure record nobody retried for this long is dropped
-_RUN: dict = {"key": None, "items": 1, "done": set(), "scan": None, "failed": 0, "batch": None}
+_RUN: dict = {"key": None, "items": 1, "done": set(), "scan": None, "failed": 0, "batch": None, "deferred": 0}
+REFUSED_TAG = "spend guard refused"  # = spend_guard.REFUSED_TAG (translations repo)
+
+
+def _is_refusal(err) -> bool:
+    """A spend-guard refusal is a wait, not a failure (2026-11-20 audit: refused passages were counted as
+    failures, set aside for 6 h and reported as 12 failing items). The item waits for the next run."""
+    return str(err).startswith(REFUSED_TAG)
+
+
+def _defer(key: str, why) -> None:
+    """Record nothing against the item: it is done for this run and tried again next run.
+    A failure record that only came from earlier refusals is dropped, so the item is not set aside."""
+    _RUN["deferred"] = _RUN.get("deferred", 0) + 1
+    rec = _load_failures().get(key)
+    if isinstance(rec, dict) and REFUSED_TAG in str(rec.get("error", "")):
+        _clear_failure(key)
+    _say("WAITING %s: the spend guard refused it this run; it is tried again next run: %s" % (key, str(why)[:300]))
 
 
 def _failures_path() -> Path:
@@ -1331,6 +1499,19 @@ def _changed_count(work: str, stems, passages: dict) -> int:
     return total
 
 
+def _held_works() -> dict:
+    """{work: reason} from outputs/audio/narration-hold.json: works this drain must leave alone, whatever
+    their voice. Added 20 Nov 2026: Origen, Against Celsus waits for a whole-work reading in a Gemini voice
+    (owner: "yes do it"), and without a hold the cloud drain would re-read it in the paid Aura-2 voice first.
+    A held work is reported with the old-voice works, never dropped in silence. A missing or unreadable
+    file holds nothing."""
+    try:
+        data = json.loads((OUT / "narration-hold.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(k): str(v) for k, v in data.items()} if isinstance(data, dict) else {}
+
+
 def _scan_stale(tiers: dict, failures: dict) -> dict:
     """Every recorded book's changed text, split by what the drain may do.
 
@@ -1339,6 +1520,7 @@ def _scan_stale(tiers: dict, failures: dict) -> dict:
     an older voice; a re-read would re-voice them in full, so they wait for the
     owner and are reported instead of dropped in silence."""
     old_ok = os.environ.get("AUDIO_RESTEM_OLD_VOICE") == "1"
+    held = _held_works()
     ready, old = [], []
     counts = {"stale_current_voice": 0, "stale_old_voice": 0, "page_not_english": 0,
               "scan_errors": 0, "set_aside": 0}
@@ -1362,12 +1544,15 @@ def _scan_stale(tiers: dict, failures: dict) -> dict:
         # rule 2026-10-09), whatever the default is. Only a work whose voice
         # this engine can no longer speak waits: fixing it would mix narrators.
         own = _speakable(recorded_voice(manifest))
-        now = [st for st in stems if old_ok or own]
+        now = [] if work in held else [st for st in stems if old_ok or own]
         later = [st for st in stems if st not in now]
         counts["stale_old_voice"] += len(later)
         if later:
-            old.append({"work": work, "stems": later, "tier": tiers.get(work, 1),
-                        "voices": sorted({str(voice_of(st)) for st in later})})
+            row = {"work": work, "stems": later, "tier": tiers.get(work, 1),
+                   "voices": sorted({str(voice_of(st)) for st in later})}
+            if work in held:
+                row["hold"] = held[work]
+            old.append(row)
         if now:
             if _skipped("stems:" + work, failures):
                 counts["set_aside"] += 1
@@ -1564,9 +1749,12 @@ def revoice_queue(tiers: dict, failures: dict, scan: dict | None = None) -> list
     works. Only works with a published page and English on disk."""
     missing_play = {r["work"] for r in (scan or {}).get("old_voice") or []}
     start_here = _start_here_books()
+    held = _held_works()
     rows = []
     for manifest_path in sorted(OUT.glob("*/manifest.json")):
         work = manifest_path.parent.name
+        if work in held:  # a held work is never re-voiced by the drain either
+            continue
         if _skipped("revoice:" + work, failures) or not (BOOKS / work / "translations").is_dir():
             continue
         try:
@@ -1669,7 +1857,7 @@ def _finish_group(g: dict) -> bool:
     if g.get("finished"):
         return True
     _RUN["done"].add(g["key"])
-    if not g["errors"] and g["fresh"] and not g["written"]:
+    if not g["errors"] and not g.get("deferred") and g["fresh"] and not g["written"]:
         try:
             _write_manifest(g["work"], g["manifest"], g["sentences"])
         except Exception as e:  # disk full (2026-10-03): fail the item, not the drain
@@ -1677,6 +1865,9 @@ def _finish_group(g: dict) -> bool:
     g["finished"] = True
     if g["errors"]:
         _record_failure(g["key"], "; ".join(g["errors"]))
+        return False
+    if g.get("deferred"):  # some passages were refused by the spend guard: not done, not failed
+        _defer(g["key"], "; ".join(g["deferred"]))
         return False
     _clear_failure(g["key"])
     return True
@@ -1696,7 +1887,7 @@ def _narrate_batch(groups: list[dict]) -> int:
     _RUN["batch"] = groups  # drain() records any item left unfinished by a crash here
     jobs = []
     for g in groups:
-        g.update(errors=[], sentences=0, written=False, finished=False)
+        g.update(errors=[], deferred=[], sentences=0, written=False, finished=False)
         try:
             if g["fresh"]:
                 if not g["files"]:
@@ -1719,8 +1910,8 @@ def _narrate_batch(groups: list[dict]) -> int:
     for n, wave in enumerate(waves, 1):
         handles = []
         for g, eng_file in wave:
-            if g["errors"] and g["fresh"]:
-                continue  # a new book with a failed passage is not published: stop spending on it
+            if (g["errors"] or g["deferred"]) and g["fresh"]:
+                continue  # a new book with a failed or refused passage is not published: stop spending on it
             try:
                 spec = _worker_spec(eng_file, g["work"], manifest=g["manifest"])
                 if not spec["sentences"]:
@@ -1731,6 +1922,9 @@ def _narrate_batch(groups: list[dict]) -> int:
             except SystemExit as e:  # the receipt gate, mid-batch: the run stops
                 raise NarratorBlocked("submit %s: SystemExit(%s)" % (eng_file.stem, e.code)) from None
             except Exception as e:
+                if _is_refusal(e):  # wait for the next run; no failure, no set-aside
+                    g["deferred"].append("%s: %s" % (eng_file.stem, e))
+                    continue
                 g["errors"].append("%s: %s" % (eng_file.stem, e))
                 continue
             handle["spec"], handle["group"] = spec, g
@@ -1969,9 +2163,9 @@ def drain(budget_s: int = 3 * 3600) -> int:
         _say("audio drain: another narrator holds the lock")
         return DRAIN_BUSY
     stopped = False
-    t0, done = time.time(), {"stale": 0, "book": 0, "quotes": 0, "revoice": 0, "failed": 0}
+    t0, done = time.time(), {"stale": 0, "book": 0, "quotes": 0, "revoice": 0, "failed": 0, "deferred": 0}
     idle = False
-    _RUN["done"], _RUN["scan"], _RUN["failed"] = set(), None, 0
+    _RUN["done"], _RUN["scan"], _RUN["failed"], _RUN["deferred"] = set(), None, 0, 0
     _RUN["report_failed"] = False
     try:
         while time.time() - t0 < budget_s:
@@ -1986,7 +2180,7 @@ def drain(budget_s: int = 3 * 3600) -> int:
                 _say("audio drain waiting: level %s heat %s ship %s" % (level, heat, shipping))
                 time.sleep(60)
                 continue
-            failed_before = _RUN["failed"]
+            failed_before, deferred_before = _RUN["failed"], _RUN["deferred"]
             _RUN["batch"] = None
             cap = _narration_cap()
             if cap is not None and _narration_spent() >= cap:
@@ -2017,6 +2211,9 @@ def drain(budget_s: int = 3 * 3600) -> int:
                     stopped = True
                     break
                 _RUN["done"].add(key)
+                if _is_refusal(e):  # single item (Cloudflare per-sentence path): waits for the next run
+                    _defer(key, e)
+                    continue
                 _record_failure(key, e)
                 continue
             finally:  # count what this item spoke, whether it passed, failed or stopped
@@ -2030,12 +2227,15 @@ def drain(budget_s: int = 3 * 3600) -> int:
             if _RUN["key"]:  # single item (Kokoro path) finished
                 _RUN["done"].add(_RUN["key"])
                 _clear_failure(_RUN["key"])
-            done[what] = done.get(what, 0) + max(0, _RUN["items"] - (_RUN["failed"] - failed_before))
+            done[what] = done.get(what, 0) + max(0, _RUN["items"] - (_RUN["failed"] - failed_before)
+                                                 - (_RUN["deferred"] - deferred_before))
         minutes = (time.time() - t0) / 60
         done["failed"] = _RUN["failed"]
+        done["deferred"] = _RUN["deferred"]
         _say("audio drain: %d stale works re-read, %d new audiobooks, %d works given the quotation voice, "
-             "%d works re-voiced, %d failed, %.0f min" % (done["stale"], done["book"], done["quotes"],
-                                                         done["revoice"], done["failed"], minutes))
+             "%d works re-voiced, %d failed, %d waiting for the spend guard, %.0f min"
+             % (done["stale"], done["book"], done["quotes"], done["revoice"], done["failed"],
+                done["deferred"], minutes))
         if _RUN.get("new_waiting"):
             _say("audio drain: %d works with no audio wait for Kokoro (cloud drain re-reads only; "
                  "DRAIN_NEW_WORKS_CLOUD=1 overrides)" % _RUN["new_waiting"])

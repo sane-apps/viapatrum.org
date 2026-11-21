@@ -246,6 +246,146 @@ class ReuseTests(unittest.TestCase):
                                    second[k]["e"] - second[k]["s"], delta=0.08)
 
 
+class ResumeCacheTests(unittest.TestCase):
+    """2026-11-20 audit: the night lane is stopped at 7 AM and its spoken sentences lived in a temp
+    folder, so Le Blanc's 7,968-sentence re-read restarted from zero every night. A stopped read now
+    resumes: finished sentences are reused (same text, voice and engine only) and the rest spoken."""
+
+    SENTS = ["First sentence here.", "Second sentence here.", "Third sentence here.",
+             "Fourth sentence here.", "Fifth sentence here.", "Sixth sentence here."]
+
+    def setUp(self):
+        try:
+            import numpy  # noqa: F401
+            import soundfile  # noqa: F401
+        except ImportError:
+            self.skipTest("needs the Kokoro venv (numpy, soundfile)")
+        import json as _json
+        import tempfile as _tf
+        from pathlib import Path as _P
+        from unittest import mock
+        import build_audio as ba
+        self.ba, self.json, self.mock = ba, _json, mock
+        self._tmp = _tf.TemporaryDirectory()
+        self.tmp = _P(self._tmp.name)
+        self.eng = self.tmp / "w_english.json"
+        self.p = mock.patch.object(ba, "OUT", self.tmp / "out" / "audio")
+        self.p.start()
+        (self.tmp / "out" / "audio" / "w").mkdir(parents=True)
+        self.spoken = []
+        ba._PARTIAL_DONE.clear()
+
+    def tearDown(self):
+        self.p.stop()
+        self._tmp.cleanup()
+
+    def voice(self, stop_after=None):
+        import numpy as np
+        spoken, mock = self.spoken, self.mock
+
+        class Stopped(Exception):
+            pass
+
+        class FakeVoice:
+            def generate(self, text, **_kw):
+                if stop_after is not None and len(spoken) >= stop_after:
+                    raise Stopped("7 AM: night window closed")
+                spoken.append(text)
+                seconds = 0.4 + 0.01 * len(text)
+                yield mock.Mock(audio=np.sin(np.linspace(0, 400, int(24000 * seconds))) * 0.1)
+        return FakeVoice(), Stopped
+
+    def write(self, sents):
+        self.eng.write_text(self.json.dumps([{"section": "1", "english": [" ".join(sents)]}]))
+
+    def render(self, voice, manifest_voice=None):
+        manifest = {"work": "w", "passages": {}}
+        if manifest_voice:
+            manifest["voice"] = manifest_voice
+        work_tmp = self.tmp / ("run%d" % len(list(self.tmp.glob("run*"))))
+        work_tmp.mkdir()
+        self.ba._render_english_file(self.eng, None, None, voice, work_tmp, "w", manifest)
+        return manifest
+
+    def cache_dir(self):
+        return self.ba._partial_root() / "w" / "w_english"
+
+    def test_stopped_read_resumes_and_speaks_only_the_rest(self):
+        self.write(self.SENTS)
+        v, Stopped = self.voice(stop_after=3)
+        with self.assertRaises(Stopped):
+            self.render(v)
+        self.assertEqual(len(self.spoken), 3)
+        self.assertEqual(len(list(self.cache_dir().glob("*.json"))), 3, "three finished sentences kept")
+        # A kill mid-write leaves a scratch file and a wav without its sidecar: neither may be reused.
+        (self.cache_dir() / ("0" * 40 + ".part999.wav")).write_bytes(b"RIFFjunk")
+        self.spoken.clear()
+        v2, _ = self.voice()
+        m = self.render(v2)
+        self.assertEqual(self.spoken, self.SENTS[3:], "only the unspoken sentences are spoken")
+        rows = m["passages"]["w_english"]["sentences"]
+        self.assertEqual([r["t"] for r in rows], self.SENTS)
+        self.assertTrue(all(r["e"] > r["s"] for r in rows))
+        self.assertTrue(self.cache_dir().is_dir(), "kept until the manifest is written")
+        self.ba._partial_cleanup()
+        self.assertFalse(self.cache_dir().exists(), "removed after assembly")
+        self.assertFalse((self.ba._partial_root() / "w").exists())
+
+    def test_changed_sentence_is_spoken_again(self):
+        self.write(self.SENTS)
+        v, Stopped = self.voice(stop_after=3)
+        with self.assertRaises(Stopped):
+            self.render(v)
+        changed = list(self.SENTS)
+        changed[1] = "Second sentence, now corrected."
+        self.write(changed)
+        self.spoken.clear()
+        v2, _ = self.voice()
+        self.render(v2)
+        self.assertEqual(self.spoken, [changed[1]] + changed[3:])
+
+    def test_other_voice_reuses_nothing(self):
+        self.write(self.SENTS)
+        v, Stopped = self.voice(stop_after=3)
+        with self.assertRaises(Stopped):
+            self.render(v, manifest_voice="bm_daniel")
+        self.spoken.clear()
+        v2, _ = self.voice()
+        self.render(v2, manifest_voice="bm_george")
+        self.assertEqual(self.spoken, self.SENTS)
+
+    def test_sidecar_that_does_not_match_is_not_trusted(self):
+        self.write(self.SENTS)
+        v, Stopped = self.voice(stop_after=2)
+        with self.assertRaises(Stopped):
+            self.render(v)
+        for side in self.cache_dir().glob("*.json"):
+            d = self.json.loads(side.read_text())
+            d["text"] = "Something else entirely."
+            side.write_text(self.json.dumps(d))
+        self.spoken.clear()
+        v2, _ = self.voice()
+        self.render(v2)
+        self.assertEqual(self.spoken, self.SENTS)
+
+    def test_low_disk_falls_back_to_temp_folder(self):
+        self.write(self.SENTS[:2])
+        with self.mock.patch.object(self.ba, "PARTIAL_FREE_FLOOR", 1 << 62):
+            v, _ = self.voice()
+            self.render(v)
+        self.assertEqual(len(self.spoken), 2)
+        self.assertEqual(list(self.cache_dir().glob("*.wav")), [])
+
+    def test_key_covers_text_voice_and_engine(self):
+        ba = self.ba
+        base = ba.PartialCache("w", "s", "bm_daniel", ba._engine_settings(None))
+        self.assertNotEqual(base.key("A."), base.key("B."))
+        self.assertNotEqual(base.key("A."), ba.PartialCache("w", "s", "bm_george", ba._engine_settings(None)).key("A."))
+        self.assertNotEqual(base.key("A."), ba.PartialCache("w", "s", "bm_daniel", ba._engine_settings(object())).key("A."))
+        with self.mock.patch.object(ba, "SPEED", 1.1):
+            self.assertNotEqual(base.key("A."), ba.PartialCache("w", "s", "bm_daniel", ba._engine_settings(None)).key("A."))
+
+
 class NextItemOrderTests(unittest.TestCase):
     """Narration order (efficiency sweep 2026-10-03): stale before new,
     certified works first, running works last, fewest sentences first."""
@@ -547,6 +687,9 @@ class PublicPagesTests(unittest.TestCase):
             mock.patch.object(ia, "ROOT", root), mock.patch.object(ia, "BOOKS", books),
             mock.patch.object(ia, "NOATTACH_CACHE", root / "outputs" / "noattach.json"),
             mock.patch.object(ia, "R2_PENDING", root / "outputs" / "pending.jsonl"),
+            # 2026-11-20: these two wrote the live drift report and page cache (outputs/ of the repo).
+            mock.patch.object(ia, "LAST_INJECT", root / "outputs" / "audio" / "last-inject.json"),
+            mock.patch.object(ia, "STATE", root / "outputs"),
             mock.patch.object(ia, "_PLAIN_CACHE", {}), mock.patch.object(ia, "_PLAIN_MEMO", {}),
             mock.patch.dict(os.environ, {"FATHERS_DIST": str(dist)}),
         ]
@@ -679,6 +822,9 @@ class SharedSitesTests(unittest.TestCase):
             mock.patch.object(ia, "STATE", root / "outputs"),
             mock.patch.object(ia, "NOATTACH_CACHE", root / "outputs" / "noattach.json"),
             mock.patch.object(ia, "R2_PENDING", root / "outputs" / "pending.jsonl"),
+            # 2026-11-20: these two wrote the live drift report and page cache (outputs/ of the repo).
+            mock.patch.object(ia, "LAST_INJECT", root / "outputs" / "audio" / "last-inject.json"),
+            mock.patch.object(ia, "STATE", root / "outputs"),
             mock.patch.object(ia, "_PLAIN_CACHE", {}), mock.patch.object(ia, "_PLAIN_MEMO", {}),
             mock.patch.object(ia, "_PLAIN_SEEN", set()), mock.patch.object(ia, "_RUN_MEMO", {}),
             mock.patch.object(ia, "_SITE_STATS", {}), mock.patch.object(ia, "_ALL_MODE", False),

@@ -44,8 +44,9 @@ def _token() -> str:
         raise SystemExit("cf_tts: set CLOUDFLARE_API_TOKEN (env or keychain)")
 
 
-def _spend_gate(caller: str, usd: float) -> None:
-    """spend_guard pre-call reservation (translations repo); raises when refused, fails closed."""
+def _spend_gate(caller: str, usd: float):
+    """spend_guard pre-call reservation (translations repo); raises when refused, fails closed.
+    Returns the reservation ticket for _release (None when nothing was held)."""
     import sys as _sys
     from pathlib import Path as _Path
     _p = str(_Path.home() / "SaneApps/clients/translations/scripts")
@@ -55,7 +56,21 @@ def _spend_gate(caller: str, usd: float) -> None:
         import spend_guard
     except Exception as e:  # noqa: BLE001
         raise RuntimeError(f"spend guard refused ({caller}): guard unavailable: {type(e).__name__}: {e}")
-    spend_guard.gate(caller, usd)
+    return spend_guard.gate(caller, usd)
+
+
+def _release(handle: dict) -> None:
+    """Give a passage's spend reservation back (2026-11-20 audit): its job failed in the Worker, or
+    finished without speaking a sentence. Held money otherwise blocks the passages after it for
+    spend_guard.RESERVE_WINDOW_S. A job that timed out keeps its hold: it may still be speaking."""
+    ticket = handle.pop("reservation", None)
+    if ticket is None:
+        return
+    try:
+        import spend_guard
+        spend_guard.release(ticket)
+    except Exception:  # noqa: BLE001  releasing early is an optimisation; the hold expires anyway
+        pass
 
 
 def synth_mp3(text: str, speaker: str = SPEAKER) -> bytes:
@@ -239,20 +254,25 @@ def submit_passage(work: str, stem: str, sentences: list[dict], voice: str, quot
     handle["result"] = _work_object("results/%s.json" % job_id)
     if handle["result"] is None:
         # The narrator Worker spends Aura-2 for this job: gate before queueing it.
-        _spend_gate("cf_tts.passage", sum(len(json.dumps(s, ensure_ascii=False)) for s in sentences) * 0.030 / 1000)
-        # A failed earlier run left errors/<id>.json. Remove it first so the
-        # first poll does not read the old failure; if R2 refuses the delete,
-        # ignore that same error for STALE_ERROR_GRACE seconds instead.
-        old = _work_object("errors/%s.json" % job_id)
-        if old is not None:
-            try:
-                _cf_api("DELETE", "/r2/buckets/%s/objects/errors/%s.json" % (NARRATOR_BUCKET, job_id),
-                        missing_ok=True)
-            except RuntimeError:
-                handle["old_error"] = old
-        _cf_api("PUT", "/r2/buckets/%s/objects/jobs/%s.json" % (NARRATOR_BUCKET, job_id), blob)
-        _cf_api("POST", "/queues/%s/messages" % _queue_id(),
-                json.dumps({"body": {"id": job_id}, "content_type": "json"}).encode())
+        handle["reservation"] = _spend_gate(
+            "cf_tts.passage", sum(len(json.dumps(s, ensure_ascii=False)) for s in sentences) * 0.030 / 1000)
+        try:
+            # A failed earlier run left errors/<id>.json. Remove it first so the
+            # first poll does not read the old failure; if R2 refuses the delete,
+            # ignore that same error for STALE_ERROR_GRACE seconds instead.
+            old = _work_object("errors/%s.json" % job_id)
+            if old is not None:
+                try:
+                    _cf_api("DELETE", "/r2/buckets/%s/objects/errors/%s.json" % (NARRATOR_BUCKET, job_id),
+                            missing_ok=True)
+                except RuntimeError:
+                    handle["old_error"] = old
+            _cf_api("PUT", "/r2/buckets/%s/objects/jobs/%s.json" % (NARRATOR_BUCKET, job_id), blob)
+            _cf_api("POST", "/queues/%s/messages" % _queue_id(),
+                    json.dumps({"body": {"id": job_id}, "content_type": "json"}).encode())
+        except BaseException:
+            _release(handle)  # never queued: nothing can be spoken for it
+            raise
     handle["t0"] = time.time()
     handle["deadline"] = handle["t0"] + passage_wait(len(sentences))
     return handle
@@ -293,12 +313,15 @@ def collect_passages(handles: list[dict], sleep=None):
             try:
                 result = _work_object("results/%s.json" % h["id"])
                 if result is not None:
+                    if result.get("spoken") == 0:
+                        _release(h)  # every sentence came from the Worker's cache: nothing was spent
                     yield h, _finish(h, result)
                     continue
                 late = time.time() > h["deadline"]
                 failed = _work_object("errors/%s.json" % h["id"]) if late or rounds % ERROR_EVERY == 0 else None
                 if failed is not None and not (failed == h.get("old_error")
                                                and time.time() < h["t0"] + STALE_ERROR_GRACE):
+                    _release(h)  # the Workflow gave up: its error is final
                     raise RuntimeError("narrator job %s failed: %s" % (h["id"], failed.get("error")))
                 if late:
                     raise RuntimeError("narrator job %s: no result after %d s"

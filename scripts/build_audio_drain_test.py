@@ -566,6 +566,35 @@ class ReportTests(unittest.TestCase):
             for key in ("works_without_audio", "failures"):
                 self.assertIsInstance(status["counts"][key], int)
 
+    def test_held_work_waits_even_in_a_voice_the_engine_can_speak(self):
+        # 20 Nov 2026: Origen, Against Celsus waits for a Gemini reading; the cloud drain must not re-read it.
+        with Env() as env:
+            for name in ("held-cur", "free-cur"):
+                _book(env.books, name, {name + "_english": ["One.", "Two."]})
+                env.publish(name)
+                (env.out / name).mkdir()
+                (env.out / name / "manifest.json").write_text(json.dumps({
+                    "voice": "aura-2-orion", "passages": {name + "_english": {}}}))
+            (env.out / "narration-hold.json").write_text(json.dumps({"held-cur": "waits for a Gemini reading"}))
+            stale = {n: [n + "_english"] for n in ("held-cur", "free-cur")}
+            with mock.patch.object(B, "stale_stems", lambda w: list(stale.get(w, []))), \
+                 mock.patch.dict(os.environ, {"KOKORO_ENGINE": "cf-worker"}):
+                scan = B._scan_stale({}, {})
+                queue = B.revoice_queue({}, {}, scan)
+            self.assertEqual([r[2] for r in scan["ready"]], ["free-cur"])
+            self.assertEqual([(r["work"], r.get("hold")) for r in scan["old_voice"]],
+                             [("held-cur", "waits for a Gemini reading")])
+            self.assertEqual(scan["counts"]["stale_current_voice"], 1)
+            self.assertNotIn("held-cur", queue)
+
+    def test_missing_or_broken_hold_file_holds_nothing(self):
+        with Env() as env:
+            self.assertEqual(B._held_works(), {})
+            (env.out / "narration-hold.json").write_text("not json")
+            self.assertEqual(B._held_works(), {})
+            (env.out / "narration-hold.json").write_text("[1, 2]")
+            self.assertEqual(B._held_works(), {})
+
     def test_old_voice_gate_still_holds(self):
         with Env("cf-worker") as env:
             _book(env.books, "old", {"old_english": ["One."]})
@@ -1229,6 +1258,171 @@ class CfPollingTests(unittest.TestCase):
         self.assertEqual(len(slept), 1)
         self.assertGreaterEqual(slept[0], 296)
 
+
+
+class RefusalWaitsTests(unittest.TestCase):
+    """2026-11-20 audit: a spend-guard refusal is a wait for the next run, not a failure. Before,
+    Cyril and Origen were refused every run, counted among 12 failures and set aside for 6 h."""
+
+    REFUSAL = ("spend guard refused (cf_tts.passage): hourly ceiling: $0.00 this hour + $11.36 reserved "
+               "+ $3.510 this call reaches $12.50")
+
+    def _stale_env(self, env):
+        # Two recorded works with changed text (re-reads), as in the live drain.
+        for work, stem in (("ok-work", "ok1_english"), ("big-work", "big1_english")):
+            _book(env.books, work, {stem: ["New words here."]})
+            env.publish(work)
+        refused = {"big1_english"}
+
+        class Worker(FakeWorker):
+            def submit(self, work, stem, sentences, voice, quote_voice):
+                if stem in refused:
+                    raise _spend_guard.SpendRefused(RefusalWaitsTests.REFUSAL)
+                return FakeWorker.submit(self, work, stem, sentences, voice, quote_voice)
+        return Worker(), refused
+
+    def _drain(self, worker, items):
+        groups = [{"key": "stems:" + w, "work": w, "stems": [s], "fresh": False} for w, s in items]
+
+        def next_item():
+            B._RUN["items"] = len(groups)
+            todo = [g for g in groups if g["key"] not in B._RUN["done"]]
+            if not todo:
+                return "idle"
+            B._narrate_batch([dict(g) for g in todo])
+            return "stale"
+        with mock.patch.object(cf_tts, "submit_passage", worker.submit), \
+             mock.patch.object(cf_tts, "collect_passages", worker.collect), \
+             mock.patch.object(B, "_next_item", next_item), \
+             mock.patch.object(B, "_stems_manifest", lambda w: {"work": w, "voice": "aura-2-orion",
+                                                                "quote_voice": None, "passages": {}}), \
+             mock.patch.object(B, "write_reports", lambda *a, **k: {}):
+            return B.drain(budget_s=60)
+
+    def test_refused_passage_is_not_a_failure_and_run_exits_0(self):
+        with Env("cf-worker") as env:
+            worker, _ = self._stale_env(env)
+            rc = self._drain(worker, [("ok-work", "ok1_english"), ("big-work", "big1_english")])
+            self.assertEqual(rc, 0, "a refusal alone must not make launchd see a failure")
+            self.assertEqual(worker.submitted, ["ok1_english"])
+            fails = json.loads((env.out / ".failures.json").read_text()) if (env.out / ".failures.json").exists() else {}
+            self.assertNotIn("stems:big-work", fails, "a refusal must not count toward the 6 h set-aside")
+            self.assertEqual(B._RUN["deferred"], 1)
+            self.assertEqual(B._RUN["failed"], 0)
+            # The next run tries it again (not set aside), and a refusal-only old record is dropped.
+            (env.out / ".failures.json").write_text(json.dumps({"stems:big-work": {
+                "count": 10, "error": "big1_english: " + self.REFUSAL, "at": 1.0, "when": "old"}}))
+            worker.submitted.clear()
+            self._drain(worker, [("big-work", "big1_english")])
+            self.assertNotIn("stems:big-work", json.loads((env.out / ".failures.json").read_text()))
+
+    def test_real_failure_still_counts_beside_a_refusal(self):
+        with Env("cf-worker") as env:
+            worker, _ = self._stale_env(env)
+            worker.fail_stems = {"ok1_english"}
+            rc = self._drain(worker, [("ok-work", "ok1_english"), ("big-work", "big1_english")])
+            self.assertEqual(rc, 1)
+            fails = json.loads((env.out / ".failures.json").read_text())
+            self.assertEqual(fails["stems:ok-work"]["count"], 1)
+            self.assertNotIn("stems:big-work", fails)
+
+    def test_refused_new_book_is_not_published_half(self):
+        with Env("cf-worker") as env:
+            _book(env.books, "nb", {"n1_english": ["One."], "n2_english": ["Two."]})
+            g = {"key": "book:nb", "work": "nb", "files": sorted((env.books / "nb" / "translations").glob("*.json")),
+                 "fresh": True}
+
+            class Worker(FakeWorker):
+                def submit(self, work, stem, sentences, voice, quote_voice):
+                    if stem == "n2_english":
+                        raise _spend_guard.SpendRefused(RefusalWaitsTests.REFUSAL)
+                    return FakeWorker.submit(self, work, stem, sentences, voice, quote_voice)
+            w = Worker()
+            B._RUN["done"], B._RUN["deferred"], B._RUN["failed"] = set(), 0, 0
+            with mock.patch.object(cf_tts, "submit_passage", w.submit), \
+                 mock.patch.object(cf_tts, "collect_passages", w.collect):
+                B._narrate_batch([g])
+            self.assertFalse((env.out / "nb" / "manifest.json").exists(), "half a book is not published")
+            self.assertEqual(B._RUN["deferred"], 1)
+            self.assertEqual(B._RUN["failed"], 0)
+
+
+class ReservationReleaseTests(unittest.TestCase):
+    """cf_tts gives a passage's spend hold back when the Worker reports a final error, when the
+    result shows nothing was spoken, or when queueing failed; a timeout keeps it. Offline."""
+
+    def setUp(self):
+        self.released = []
+        self.p = [mock.patch.object(_spend_guard, "release", lambda t: self.released.append(t) or True),
+                  mock.patch.object(cf_tts, "_spend_gate", lambda caller, usd: ("ticket", usd)),
+                  mock.patch.object(cf_tts, "require_llm_receipt", lambda *a, **k: None),
+                  mock.patch.object(cf_tts, "_queue_id", lambda: "q1"),
+                  mock.patch.object(cf_tts.time, "sleep", lambda s: None)]
+        for p in self.p:
+            p.start()
+
+    def tearDown(self):
+        for p in reversed(self.p):
+            p.stop()
+
+    def _submit(self, objects, api=None):
+        def work_object(key):
+            v = objects.get(key)
+            return v() if callable(v) else v
+        with mock.patch.object(cf_tts, "_work_object", work_object), \
+             mock.patch.object(cf_tts, "_cf_api", api or (lambda *a, **k: b"{}")):
+            return cf_tts.submit_passage("w", "st", [{"text": "Hi."}], "orion", ""), work_object
+
+    def _collect(self, h, work_object):
+        with mock.patch.object(cf_tts, "_work_object", work_object):
+            return list(cf_tts.collect_passages([h], sleep=lambda s: None))
+
+    def test_worker_error_releases(self):
+        objects = {}
+        h, wo = self._submit(objects)
+        self.assertEqual(h["reservation"][0], "ticket")
+        objects["errors/%s.json" % h["id"]] = {"error": "Deepgram HTTP 402: no credit"}
+        got = self._collect(h, wo)
+        self.assertIsInstance(got[0][1], RuntimeError)
+        self.assertEqual(len(self.released), 1)
+
+    def test_nothing_spoken_releases_and_spoken_result_keeps(self):
+        objects = {}
+        h, wo = self._submit(objects)
+        objects["results/%s.json" % h["id"]] = {"key": "k", "spoken": 0, "sentences": [{"s": 0, "e": 1}]}
+        self.assertNotIsInstance(self._collect(h, wo)[0][1], Exception)
+        self.assertEqual(len(self.released), 1)
+        self.released.clear()
+        objects2 = {}
+        h2, wo2 = self._submit(objects2)
+        objects2["results/%s.json" % h2["id"]] = {"key": "k", "spoken": 1, "sentences": [{"s": 0, "e": 1}]}
+        self._collect(h2, wo2)
+        self.assertEqual(self.released, [], "a job that spoke keeps its hold until it expires")
+
+    def test_queue_failure_releases(self):
+        def api(method, path, *a, **k):
+            if method == "POST":
+                raise RuntimeError("cf POST: HTTP 500")
+            return b"{}"
+        with self.assertRaises(RuntimeError):
+            self._submit({}, api)
+        self.assertEqual(len(self.released), 1)
+
+    def test_timeout_keeps_the_hold(self):
+        objects = {}
+        h, wo = self._submit(objects)
+        h["deadline"] = 0  # already late: the job may still be speaking
+        got = self._collect(h, wo)
+        self.assertIn("no result after", str(got[0][1]))
+        self.assertEqual(self.released, [])
+
+    def test_already_finished_job_holds_nothing(self):
+        def done(key):
+            return {"key": "k", "spoken": 5, "sentences": [{"s": 0, "e": 1}]} if key.startswith("results/") else None
+        with mock.patch.object(cf_tts, "_work_object", done), \
+             mock.patch.object(cf_tts, "_spend_gate", side_effect=AssertionError("gated a finished job")):
+            h = cf_tts.submit_passage("w", "st", [{"text": "Hi."}], "orion", "")
+        self.assertNotIn("reservation", h)
 
 
 if __name__ == "__main__":
