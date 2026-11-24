@@ -60,7 +60,8 @@ const overlaps = () => [...document.querySelectorAll(".fc-lane")].flatMap((lane)
         assert.ok(bars >= 40, `bars on the chart: ${bars}`);
         assert.equal(await page.locator(".fc-council").count(), 7, "seven councils");
         assert.equal(await page.locator("#fc-list li a[href^='/authors/']").count(), bars, "the list names every Father on the chart");
-        assert.equal(await page.locator('.site-nav a[href="/charts/"][aria-current="page"]').count(), 1, "Charts is in the menu and marked current");
+        assert.equal(await page.locator('.site-nav a[href="/explore/"][aria-current="page"]').count(), 1, "Timeline is in the menu and marked current on Fathers Through Time");
+        assert.equal(await page.locator('.tl-views a[href="/charts/fathers/"][aria-current="page"]').count(), 1, "Fathers Through Time tab is active in Timeline switcher");
         ok(`page loads: ${bars} Fathers, 7 councils, list and menu entry`);
 
         // Zoom: every step re-packs with no overlapping labels, and the ends stop.
@@ -139,7 +140,7 @@ const overlaps = () => [...document.querySelectorAll(".fc-lane")].flatMap((lane)
       if (scheme === "light") {
         await p.evaluate(() => window.scrollTo(0, 0));
         await p.getByRole("button", { name: "Menu" }).click();
-        assert.equal(await p.locator('#site-nav a[href="/charts/"]').isVisible(), true, "Charts is in the phone menu");
+        assert.equal(await p.locator('#site-nav a[href="/explore/"]').isVisible(), true, "Timeline is in the phone menu");
         await p.screenshot({ path: path.join(out, "phone-light-menu.png") });
         ok("phone menu lists Charts");
       }
@@ -147,18 +148,20 @@ const overlaps = () => [...document.querySelectorAll(".fc-lane")].flatMap((lane)
       await phone.close();
       ok(`390 px ${scheme}: page does not scroll sideways, chart does, no overlaps`);
     }
-    // The narrowest desktop header (just over the 800 px Menu switch) keeps every link on one row.
-    const mid = await browser.newContext({ viewport: { width: 820, height: 700 } });
+    // The narrowest desktop header (just over the 980 px Menu switch) keeps brand, all 6 links, and tools on ONE row.
+    const mid = await browser.newContext({ viewport: { width: 1024, height: 700 } });
     const mp = await mid.newPage();
     watch(mp);
     await mp.goto(URL_, { waitUntil: "networkidle" });
     const nav = await mp.evaluate(() => [...document.querySelectorAll("#site-nav a")].filter((a) => a.offsetParent)
       .map((a) => Math.round(a.getBoundingClientRect().top)));
-    assert.ok(nav.length >= 8, `desktop menu shows its links (${nav.length})`);
-    assert.equal(new Set(nav).size, 1, `desktop menu stays on one row at 820 px (${nav})`);
-    await mp.screenshot({ path: path.join(out, "desktop-820-light.png") });
+    const toolsTop = await mp.evaluate(() => Math.round(document.querySelector(".header-tools").getBoundingClientRect().top));
+    assert.equal(nav.length, 6, `desktop menu shows all 6 unified links (${nav.length})`);
+    assert.equal(new Set(nav).size, 1, `desktop menu stays on one row at 1024 px (${nav})`);
+    assert.ok(Math.abs(toolsTop - nav[0]) <= 14, `header tools stay on the same row as nav (${toolsTop} vs ${nav[0]})`);
+    await mp.screenshot({ path: path.join(out, "desktop-1024-light.png") });
     await mid.close();
-    ok("desktop menu with Charts fits one row at 820 px");
+    ok("desktop unified header fits strictly on one row at 1024 px");
 
     const idx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
     const ip = await idx.newPage();

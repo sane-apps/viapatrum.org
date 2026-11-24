@@ -7120,8 +7120,8 @@ VIA_PATRUM_ORG = {
 
 # The main navigation, in order. A page can leave out a link its own body
 # already gives (the home page shows Listen and Games up front, owner 2026-10-18).
-NAV_LINKS = (("works", "Works"), ("authors", "Fathers"), ("topics", "Topics"), ("scripture", "Scripture"),
-             ("listen", "Listen"), ("explore", "Timeline"), ("charts", "Charts"), ("games", "Games"))
+NAV_LINKS = (("works", "Works"), ("authors", "Fathers"), ("scripture", "Scripture"),
+             ("explore", "Timeline"), ("listen", "Listen"), ("games", "Games"))
 
 
 # Search results cut titles at about 60 characters (SEO pass 2026-11-12:
@@ -7310,7 +7310,7 @@ def layout(
     </div>
     <nav aria-label="Read">
       <h2>Read</h2>
-      <ul><li><a href="/topics/">Topics</a></li><li><a href="/scripture/">Scripture</a></li><li><a href="/authors/">Fathers</a></li><li><a href="/works/">Works</a></li><li><a href="/listen/">Listen</a></li><li><a href="/explore/">Timeline</a></li><li><a href="/charts/">Charts</a></li><li><a href="/games/">Games</a></li>{'<li><a href="/downloads/">Downloads</a></li>' if LIBRARY else ''}</ul>
+      <ul><li><a href="/works/">Works</a></li><li><a href="/authors/">Fathers</a></li><li><a href="/scripture/">Scripture</a></li><li><a href="/explore/">Timeline</a></li><li><a href="/listen/">Listen</a></li><li><a href="/games/">Games</a></li><li><a href="/paradise-lost/">Paradise Lost</a></li>{'<li><a href="/downloads/">Downloads</a></li>' if LIBRARY else ''}</ul>
     </nav>
     <nav aria-label="About the library">
       <h2>About</h2>
@@ -10263,7 +10263,6 @@ def build() -> None:
             home,
             active="",
             body_class="home",
-            nav_omit=("listen", "games"),
             jsonld=[
                 VIA_PATRUM_ORG,
                 {
@@ -10310,7 +10309,8 @@ def build() -> None:
         )
 
     topics_body = f"""
-<p class="eyebrow">Topics</p>
+{timeline_page.timeline_views_nav("topics")}
+<p class="eyebrow">Timeline · Topics</p>
 <h1>What did the early Church teach?</h1>
 <p class="intro">Pick a topic. Each one gathers the Fathers who wrote on it, earliest first, with a short quote from each and the full passage one click away. Later writers are labeled where they enter. <a href="/explore/">See how the answers line up over time →</a></p>
 {''.join(locus_blocks)}
@@ -10320,8 +10320,8 @@ def build() -> None:
         layout(
             "Topics",
             topics_body,
-            crumb=[("Home", "/"), ("Topics", "")],
-            active="topics",
+            crumb=[("Home", "/"), ("Timeline", "/explore/"), ("Topics", "")],
+            active="explore",
             description="What the early writers taught, mapped by topic, with the passages and related works.",
         ),
     )
@@ -10928,8 +10928,8 @@ def build() -> None:
             layout(
                 f"{meta['title']}: what the Church Fathers said",
                 tbody,
-                crumb=[("Home", "/"), ("Topics", "/topics/"), (meta["title"], "")],
-                active="topics",
+                crumb=[("Home", "/"), ("Timeline", "/explore/"), ("Topics", "/topics/"), (meta["title"], "")],
+                active="explore",
                 description=t_desc,
                 jsonld=[{
                     "@type": "CollectionPage",
@@ -10960,8 +10960,8 @@ def build() -> None:
                 f"""<h1>{escape(meta['title'])}</h1>
                 <p class="intro">{escape(meta.get('locus_title') or '')} · passages for this topic are still growing.</p>
                 {related_panel("Related works", related_works)}""",
-                crumb=[("Home", "/"), ("Topics", "/topics/"), (meta["title"], "")],
-                active="topics",
+                crumb=[("Home", "/"), ("Timeline", "/explore/"), ("Topics", "/topics/"), (meta["title"], "")],
+                active="explore",
                 robots="noindex,follow",
                 description=f"{meta['title']}. {meta.get('locus_title') or 'Teaching in this library'}.",
             ),
@@ -12624,8 +12624,25 @@ def build() -> None:
     # The Timeline proper (owner-approved prototype v3, 2026-10-13): writes /explore/ and
     # /explore/<id>/ for the 100 reader questions after the belief pages, so a shared id
     # takes the new page; belief pages with other ids stay and are linked from the new ones.
+    topics_for_timeline = []
+    for locus in tax.get("loci", []):
+        ltitle = public_locus_title(locus["id"], locus.get("title") or "")
+        for t in locus.get("topics", []):
+            rows = by_topic.get(t["id"], [])
+            if not rows and t["id"] not in topic_to_works:
+                continue
+            yrs = sorted({y for r in rows if (y := first_year(r.get("date") or r.get("period") or "")) is not None and 30 <= y <= 2030})
+            topics_for_timeline.append({
+                "id": t["id"],
+                "title": t["title"],
+                "locus": locus["id"],
+                "locus_title": ltitle,
+                "count": len(rows),
+                "years": yrs,
+            })
     n_tl = timeline_page.build(DIST, layout, write, sys.modules[__name__],
-                               {q["id"] for q in beliefs_page.load(ROOT / "data" / "explore" / "doctrine_map.json")})
+                               {q["id"] for q in beliefs_page.load(ROOT / "data" / "explore" / "doctrine_map.json")},
+                               topics=topics_for_timeline)
     print(f"timeline: {n_tl} questions on /explore/", flush=True)
     print(f"creeds: {creeds_page.build(DIST, layout, write)} on /creeds/", flush=True)
     print(f"history: {history_page.build(DIST, layout, write)} quotes on {history_page.URL}", flush=True)

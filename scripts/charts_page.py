@@ -335,9 +335,11 @@ def chart_body(data: dict) -> str:
                 f'<div class="fc-rows">{"".join(council_html(c) for c in data["councils"])}</div></section>')
     c = data["counts"]
     zoom_steps = ",".join(str(z) for z in ZOOMS)
+    import timeline_page
     return f"""
+{timeline_page.timeline_views_nav("fathers")}
 <header class="fc-head">
-  <p class="eyebrow">Charts</p>
+  <p class="eyebrow">Timeline · Fathers Through Time</p>
   <h1>The Fathers through time</h1>
   <p class="intro">Each bar is one Father's life, set in the part of the Church where he served or taught. Gold dots mark his works on Via Patrum that carry their own date. The councils of the whole Church run along the top. Choose a bar to open that Father's page and his works.</p>
   <p class="intro fine">{_n(c["fathers"], "Father")} and {_n(c["works"], "work")} on the chart. The layout follows Sebastian Adams's Synchronological Chart of 1871. <a href="#fc-list">Read the chart as a list</a>.</p>
@@ -383,9 +385,11 @@ def chart_body(data: dict) -> str:
 
 def index_body(data: dict) -> str:
     c = data["counts"]
+    import timeline_page
     return f"""
+{timeline_page.timeline_views_nav("fathers")}
 <header class="fc-head">
-  <p class="eyebrow">Charts</p>
+  <p class="eyebrow">Timeline · Charts</p>
   <h1>Charts</h1>
   <p class="intro">The library drawn as pictures. Each chart is made from the same dates and pages as the rest of Via Patrum, so every mark leads back to a Father and his works.</p>
 </header>
@@ -403,13 +407,13 @@ def build(dist: Path, layout, write, author_links: list[str], works: list[dict],
            "author_slug": B.canonical_author_slug(w.get("author_slug"), w.get("author")),
            "period": w.get("period")} for w in works]
     data = assemble(hubs, ws, load_places(), load_councils(), B.author_dates_raw, B.author_dates_display)
-    kw = dict(active="charts", styles=["/assets/charts.css"])
+    kw = dict(active="explore", styles=["/assets/charts.css"])
     write(dist / "charts" / "fathers" / "index.html",
           layout("The Fathers through time", chart_body(data), scripts=["/assets/charts.js"],
-                 crumb=[("Home", "/"), ("Charts", "/charts/"), ("The Fathers through time", "")],
+                 crumb=[("Home", "/"), ("Timeline", "/explore/"), ("The Fathers through time", "")],
                  description=f"{data['counts']['fathers']} Church Fathers side by side from AD {Y0} to {Y1}, by region, "
                              "with the councils and their works on Via Patrum.", **kw))
     write(dist / "charts" / "index.html",
-          layout("Charts", index_body(data), crumb=[("Home", "/"), ("Charts", "")],
+          layout("Charts", index_body(data), crumb=[("Home", "/"), ("Timeline", "/explore/"), ("Charts", "")],
                  description="Charts of the Church Fathers drawn from the Via Patrum library.", **kw))
     return data["counts"]["fathers"]

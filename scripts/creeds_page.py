@@ -216,7 +216,9 @@ def build(dist: Path, layout, write, data_dir: Path = DATA) -> int:
                         f'<p class="intro">{escape(desc)}</p>{"".join(h for _, h in parts)}</section>')
 
     cards = "".join(church_html(k, by_id) for k in churches)
+    import timeline_page
     body = f"""
+{timeline_page.timeline_views_nav("creeds")}
 <header class="cr-head">
   <p class="eyebrow">Timeline</p>
   <h1>Creeds and churches</h1>

@@ -137,6 +137,7 @@ async function run(base,out) {
    assert.equal(layout.failures.length,0,label+": "+layout.failures.join("; "));
    await page.screenshot({path:path.join(out,label+"-"+width+".png")});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Horizontal overflow "+label+" "+width);
+   if(width>980){const h=await page.evaluate(()=>{const hr=document.querySelector(".site-header")?.getBoundingClientRect();const b=document.querySelector(".brand")?.getBoundingClientRect();const t=document.querySelector(".header-tools")?.getBoundingClientRect();const ns=[...document.querySelectorAll("#site-nav a")].filter(a=>a.offsetParent).map(a=>Math.round(a.getBoundingClientRect().top));return{hh:hr?Math.round(hr.height):0,dy:b&&t?Math.abs(Math.round((b.top+b.height/2)-(t.top+t.height/2))):0,spread:ns.length?Math.max(...ns)-Math.min(...ns):0,n:ns.length};});assert(h.hh<=72&&h.dy<=10&&h.spread<=4&&h.n===6,"Desktop header wrapped or inconsistent at "+width+": "+JSON.stringify(h));}
    receipt.screenshots.push({path:label+"-"+width+".png",sha256:sha(fs.readFileSync(path.join(out,label+"-"+width+".png"))),url:page.url(),viewport:page.viewportSize(),geometry:layout,inspected:false,result:""});
   }
   for(const width of [1440,1024,768,390]) {

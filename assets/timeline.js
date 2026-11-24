@@ -31,7 +31,12 @@
         .filter(function (x) { return x.s > 1; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 7);
       var quotes = S.quotes.map(function (x) { return { x: x, s: score(x.who + ' ' + x.w + ' ' + x.e, words) }; })
         .filter(function (y) { return y.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 40).map(function (y) { return y.x; });
+      var ts = (S.topics || []).map(function (t) { return { t: t, s: score(t.t + ' ' + t.l, words) }; })
+        .filter(function (x) { return x.s > 1; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5);
       var h = '';
+      if (ts.length) h += '<h3>Topics</h3>' + ts.map(function (x, i) {
+        return '<a class="r-q" role="option" href="/topics/' + esc(x.t.id) + '/"' + (i === 0 && !qs.length ? ' aria-selected="true"' : '') + '><span class="num">Topic</span><span class="t">' + esc(x.t.t) + '</span>' + (x.t.c ? '<span class="soon">' + x.t.c + ' passages</span>' : '') + '</a>';
+      }).join('');
       if (qs.length) h += '<h3>Questions</h3>' + qs.map(function (x, i) {
         return '<a class="r-q" role="option" href="/explore/' + esc(x.q.id) + '/"' + (i === 0 ? ' aria-selected="true"' : '') + '><span class="num">' + x.q.n + '</span><span class="t">' + esc(x.q.q) + '</span></a>';
       }).join('');

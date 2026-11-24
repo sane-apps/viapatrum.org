@@ -175,14 +175,13 @@ test('home: favicon, today passage, deduped daily pool, one focus row, each link
   assert.deepEqual(items.filter((_,k)=>k!==2).map(li=>li.querySelector('.vp-badge-txt b').textContent),['Listen','YouTube','Games'],'badge names');
   assert.ok(!focus.querySelector('.k, .t, .l'),'old card labels and descriptions gone');
   assert.ok(!doc.querySelector('.vp-road, .vp-doors, .vp-chips, .vp-keep, .play-promo'),'old directory blocks gone');
-  // Each destination once: nothing in the page body repeats itself or the menu.
+  // Unified navigation (owner 2026-11-24): Home and inner pages share the exact same 6 links and header search.
   const norm=(h)=>h.replace(/^https:\/\/viapatrum\.org/,'').replace(/[?#].*$/,'');
   const body=[...doc.querySelectorAll('main a[href]')].map(a=>norm(a.getAttribute('href'))).filter(h=>!h.startsWith('#'));
   const dup=body.filter((h,i)=>body.indexOf(h)!==i);
   assert.deepEqual(dup,[],'repeated links in the home body');
-  const nav=[...doc.querySelectorAll('#site-nav a[href]')].map(a=>norm(a.getAttribute('href')));
-  assert.deepEqual(body.filter(h=>nav.includes(h)),[],'home body repeats the menu');
-  assert.ok(!doc.querySelector('.header-tools .header-search')||doc.body.classList.contains('home'),'home hides the header search (Ask is the search)');
+  const homeNav=[...doc.querySelectorAll('#site-nav a[href]')].map(a=>norm(a.getAttribute('href')));
+  assert.ok(doc.querySelector('.header-tools .header-search'),'header search present on home for consistent layout');
   // Ask hints: fixed accessible name, rotating hint list from real topics.
   const q=doc.querySelector('#home-q');
   assert.equal(q.getAttribute('aria-label'),'Ask what the Fathers said');
@@ -190,9 +189,11 @@ test('home: favicon, today passage, deduped daily pool, one focus row, each link
   assert.ok(hints.length>=5&&hints.every(h=>/^Ask about .+…$/.test(h)),'hints');
   assert.equal(q.getAttribute('placeholder'),hints[0]);
   dom.window.close();
-  // Other pages keep the full menu.
+  // Every page keeps the exact same menu (no disappearing tabs).
   const works=page('works/index.html');
-  for(const k of ['listen','games']) assert.ok(works.querySelector(`#site-nav a[href="/${k}/"]`),k+' in the menu off the home page');
+  const worksNav=[...works.querySelectorAll('#site-nav a[href]')].map(a=>norm(a.getAttribute('href')));
+  assert.deepEqual(homeNav,worksNav,'home and works keep identical nav links');
+  for(const k of ['works','authors','scripture','explore','listen','games']) assert.ok(works.querySelector(`#site-nav a[href="/${k}/"]`),k+' in the unified menu');
 });
 
 const page=(p)=>new JSDOM(readFileSync(new URL(''+p,DIST),'utf8'),{url:'https://viapatrum.org/'+p.replace(/index\.html$/,'')}).window.document;

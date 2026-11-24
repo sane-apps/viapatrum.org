@@ -157,3 +157,15 @@
 .tl .related { margin-top:1rem; font-weight:600; }
 .tl .r-q, .tl .r-quote { color:var(--ink); text-decoration:none; }
 .tl .search input:not(:placeholder-shown) ~ kbd { display:none; }
+
+.tl .group li.topic-item > a { grid-template-columns: 3.3rem minmax(0, 1fr); background: color-mix(in srgb, var(--gold) 7%, transparent); }
+.tl .group li.topic-item > a:hover { background: color-mix(in srgb, var(--gold) 15%, transparent); }
+.tl .t-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 700 0.68rem var(--ui); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.12rem 0.42rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--rubric) 12%, var(--leaf));
+  color: var(--rubric); border: 1px solid color-mix(in srgb, var(--rubric) 28%, transparent);
+  margin-top: 0.12rem; white-space: nowrap;
+}
+.tl .t-count { font: 500 0.84rem var(--ui); color: var(--ink-soft); }

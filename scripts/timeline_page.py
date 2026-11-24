@@ -272,12 +272,65 @@ def question_page(d: dict, group_title: str, church_url: dict[str, str]) -> str:
 </div>"""
 
 
-def index_page(data: dict) -> str:
+
+LOCUS_TO_GROUP = {
+    "bibliology": "bible",
+    "theology-proper": "god",
+    "christology": "christ",
+    "pneumatology": "spirit",
+    "anthropology": "salvation",
+    "soteriology": "salvation",
+    "ecclesiology": "church",
+    "sacraments": "baptism-supper",
+    "eschatology": "last-things",
+    "ethics": "life",
+}
+
+
+def timeline_views_nav(active: str = "topics") -> str:
+    """Shared sub-navigation uniting Topics & Questions, Fathers Through Time, and Creeds."""
+    tabs = (
+        ("topics", "/explore/", "Topics & Questions"),
+        ("fathers", "/charts/fathers/", "Fathers Through Time"),
+        ("creeds", "/creeds/", "Creeds & Councils"),
+    )
+    parts = []
+    for key, href, label in tabs:
+        cur = ' is-cur" aria-current="page' if key == active else ""
+        parts.append(f'<a class="tl-vtab{cur}" href="{href}">{escape(label)}</a>')
+    return f'<nav class="tl-views" aria-label="Timeline views">{"".join(parts)}</nav>'
+
+
+def topic_spark(years: list[int]) -> str:
+    """Miniature chronological dot-strip for a doctrinal topic on the Timeline index."""
+    if not years:
+        return ""
+    dots = "".join(
+        f'<i style="left:{T(y) * 100:.1f}%;background:var(--gold)"></i>'
+        for y in sorted(years)[:28]
+    )
+    return f'<span class="spark" aria-hidden="true">{dots}</span>'
+
+
+def index_page(data: dict, topics: list[dict] | None = None) -> str:
     D = data["dossiers"]
     chips = "".join(f'<a class="chip" href="/explore/{escape(i)}/">{escape(D[i]["question"])}</a>' for i in POPULAR if i in D)
+    topics_by_group: dict[str, list[dict]] = {}
+    for t in (topics or []):
+        gid = LOCUS_TO_GROUP.get(t.get("locus") or "", "church")
+        topics_by_group.setdefault(gid, []).append(t)
     groups = []
     for g in data["groups"]:
         items = []
+        for t in topics_by_group.get(g["id"], []):
+            cnt = int(t.get("count") or 0)
+            clbl = f'{cnt} passage{"s" if cnt != 1 else ""}' if cnt else "Topic"
+            items.append(
+                f'<li class="topic-item"><a href="/topics/{escape(t["id"])}/">'
+                f'<span class="t-badge">Topic</span>'
+                f'<span class="qt">{escape(t["title"])} <span class="t-count">· {escape(clbl)}</span></span>'
+                f'{topic_spark(t.get("years") or [])}</a></li>'
+            )
         for q in (x for x in data["questions"] if x["group"] == g["id"]):
             d = D.get(q["id"])
             if d:
@@ -288,33 +341,38 @@ def index_page(data: dict) -> str:
         groups.append(f'<div class="group"><h2>{escape(g["title"])}</h2><ol>{"".join(items)}</ol></div>')
     n_quotes = sum(len(d["quotes"]) for d in D.values())
     n_writers = len({q["author"] for d in D.values() for q in d["quotes"]})
+    n_topics = len(topics or [])
+    topic_note = f"{n_topics} topics and " if n_topics else ""
     return f"""<div class="tl" id="tl-index">
+{timeline_views_nav("topics")}
 <section class="hero">
   <p class="kicker">Timeline</p>
-  <h1>Ask the early Church</h1>
-  <p class="lede">Type a question about what Christians believed. You get a short answer, then every witness in date order, in the writers' own words, each a click from the Greek or Latin and the full work.</p>
+  <h1>Topics &amp; Questions Through Time</h1>
+  <p class="lede">Explore what Christians taught from the apostles onward. Click any topic or question to see every witness in date order, in the writers' own words, one click from the Greek or Latin and the full work.</p>
   <div class="search" id="searchbox" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" type="search" autocomplete="off" placeholder="Did the early Church baptize babies?" aria-label="Search the questions and the quotes" aria-controls="results">
+    <input id="q" type="search" autocomplete="off" placeholder="Search topics, questions, or writers…" aria-label="Search topics, questions, and quotes" aria-controls="results">
     <kbd>/</kbd>
     <div class="results" id="results" role="listbox" hidden></div>
   </div>
   <div class="chips">{chips}</div>
 </section>
-<p class="legend-note">The {len(D)} questions readers ask most, by subject: {n_quotes} quotes from {n_writers} writers and councils. Each question shows its witnesses as dots on a line from the year 30 to today. <a href="/explore/churches/">Where the churches stand</a> shows each church's position, question by question. <a href="/creeds/">Creeds and churches</a> puts every major creed on one timeline, and <a href="/history/christ-died-for-all/">Did Christ die for all?</a> follows one question through church history.</p>
-<section class="index" aria-label="All questions">{"".join(groups)}</section>
+<p class="legend-note">{topic_note}{len(D)} questions by subject: {n_quotes} quotes from {n_writers} writers and councils. Each row plots its witnesses from AD 30 to today. Also in Timeline: <a href="/charts/fathers/">The Fathers through time</a>, <a href="/creeds/">Creeds and churches</a>, <a href="/explore/churches/">Where the churches stand</a>, and <a href="/history/christ-died-for-all/">Did Christ die for all?</a></p>
+<section class="index" aria-label="All topics and questions">{"".join(groups)}</section>
 </div>"""
 
 
-def search_index(data: dict) -> dict:
+def search_index(data: dict, topics: list[dict] | None = None) -> dict:
     qs = [{"id": q["id"], "n": q["number"], "q": q["question"], "s": (data["dossiers"].get(q["id"]) or {}).get("short", ""),
            "k": " ".join((data["dossiers"].get(q["id"]) or {}).get("search") or [])} for q in data["questions"]]
+    ts = [{"id": t["id"], "t": t["title"], "l": t.get("locus_title") or "", "c": int(t.get("count") or 0)}
+          for t in (topics or [])]
     quotes = []
     for d in data["dossiers"].values():
         for q in d["quotes"]:
             quotes.append({"q": d["id"], "id": q["id"], "who": q["author"], "y": year(q), "w": q.get("work") or "",
                            "e": (q.get("english") or "")[:240], "a": ans_index(d, q["answer"])})
-    return {"questions": qs, "quotes": quotes}
+    return {"topics": ts, "questions": qs, "quotes": quotes}
 
 
 CHURCHES = "churches"  # /explore/churches/: the church-lane overview and belief pages whose id a question now uses
@@ -353,7 +411,7 @@ def move_church_views(dist: Path, old_ids: set[str], new_ids: set[str]) -> dict[
     return {i: (f"/explore/{CHURCHES}/{i}/" if i in moved else f"/explore/{i}/") for i in old_ids}
 
 
-def build(dist: Path, layout, write, B, old_ids: set[str]) -> int:
+def build(dist: Path, layout, write, B, old_ids: set[str], topics: list[dict] | None = None) -> int:
     """Writes /explore/ and /explore/<id>/ for every checked dossier. Returns the count.
     old_ids: belief pages beliefs_page already wrote (kept, and linked as 'where each church stands')."""
     QD._B = B
@@ -369,12 +427,12 @@ def build(dist: Path, layout, write, B, old_ids: set[str]) -> int:
             description=" ".join(o["text"] for o in d.get("overview") or [])[:300] or d["question"],
             canonical=f"/explore/{qid}/"))
     write(dist / "explore" / "index.html", layout(
-        "Ask the early Church · Timeline", index_page(data),
+        "Topics & Questions · Timeline", index_page(data, topics=topics),
         crumb=[("Home", "/"), ("Timeline", "")], active="explore",
         styles=["/assets/timeline.css"], scripts=["/assets/timeline.js"],
-        description="The 100 questions readers ask most about what the early Church believed, each answered in the writers' own words, earliest first.",
+        description="Topics, questions, creeds, and the Fathers through time — each answered in the early writers' own words, earliest first.",
         canonical="/explore/"))
     (dist / "data").mkdir(exist_ok=True)
     (dist / "data" / "timeline-search.json").write_text(
-        json.dumps(search_index(data), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        json.dumps(search_index(data, topics=topics), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(data["dossiers"])

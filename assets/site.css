@@ -1880,7 +1880,7 @@ h1, h2, h3,
   border-bottom: 1px solid var(--rule);
   backdrop-filter: saturate(1.2) blur(6px);
 }
-.header-inner { padding: 0.7rem 1.25rem; gap: 0.6rem 1.4rem; flex-wrap: wrap; }
+.header-inner { padding: 0.65rem 1.25rem; gap: 0.75rem 1.05rem; flex-wrap: nowrap; align-items: center; }
 .brand {
   color: var(--ink);
   font-family: var(--font-display);
@@ -1892,19 +1892,19 @@ h1, h2, h3,
 .brand .brand-p { color: var(--rubric); }
 .brand small { display: none; }
 .brand:hover, .brand:focus-visible { color: var(--ink); }
-.site-nav { gap: 0.2rem 1.15rem; flex: 1 1 auto; }
+.site-nav { gap: 0.2rem 0.95rem; flex: 0 1 auto; flex-wrap: nowrap; white-space: nowrap; }
 .site-nav a { color: var(--ink); font-weight: 600; font-size: 0.97rem; }
 .site-nav a.is-active, .site-nav a[aria-current="page"] {
   color: var(--rubric);
   text-decoration: none;
 }
 .site-nav a:hover, .site-nav a:focus-visible { color: var(--rubric); }
-.header-tools { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.header-tools { display: flex; flex: none; flex-wrap: nowrap; align-items: center; gap: 0.45rem; margin-left: auto; }
 .header-search { display: flex; align-items: center; }
 .header-search input {
   font: inherit;
   font-size: 0.9rem;
-  width: 13rem;
+  width: clamp(7.5rem, 12vw, 11.5rem);
   max-width: 46vw;
   padding: 0.38rem 0.85rem;
   border: 1px solid var(--rule);
@@ -2629,16 +2629,8 @@ a.tl-pt:hover, a.tl-pt:focus-visible { background: color-mix(in srgb, var(--lapi
 .author-catalog .author-link { padding: 0.9rem 0.5rem; }
 .works-empty { padding: 1rem 1.1rem; background: var(--paper-2); border-radius: 6px; margin: 1rem 0; }
 
-/* Seven sections: the menu wraps to its own row before it can run off-screen. */
-.site-nav { flex-wrap: wrap; }
-@media (max-width: 1180px) {
-  .header-inner { flex-wrap: wrap; }
-  .site-nav { order: 3; width: 100%; flex: 1 1 100%; }
-}
-@media (max-width: 800px) {
-  .site-nav { flex-wrap: wrap; overflow-x: visible; gap: 0 1rem; }
-  .site-nav a { min-height: 40px; }
-}
+/* Unified 6-link bar stays strictly on one row on desktop (> 980px). */
+.brand { flex: none; white-space: nowrap; }
 
 .bx-tr { flex-wrap: wrap; }
 .bx-tr-credit { font-size: 0.8rem; color: var(--ink-soft); margin: 1.2rem 0 0; max-width: 46rem; }
@@ -2869,8 +2861,7 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
    Menu. Home: the Ask box is the search, so the header search hides there. */
 .nav-dl { display: none; }
 .nav-donate { display: none; }
-.home .header-search { display: none; }
-@media (max-width: 800px) {
+@media (max-width: 980px) {
   .header-inner { flex-wrap: nowrap; align-items: center; gap: 0.5rem; position: relative; }
   .nav-toggle { display: inline-flex !important; align-items: center; min-height: 40px; padding: 0 0.85rem;
     border: 1px solid var(--rule, currentColor); border-radius: 999px; background: none; color: var(--ink);
@@ -3098,4 +3089,50 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
     height: auto;
     min-height: 0;
   }
+}
+
+/* Unified Timeline view switcher (Topics & Questions | Fathers Through Time | Creeds & Councils) */
+.tl-views {
+  display: inline-flex;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  margin: 0 0 1.4rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.tl-vtab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.25rem 0.95rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tl-vtab:hover,
+.tl-vtab:focus-visible {
+  background: var(--leaf);
+  color: var(--rubric);
+  text-decoration: none;
+}
+.tl-vtab.is-cur {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tl-vtab.is-cur:hover,
+.tl-vtab.is-cur:focus-visible {
+  color: var(--paper);
+}
+@media (max-width: 560px) {
+  .tl-views { border-radius: 12px; width: 100%; }
+  .tl-vtab { font-size: 0.82rem; padding: 0.2rem 0.7rem; }
 }
