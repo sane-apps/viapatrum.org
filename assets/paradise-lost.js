@@ -59,8 +59,21 @@
     const popType = document.getElementById("pl-pop-type");
     const popDef = document.getElementById("pl-pop-def");
     const popNote = document.getElementById("pl-pop-note");
+    const popJump = document.getElementById("pl-pop-jump");
     const popBooks = document.getElementById("pl-pop-books");
     const closeBtn = pop.querySelector(".pl-pop-close");
+    const curBookNum = bookRoot ? Number(bookRoot.dataset.plBook) : 0;
+
+    const jumpToLine = (lineNum) => {
+      const target = document.getElementById(`l${lineNum}`);
+      if (!target) return false;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("is-flash");
+      void target.offsetWidth;
+      target.classList.add("is-flash");
+      setTimeout(() => target.classList.remove("is-flash"), 2400);
+      return true;
+    };
 
     const loadGlossary = () => {
       if (!glossaryPromise) {
@@ -114,6 +127,16 @@
         popDef.textContent = entry.definition || "";
         popNote.textContent = entry.poem_note || "";
         popNote.hidden = !entry.poem_note;
+        const firstLine = Number(btn.dataset.firstLine || (entry.first_lines && entry.first_lines[String(curBookNum)]) || 0);
+        if (popJump) {
+          if (firstLine > 0 && document.getElementById(`l${firstLine}`)) {
+            popJump.textContent = `Jump to line ${firstLine} \u2193`;
+            popJump.dataset.line = String(firstLine);
+            popJump.hidden = false;
+          } else {
+            popJump.hidden = true;
+          }
+        }
         popBooks.replaceChildren();
         (entry.books || []).forEach((b) => {
           const a = document.createElement("a");
@@ -134,10 +157,39 @@
       }
     });
 
+    if (popJump) {
+      popJump.addEventListener("click", () => {
+        const ln = Number(popJump.dataset.line || 0);
+        closePop(false);
+        if (ln > 0) jumpToLine(ln);
+      });
+    }
     if (closeBtn) closeBtn.addEventListener("click", () => closePop(true));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !pop.hidden) closePop(true);
     });
+
+    // Reader toolbar: jump to line + clean-verse toggle
+    const jumpForm = document.getElementById("pl-jump-form");
+    const jumpInput = document.getElementById("pl-line-jump");
+    if (jumpForm && jumpInput) {
+      jumpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ln = parseInt(jumpInput.value, 10);
+        if (ln > 0) jumpToLine(ln);
+      });
+    }
+    const marksBtn = document.getElementById("pl-toggle-marks");
+    const poemEl = document.querySelector("[data-pl-poem]");
+    if (marksBtn && poemEl) {
+      marksBtn.addEventListener("click", () => {
+        const showing = marksBtn.getAttribute("aria-pressed") === "true";
+        const next = !showing;
+        marksBtn.setAttribute("aria-pressed", next ? "true" : "false");
+        marksBtn.textContent = next ? "Name underlines: On" : "Name underlines: Off";
+        poemEl.classList.toggle("is-clean-verse", !next);
+      });
+    }
   }
 
   // 4. Book rail live filter

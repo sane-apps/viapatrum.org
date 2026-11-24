@@ -63,11 +63,22 @@ class ParadiseLostPageTest(unittest.TestCase):
             dist = root / "dist"
             stage = root / "stage"
             (stage / "text").mkdir(parents=True)
+            (stage / "timing" / "book1").mkdir(parents=True)
             (stage / "art" / "book1").mkdir(parents=True)
             (stage / "audio").mkdir(parents=True)
 
             lines = [f"Line {i} of Paradise Lost with Beelzebub and Pandemonium." for i in range(1, 26)]
-            (stage / "text" / "book01.txt").write_text("\n".join(lines), encoding="utf-8")
+            (stage / "text" / "book1-modernized.txt").write_text("\n".join(lines), encoding="utf-8")
+            (stage / "timing" / "book1" / "manifest.json").write_text(
+                json.dumps({
+                    "total_duration_s": 2400.0,
+                    "sentences": [
+                        {"index": 0, "line_start": 1, "line_end": 12, "start": 0.0, "end": 30.0},
+                        {"index": 1, "line_start": 13, "line_end": 25, "start": 30.25, "end": 62.5},
+                    ],
+                }),
+                encoding="utf-8",
+            )
             (stage / "art" / "book1" / "cover.png").write_bytes(b"PNGDATA")
             (stage / "art" / "book1" / "scene-01-burning-lake.png").write_bytes(b"SCENEDATA")
             (stage / "audio" / "book01.mp3").write_bytes(b"MP3DATA")
@@ -76,16 +87,25 @@ class ParadiseLostPageTest(unittest.TestCase):
             self.assertEqual(res["books_with_text"], 1)
             self.assertEqual(res["books_with_art"], 1)
             self.assertEqual(res["books_with_audio"], 1)
+            self.assertEqual(res["books_with_timing"], 1)
+            self.assertEqual(res["total_lines"], 25)
+            self.assertEqual(res["total_images"], 2)
 
             b1 = (dist / "paradise-lost" / "book-1" / "index.html").read_text(encoding="utf-8")
             self.assertIn("data-pl-poem", b1)
             self.assertIn('id="l25"', b1)
+            self.assertIn('id="plate-1"', b1)
+            self.assertIn("pl-line-jump", b1)
+            self.assertIn("pl-toggle-marks", b1)
             self.assertIn("/assets/paradise-lost/book-1/cover.png", b1)
             self.assertIn("/assets/paradise-lost/book-1/scene-01-burning-lake.png", b1)
             self.assertIn("/assets/paradise-lost/audio/book-01.mp3", b1)
             self.assertIn('data-term="beelzebub"', b1)
             self.assertTrue((dist / "assets" / "paradise-lost" / "book-1" / "cover.png").is_file())
             self.assertTrue((dist / "assets" / "paradise-lost" / "audio" / "book-01.mp3").is_file())
+            tjson = json.loads((dist / "data" / "paradise-lost" / "book-01-timings.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(tjson), 2)
+            self.assertEqual(tjson[1]["line_end"], 25)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import subprocess
 from collections import defaultdict
 from html import escape
 from pathlib import Path
@@ -24,6 +25,9 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "paradise-lost"
 STAGE_DEFAULT = Path("/Volumes/SaneBulk/viapatrum/paradise-lost-2026-11-24")
+WEB_ART_CACHE = ROOT / "outputs" / "paradise-lost-web-art"
+CWEBP_BIN = shutil.which("cwebp") or ("/opt/homebrew/bin/cwebp" if Path("/opt/homebrew/bin/cwebp").is_file() else None)
+PNG_SIG = b"\x89PNG\r\n\x1a\n"
 URL = "/paradise-lost/"
 TITLE = "Paradise Lost, in Modern English"
 DESCRIPTION = (
@@ -133,13 +137,24 @@ def _link_terms(text: str, matcher, variant_to_id: dict[str, str], names_by_id: 
     return "".join(out)
 
 
+def _fmt_duration(seconds: float | None) -> str:
+    if not seconds or seconds <= 0:
+        return ""
+    total_min = int(round(seconds / 60.0))
+    if total_min >= 60:
+        hrs, mins = divmod(total_min, 60)
+        return f"{hrs} hr {mins} min" if mins else f"{hrs} hr"
+    return f"{total_min} min"
+
+
 def _find_book_text(book_num: int, roots: list[Path]) -> list[str] | None:
     """Auto-discover modern-English poem lines for Book N from staging or data/."""
     names = [
+        f"text/book{book_num}-modernized.txt", f"text/book{book_num:02d}-modernized.txt",
         f"text/book{book_num:02d}.txt", f"text/book{book_num}.txt",
         f"text/book{book_num:02d}.md", f"text/book{book_num}.md",
         f"text/book{book_num:02d}.json", f"text/book{book_num}.json",
-        f"book{book_num:02d}.txt", f"book{book_num}.txt",
+        f"book{book_num}-modernized.txt", f"book{book_num:02d}.txt", f"book{book_num}.txt",
     ]
     for base in roots:
         if not base or not base.exists():
@@ -162,8 +177,43 @@ def _find_book_text(book_num: int, roots: list[Path]) -> list[str] | None:
     return None
 
 
-def _find_and_stage_art(book_num: int, roots: list[Path], dist: Path) -> tuple[str | None, list[tuple[str, str]]]:
-    """Copy staged cover + production scene artwork into dist/assets/paradise-lost/book-N/ if present."""
+def _stage_image(src: Path, book_num: int, dest_dir: Path, cache_dir: Path | None) -> str:
+    """Encode real PNGs to cached 1440px WebP for fast web loads; copy non-PNG/fixture files verbatim."""
+    if CWEBP_BIN and src.suffix.lower() == ".png":
+        try:
+            with src.open("rb") as fh:
+                is_real_png = fh.read(8) == PNG_SIG
+        except OSError:
+            is_real_png = False
+        if is_real_png:
+            st = src.stat()
+            out_name = f"{src.stem}.webp"
+            cdir = cache_dir or WEB_ART_CACHE
+            cdir.mkdir(parents=True, exist_ok=True)
+            cached = cdir / f"b{book_num:02d}-{src.stem}-{st.st_size}-{int(st.st_mtime)}.webp"
+            if not cached.is_file():
+                r = subprocess.run(
+                    [CWEBP_BIN, "-quiet", "-q", "84", "-resize", "1440", "0", str(src), "-o", str(cached)],
+                    capture_output=True,
+                    check=False,
+                )
+                if r.returncode != 0 or not cached.is_file():
+                    shutil.copy2(src, dest_dir / src.name)
+                    return src.name
+            shutil.copy2(cached, dest_dir / out_name)
+            return out_name
+    shutil.copy2(src, dest_dir / src.name)
+    return src.name
+
+
+def _find_and_stage_art(
+    book_num: int,
+    roots: list[Path],
+    dist: Path,
+    *,
+    cache_dir: Path | None = None,
+) -> tuple[str | None, list[tuple[str, str]]]:
+    """Stage cover + production scene artwork into dist/assets/paradise-lost/book-N/ (WebP-optimized)."""
     cover_url: str | None = None
     scenes: list[tuple[str, str]] = []
     for base in roots:
@@ -178,25 +228,74 @@ def _find_and_stage_art(book_num: int, roots: list[Path], dist: Path) -> tuple[s
             for ext in (".webp", ".jpg", ".jpeg", ".png"):
                 cpath = adir / f"cover{ext}"
                 if cpath.is_file():
-                    shutil.copy2(cpath, dest_dir / cpath.name)
-                    cover_url = f"/assets/paradise-lost/book-{book_num}/{cpath.name}"
+                    out_name = _stage_image(cpath, book_num, dest_dir, cache_dir)
+                    cover_url = f"/assets/paradise-lost/book-{book_num}/{out_name}"
                     break
             seen_stems: set[str] = set()
             for sp in sorted(adir.glob("scene-*")):
                 if sp.suffix.lower() not in {".webp", ".jpg", ".jpeg", ".png"} or sp.stem in seen_stems:
                     continue
                 seen_stems.add(sp.stem)
-                shutil.copy2(sp, dest_dir / sp.name)
-                scenes.append((f"/assets/paradise-lost/book-{book_num}/{sp.name}", _scene_label_from_filename(sp.name)))
+                out_name = _stage_image(sp, book_num, dest_dir, cache_dir)
+                scenes.append((f"/assets/paradise-lost/book-{book_num}/{out_name}", _scene_label_from_filename(sp.name)))
             if cover_url or scenes:
                 return cover_url, scenes
     return cover_url, scenes
 
 
-def _find_and_stage_audio(book_num: int, roots: list[Path], dist: Path) -> tuple[str | None, str | None]:
-    """Auto-discover audiobook MP3 (and optional timings JSON) for Book N."""
-    audio_url: str | None = None
-    timings_url: str | None = None
+def _find_and_stage_timing(
+    book_num: int,
+    roots: list[Path],
+    dist: Path,
+) -> tuple[str | None, float | None, dict[int, int], list[int]]:
+    """Read sentence timing manifest (timing/bookN/manifest.json) and emit compact timings JSON."""
+    for base in roots:
+        if not base or not base.exists():
+            continue
+        for rel in (
+            f"timing/book{book_num}/manifest.json",
+            f"timing/book{book_num:02d}/manifest.json",
+            f"audio/book{book_num:02d}-timings.json",
+            f"audio/book{book_num}-timings.json",
+        ):
+            tp = base / rel
+            if not tp.is_file():
+                continue
+            raw = json.loads(tp.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("sentences"), list):
+                sents = raw["sentences"]
+                dur = float(raw.get("total_duration_s") or 0.0)
+                line_to_sent: dict[int, int] = {}
+                sent_ends: list[int] = []
+                compact = []
+                for idx, seg in enumerate(sents, 1):
+                    ls = int(seg.get("line_start") or 0)
+                    le = int(seg.get("line_end") or ls)
+                    if ls > 0 and le >= ls:
+                        for ln in range(ls, le + 1):
+                            line_to_sent[ln] = idx
+                        sent_ends.append(le)
+                    compact.append({
+                        "sentence": idx,
+                        "start": round(float(seg.get("start") or 0.0), 3),
+                        "end": round(float(seg.get("end") or 0.0), 3),
+                        "line_start": ls,
+                        "line_end": le,
+                    })
+                dest = dist / "data" / "paradise-lost" / f"book-{book_num:02d}-timings.json"
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(json.dumps(compact, separators=(",", ":")), encoding="utf-8")
+                return f"/data/paradise-lost/book-{book_num:02d}-timings.json", (dur if dur > 0 else None), line_to_sent, sent_ends
+            if isinstance(raw, list):
+                dest = dist / "data" / "paradise-lost" / f"book-{book_num:02d}-timings.json"
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(tp, dest)
+                return f"/data/paradise-lost/book-{book_num:02d}-timings.json", None, {}, []
+    return None, None, {}, []
+
+
+def _find_and_stage_audio(book_num: int, roots: list[Path], dist: Path) -> str | None:
+    """Auto-discover audiobook MP3 for Book N."""
     for base in roots:
         if not base or not base.exists():
             continue
@@ -210,19 +309,37 @@ def _find_and_stage_audio(book_num: int, roots: list[Path], dist: Path) -> tuple
                 dest = dist / "assets" / "paradise-lost" / "audio" / f"book-{book_num:02d}.mp3"
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ap, dest)
-                audio_url = f"/assets/paradise-lost/audio/book-{book_num:02d}.mp3"
-                break
-        for trel in (f"audio/book{book_num:02d}-timings.json", f"audio/book{book_num}-timings.json"):
-            tp = base / trel
-            if tp.is_file():
-                dest = dist / "data" / "paradise-lost" / f"book-{book_num:02d}-timings.json"
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(tp, dest)
-                timings_url = f"/data/paradise-lost/book-{book_num:02d}-timings.json"
-                break
-        if audio_url:
-            break
-    return audio_url, timings_url
+                return f"/assets/paradise-lost/audio/book-{book_num:02d}.mp3"
+    return None
+
+
+def _pick_scene_positions(lines: list[str], count: int, sent_ends: list[int]) -> list[int]:
+    """Space N illuminated plates cleanly across the book, snapped to full terminal-punctuation ends."""
+    total = len(lines)
+    if count <= 0 or total < 20:
+        return []
+    term_re = re.compile(r'[.!?]["\u201d\'\u2019)]*$')
+    full_stops = [i for i, ln in enumerate(lines, 1) if term_re.search(ln.strip()) and i < total]
+    # Prefer lines that are both timing sentence ends AND real terminal punctuation
+    preferred = [e for e in sent_ends if 1 <= e < total and term_re.search(lines[e - 1].strip())]
+    candidates = preferred or full_stops or [e for e in sent_ends if 1 <= e < total]
+    targets = [
+        max(12, min(total - 10, int(round(total * (idx + 0.65) / (count + 0.5)))))
+        for idx in range(count)
+    ]
+    used: set[int] = set()
+    chosen: list[int] = []
+    for t in targets:
+        if candidates:
+            best = min(candidates, key=lambda e: (abs(e - t) + (10000 if e in used else 0)))
+            pos = best if best not in used else t
+        else:
+            pos = t
+        while pos in used and pos < total - 1:
+            pos += 1
+        used.add(pos)
+        chosen.append(pos)
+    return chosen
 
 
 def _render_poem_lines(
@@ -231,36 +348,62 @@ def _render_poem_lines(
     matcher,
     variant_to_id: dict[str, str],
     names_by_id: dict[str, str],
+    *,
+    line_to_sent: dict[int, int] | None = None,
+    sent_ends: list[int] | None = None,
 ) -> str:
-    """Render blank-verse lines with 5-line margin numbering, sentence spans, tap-to-define terms, and scene art."""
+    """Render blank-verse lines with 5-line margin numbering, reader toolbar, tap-to-define terms, and scene plates."""
     total = len(lines)
-    scene_at: dict[int, tuple[str, str]] = {}
-    if scenes and total >= 20:
-        step = max(1, total // (len(scenes) + 1))
-        for idx, sc in enumerate(scenes):
-            pos = min(total - 1, (idx + 1) * step)
-            scene_at[pos] = sc
+    positions = _pick_scene_positions(lines, len(scenes), sent_ends or [])
+    scene_at: dict[int, tuple[int, str, str]] = {}
+    plate_pills: list[str] = []
+    for idx, (pos, (s_url, s_cap)) in enumerate(zip(positions, scenes), 1):
+        scene_at[pos] = (idx, s_url, s_cap)
+        rnum = ROMAN.get(idx, str(idx))
+        plate_pills.append(
+            f'<a class="pl-plate-pill" href="#plate-{idx}" title="Plate {rnum}: {escape(s_cap)}">{rnum}</a>'
+        )
+
+    plate_nav_html = (
+        f'<div class="pl-plate-nav" aria-label="Jump to illustrations">'
+        f'<span>Plates:</span>{"".join(plate_pills)}</div>'
+        if plate_pills
+        else ""
+    )
+    readbar_html = (
+        '<div class="pl-readbar">'
+        '<form class="pl-jump-form" id="pl-jump-form">'
+        '<label for="pl-line-jump">Line</label>'
+        f'<input id="pl-line-jump" type="number" min="1" max="{total}" placeholder="1\u2013{total}" inputmode="numeric">'
+        '<button type="submit">Go</button></form>'
+        f"{plate_nav_html}"
+        '<button type="button" class="pl-toggle-marks" id="pl-toggle-marks" aria-pressed="true">Name underlines: On</button>'
+        "</div>"
+    )
 
     sent_id = 1
-    out = ['<div class="pl-poem" data-pl-poem><ol class="pl-lines">']
+    out = [readbar_html, '<div class="pl-poem" data-pl-poem><ol class="pl-lines">']
     for i, line in enumerate(lines, 1):
         linked = _link_terms(line, matcher, variant_to_id, names_by_id)
         mark = i == 1 or i % 5 == 0
         num_cls = "pl-lnum is-mark" if mark else "pl-lnum"
         num_txt = str(i) if mark else ""
+        sid = (line_to_sent or {}).get(i, sent_id)
         out.append(
-            f'<li class="pl-line" id="l{i}" data-line="{i}" data-sent="{sent_id}">'
+            f'<li class="pl-line" id="l{i}" data-line="{i}" data-sent="{sid}">'
             f'<span class="{num_cls}" aria-hidden="true">{num_txt}</span>'
             f'<span class="pl-ltxt">{linked}</span></li>'
         )
-        if re.search(r'[.!?]["\u201d\'\u2019)]*$', line.strip()):
+        if not line_to_sent and re.search(r'[.!?]["\u201d\'\u2019)]*$', line.strip()):
             sent_id += 1
         if i in scene_at:
-            s_url, s_cap = scene_at[i]
+            pidx, s_url, s_cap = scene_at[i]
+            rnum = ROMAN.get(pidx, str(pidx))
             out.append("</ol>")
             out.append(
-                f'<figure class="pl-scene-fig"><img src="{escape(s_url)}" alt="{escape(s_cap)}" loading="lazy">'
-                f"<figcaption>{escape(s_cap)}</figcaption></figure>"
+                f'<figure class="pl-scene-fig" id="plate-{pidx}">'
+                f'<img src="{escape(s_url)}" alt="Plate {rnum}: {escape(s_cap)}" loading="lazy">'
+                f'<figcaption><span class="pl-plate-tag">Plate {rnum}</span>{escape(s_cap)}</figcaption></figure>'
             )
             out.append('<ol class="pl-lines">')
     out.append("</ol></div>")
@@ -317,6 +460,11 @@ def build(
             "poem_note": e.get("poem_note", ""),
             "variants": [v for v in (e.get("variants") or []) if v != e["name"]][:5],
             "books": sorted(int(b) for b in (e.get("books") or {})),
+            "first_lines": {
+                str(b): int(info["first_line"])
+                for b, info in (e.get("books") or {}).items()
+                if isinstance(info, dict) and info.get("first_line")
+            },
         }
         for e in entries
     }
@@ -350,6 +498,10 @@ def build(
     books_with_text = 0
     books_with_art = 0
     books_with_audio = 0
+    books_with_timing = 0
+    total_lines = 0
+    total_duration_s = 0.0
+    total_images = 0
 
     def book_jump_strip(current: int | None = None) -> str:
         items = []
@@ -391,21 +543,32 @@ def build(
 
         poem_lines = _find_book_text(bn, roots)
         cover_url, staged_scenes = _find_and_stage_art(bn, roots, dist)
-        audio_url, timings_url = _find_and_stage_audio(bn, roots, dist)
+        timings_url, duration_s, line_to_sent, sent_ends = _find_and_stage_timing(bn, roots, dist)
+        audio_url = _find_and_stage_audio(bn, roots, dist)
         if poem_lines:
             books_with_text += 1
+            total_lines += len(poem_lines)
         if cover_url or staged_scenes:
             books_with_art += 1
+            total_images += (1 if cover_url else 0) + len(staged_scenes)
         if audio_url:
             books_with_audio += 1
+        if timings_url:
+            books_with_timing += 1
+        if duration_s:
+            total_duration_s += duration_s
+        dur_label = _fmt_duration(duration_s)
 
         arg_preview = arg_paras[0] if arg_paras else ""
         if len(arg_preview) > 190:
             arg_preview = arg_preview[:187].rsplit(" ", 1)[0].rstrip(".,;:") + "\u2026"
         card_media = _cover_plate_html(bn, roman, tagline, cover_url, vid)
-        card_badges = [f"{len(book_entries)} glossary notes"]
+        card_badges: list[str] = []
         if poem_lines:
             card_badges.append(f"{len(poem_lines):,} lines")
+        if dur_label:
+            card_badges.append(dur_label)
+        card_badges.append(f"{len(book_entries)} notes")
         card_badges.append("Video live" if vid else "Video arriving")
 
         book_cards.append(
@@ -443,9 +606,20 @@ def build(
                 if playlist_url
                 else ""
             )
+            pending_badge = (
+                '<span class="pl-pending-badge">Framed video reading arriving soon</span>'
+                if cover_url
+                else ""
+            )
+            pending_visual = (
+                f'<img class="pl-video-poster" src="{escape(cover_url)}" '
+                f'alt="Paradise Lost Book {escape(roman)}: {escape(tagline)}">'
+                if cover_url
+                else _cover_plate_html(bn, roman, tagline, None, "")
+            )
             theater_html = (
                 f'<section class="pl-theater" aria-label="Book {escape(roman)} artwork">'
-                f'<div class="pl-video-shell is-pending">{_cover_plate_html(bn, roman, tagline, cover_url, "")}</div>'
+                f'<div class="pl-video-shell is-pending">{pending_visual}{pending_badge}</div>'
                 f'<p class="pl-theater-cap">The framed video reading for Book {escape(roman)} is being finalized now.{pl_link}</p>'
                 "</section>"
             )
@@ -465,13 +639,14 @@ def build(
         intro_html = "".join(f"<p>{_link_terms(p, matcher, vmap, names_by_id)}</p>" for p in print_paras)
 
         if poem_lines:
+            plate_hint = f" · {len(staged_scenes)} paintings" if staged_scenes else ""
             reading_html = (
                 f'<section class="pl-reading-sec" aria-label="Book {escape(roman)} poem text">'
                 '<div class="pl-sec-head">'
                 f"<h2>Book {escape(roman)} \u2014 Modern English Text</h2>"
-                f'<p class="pl-sec-hint">{len(poem_lines):,} lines · Tap any dotted name for its definition</p>'
+                f'<p class="pl-sec-hint">{len(poem_lines):,} lines{plate_hint} · Tap any dotted name for its definition</p>'
                 "</div>"
-                f"{_render_poem_lines(poem_lines, staged_scenes, matcher, vmap, names_by_id)}"
+                f"{_render_poem_lines(poem_lines, staged_scenes, matcher, vmap, names_by_id, line_to_sent=line_to_sent, sent_ends=sent_ends)}"
                 "</section>"
             )
         else:
@@ -504,9 +679,10 @@ def build(
             etype = TYPE_LABELS.get(e.get("type", ""), e.get("type", ""))
             first_line = ((e.get("books") or {}).get(str(bn)) or {}).get("first_line")
             lmeta = f"l. {first_line}" if first_line else ""
+            fl_attr = f' data-first-line="{int(first_line)}"' if first_line else ""
             rail_items.append(
                 f'<li data-name="{escape(e["name"].lower())}">'
-                f'<button type="button" class="pl-rail-term pl-term" data-term="{escape(e["id"])}" aria-expanded="false">'
+                f'<button type="button" class="pl-rail-term pl-term" data-term="{escape(e["id"])}"{fl_attr} aria-expanded="false">'
                 f'<span class="pl-rt-name">{escape(e["name"])}</span>'
                 f'<span class="pl-rt-meta">{escape(etype)}{(" · " + lmeta) if lmeta else ""}</span>'
                 "</button></li>"
@@ -540,9 +716,12 @@ def build(
             f'{prev_html}<a class="pn toc" href="/paradise-lost/">All 12 Books</a>{next_html}</nav>'
         )
 
-        meta_bits = [f"{len(book_entries)} names &amp; places defined"]
+        meta_bits: list[str] = []
         if poem_lines:
             meta_bits.append(f"{len(poem_lines):,} lines")
+        if dur_label:
+            meta_bits.append(f"{dur_label} read-along")
+        meta_bits.append(f"{len(book_entries)} names &amp; places defined")
         meta_bits.append("Framed video live" if vid else "Framed video arriving")
 
         book_body = (
@@ -573,6 +752,7 @@ def build(
             "</div>"
             '<p class="pl-pop-def" id="pl-pop-def"></p>'
             '<p class="pl-pop-note" id="pl-pop-note"></p>'
+            '<button type="button" class="pl-pop-jump" id="pl-pop-jump" hidden></button>'
             '<p class="pl-pop-books" id="pl-pop-books"></p>'
             "</div>"
         )
@@ -618,6 +798,16 @@ def build(
         else ""
     )
 
+    atlas_bits = []
+    if total_lines:
+        atlas_bits.append(f"{total_lines:,} lines")
+    if total_duration_s:
+        atlas_bits.append(_fmt_duration(total_duration_s))
+    if total_images:
+        atlas_bits.append(f"{total_images} original paintings")
+    atlas_bits.append(f"{live_video_count} of 12 framed videos live")
+    atlas_hint = " · ".join(atlas_bits)
+
     hub_body = (
         '<div class="pl-page pl-hub">'
         '<header class="pl-hero">'
@@ -636,7 +826,7 @@ def build(
         '<section class="pl-atlas" aria-labelledby="pl-atlas-head">'
         '<div class="pl-sec-head">'
         '<h2 id="pl-atlas-head">The Twelve Books</h2>'
-        f'<p class="pl-sec-hint">{live_video_count} of 12 framed video readings live · Tap any book to read, watch, and explore its names</p>'
+        f'<p class="pl-sec-hint">{escape(atlas_hint)}</p>'
         "</div>"
         f'<div class="pl-card-grid">{"".join(book_cards)}</div>'
         "</section>"
@@ -764,4 +954,7 @@ def build(
         "books_with_text": books_with_text,
         "books_with_art": books_with_art,
         "books_with_audio": books_with_audio,
+        "books_with_timing": books_with_timing,
+        "total_lines": total_lines,
+        "total_images": total_images,
     }
