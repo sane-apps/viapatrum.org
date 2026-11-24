@@ -1,0 +1,16 @@
+## Spoken version
+
+Satan has reached Eden at last, and the most beautiful place on earth is about to become ground watched by angels. Welcome to Via Patrum, where the great Christian classics are read aloud. Milton sets Eden before us with the eye of a man who loved gardens and the English countryside, so every flower, river, and walk feels known and cherished. Hear Satan's great soliloquy first, as he admits his debt to God, refuses repentance, and resolves, in Milton's words, "Evil, be thou my good." Then watch him shrink from spy to toad at Eve's ear, until Ithuriel, whose spear unmasks disguises, finds him, and Gabriel, chief guardian of Paradise, confronts him before God hangs golden scales and Satan flees. If this reading serves you, like, subscribe, and share it with someone who has always meant to read Milton. Now, Milton, on Paradise Lost, Book Four.
+
+## Print version
+
+Book Four brings Satan to Eden, and it opens with a wish that someone had warned Adam and Eve in time. No warning comes, and the book holds two things side by side from start to finish: the loveliness of the garden and the misery of the one who has come to ruin it. Milton describes Eden with the eye of a man who loved gardens and the English countryside, its rivers, groves, and ordered beauty all part of a cosmos where everything has its given place. Into that order steps a creature who carries Hell within himself wherever he goes.
+
+Before he touches anything in the garden, Satan speaks alone, and his soliloquy is one of the great speeches of the poem. He admits the truth plainly: God deserved no such return from him, gratitude cost him nothing, and pride alone threw him down. He even asks whether repentance is still possible, then answers himself that it is not, not because pardon is too small but because his pride would undo any submission he made. So he settles his course in Milton's famous line, "Evil, be thou my good." Across this poem Satan steadily dwindles, from fallen archangel to secret spy, and here to something smaller still.
+
+He sees Adam and Eve for the first time, hears their glad obedience and their talk of the one forbidden tree, and learns exactly where to strike. Their marriage is shown with real dignity, equal companions in work, rest, and worship. At night Satan is found crouched as a toad at Eve's ear, whispering into her sleep, until Ithuriel's spear touches him and his true shape springs back. Gabriel confronts him, the angelic hosts draw up for battle, and then God hangs golden scales in the sky. Satan reads his own lightness in the balance and flees into the night.
+
+Names to know: Gabriel, the chief guardian angel set over Paradise; Ithuriel, the angel whose spear unmasks any disguise it touches; Zephon, his companion on the night watch.
+## The Argument
+
+Satan enters the new world and comes to Eden, where he first sees Adam and Eve and overhears their talk of the forbidden tree. Alone, he admits that pride alone has thrown him down, rejects repentance, and settles on evil as his good. He watches the pair in their work, rest, and worship, and at night he is found crouched as a toad at Eve's ear, whispering into her sleep. Ithuriel's spear exposes his true shape, Gabriel confronts him, and Satan flees after God hangs golden scales in the sky and shows him outweighed.

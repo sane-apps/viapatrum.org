@@ -1,0 +1,2297 @@
+[
+ {
+  "path": "art/book1/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2882381,
+  "sha256": "d95b609c49105ce5b5c4303a4ace29f48044c2a3b2b945d2991b5d2ebe3ea834",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book1/scene-01-invocation.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 1726452,
+  "sha256": "ba4ad391698fc5dfcd95302352a5d7773d5d7a5393479aa5f819e3d286e37e78",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book1/scene-02-burning-lake.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2706890,
+  "sha256": "40e04997ba7cf09cf748ef28a9b19cb497af0e475a5513263b0f1da6d7b4f9be",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book1/scene-03-satan-rises.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2656292,
+  "sha256": "987470b05ed4a8cd01091e9e1340da57d405b3a9fb932fd0f052af6979a581a1",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book1/scene-04-leviathan.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2356267,
+  "sha256": "e6692cd3025fdb499646999c80611ca35abde46d535780512911c44d524f0b45",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book1/scene-05-legions-rise.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2736396,
+  "sha256": "2545d018a7cff4d614d806b0fffa1da7f2b89e6a04242853dbc32dbe0c892164",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book1/scene-06-pandemonium.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3568789,
+  "sha256": "5b0c3819e2fedc187f269efeb0770faeef162cd185f286da4aa9c47cf394d361",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book1/originals-3x2/cover.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3526074,
+  "sha256": "646a21b66e67d4717765a72323169f2e112fdfd21e8f000d8f5d6b48a08c22c5",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book1/originals-3x2/scene-01-invocation.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2101620,
+  "sha256": "839fd3509f0f95768e0aedcf6490ba48f31e9bb2ac5dbe8b90855c5ed0ec997f",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book1/originals-3x2/scene-02-burning-lake.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3367090,
+  "sha256": "b78fa3b0fd10cf811fd1ffc485b90cf458d6fcb48d9e95afdc07cac5032001ab",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book1/originals-3x2/scene-03-satan-rises.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3248269,
+  "sha256": "08504c980e13d17fa2decba4d6896da377d0029b66b1f9f309286dc50524a538",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book1/originals-3x2/scene-04-leviathan.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2944425,
+  "sha256": "272a6d217f9e393ef7446b1d2d0922db3ae87002ded56fcdac179c07b561e291",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book1/originals-3x2/scene-05-legions-rise.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3243715,
+  "sha256": "0a066784ea8bb9ee247d7bafe9fefcafd4a7c46927154570b54a7c7356514cf4",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book2/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3034430,
+  "sha256": "c0b91948e719db2c68e2d9378d2f5aa6ad4d63ad214774b04965af777fd1796d",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book2/media-generation-cover-0-e3ec6999-e600-45db-9390-382d6d1def3a.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3643265,
+  "sha256": "d644fd7ab9fe04dbc7d9a3e20450b7fc8c6ffe93c773d960fc9fafde2568f584",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book2/media-generation-scene-01-council-0-8df7175c-8dcb-4daf-ab0f-5b1a4dbe2b54.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 4310915,
+  "sha256": "6a21b5d08b319fd3c488f1ed5c6476deece3973130ad782d64fa3ed74a94b451",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book2/media-generation-scene-02-moloch-0-76e2b71c-fb9e-4a2e-9bf4-9fbde2c8c681.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3074162,
+  "sha256": "ee05b00612ab00083496b1e2d5a0f5377316a7b1e38f1d19941c6902b978f08d",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book2/media-generation-scene-03-gates-0-1084c2e5-5d85-4f79-97dc-9e2634d55f00.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3225025,
+  "sha256": "9c968ed57b7ddee254500a39ec8b4c2555da87199c8f0f183725c52afb04c53b",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book2/media-generation-scene-04-chaos-0-5cda9159-1580-40b8-a702-879ab2eda69e.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3378666,
+  "sha256": "4a5420116861fc62a80dc20692630875242184596d3736f3635c8fcdf9ba2a87",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book2/media-generation-scene-05-new-world-0-069c7625-3e3f-4b0e-ad05-8a56dc63da62.png",
+  "dims": "2352x1008",
+  "format": "PNG",
+  "bytes": 1776988,
+  "sha256": "a17403f91dca5a172533d95a8039a39ba186fee8772f811c9a69604264b4a118",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book2/media-generation-scene-05-new-world-0-c607cdbb-29d2-4f40-9100-5031398480a2.png",
+  "dims": "1280x1920",
+  "format": "PNG",
+  "bytes": 2151576,
+  "sha256": "572e7baf1529b474f9b343bdbf0fd8ec2e57816fdeb03586b3c3440f38eeb735",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book2/scene-01-council.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3480625,
+  "sha256": "60410a534d9d2a783a4943f1a097003d26a0adcb3ffbff8429c3bd758c087d59",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book2/scene-02-moloch.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2568915,
+  "sha256": "642bc1302de4b7031f201089157999a78b63ab7095517592a51ed68242d7b9d9",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book2/scene-03-gates.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2667695,
+  "sha256": "a4bd165800627c0223597e92b92910469ffc30aba53aad2aec150034eeb16cfe",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book2/scene-04-chaos.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2688766,
+  "sha256": "e365e1cebb60732bd049883aafda1e9492773c9167da7ad127df1dad095319a8",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book2/scene-05-new-world.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 1631939,
+  "sha256": "57878b77a5196ce3ad7bd4defceaabb89d740be1329a07b34fe1027d34cb7f10",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book2/originals-3x2/cover.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3643265,
+  "sha256": "d644fd7ab9fe04dbc7d9a3e20450b7fc8c6ffe93c773d960fc9fafde2568f584",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book2/originals-3x2/scene-01-council.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 4310915,
+  "sha256": "6a21b5d08b319fd3c488f1ed5c6476deece3973130ad782d64fa3ed74a94b451",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book2/originals-3x2/scene-02-moloch.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3074162,
+  "sha256": "ee05b00612ab00083496b1e2d5a0f5377316a7b1e38f1d19941c6902b978f08d",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book2/originals-3x2/scene-03-gates.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3225025,
+  "sha256": "9c968ed57b7ddee254500a39ec8b4c2555da87199c8f0f183725c52afb04c53b",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book2/originals-3x2/scene-04-chaos.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3378666,
+  "sha256": "4a5420116861fc62a80dc20692630875242184596d3736f3635c8fcdf9ba2a87",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book2/originals-3x2/scene-05-new-world-portrait-attempt.png",
+  "dims": "1280x1920",
+  "format": "PNG",
+  "bytes": 2151576,
+  "sha256": "572e7baf1529b474f9b343bdbf0fd8ec2e57816fdeb03586b3c3440f38eeb735",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book2/originals-3x2/scene-05-new-world.png",
+  "dims": "2352x1008",
+  "format": "PNG",
+  "bytes": 1776988,
+  "sha256": "a17403f91dca5a172533d95a8039a39ba186fee8772f811c9a69604264b4a118",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book4/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2997126,
+  "sha256": "2d6a7fed2b06684b5433ad5d184481e065a472cae17f77edbdac3c5ad6e6e150",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book4/media-generation-cover-0-ad9f1ea5-fc5b-4e18-979f-14b122e38954.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3486441,
+  "sha256": "83985e2fa799946f46514e81a574df1caed90dd95ac05036d92fad30fdc7813f",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book4/media-generation-scene-01-eden-vista-0-b5825cc9-40a3-45c3-8f2f-54dd5e4d4118.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3008242,
+  "sha256": "7f8a7ac60a0190704e6b6027cf7d1da1a06bc1737c316106a772b8936beefca4",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book4/media-generation-scene-02-cormorant-0-e01e571c-15ed-4f1c-b99d-7c56f12bdc35.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3892059,
+  "sha256": "b7373486e181a16b0e548103f110db583fbfaec7f22b6b80784973d1bb3055aa",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book4/media-generation-scene-03-adam-eve-0-0952eb91-da70-415c-9e3c-409beb369534.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3705291,
+  "sha256": "03b3203c98634b7158fb5deab65cff8c3435d0fc10762f6530a8dcd3ee618ff1",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book4/media-generation-scene-04-gabriel-watch-0-a1e4c7e1-8e2d-44fb-a495-174522adb661.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2998984,
+  "sha256": "52c71f2f4d6639b44b01b6dd3ee0dbac64d689edcf99a8f4bf5673eeb7604830",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book4/media-generation-scene-05-scales-0-e59f8676-7bbc-434c-8109-8198d910d992.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2306356,
+  "sha256": "7f39bb94c45302d91832ff5b9f13da70b9233a5c979a8f869ead4f9ea1156e3b",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book4/scene-01-eden-vista.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2546678,
+  "sha256": "c453184d66b8736ec0ab973f10288e063a86a7a40a711f433a596c475adf9a00",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book4/scene-02-cormorant.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3192891,
+  "sha256": "fb177d64b9cd4abf6cd91bbb40a5c4aa5560f3c9a7b42e31369e702d68d41fa1",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book4/scene-03-adam-eve.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3212435,
+  "sha256": "2441e9fa70a2fb086fc02ebfc59a0cdd4e58db82fb432261f93ef06eefb1edc5",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book4/scene-04-gabriel-watch.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2557194,
+  "sha256": "cde7e6343d6cf46ec8ec764e2f5e9d64b243c5506e4fb7b22ea7e9a401b0ff4a",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book4/scene-05-scales.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 1882073,
+  "sha256": "c8d0f0b997c609ab3aa300e45ce417d6d2077a978a0dd8472763a56f2309fcb1",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book4/originals-3x2/cover.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3486441,
+  "sha256": "83985e2fa799946f46514e81a574df1caed90dd95ac05036d92fad30fdc7813f",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book4/originals-3x2/scene-01-eden-vista.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3008242,
+  "sha256": "7f8a7ac60a0190704e6b6027cf7d1da1a06bc1737c316106a772b8936beefca4",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book4/originals-3x2/scene-02-cormorant.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3892059,
+  "sha256": "b7373486e181a16b0e548103f110db583fbfaec7f22b6b80784973d1bb3055aa",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book4/originals-3x2/scene-03-adam-eve.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3705291,
+  "sha256": "03b3203c98634b7158fb5deab65cff8c3435d0fc10762f6530a8dcd3ee618ff1",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book4/originals-3x2/scene-04-gabriel-watch.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2998984,
+  "sha256": "52c71f2f4d6639b44b01b6dd3ee0dbac64d689edcf99a8f4bf5673eeb7604830",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book4/originals-3x2/scene-05-scales.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2306356,
+  "sha256": "7f39bb94c45302d91832ff5b9f13da70b9233a5c979a8f869ead4f9ea1156e3b",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book5/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2804575,
+  "sha256": "6310eac0d58d429c8739c7e76789c559e494d272910b2c866c3697bbe13a389a",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book5/media-generation-cover-0-ba67769f-d313-4717-9b86-7bd94c4291dc.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3123932,
+  "sha256": "4da0a681e5ea41d95e0c4e6a31b5488e6173b2df97a75f50d70825f4c383c76b",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book5/media-generation-scene-01-morning-0-648fc911-90ea-43a7-a0b7-f624a45f4f8d.png",
+  "dims": "2240x1120",
+  "format": "PNG",
+  "bytes": 3552896,
+  "sha256": "fd4524b5b559dbd61f5647281194dd68c8e23d01d32678c22ae278b3bee7203e",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book5/media-generation-scene-02-eve-dream-0-e439855c-ffb3-4cc4-a5cf-6033d6b35d5b.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3064447,
+  "sha256": "e62e164e2e5ab8602633fb32ab00596275417dfaf82038e2b0d4057e45939566",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book5/media-generation-scene-03-raphael-table-0-9c9fdd6b-b5fd-49cb-88cf-f7f6e6bd87fc.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3850822,
+  "sha256": "9ac4dd93f4ed65f0b0f2c893f2d69784f1bfdca783d8b80c6f67663986c3a18f",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book5/media-generation-scene-04-holy-hill-0-af0ae2f8-cdd0-47b8-b2a6-05f665affeb2.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3533488,
+  "sha256": "952c7d167b94e890b760333d0ffcab9ec8548bf15647f7feb7d2c7af80db95a0",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book5/media-generation-scene-05-satan-north-0-dd83afd2-b79e-4335-8969-44cb8db8564e.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3201753,
+  "sha256": "0aa4fe536bb007af6e4636754583ec47907828bfb060f7507cff0fdc5371b3cf",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book5/scene-01-morning.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2945380,
+  "sha256": "a0442780476e36429a8dacae122d3d31476b1ea85680b7018c2d6a77908830a6",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book5/scene-02-eve-dream.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2735183,
+  "sha256": "4dab37b6c9fa1b33c58a4967ec5a9e24090fa1fdedd0608c4c3fba9d948287a2",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book5/scene-03-raphael-table.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3338778,
+  "sha256": "900f02e98096d8548386384f33f299501d4734f028b612bc475480b4919b1534",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book5/scene-04-holy-hill.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3116606,
+  "sha256": "fdefad9df1047a76b1ef2833609d082b76771a4d0c45db3351c57c7a9232a282",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book5/scene-05-satan-north.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2854240,
+  "sha256": "415d7e68298ed9bf107e5283c7ea020af9164eeaf158deeacafc4eaba019b62a",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book5/originals-3x2/cover.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3123932,
+  "sha256": "4da0a681e5ea41d95e0c4e6a31b5488e6173b2df97a75f50d70825f4c383c76b",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book5/originals-3x2/scene-01-morning.png",
+  "dims": "2240x1120",
+  "format": "PNG",
+  "bytes": 3552896,
+  "sha256": "fd4524b5b559dbd61f5647281194dd68c8e23d01d32678c22ae278b3bee7203e",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book5/originals-3x2/scene-02-eve-dream.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3064447,
+  "sha256": "e62e164e2e5ab8602633fb32ab00596275417dfaf82038e2b0d4057e45939566",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book5/originals-3x2/scene-03-raphael-table.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3850822,
+  "sha256": "9ac4dd93f4ed65f0b0f2c893f2d69784f1bfdca783d8b80c6f67663986c3a18f",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book5/originals-3x2/scene-04-holy-hill.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3533488,
+  "sha256": "952c7d167b94e890b760333d0ffcab9ec8548bf15647f7feb7d2c7af80db95a0",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book5/originals-3x2/scene-05-satan-north.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3201753,
+  "sha256": "0aa4fe536bb007af6e4636754583ec47907828bfb060f7507cff0fdc5371b3cf",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book6/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3090567,
+  "sha256": "7f67521e785bfeebbd7c3d64b6a0c15e1ff7b84fd13cb05847d7901bd20ce112",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book6/media-generation-cover-0-05c66593-e2f9-46c0-b705-1b001b7aa8f8.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3530661,
+  "sha256": "5af2852c2e89343a1e19fa6ca80270640bfb9320dd050a9452859374350cbb3d",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book6/media-generation-scene-01-abdiel-0-2fe716aa-d6df-465a-93e3-f6909a485f14.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3168062,
+  "sha256": "e4e3ec948102c2b1efbfe8c5b4a54b098476795368675799cd2485b85885ba87",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book6/media-generation-scene-02-first-battle-0-a0836248-94a1-463d-a416-3e4baae7b361.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3877767,
+  "sha256": "195b7e0b9c5ac6184b55ce344d1705813621b0fefa7f418c75bc0db6a311f3fd",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book6/media-generation-scene-03-michael-satan-0-c0a6d217-7e2e-4f65-957c-38dcc80a14fc.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3071610,
+  "sha256": "7add259dcaa826302755d9c62aea0a29b8203a1f9c7daeeb5a7007f0814ee909",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book6/media-generation-scene-04-cannons-hills-0-a4759451-1894-48b0-9bd8-e61b3b72743e.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3466155,
+  "sha256": "4058b8afa77dde114df3d4ccc6718aeb66684dc2a7c0a8df16e3d2b577d4ed5c",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book6/media-generation-scene-04-cannons-hills-v2-0-b7562edf-3a30-435b-9b68-77a825a7bc00.png",
+  "dims": "2096x1184",
+  "format": "PNG",
+  "bytes": 3822322,
+  "sha256": "9bb27a21b874b1abe93eab125b9721dbc0b49ccf53bbb68efa3236b368948cf0",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book6/media-generation-scene-05-the-fall-0-50d34bb3-b1a5-441f-85ea-ce5b11b361aa.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3223565,
+  "sha256": "c4fda17582903f76a66f336dd2afc8c3f01900f0be836d1f22375e822352809e",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book6/scene-01-abdiel.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2611360,
+  "sha256": "90277e087b406e38cee8e2b6c8668d0dc853dbdd8989d9e2d10b6df2aeeb42aa",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book6/scene-02-first-battle.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3334358,
+  "sha256": "baf3755c03440c3dbf17519bc983b474fcfce388e8034b5a4898bf24dc6fe52c",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book6/scene-03-michael-satan.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2776457,
+  "sha256": "2cabcb2593b3540816501b228016650d8d985081d382748f979550d098f21a1b",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book6/scene-04-cannons-hills.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3217397,
+  "sha256": "dc3ad8800eb7d5c2697ac831d2d9d261eb6a9ab6078c7527d916e31e35feda9f",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book6/scene-05-the-fall.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2863133,
+  "sha256": "55ca9ebffd2f4ab1ce09d98a44078b6e50085fe2c1a33ded1fda680fde99f9ff",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book6/originals-3x2/cover.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3530661,
+  "sha256": "5af2852c2e89343a1e19fa6ca80270640bfb9320dd050a9452859374350cbb3d",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book6/originals-3x2/scene-01-abdiel.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3168062,
+  "sha256": "e4e3ec948102c2b1efbfe8c5b4a54b098476795368675799cd2485b85885ba87",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book6/originals-3x2/scene-02-first-battle.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3877767,
+  "sha256": "195b7e0b9c5ac6184b55ce344d1705813621b0fefa7f418c75bc0db6a311f3fd",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book6/originals-3x2/scene-03-michael-satan.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3071610,
+  "sha256": "7add259dcaa826302755d9c62aea0a29b8203a1f9c7daeeb5a7007f0814ee909",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book6/originals-3x2/scene-04-cannons-hills-v1-rejected.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3466155,
+  "sha256": "4058b8afa77dde114df3d4ccc6718aeb66684dc2a7c0a8df16e3d2b577d4ed5c",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book6/originals-3x2/scene-04-cannons-hills.png",
+  "dims": "2096x1184",
+  "format": "PNG",
+  "bytes": 3822322,
+  "sha256": "9bb27a21b874b1abe93eab125b9721dbc0b49ccf53bbb68efa3236b368948cf0",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book6/originals-3x2/scene-05-the-fall.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3223565,
+  "sha256": "c4fda17582903f76a66f336dd2afc8c3f01900f0be836d1f22375e822352809e",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book7/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2842856,
+  "sha256": "5b4078b89442a15a5b2b1819884c869714dbf3e65d0af08c2b0c6578014bc60f",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book7/media-generation-cover-0-712650d5-86c8-4f6a-9956-e7b790f0d1cf.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3202768,
+  "sha256": "65dff2bfac164c994acb6e3c45754ae71094ae5751d4b1ecf9aaaafeb5c9eb09",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book7/media-generation-scene-01-compasses-0-e1250fc8-4e21-4d2a-82c9-f6c5db320131.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3275704,
+  "sha256": "b96543fa1caac427eddaed98f4096c9532ea156b3ead70be3cfe94cf510ef91a",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book7/media-generation-scene-02-light-0-bee97805-861b-4e4f-87ba-16a7702f8e37.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2677986,
+  "sha256": "7627853c625fa0cdb302afaee0089ae348abcd17276a1bb66c7324c00a63343b",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book7/media-generation-scene-03-garden-earth-0-b4d4e71f-33fb-43f1-8ec7-bc45fe065601.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3645319,
+  "sha256": "d73bc07942ac83bf5a8b6a05fbe065a66492428bb743177d7f5761e7cbfb7ec6",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book7/media-generation-scene-04-creatures-0-3cc2569e-3dd2-45c5-a606-ca56d77dee10.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3358333,
+  "sha256": "fd8bf9783ff4062fa283b42c6a5711a322aabe763b8cc00c3a64577ee46773f9",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book7/media-generation-scene-05-adam-gen-0-633e3026-c183-49b0-ad16-f5ea42c4bad3.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2945728,
+  "sha256": "688c96558fe506213b27ee5736401b28688c51c6734a4234ef9904c106be0330",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book7/scene-01-compasses.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2597045,
+  "sha256": "a09df0a231f32098b6e2a3e515249f6cb25856a8bb9db8dc3cb596bd6f7c81e8",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book7/scene-02-light.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2157839,
+  "sha256": "628457266417aebc5a522509c0747031dea0eec624827cfec24c78d5ff8ddcf8",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book7/scene-03-garden-earth.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3021891,
+  "sha256": "4c8615460a33b5b47959f270ffa112d62eb9943128e5b8c9f2fe3b46624ef90b",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book7/scene-04-creatures.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2785560,
+  "sha256": "a9a23ad010540b7a446ecaf1c46630e2f2ef5a07a9ed6e1325087f79ea826870",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book7/scene-05-adam.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2500521,
+  "sha256": "764bb202430da31c8a6992c5d93985d98e6427b25b92ca3a0e3ba3e05ff49fd7",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book7/originals-3x2/cover.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 3032547,
+  "sha256": "e7e9e94f6066fe238e9d591cf06d568920e10fe75b06a77b187b0642cd6dced5",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book7/originals-3x2/scene-01-compasses.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3026250,
+  "sha256": "0a3b915dd8e7df2d5fce55d60558518c408804fd7d0917cddbaa1b6733ace82c",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book7/originals-3x2/scene-02-light.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2491775,
+  "sha256": "c610260bcb923c942d373bb1f510b044e6903ea9d25b9445de62089e7f2049de",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book7/originals-3x2/scene-03-garden-earth.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3449360,
+  "sha256": "03190d80bde56821832a0bc4ff5c292a5432f8de4500cd7b642423a87b8032ea",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book7/originals-3x2/scene-04-creatures.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3206363,
+  "sha256": "478e2966fe44fcdcc2b943ea9c812ac625858b27e4a53b0c84093e80540652a9",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book7/originals-3x2/scene-05-adam.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2813988,
+  "sha256": "80acda63e2887bd4d8477fc0f574d676c241314da3782e35d066469d5bf42581",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book8/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3058617,
+  "sha256": "f7de2c0bc67bb80ab3f99cbac4242fb82d3419118a805b21867f4e0884496569",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book8/media-generation-cover-0-39fc9063-8e54-454c-8c11-e56e8194a32d.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3668340,
+  "sha256": "e030fc49d351a8d5f1e0a6f8e31fad98b395c6b0fbeeb898087feb3599236a46",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book8/media-generation-scene-01-awakening-0-240106a2-72a2-4a95-974f-39b0518f158a.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3246869,
+  "sha256": "3e6892763eebe1b4daa9edf003340e34d9f41fb4ed9787fa99d353702030fd99",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book8/media-generation-scene-02-animals-0-56eb2c2a-9049-4beb-acff-181aa5ada1c0.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3580697,
+  "sha256": "3404677eefae389d11c6a36af307a2ea3877980ec93489c8697f568978a8950d",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book8/media-generation-scene-03-eve-created-0-525193e7-7780-498a-b8e6-f49fe6c1c4c1.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3222743,
+  "sha256": "cc9c9f13a67152cba50ebc2b866f439d53ee356e1bcaddcbf495c077c7ced9c4",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book8/media-generation-scene-04-first-meeting-0-477b30d7-33d3-4b41-b7c2-164d18bb1ba5.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3702212,
+  "sha256": "620fd2ffc7df850e1fdcd767eca481b15b1d77c5ef2c7d7617693f14302be059",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book8/media-generation-scene-05-warning-0-adbfedbc-bb24-457a-b6a2-57a933a355cf.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3538101,
+  "sha256": "619afb727bfdac9177a9ed042694f3f77ee645fdd094678c62d1c880fae94029",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book8/scene-01-awakening.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2677978,
+  "sha256": "c9ff760b7789d9f875e8564711b26c54753ac176f875953ad8aed5e979e2f5dc",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book8/scene-02-animals.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2909493,
+  "sha256": "8084865ca0fa8a585fae0ec6c3cc847132b68fb1b025dc76e05dd516b04614e4",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book8/scene-03-eve-created.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2618780,
+  "sha256": "de10ce4abc17b273a0c22b9253c5bf8cbc0d0de6e409b7415fcce227af35a942",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book8/scene-04-first-meeting.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3016096,
+  "sha256": "5cc4ab09e49e09b07fc7a053407fed7575e2887d209db8c287e2d4e2f308bdb7",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book8/scene-05-warning.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2941764,
+  "sha256": "90d5fbffb5ddb33c1114d9c148ef26a597930499b5940bc0caa53bd6e331f8cf",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book8/originals-3x2/cover.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3668340,
+  "sha256": "e030fc49d351a8d5f1e0a6f8e31fad98b395c6b0fbeeb898087feb3599236a46",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book8/originals-3x2/scene-01-awakening.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3246869,
+  "sha256": "3e6892763eebe1b4daa9edf003340e34d9f41fb4ed9787fa99d353702030fd99",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book8/originals-3x2/scene-02-animals.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3580697,
+  "sha256": "3404677eefae389d11c6a36af307a2ea3877980ec93489c8697f568978a8950d",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book8/originals-3x2/scene-03-eve-created.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3222743,
+  "sha256": "cc9c9f13a67152cba50ebc2b866f439d53ee356e1bcaddcbf495c077c7ced9c4",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book8/originals-3x2/scene-04-first-meeting.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3702212,
+  "sha256": "620fd2ffc7df850e1fdcd767eca481b15b1d77c5ef2c7d7617693f14302be059",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book8/originals-3x2/scene-05-warning.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3538101,
+  "sha256": "619afb727bfdac9177a9ed042694f3f77ee645fdd094678c62d1c880fae94029",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book9/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2627504,
+  "sha256": "8bea9813eba2e47c40af08c33034a85dfd671d30b0111d0d4fee344d66f5002a",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book9/media-generation-cover-0-321811a6-43d7-483e-98db-8d16c954d050.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3099872,
+  "sha256": "4679f0abb43ddecc7056bceb315bb2292c545218ebf92fdea7b1eeb4a20c6092",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book9/media-generation-scene-01-serpent-night-0-84e11194-bd91-4627-bd55-bde0506760f0.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3497979,
+  "sha256": "81305c51f12ee957a5c0a49a2ab0bafce544df80c2acd1470505bf4995bcf995",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book9/media-generation-scene-02-parting-0-4d6b8ef5-203b-44d5-b7b4-146ad85ca29a.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3435434,
+  "sha256": "a019328ea314d93124a8ee0a529cf56eeee246719c830796f592c41775ba62cf",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book9/media-generation-scene-03-temptation-0-7a63a837-b0e7-43dc-993c-0635cbad0c7c.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3833341,
+  "sha256": "70682d28546aa9079e8bec58e854aeee47d536626406f872d5937cc09fd2e06c",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book9/media-generation-scene-04-the-eating-0-8cd613aa-1bdf-4797-861a-8faab0224602.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3031390,
+  "sha256": "659459abcb6c8799ffda67d6ace4185f6096be4be512bf1c0c4cd658b4a5e57d",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book9/media-generation-scene-05-hiding-0-8ec77f9f-8bf0-4985-a523-59e2963e5b06.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 2854544,
+  "sha256": "a75ffa3ac27c32e470a568e98c1da001d99a8d81cac4cbe768a62d8ff2204752",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book9/media-generation-scene-05-hiding-v2-0-37b2a05a-3c25-4c7a-8380-feb69943cb9b.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3007845,
+  "sha256": "6073b84db7f22e72a8f01dc970c98946c627fb7b9d355df04c46dd146650d3ea",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book9/scene-01-serpent-night.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2803842,
+  "sha256": "7f9f5cfbe819f054a024f81119414fb6546666567ff21c9007072ef746ed71d8",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book9/scene-02-parting.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2920602,
+  "sha256": "9352454bc76bf135653592e93565df625839f0d5d38ff8da744cb7831970324f",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book9/scene-03-temptation.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3006440,
+  "sha256": "6811d8db8b3fe14a257ed9073e402c2f6abfff851aa2bb241a206a161ec67186",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book9/scene-04-the-eating.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2540167,
+  "sha256": "e23de0a786f7c25c74e86172c0095be5f2051f715e3b05b8ceabed2f7a15bf62",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book9/scene-05-hiding.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2430520,
+  "sha256": "73083dd565ccf8098644e3497a4fe1c9f739b73b32c63822ff1106191cf0cdf5",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book9/originals-3x2/cover.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3099872,
+  "sha256": "4679f0abb43ddecc7056bceb315bb2292c545218ebf92fdea7b1eeb4a20c6092",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book9/originals-3x2/scene-01-serpent-night.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3497979,
+  "sha256": "81305c51f12ee957a5c0a49a2ab0bafce544df80c2acd1470505bf4995bcf995",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book9/originals-3x2/scene-02-parting.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3435434,
+  "sha256": "a019328ea314d93124a8ee0a529cf56eeee246719c830796f592c41775ba62cf",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book9/originals-3x2/scene-03-temptation.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3833341,
+  "sha256": "70682d28546aa9079e8bec58e854aeee47d536626406f872d5937cc09fd2e06c",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book9/originals-3x2/scene-04-the-eating.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3031390,
+  "sha256": "659459abcb6c8799ffda67d6ace4185f6096be4be512bf1c0c4cd658b4a5e57d",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book9/originals-3x2/scene-05-hiding-v1-rejected.png",
+  "dims": "2048x1152",
+  "format": "PNG",
+  "bytes": 2854544,
+  "sha256": "a75ffa3ac27c32e470a568e98c1da001d99a8d81cac4cbe768a62d8ff2204752",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book9/originals-3x2/scene-05-hiding.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3007845,
+  "sha256": "6073b84db7f22e72a8f01dc970c98946c627fb7b9d355df04c46dd146650d3ea",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book10/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2517652,
+  "sha256": "450bd21ba2b55d7dd63aff557bf124f0be7014789b25e8b29f8fe46c64081867",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book10/media-generation-cover-0-bf4668b3-7543-4110-8e20-d096c8a95ad6.webp",
+  "dims": "1920x1280",
+  "format": "WEBP",
+  "bytes": 511304,
+  "sha256": "d4bf3d120ebac3613ccd2b50dc7eab13f80614f10f9654ace7b2d5bae02e7e5d",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book10/media-generation-scene-01-judgment-0-e85fa9b5-43aa-4636-b4c3-f3d4bb7df3a9.webp",
+  "dims": "1920x1280",
+  "format": "WEBP",
+  "bytes": 437308,
+  "sha256": "6df36e4aec1a5899e8d097d3bbe439f643b42f273078680c741261e77039c38b",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book10/media-generation-scene-02-intercession-0-e9f2b04d-0cf8-403e-bb2c-142df7c99af3.webp",
+  "dims": "1920x1280",
+  "format": "WEBP",
+  "bytes": 453660,
+  "sha256": "92306cbe7b58f497814954e30239491a5ddb7fb5e65241bbd92512131a5408cb",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book10/media-generation-scene-03-causeway-0-5c602708-7281-4a52-844b-7ca274dfb118.webp",
+  "dims": "2736x912",
+  "format": "WEBP",
+  "bytes": 495244,
+  "sha256": "289b755aadb745171b819bb4bd62aa8d917afd7e46af089132e544270a78b5e8",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book10/media-generation-scene-04-serpents-0-e8297992-a7ef-4d50-a83a-2996d69e9d37.webp",
+  "dims": "2736x912",
+  "format": "WEBP",
+  "bytes": 767992,
+  "sha256": "a2eaf0b7dd1661a9504d07a1b88d275b7bf0c8045a63010be2aab1d1eb2e38b6",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book10/media-generation-scene-05-repentance-0-1f2f0e74-126c-4935-ab21-8c0582f47d43.webp",
+  "dims": "1920x1280",
+  "format": "WEBP",
+  "bytes": 417058,
+  "sha256": "a6e7479c8b3be18457df263fc52758e3e81c490abe4192cd4c4b61cc3e9cae7f",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book10/scene-01-judgment.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2221130,
+  "sha256": "dd4b0785634fb8cfcacba5f62f54486c9e5c409489d16fc91e8c30e4465dd837",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book10/scene-02-intercession.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2279765,
+  "sha256": "c27141a6f7e928681cec5a1573a39f047687d2fadbfe86576c1a25370c13d671",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book10/scene-03-causeway.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2245686,
+  "sha256": "2abad5591ceee369ff1b7b43d6f6ac06da061a9821c546e1e7eff70d3b371186",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book10/scene-04-serpents.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2960863,
+  "sha256": "b2dc4db2bdf47a9f9a75ce77e7c115c3581c77137f01372e9420f591d6540a5f",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book10/scene-05-repentance.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2148016,
+  "sha256": "4d469fc96dc2045e25f03c1b9ac9d72a30a43cbf6250fce843ce3aeca98efa7e",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book10/originals-3x2/cover.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2903509,
+  "sha256": "8b56aac056fa735b9468887ed7512ba5b73ed30d37eba3ae1db416b96ce0bb42",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book10/originals-3x2/scene-01-judgment.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2504494,
+  "sha256": "af21e82cdd1c212a77968481507cdedef157bc8401064216ddf054a8d92c00bf",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book10/originals-3x2/scene-02-intercession.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2631299,
+  "sha256": "fe7ecc5a262e3884d22a1dbd11873a0456fc2c7ca86e618895333a347cb156f7",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book10/originals-3x2/scene-03-causeway.png",
+  "dims": "2736x912",
+  "format": "PNG",
+  "bytes": 2739353,
+  "sha256": "4584ace471afd59fc7e637c6fbc0e61eb3ef8ec616d32c824d792f61a8c2827b",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book10/originals-3x2/scene-04-serpents.png",
+  "dims": "2736x912",
+  "format": "PNG",
+  "bytes": 3644397,
+  "sha256": "66edee6486ba9a8b2cfa5de5f0210e35f3d56a6bb954a9271680b84564c75554",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book10/originals-3x2/scene-05-repentance.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2452384,
+  "sha256": "2be3784b931e7859f70154ecba179c2fa901e9da9030080991cd3fc19e8cfe16",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book11/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2359803,
+  "sha256": "5718cdb0ea1cc000cc283e7bdf1a6530e1cc60daade918b422f845a9bd125230",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book11/media-generation-cover-0-e89893a4-26dc-4011-b3cb-91f770e85ec9.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2822015,
+  "sha256": "3863f1c681ca8b44242631e748cc4345ebbcdcfc8b65348f943327886f8bd2b3",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book11/media-generation-scene-01-heaven-0-28d4f19f-7b2d-4e21-984f-4d13bd3f6140.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3756205,
+  "sha256": "cadda45de0d93cd24c80d905a2bda59e70adf510d8319785380bd8d1e6a475d9",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book11/media-generation-scene-02-descent-0-df9a876f-0e80-4c99-a302-80b41d7b4eea.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3648132,
+  "sha256": "5e97a55306ba3d9c261111e62bb208fc9241d695249c1234ff9c26289c19b084",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book11/media-generation-scene-03-cain-0-bd447c6d-ac02-4245-affa-f19710297a67.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3019354,
+  "sha256": "20c5389d1ae7ca3e4c4c90d1dd728f0d5e0b14b1353ad5deb90048a0d5b8b3bf",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book11/media-generation-scene-04-giants-0-032772e6-2538-4641-a0a1-d8ac81ba27ea.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3450397,
+  "sha256": "649de47a965841313b35eaaedc4f249b598ed39efa1a74c63d83b645de5b7d98",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book11/media-generation-scene-05-flood-0-1a3284b4-2c29-46e8-9c98-0626720a89e8.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3270558,
+  "sha256": "e2a546e86a52d1958e5d6ab3fb445ddb4e6b32aa58c16ab3918a105d2a73701c",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book11/scene-01-heaven.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3154095,
+  "sha256": "9451a052525b4d3e37024ee9dce217030fef00ca94d2a50d3d619f48044106cc",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book11/scene-02-descent.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3044387,
+  "sha256": "0521703b30fe4c41c1ad7e0b625f7aed9c71295da8f7a59b846c1d475919e309",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book11/scene-03-cain.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2430253,
+  "sha256": "c6709a6b5a6ee8d6a524807bcbe3d949aec9a2ecc64999250ead0065fa34c15f",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book11/scene-04-giants.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2866787,
+  "sha256": "43e971485ca369896057e4c0891f7a0852260088bfed54f2c38ce3399970e619",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book11/scene-05-flood.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2678547,
+  "sha256": "322d1194ac8de316ace5b41af57f5b9c35c8518a8a28c9f7f1f9f7ed127207c1",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book11/originals-3x2/cover.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2822015,
+  "sha256": "3863f1c681ca8b44242631e748cc4345ebbcdcfc8b65348f943327886f8bd2b3",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book11/originals-3x2/scene-01-heaven.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3756205,
+  "sha256": "cadda45de0d93cd24c80d905a2bda59e70adf510d8319785380bd8d1e6a475d9",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book11/originals-3x2/scene-02-descent.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3648132,
+  "sha256": "5e97a55306ba3d9c261111e62bb208fc9241d695249c1234ff9c26289c19b084",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book11/originals-3x2/scene-03-cain.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3019354,
+  "sha256": "20c5389d1ae7ca3e4c4c90d1dd728f0d5e0b14b1353ad5deb90048a0d5b8b3bf",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book11/originals-3x2/scene-04-giants.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3450397,
+  "sha256": "649de47a965841313b35eaaedc4f249b598ed39efa1a74c63d83b645de5b7d98",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book11/originals-3x2/scene-05-flood.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3270558,
+  "sha256": "e2a546e86a52d1958e5d6ab3fb445ddb4e6b32aa58c16ab3918a105d2a73701c",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book12/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2846501,
+  "sha256": "c9de28c6b1d137483a6455222efadaba40363be735f4b284a075002c68d01671",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book12/media-generation-cover-0-8327d283-98bc-4c5c-abdf-2f24b194d3b5.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3390819,
+  "sha256": "ec2feb4d4bf2f3590a77ff0772a7518b385837f579ecd3b700821d1762e14606",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book12/media-generation-scene-01-babel-0-27a2cddc-eea6-488c-acdd-eb6053c1ccb1.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3759080,
+  "sha256": "78b63c0dbe07dbc6e782306c7ab0247e7e3fdbfa87abd07168d7180ddf79d071",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book12/media-generation-scene-02-exodus-0-55459d3c-ffff-47f7-bf91-c9c9085eeb8b.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3680245,
+  "sha256": "ae2e3245398abb6fc6cb3e68b6179ca3b4207686c3f87c9ba41a649fd9f2cc59",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book12/media-generation-scene-03-temple-0-9c8c9b05-0e4d-4175-97a0-d0ccc1f273da.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3603506,
+  "sha256": "23790d0d67c5616572081f718be67033902101ad68b60b78d71fa5e7fdd8794c",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book12/media-generation-scene-04-cross-0-3c05a46d-46fa-4e6b-aedb-f5030b112741.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2720370,
+  "sha256": "35dd529f5434a624d742a3081fc33cdd3f0f5a553d94db85579ef27681c2a76f",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book12/media-generation-scene-05-expulsion-0-9553faf2-19d1-4084-9f1e-7117d2448186.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3051698,
+  "sha256": "6d61a90f08ecbd4c6d832fc069dfb0f7f87122f524f30ba81cb141e48d4d898e",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book12/scene-01-babel.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3091062,
+  "sha256": "175ea752ba7a5b9230c18d6207faee7c9b0d072a7a2698708e8172f44c434279",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book12/scene-02-exodus.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2986153,
+  "sha256": "75b696a1e5428d8b4296358148b727901b4ce89e0766bde6c9d7fd6ce4f5d4b3",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book12/scene-03-temple.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3003204,
+  "sha256": "1f6278518c83292459ef4c00c766e3f9f81503b061a2df1e5272d81fc706f415",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book12/scene-04-cross.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2204339,
+  "sha256": "f60a22fbd231ace1de1c3c57de9eb2be46a74ef6dd965d70409a72e14a16d293",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book12/scene-05-expulsion.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2590775,
+  "sha256": "d2b15b6d4dfabaf60cc9764b8cd79bb95bca3665aac6d23f03eccf34bdc123b2",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book12/originals-3x2/cover.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3390819,
+  "sha256": "ec2feb4d4bf2f3590a77ff0772a7518b385837f579ecd3b700821d1762e14606",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book12/originals-3x2/scene-01-babel.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3759080,
+  "sha256": "78b63c0dbe07dbc6e782306c7ab0247e7e3fdbfa87abd07168d7180ddf79d071",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book12/originals-3x2/scene-02-exodus.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3680245,
+  "sha256": "ae2e3245398abb6fc6cb3e68b6179ca3b4207686c3f87c9ba41a649fd9f2cc59",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book12/originals-3x2/scene-03-temple.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3603506,
+  "sha256": "23790d0d67c5616572081f718be67033902101ad68b60b78d71fa5e7fdd8794c",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book12/originals-3x2/scene-04-cross.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2720370,
+  "sha256": "35dd529f5434a624d742a3081fc33cdd3f0f5a553d94db85579ef27681c2a76f",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book12/originals-3x2/scene-05-expulsion.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3051698,
+  "sha256": "6d61a90f08ecbd4c6d832fc069dfb0f7f87122f524f30ba81cb141e48d4d898e",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book3/cover.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2831514,
+  "sha256": "d68a3c9908aca9ae4c68540f20407382735777b22881b5981d34c9dd9be2afa7",
+  "category": "production cover",
+  "note": "YouTube thumbnail + title/outro card source"
+ },
+ {
+  "path": "art/book3/media-generation-cover-0-96f40a8a-3c6c-4597-981e-ef17ea38a626.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3349280,
+  "sha256": "e5967cd34d409c41eeb6517783f3582931e2ecfb6e5ab806611b71a12a0943f8",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book3/media-generation-scene-01-light-0-f0a30496-1e25-40e7-b856-0f20fff84356.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2477273,
+  "sha256": "9ddb7a690dc2eef4b79db90e7865af8ec77dc2b2bf6a67236b44e2c88123fae9",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book3/media-generation-scene-02-council-0-812ba5cf-b7f7-4494-a4f1-0cd7617dd9a2.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3930352,
+  "sha256": "3e69350eac9b5fd34ee753259abeae02031fa429831b29a3031b404cc2357366",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book3/media-generation-scene-03-offering-0-78aa5cde-8b87-48c4-81a1-a39f5df8f82b.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3740430,
+  "sha256": "a6ba5f7fec5eeec3294aa2ff22a05fc83975d2eebefcd1d6a9efe2a10c06da3f",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book3/media-generation-scene-04-stairs-0-b49e8ea7-892e-4a3d-bbe4-30476cab2175.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3636610,
+  "sha256": "56f49f03d88d6a6caa36201e8e4977c10f797c58484c844291e26268136fc10b",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book3/media-generation-scene-05-sun-0-2ba683aa-c0d3-416f-b72f-8d9b3099d55a.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3386733,
+  "sha256": "8c4ced7c6f7e9072b9c085c4a3a3fc767c96dea3e435ddf2c9962c81184a59f9",
+  "category": "raw generation output",
+  "note": "as delivered by the image generator, before crop/selection"
+ },
+ {
+  "path": "art/book3/scene-01-light.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2014499,
+  "sha256": "3a7cd2807597485acaf3f4fe569fc27e43327a26993ab4d6247923415f0f2283",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book3/scene-02-council.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3290743,
+  "sha256": "d4dc825d4a1a9270e65e876a32232b23957d5b63b6489a7039f91a421c4fbc49",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book3/scene-03-offering.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3203662,
+  "sha256": "3b01617ba5dc9f05ab7085a26a3cf776b5fd5acc7178820fc2806f5357ef18a8",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book3/scene-04-stairs.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 3033962,
+  "sha256": "b15200fbb51bdb7903663476ea7f6ffa54510bae97b90c2f1f43e1d3181f8923",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book3/scene-05-sun.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2830596,
+  "sha256": "8a992951de133ea60d311282cdc7f5304bdc88d0aab3c4c8419ea7131c00a53d",
+  "category": "production scene",
+  "note": "used in video"
+ },
+ {
+  "path": "art/book3/originals-3x2/cover.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3349280,
+  "sha256": "e5967cd34d409c41eeb6517783f3582931e2ecfb6e5ab806611b71a12a0943f8",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book3/originals-3x2/scene-01-light.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 2477273,
+  "sha256": "9ddb7a690dc2eef4b79db90e7865af8ec77dc2b2bf6a67236b44e2c88123fae9",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book3/originals-3x2/scene-02-council.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3930352,
+  "sha256": "3e69350eac9b5fd34ee753259abeae02031fa429831b29a3031b404cc2357366",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book3/originals-3x2/scene-03-offering.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3740430,
+  "sha256": "a6ba5f7fec5eeec3294aa2ff22a05fc83975d2eebefcd1d6a9efe2a10c06da3f",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book3/originals-3x2/scene-04-stairs.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3636610,
+  "sha256": "56f49f03d88d6a6caa36201e8e4977c10f797c58484c844291e26268136fc10b",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "art/book3/originals-3x2/scene-05-sun.png",
+  "dims": "1920x1280",
+  "format": "PNG",
+  "bytes": 3386733,
+  "sha256": "8c4ced7c6f7e9072b9c085c4a3a3fc767c96dea3e435ddf2c9962c81184a59f9",
+  "category": "original 3:2",
+  "note": "pre-crop original of the production file of the same name"
+ },
+ {
+  "path": "video/book1/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2163645,
+  "sha256": "712187befd159a9d2be945ede2af696e324548e5c58f3f6c1b31476e6c44cb78",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book1/work/qc-t10.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 1699778,
+  "sha256": "b2dd3d48527688791fbacd5f1e8e8d2cde329f755198a990725443c4b091aa99",
+  "category": "other",
+  "note": ""
+ },
+ {
+  "path": "video/book1/work/qc-t2.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2325789,
+  "sha256": "2f9936215a8b1bac26b236fd01d7720382915624d4d1d2e197639c5fa26e726a",
+  "category": "other",
+  "note": ""
+ },
+ {
+  "path": "video/book1/work/qc-t29.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 1663584,
+  "sha256": "3e2491313254652a71b4c7ea0aa4c27d7f294a3bd2f9eadf752e450cc8e82b4c",
+  "category": "other",
+  "note": ""
+ },
+ {
+  "path": "video/book1/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2745161,
+  "sha256": "e4d8a856fe16acc8e45fb68dee1f886e89c890953c69ab4347a0382f7c318a75",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book2/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2285243,
+  "sha256": "d8e7bc0a4e4cc43a13008e884afeab59a31ed60d8e7e9b9d5dcd612f1e2af306",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book2/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 302327,
+  "sha256": "b2a07820c9ff6fda736ba7aacf3730b45c7e44f1e38bffeca7b3a613d354ab2f",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book2/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2867997,
+  "sha256": "c8dac3e77e2c091750f00e3d58f2976603fa833810358256da4dfdc4e0de9a6a",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book4/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2191471,
+  "sha256": "d96450946c9faa930cc6fc65a76a64e73ea799334db95032fb1a24ad2e9f2a8c",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book4/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 264534,
+  "sha256": "af305db361f1f09b4348301a058b02145ff31f38a3f7d8c42b6fef27ade2aa59",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book4/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2838357,
+  "sha256": "fc17dd58463df666908e5377e5a6eb1feb54c3cd7ada5e665ceaf75b36bb430e",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book5/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2094968,
+  "sha256": "c03d62bb6a375f9c38c3309d5760f7f0730ccf3dab5947ddc3b3e6afa3b2f886",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book5/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 267833,
+  "sha256": "89c29752c5452905e5f1dfbdedf98a0a0da1d189bc5eca3d32a73988afeedfbe",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book5/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2680594,
+  "sha256": "4996ad17abf2e42b15a6d2e3fde3ea33ab6362dbd2b9606334f7aee60783c93e",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book6/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2287170,
+  "sha256": "dbe38d695b4e2edad2790a5bef54319ed3632b1296960df98fe6fbae83fef631",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book6/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 304069,
+  "sha256": "cf13c6f9b731769e158fcc8cf30bd8e9985d5b2016309fda7f1fcd91c200d120",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book6/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2932230,
+  "sha256": "80be84578422ab6db5de507f0b7d2f6d08b459a4f11d1b2b5d3706f4eda2ed48",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book7/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2083456,
+  "sha256": "95f708c4040b1213660c2acea18a19146b0494e5778aacef03bc10f41102df25",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book7/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 271190,
+  "sha256": "cddc38b13d364ede03cdee8f28daddcd9ace363b028dd5263a074e863bbcae04",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book7/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2696091,
+  "sha256": "d41ab6f5bc3a59ffc81378249f978d9c6216bb40c241f421ca93ae69b37ae6b8",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book8/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2279456,
+  "sha256": "e5dfcdc0b9e3c51f0e6be368d1347d42590b926681d33421e934b352b92e74d7",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book8/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 278390,
+  "sha256": "39c89c5eb0c26147b7a335fd6bfa598e00aab19169f8ba088476e51bf04e01a4",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book8/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2899956,
+  "sha256": "20e84bfaa2ecbbaa0d8dbc23e79e87050858d94a813d13450089cd194b13f15e",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book9/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 1998090,
+  "sha256": "7422ae741eaeb845aa6e4636e286e8fc108f5a60c583ca1012ef8a4e8dc7183f",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book9/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 258606,
+  "sha256": "a8bfd712a596ac56a9645a5d88773a41c33c4f8c0a242208facb305a4884076e",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book9/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2484635,
+  "sha256": "5c3597560f94072e6e4ed450e8d44992b6d5e8b8c1bc8f30af9e5318b525b267",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book10/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 1898120,
+  "sha256": "bbda1a4727a37c2f57bad7bd7f0804be2e4f04c01f20003811322fa6b638c390",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book10/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 238075,
+  "sha256": "3cda7d494607fc0ab9f5eb3c23a4efc84f6d29d66ac55c1c4c6d591339ba2ed3",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book10/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2430337,
+  "sha256": "f45e449dc40000be1641f1bf24980fca77f8965725101a8dd9d3dad8c809aca5",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book11/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 1776436,
+  "sha256": "93fdb74cceb582749b3e2becf395ef2c0c73a0065c8e0f55fa2598cd16a2ed45",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book11/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 211815,
+  "sha256": "8d4b14091a9798b761162eacec7aafb53f20aed6d5331ebff9bc6aa2c501c32b",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book11/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2296318,
+  "sha256": "ccd5f5796d4547429c005738903080fbc461523fc34555d849f7d2ef75e5ece6",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book12/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2137818,
+  "sha256": "0723a4f0b2b5fa90b52183477d94cbffe93767ca53657a1ee9772e8a8fd32194",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book12/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 267613,
+  "sha256": "19b9068683c725bf50c9fde7ddf235f690985a638475cb9261ccdf714a0819ca",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book12/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2722338,
+  "sha256": "f7466fe5fe302f355077b3702f5c235a7df6fca9a380bc00e0db46043558f5f5",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book3/work/outro.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2119186,
+  "sha256": "556b0bb719fcc7cee04480ae964ac276cb3b9c229b6eaee667beac807ddc3684",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ },
+ {
+  "path": "video/book3/work/served-maxres.jpg",
+  "dims": "1280x720",
+  "format": "JPEG",
+  "bytes": 262495,
+  "sha256": "0e6daecc4d5331c1b019027abc5680e2b2d662b4d91845f681d2dbff6bff0577",
+  "category": "verification copy",
+  "note": "YouTube-served thumbnail fetched at upload verification (copy of cover)"
+ },
+ {
+  "path": "video/book3/work/title.png",
+  "dims": "1920x1080",
+  "format": "PNG",
+  "bytes": 2712895,
+  "sha256": "5113d1d5ad4de3bbc1e1b1a9b98860b2f888a0150ff67d8c1e023b765215da33",
+  "category": "title-card art (derived)",
+  "note": "generated by prep_assets.py from the book cover for this repair rebuild"
+ }
+]

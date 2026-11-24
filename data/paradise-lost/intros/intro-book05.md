@@ -1,0 +1,16 @@
+## Spoken version
+
+Morning comes to Eden, but Eve wakes troubled, carrying a dream that sounds uncomfortably like a rehearsal for the temptation to come. Welcome to Via Patrum, where the great Christian classics are read aloud. Milton was a schoolmaster and a controversialist all his life, and the teaching scenes of this book draw on his lifelong work as an educator. Adam comforts Eve, and then Raphael, the archangel sent as teacher, descends to share a real meal at Adam's table and warn him of the enemy already near. Listen as Raphael begins the story of Heaven: the day the Father exalted His Son, Satan withdrew his legions north in envy, and Abdiel, the faithful angel who stood alone, walked out of the rebel camp. If this reading serves you, like, subscribe, and share it with someone who has always meant to read Milton. Now, Milton, on Paradise Lost, Book Five.
+
+## Print version
+
+Book Five begins at dawn, with the most human scene in the poem so far. Adam wakes refreshed, as he always does, and finds Eve restless, her hair disheveled and her cheek flushed after a night unlike any she has known. In her sleep a voice at her ear, which she took for Adam's, led her to the forbidden tree, where a winged stranger plucked the fruit, tasted it, and urged her to taste and become a goddess. She woke in fright, and Adam comforts her with patience and good sense: an evil dream may visit the mind, but nothing dreamed can stain the soul unless the waking will consents to it. Their marriage here is tender and dignified, two people reasoning through fear together before the day's work begins.
+
+God has seen Satan at Eve's ear at night, and He sends help in the form of a teacher. Milton spent much of his life as a schoolmaster and a writer of controversy, and this book's long, careful instruction draws on that lifelong work as an educator. Raphael, the sociable archangel, descends through Heaven, is welcomed to Adam's bower, and sits down to a real meal at Adam's table, eating with appetite as angels in this poem can. Over that meal his warning is plain: a fallen enemy is near, Adam's happiness rests in his own free and changeable will, and obedience kept is the condition of his bliss.
+
+Then Raphael begins the story behind the story, the war's first cause in Heaven. On the day the Father exalted His Son and named Him head of the angels, Satan, envying that honor, withdrew his legions by night to the north and began to plot revolt. One angel in that camp refused to go along. Abdiel rebuked Satan to his face, then walked out of the rebel host alone, through a night of scorn, to return to God.
+
+Names to know: Raphael, the archangel sent to Eden as teacher and friend; Abdiel, the faithful angel who alone stood against Satan and left the rebel camp.
+## The Argument
+
+Eve wakes troubled by a dream in which a voice at her ear leads her to the forbidden tree and urges her to eat, and Adam comforts her. God sends Raphael to Eden, where the archangel eats at Adam's table and warns him that a fallen enemy is near and that his happiness depends on his free obedience. Raphael then tells how the Father exalted the Son as head of the angels, and how Satan, envying that honour, withdrew his legions by night to the north. Abdiel alone rebukes Satan, leaves the rebel camp, and returns through scorn to God.

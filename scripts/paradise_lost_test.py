@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Deterministic tests for Paradise Lost site builder (scripts/paradise_lost_page.py)."""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import paradise_lost_page as PL  # noqa: E402
+
+
+def fake_layout(title: str, body: str, **kw) -> str:
+    return f"<!doctype html><html lang='en'><head><title>{title}</title></head><body>{body}</body></html>"
+
+
+def fake_write(path: Path, html: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(html, encoding="utf-8")
+
+
+class ParadiseLostPageTest(unittest.TestCase):
+    def test_builds_all_14_pages_and_489_glossary_entries(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            dist = Path(td)
+            res = PL.build(dist, fake_layout, fake_write, stage_dir=dist / "empty-stage")
+            self.assertEqual(res["pages"], 14)
+            self.assertEqual(res["books"], 12)
+            self.assertEqual(res["glossary"], 489)
+            self.assertEqual(res["live_videos"], 11)
+
+            hub = (dist / "paradise-lost" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Paradise Lost", hub)
+            self.assertIn("/paradise-lost/book-1/", hub)
+            self.assertIn("/paradise-lost/book-12/", hub)
+            self.assertIn("PLYzkGznBx9CU", hub)
+            self.assertIn("Rorate Caeli", hub)
+
+            b1 = (dist / "paradise-lost" / "book-1" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("ZvHvoSGuWP4", b1)
+            self.assertIn('data-term="beelzebub"', b1)
+            self.assertIn("The Argument", b1)
+            self.assertIn("Pandemonium", b1)
+
+            # Book 7 gracefully renders pending state without broken video embed
+            b7 = (dist / "paradise-lost" / "book-7" / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn('data-yt=""', b7)
+            self.assertIn("being finalized now", b7)
+
+            # Glossary page + runtime JSON carry all 489 entries
+            gjson = json.loads((dist / "data" / "paradise-lost" / "glossary.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(gjson), 489)
+            self.assertIn("beelzebub", gjson)
+            ghtml = (dist / "paradise-lost" / "glossary" / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(ghtml.count('class="pl-gentry"'), 489)
+
+    def test_auto_hydrates_staged_poem_text_art_and_audio(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            dist = root / "dist"
+            stage = root / "stage"
+            (stage / "text").mkdir(parents=True)
+            (stage / "art" / "book1").mkdir(parents=True)
+            (stage / "audio").mkdir(parents=True)
+
+            lines = [f"Line {i} of Paradise Lost with Beelzebub and Pandemonium." for i in range(1, 26)]
+            (stage / "text" / "book01.txt").write_text("\n".join(lines), encoding="utf-8")
+            (stage / "art" / "book1" / "cover.png").write_bytes(b"PNGDATA")
+            (stage / "art" / "book1" / "scene-01-burning-lake.png").write_bytes(b"SCENEDATA")
+            (stage / "audio" / "book01.mp3").write_bytes(b"MP3DATA")
+
+            res = PL.build(dist, fake_layout, fake_write, stage_dir=stage)
+            self.assertEqual(res["books_with_text"], 1)
+            self.assertEqual(res["books_with_art"], 1)
+            self.assertEqual(res["books_with_audio"], 1)
+
+            b1 = (dist / "paradise-lost" / "book-1" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("data-pl-poem", b1)
+            self.assertIn('id="l25"', b1)
+            self.assertIn("/assets/paradise-lost/book-1/cover.png", b1)
+            self.assertIn("/assets/paradise-lost/book-1/scene-01-burning-lake.png", b1)
+            self.assertIn("/assets/paradise-lost/audio/book-01.mp3", b1)
+            self.assertIn('data-term="beelzebub"', b1)
+            self.assertTrue((dist / "assets" / "paradise-lost" / "book-1" / "cover.png").is_file())
+            self.assertTrue((dist / "assets" / "paradise-lost" / "audio" / "book-01.mp3").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

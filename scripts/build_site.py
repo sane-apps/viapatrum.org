@@ -29,6 +29,7 @@ import editions  # noqa: E402  (edition date per work, /changes/ + feed, owner-a
 import games_page  # noqa: E402  (/games/: every game, owner 2026-10-06)
 import ask_page  # noqa: E402  (/ask/: answers in the writers' own sentences, owner 2026-10-06)
 import creeds_page  # noqa: E402  (/creeds/: creeds timeline + church cards, owner 2026-10-06)
+import paradise_lost_page  # noqa: E402  (/paradise-lost/: Milton in modern English, Finished Edition Standard)
 import history_page  # noqa: E402  (/history/christ-died-for-all/: history of the question, owner 2026-10-27; preview first)
 import timeline_page  # noqa: E402  (/explore/: 100 reader questions from checked dossiers, owner 2026-10-13)
 import commentary_view  # noqa: E402  (Fathers' commentary tabs on a Scripture verse, owner 2026-11-08)
@@ -12617,6 +12618,8 @@ def build() -> None:
     print(f"timeline: {n_tl} questions on /explore/", flush=True)
     print(f"creeds: {creeds_page.build(DIST, layout, write)} on /creeds/", flush=True)
     print(f"history: {history_page.build(DIST, layout, write)} quotes on {history_page.URL}", flush=True)
+    pl_res = paradise_lost_page.build(DIST, layout, write)
+    print(f"paradise-lost: {pl_res['pages']} pages ({pl_res['glossary']} glossary, {pl_res['live_videos']}/12 videos) on {paradise_lost_page.URL}", flush=True)
     print(f"charts: {charts_page.build(DIST, layout, write, author_links, works, sys.modules[__name__])} "
           f"Fathers on {charts_page.URL}", flush=True)
 

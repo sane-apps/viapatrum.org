@@ -1,0 +1,16 @@
+## Spoken version
+
+The devils have built their capital, and now they must decide what to do with eternity in defeat. Welcome to Via Patrum, where the great Christian classics come to life read aloud. Milton first published this poem in ten books in 1667, later reshaping it into the twelve books we read today, the work of a republican controversialist writing quietly after the Restoration had brought back the king. In Book Two the council in Pandemonium hears Moloch urge open war, Belial counsel lazy ease, and Mammon propose making Hell comfortable, before Beelzebub proposes striking at mankind, God's new creation. Satan volunteers, meets Sin and Death at Hell's gates, and crosses wild Chaos toward the distant world. If this reading serves you, like, subscribe, and share it with a friend ready to discover Milton. Now, Milton, on Paradise Lost, Book Two.
+
+## Print version
+
+Book Two is a parliament in Hell, and then a journey through the wild. The fallen angels, crowded into Pandemonium, debate their future, and each speaker reveals himself as he speaks. Moloch, the fiercest of them, wants open war at any cost, even annihilation. Belial, smooth and plausible, counsels doing nothing and calls his sloth peace and wisdom. Mammon, who loved gold even in Heaven, proposes forgetting revenge and building a rich, comfortable kingdom in Hell instead. Each plan is tempting in its own way, and each is a different form of giving up.
+
+The winning speech comes from Beelzebub, though the plan is really Satan's own. Why fight God directly, he asks, when God has made a new and weaker favorite: mankind, living in a new world? Corrupt that creation, and Heaven is wounded without a battle. The council applauds, and Satan volunteers for the dangerous journey alone, taking the glory and the risk for himself.
+
+What follows is one of the great journeys in literature. At the gates of Hell, Satan finds two terrible gatekeepers: Sin, his own daughter, who sprang from his head when he first planned rebellion, and Death, her son, a shadowy figure with a deadly dart. They open the gates for their father. Beyond them lies Chaos, the uncreated deep where order has never ruled, governed by Chaos and Night themselves. Satan struggles across it like a sailor in a storm and a swimmer in a bog at once, until at last, far off, he sees the new created world hanging by a golden chain, small and bright in the darkness. He is coming for Adam and Eve, and he is nearly there.
+
+Names to know: Sin and Death, Satan's daughter and her son, who keep the gates of Hell and will one day follow him into the world. Chaos and Night, the ancient rulers of the uncreated deep between Hell and Heaven, where nothing is fixed or ordered.
+## The Argument
+
+The fallen angels meet in council in Pandemonium to decide their course after defeat. Moloch urges open war, Belial counsels ease and inaction, and Mammon proposes building a rich kingdom in Hell. Beelzebub then proposes Satan's own plan, to strike at mankind, God's new creation, and the council approves it. Satan volunteers for the journey alone, passes Sin and Death at the gates of Hell, and crosses the wild deep of Chaos toward the newly created world.

@@ -1,0 +1,16 @@
+## Spoken version
+
+High above the new world Satan is flying toward, Heaven is watching, and the fate of mankind is about to be spoken aloud. Welcome to Via Patrum, where the great Christian classics are read aloud. Book Three opens with Milton himself, the blind poet hailing holy Light and asking God to shine inwardly, since outward light is gone from his eyes. The scene rises to the Empyrean, the highest Heaven, where God the Father foretells that man will fall freely yet find grace, and the Son volunteers to die in mankind's place while Heaven resounds with praise. Listen for Satan landing on the sun and, disguised as a young cherub, deceiving Uriel, the archangel who guards the sun, into pointing out Adam's home. If this reading serves you, like, subscribe, and share it with someone who has always meant to read Milton. Now, Milton, on Paradise Lost, Book Three.
+
+## Print version
+
+Book Three lifts the story off the road through Hell and up into Heaven itself, and it begins not with an angel or a devil but with the poet. Milton was blind when he composed the poem, and his invocation to holy Light is a prayer before it is a piece of literature. Outward light no longer reaches his eyes, so he asks God to shine inward, to plant eyes in the mind and clear mist away, so that he may see and tell of things invisible to mortal sight. Read the book as a story, and let the opening prayer set its tone: solemn, reverent, and meant to be heard aloud.
+
+From the throne in the Empyrean, the highest Heaven, God the Father looks and sees Satan coasting toward the newly made world where Adam and Eve live in unbroken joy. Speaking to His Son, the Father foretells what is coming. Man will fall, but he will fall freely, by his own choice, neither forced nor excused by fate, and so justice can rightly call him to account. Yet the Father declares that man, unlike Satan, shall find grace. The question hangs in the air of Heaven: who will pay the price of death that justice demands? In the silence that follows, the Son of God volunteers. He offers Himself, life for life, asking that the Father's anger fall on Him instead, and Heaven answers with hymns for a love stronger than death.
+
+While Heaven sings, the other plot moves quietly below. Satan lands on the bright surface of the sun, takes the shape of a young cherub, and asks its regent angel for directions as if he were a spirit longing to admire God's creation. Uriel, who sees appearances truly but cannot read a hypocrite's heart, points him toward Paradise. Listen for the contrast that governs the book: open, self-giving love in Heaven, and disguise and flattery on the road to Eden.
+
+Names to know: Uriel, the archangel who is regent of the sun; the Empyrean, the highest Heaven, where God sits enthroned above all height.
+## The Argument
+
+The poet invokes holy Light and asks for inward sight, since outward light no longer reaches his eyes. From His throne in Heaven, God sees Satan travelling toward the new world and tells the Son that man will fall by his own free choice, yet will find grace. When no one else answers the call to pay the price for man, the Son offers Himself, and Heaven receives the offer with hymns. Meanwhile Satan lands on the sun, disguises himself as a young cherub, and deceives Uriel, who points him toward Paradise.
