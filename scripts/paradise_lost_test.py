@@ -106,6 +106,23 @@ class ParadiseLostPageTest(unittest.TestCase):
             self.assertEqual(len(tjson), 2)
             self.assertEqual(tjson[1]["line_end"], 25)
 
+    def test_works_catalog_feature_and_search_docs(self) -> None:
+        cw = PL.catalog_work()
+        self.assertEqual(cw["author"], "John Milton")
+        self.assertEqual(cw["href"], "/paradise-lost/")
+        self.assertEqual(cw["year"], 1674)
+        self.assertEqual(cw["section_unit"], "book")
+
+        feat = PL.works_feature_html()
+        self.assertIn('href="/paradise-lost/"', feat)
+        self.assertIn("/assets/paradise-lost/book-1/cover.webp", feat)
+
+        docs = PL.search_docs()
+        self.assertEqual(len(docs), 14)
+        self.assertEqual(docs[0]["href"], "/paradise-lost/")
+        self.assertTrue(any(d["href"] == "/paradise-lost/book-7/" for d in docs))
+        self.assertTrue(any(d["href"] == "/paradise-lost/glossary/" for d in docs))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

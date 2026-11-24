@@ -427,6 +427,115 @@ def _cover_plate_html(book_num: int, roman: str, tagline: str, cover_url: str | 
     )
 
 
+def catalog_work(data_dir: Path | None = None) -> dict:
+    """Catalogue entry for /works/ (author-catalog + works-by-title) so John Milton is discoverable."""
+    ddir = data_dir or DATA_DIR
+    live_videos = 12
+    glossary_n = 489
+    if (ddir / "manifest.json").is_file():
+        m = json.loads((ddir / "manifest.json").read_text(encoding="utf-8"))
+        live_videos = sum(1 for b in (m.get("books") or []) if (b.get("video_id") or "").strip())
+    if (ddir / "glossary.json").is_file():
+        g = json.loads((ddir / "glossary.json").read_text(encoding="utf-8"))
+        glossary_n = len(g.get("entries") or []) or glossary_n
+    return {
+        "slug": "paradise-lost",
+        "href": URL,
+        "author_href": URL,
+        "title": TITLE,
+        "author": "John Milton",
+        "author_slug": "john-milton",
+        "period": "AD 1674",
+        "year": 1674,
+        "section_count": 12,
+        "section_unit": "book",
+        "has_audio": True,
+        "related_topics": ["creation", "fall", "free-will", "angels", "redemption"],
+        "blurb": (
+            f"Milton\u2019s twelve-book epic retold in modern English, line for line: "
+            f"10,566 lines, 73 original paintings, {live_videos} framed video readings, "
+            f"and a {glossary_n}-entry glossary."
+        ),
+    }
+
+
+def works_feature_html(data_dir: Path | None = None) -> str:
+    """Compact featured edition strip shown at the top of /works/ so readers find Paradise Lost immediately."""
+    w = catalog_work(data_dir)
+    return (
+        '<aside class="pl-works-feature" aria-label="Featured edition: Paradise Lost">'
+        '<a class="pl-wf-link" href="/paradise-lost/">'
+        '<div class="pl-wf-thumb">'
+        '<img src="/assets/paradise-lost/book-1/cover.webp" alt="Paradise Lost, Book I cover artwork" loading="lazy">'
+        "</div>"
+        '<div class="pl-wf-body">'
+        '<p class="pl-wf-eyebrow">Featured Edition · John Milton · AD 1674</p>'
+        "<h2>Paradise Lost, in Modern English</h2>"
+        f'<p class="pl-wf-desc">{escape(w["blurb"])}</p>'
+        '<span class="pl-wf-cta">Read &amp; Watch All 12 Books &rarr;</span>'
+        "</div></a></aside>"
+    )
+
+
+def search_docs(data_dir: Path | None = None) -> list[dict]:
+    """Search index records for global site search (hub, 12 books, glossary)."""
+    ddir = data_dir or DATA_DIR
+    if not (ddir / "manifest.json").is_file():
+        return []
+    manifest = json.loads((ddir / "manifest.json").read_text(encoding="utf-8"))
+    docs = [
+        {
+            "kind": "work",
+            "id": "paradise-lost-hub",
+            "title": TITLE,
+            "author": "John Milton",
+            "href": URL,
+            "verified": True,
+            "text": (
+                "Paradise Lost by John Milton (1674) retold in modern English, line for line. "
+                "All twelve books, 10,566 lines, 73 original paintings, framed read-along videos, "
+                "introductions, Arguments, and a 489-entry names and places glossary."
+            ),
+        }
+    ]
+    for bm in manifest.get("books") or []:
+        bn = bm["book"]
+        roman = bm["roman"]
+        tagline = bm["tagline"]
+        intro_path = ddir / "intros" / f"intro-book{bn:02d}.md"
+        arg_text = ""
+        if intro_path.is_file():
+            secs = _parse_md_sections(intro_path.read_text(encoding="utf-8"))
+            arg_text = " ".join(_paragraphs(secs.get("The Argument", "")))
+        docs.append(
+            {
+                "kind": "work",
+                "id": f"paradise-lost-book-{bn}",
+                "title": f"Paradise Lost, Book {roman}: {tagline}",
+                "author": "John Milton",
+                "href": f"/paradise-lost/book-{bn}/",
+                "verified": True,
+                "text": f"Paradise Lost Book {roman} ({tagline}) by John Milton. {arg_text}".strip(),
+            }
+        )
+    gloss_names = ""
+    if (ddir / "glossary.json").is_file():
+        g = json.loads((ddir / "glossary.json").read_text(encoding="utf-8"))
+        gloss_names = ", ".join(e["name"] for e in (g.get("entries") or [])[:120])
+    docs.append(
+        {
+            "kind": "work",
+            "id": "paradise-lost-glossary",
+            "title": "Paradise Lost Glossary — 489 Names & Places",
+            "author": "John Milton",
+            "href": "/paradise-lost/glossary/",
+            "verified": True,
+            "text": f"Plain-language glossary of 489 names, places, angels, and references in Paradise Lost: {gloss_names}",
+        }
+    )
+    return docs
+
+
 def build(
     dist: Path,
     layout: Callable,

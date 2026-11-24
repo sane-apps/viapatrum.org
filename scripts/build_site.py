@@ -4333,7 +4333,7 @@ def works_title_template(works: list[dict]) -> str:
         f'<li class="title-entry" data-slug="{escape(" ".join(m["slug"] for m in ms))}" '
         f'data-era="{escape(work_era(w))}" data-oet="{1 if w.get("first_english") else 0}" '
         f'data-year="{work_chrono_year(w)}">'
-        f'<a href="/works/{escape(w["slug"])}/"><span class="work-title">{escape(title)}</span>'
+        f'<a href="{escape(w.get("href") or ("/works/" + w["slug"] + "/"))}"><span class="work-title">{escape(title)}</span>'
         f'<span class="meta">{escape(author)}{" (" + escape(dates) + ")" if dates else ""}'
         f'{" · " + escape(span) if span else ""}</span></a></li>'
         for _, title, author, dates, span, w, ms in rows
@@ -4375,25 +4375,28 @@ def author_catalog_html(works: list[dict]) -> str:
         ).casefold()
         if n == 1:
             w0 = ww_sorted[0]
-            href = f"/works/{w0['slug']}/"
+            href = w0.get("href") or f"/works/{w0['slug']}/"
+            author_href = w0.get("author_href") or f"/authors/{slug}/"
             pub = public_reader_title(w0["title"], slug=w0["slug"])
             label = f"{author} — {pub}"
             line2 = pub
             bits = [period] if period else []
-            bits.append(f"{sections} section{'s' if sections != 1 else ''}")
+            unit = w0.get("section_unit") or "section"
+            bits.append(f"{sections} {unit}{'s' if sections != 1 else ''}")
             if w0.get("scope"):
                 bits.append(f"Part only: {w0['scope']}")
             if w0.get("status") == "in_progress":
                 bits.append("Translation in progress")
         else:
             href = f"/authors/{slug}/"
+            author_href = href
             label = f"{author} — {n} works"
             line2 = f"{n} works"
             bits = [period] if period else []
             bits.append(f"{n} works")
             bits.append(f"{sections} sections")
         attrs = (
-            f' data-author="{escape(author)}" data-author-href="/authors/{escape(slug)}/"'
+            f' data-author="{escape(author)}" data-author-href="{escape(author_href)}"'
             f' data-year="{year}" data-era="{escape(" ".join(eras))}"'
             f' data-oet="{int(oet)}" data-blob="{escape(blob)}"'
             f' data-works="{n}"'
@@ -10178,8 +10181,13 @@ def build() -> None:
         shelf.append(w)
         if len(shelf) >= 6:
             break
-    shelf_items = []
-    for w in shelf:
+    shelf_items = [
+        '<li><a href="/paradise-lost/">'
+        '<span class="t">Paradise Lost, in Modern English</span>'
+        '<span class="s">John Milton · AD 1674 · 12 books &amp; 73 paintings</span>'
+        '<span class="au-mark">watch</span></a></li>'
+    ]
+    for w in shelf[:5]:
         au = '<span class="au-mark">listen</span>' if w.get("has_audio") else ""
         shelf_items.append(
             f'<li><a href="/works/{escape(w["slug"])}/">'
@@ -10961,11 +10969,12 @@ def build() -> None:
 
     # --- Works ---
     # Compact catalog: one row per author (multi-work → author hub; single → reader).
-    author_n = len({canonical_author_slug(w.get("author_slug"), w.get("author")) for w in works})
-    works_list = author_catalog_html(works)
+    catalog_works = [*works, paradise_lost_page.catalog_work()]
+    author_n = len({canonical_author_slug(w.get("author_slug"), w.get("author")) for w in catalog_works})
+    works_list = author_catalog_html(catalog_works)
     oet_authors = {
         canonical_author_slug(w.get("author_slug"), w.get("author"))
-        for w in works
+        for w in catalog_works
         if w.get("first_english")
     }
     oet_filter = (
@@ -10976,7 +10985,7 @@ def build() -> None:
     )
     # One chip per era that has writers; data-count lets search.js hide empties.
     era_authors: dict[str, set[str]] = defaultdict(set)
-    for w in works:
+    for w in catalog_works:
         era_authors[work_era(w)].add(canonical_author_slug(w.get("author_slug"), w.get("author")))
     era_chips = "\n    ".join(
         f'<button type="button" data-filter="{key}" data-count="{len(era_authors[key])}" '
@@ -10991,10 +11000,11 @@ def build() -> None:
         DIST / "works" / "index.html",
         layout(
             "Works",
-            f"""<div class="works-browse" data-works-browse data-work-count="{len(works)}" data-author-count="{author_n}">
+            f"""<div class="works-browse" data-works-browse data-work-count="{len(catalog_works)}" data-author-count="{author_n}">
 <p class="eyebrow">Works</p>
 <h1>All works</h1>
 <p class="intro">Every work in the library, grouped by writer, earliest first: how the Fathers spoke and argued, in their own words. A work marked Part only is a portion of a longer book. Search finds titles, writers, and words inside the passages.{' Word files you can add in Logos yourself are on the <a href="/logos/">Personal Books</a> page.' if logos_pack_manifest() and not LIBRARY and not logos_retired() else ''}</p>
+{paradise_lost_page.works_feature_html()}
 <div class="works-chrome">
   <label class="works-find"><span class="vh">Find in library</span>
     <input type="search" id="works-q" class="search-input" placeholder="Search titles, writers, or words…" autocomplete="off">
@@ -11012,7 +11022,7 @@ def build() -> None:
     {era_chips}
   </div>
 </div>
-<p class="works-hint meta" id="works-status" aria-live="polite">{author_n} authors · {len(works)} works · sorted by era (earliest first)</p>
+<p class="works-hint meta" id="works-status" aria-live="polite">{author_n} authors · {len(catalog_works)} works · sorted by era (earliest first)</p>
 <section id="title-hits" class="passage-hits title-hits" hidden>
   <h2>Matching works</h2>
   <ul id="title-results" class="card-list title-results"></ul>
@@ -11030,7 +11040,7 @@ def build() -> None:
 </section>
 <h2 id="writers-h" class="writers-h" hidden>Writers</h2>
 <ul id="works-list" class="card-list works-list author-catalog">{works_list}</ul>
-{works_title_template(works)}
+{works_title_template(catalog_works)}
 <p id="works-empty" class="works-empty" hidden>No writers in this group yet.</p>
 <p class="intro fine" id="original-english">
   <span id="no-prior-english" class="anchor-alias" aria-hidden="true"></span>
@@ -12314,6 +12324,7 @@ def build() -> None:
     )
 
     # --- Search / Explore / About ---
+    search_index.extend(paradise_lost_page.search_docs())
     (DIST / "data").mkdir(exist_ok=True)
     _n_shards = write_search_shards(DIST / "data", search_index)
     print(f"search: {len(search_index)} docs in {_n_shards} shards", flush=True)
