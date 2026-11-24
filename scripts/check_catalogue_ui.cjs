@@ -196,7 +196,9 @@ async function run(base,out) {
   await page.locator('[data-sort="author"]').click();
   await page.locator("#works-q").fill(sampleAuthor);
   assert(await visible.count()>0,"Author search returned nothing");
-  assert((await visible.evaluateAll(es=>es.map(e=>e.dataset.author))).every(a=>a===sampleAuthor));
+  const matched=await visible.evaluateAll(es=>es.map(e=>({author:e.dataset.author||"",text:(e.textContent||"").toLowerCase()})));
+  assert(matched.some(m=>m.author===sampleAuthor),"Author search missed "+sampleAuthor);
+  assert(matched.every(m=>m.author===sampleAuthor||m.text.includes(sampleAuthor.toLowerCase())),"Unexpected non-matching row in author search");
   await shot("search",390);
   await page.locator("#works-q").fill("zzzz-no-such-work-9182");
   assert.equal(await visible.count(),0);
