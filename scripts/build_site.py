@@ -4400,6 +4400,7 @@ def author_catalog_html(works: list[dict]) -> str:
             f' data-year="{year}" data-era="{escape(" ".join(eras))}"'
             f' data-oet="{int(oet)}" data-blob="{escape(blob)}"'
             f' data-works="{n}"'
+            + (' data-standalone="1"' if n == 1 and ww_sorted[0].get("standalone") else "")
         )
         teaser = work_teaser_html(ww_sorted[0]) if n == 1 else ""
         rows.append(
@@ -12631,7 +12632,7 @@ def build() -> None:
             rows = by_topic.get(t["id"], [])
             if not rows and t["id"] not in topic_to_works:
                 continue
-            yrs = sorted({y for r in rows if (y := first_year(r.get("date") or r.get("period") or "")) is not None and 30 <= y <= 2030})
+            yrs = sorted({int(m.group(1)) for r in rows if (m := re.search(r"\b([1-9]\d{1,3})\b", str(r.get("date") or r.get("period") or ""))) and 30 <= int(m.group(1)) <= 2030})
             topics_for_timeline.append({
                 "id": t["id"],
                 "title": t["title"],

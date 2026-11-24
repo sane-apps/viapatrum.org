@@ -414,6 +414,9 @@ def build(dist: Path, layout, write, author_links: list[str], works: list[dict],
                  description=f"{data['counts']['fathers']} Church Fathers side by side from AD {Y0} to {Y1}, by region, "
                              "with the councils and their works on Via Patrum.", **kw))
     write(dist / "charts" / "index.html",
-          layout("Charts", index_body(data), crumb=[("Home", "/"), ("Timeline", "/explore/"), ("Charts", "")],
-                 description="Charts of the Church Fathers drawn from the Via Patrum library.", **kw))
+          layout("The Fathers through time", chart_body(data), scripts=["/assets/charts.js"],
+                 crumb=[("Home", "/"), ("Timeline", "/explore/"), ("The Fathers through time", "")],
+                 canonical=URL,
+                 description=f"{data['counts']['fathers']} Church Fathers side by side from AD {Y0} to {Y1}, by region, "
+                             "with the councils and their works on Via Patrum.", **kw))
     return data["counts"]["fathers"]

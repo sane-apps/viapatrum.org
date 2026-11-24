@@ -167,10 +167,9 @@ const overlaps = () => [...document.querySelectorAll(".fc-lane")].flatMap((lane)
     const ip = await idx.newPage();
     watch(ip);
     await ip.goto(base.replace(/\/$/, "") + "/charts/", { waitUntil: "networkidle" });
-    await ip.locator('a.fc-card[href="/charts/fathers/"]').click();
-    await ip.waitForURL(/\/charts\/fathers\/$/);
+    assert.ok(await ip.locator(".fc-bar").count() >= 40, "/charts/ renders the Fathers chart directly");
     await idx.close();
-    ok("/charts/ lists the chart and links to it");
+    ok("/charts/ launches the chart directly in one click");
     assert.deepEqual(errors.filter((e) => !/favicon|og\//.test(e)), [], "no console errors");
     ok("no console errors");
   } catch (e) {

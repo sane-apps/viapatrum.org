@@ -449,6 +449,7 @@ def catalog_work(data_dir: Path | None = None) -> dict:
         "year": 1674,
         "section_count": 12,
         "section_unit": "book",
+        "standalone": True,
         "has_audio": True,
         "related_topics": ["creation", "fall", "free-will", "angels", "redemption"],
         "blurb": (

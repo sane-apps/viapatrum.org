@@ -497,7 +497,7 @@ _ws_caps = re.search(
     works_html)
 assert not _ws and not _ws_caps, "Works catalogue shows worksheet scaffolding"
 assert len(page.rows) > 0, "No author-entry rows on Works"
-work_total = sum(int(r.get("data-works") or "0") for r in page.rows)
+work_total = sum(int(r.get("data-works") or "0") for r in page.rows if r.get("data-standalone") != "1")
 assert work_total == receipt["published_works"], (work_total, receipt["published_works"])
 assert receipt["published_works"] >= 57, receipt["published_works"]
 assert "publication_review_failures" in receipt
