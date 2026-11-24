@@ -30,7 +30,7 @@ class ParadiseLostPageTest(unittest.TestCase):
             self.assertEqual(res["pages"], 14)
             self.assertEqual(res["books"], 12)
             self.assertEqual(res["glossary"], 489)
-            self.assertEqual(res["live_videos"], 11)
+            self.assertEqual(res["live_videos"], 12)
 
             hub = (dist / "paradise-lost" / "index.html").read_text(encoding="utf-8")
             self.assertIn("Paradise Lost", hub)
@@ -45,10 +45,9 @@ class ParadiseLostPageTest(unittest.TestCase):
             self.assertIn("The Argument", b1)
             self.assertIn("Pandemonium", b1)
 
-            # Book 7 gracefully renders pending state without broken video embed
+            # Book 7 live YouTube video ID
             b7 = (dist / "paradise-lost" / "book-7" / "index.html").read_text(encoding="utf-8")
-            self.assertNotIn('data-yt=""', b7)
-            self.assertIn("being finalized now", b7)
+            self.assertIn("EGpjiJmxSvs", b7)
 
             # Glossary page + runtime JSON carry all 489 entries
             gjson = json.loads((dist / "data" / "paradise-lost" / "glossary.json").read_text(encoding="utf-8"))

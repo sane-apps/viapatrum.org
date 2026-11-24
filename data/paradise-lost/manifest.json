@@ -5,17 +5,77 @@
   "year": 1674,
   "playlist_id": "PLYzkGznBx9CU",
   "books": [
-    {"book": 1, "roman": "I",    "tagline": "The Burning Lake and Pandemonium",       "video_id": "ZvHvoSGuWP4"},
-    {"book": 2, "roman": "II",   "tagline": "The Great Council and the Voyage Through Chaos", "video_id": "1l_AHO1WtnU"},
-    {"book": 3, "roman": "III",  "tagline": "The Council in Heaven and the Son\u2019s Offering", "video_id": "jlZJ7PtJD30"},
-    {"book": 4, "roman": "IV",   "tagline": "Satan Enters Eden",                      "video_id": "6ZqmfCEFX8s"},
-    {"book": 5, "roman": "V",    "tagline": "Morning in Eden and Raphael\u2019s Warning", "video_id": "28ZCz561gC0"},
-    {"book": 6, "roman": "VI",   "tagline": "The War in Heaven",                      "video_id": "XMfvAerkRDw"},
-    {"book": 7, "roman": "VII",  "tagline": "The Creation of the World",              "video_id": ""},
-    {"book": 8, "roman": "VIII", "tagline": "Adam\u2019s Awakening and the Creation of Eve", "video_id": "hPXSdVYBt9I"},
-    {"book": 9, "roman": "IX",   "tagline": "The Temptation and the Fall",            "video_id": "mzrLnNwhNII"},
-    {"book": 10, "roman": "X",   "tagline": "Judgment, Sin, Death, and Repentance",   "video_id": "rXbXLJPAz1U"},
-    {"book": 11, "roman": "XI",  "tagline": "Visions of the Future Before the Flood", "video_id": "LVmFMASZeS8"},
-    {"book": 12, "roman": "XII", "tagline": "From Babel to the Cross and the Expulsion", "video_id": "gCk_PsOzw98"}
+    {
+      "book": 1,
+      "roman": "I",
+      "tagline": "The Burning Lake and Pandemonium",
+      "video_id": "ZvHvoSGuWP4"
+    },
+    {
+      "book": 2,
+      "roman": "II",
+      "tagline": "The Great Council and the Voyage Through Chaos",
+      "video_id": "1l_AHO1WtnU"
+    },
+    {
+      "book": 3,
+      "roman": "III",
+      "tagline": "The Council in Heaven and the Son’s Offering",
+      "video_id": "jlZJ7PtJD30"
+    },
+    {
+      "book": 4,
+      "roman": "IV",
+      "tagline": "Satan Enters Eden",
+      "video_id": "6ZqmfCEFX8s"
+    },
+    {
+      "book": 5,
+      "roman": "V",
+      "tagline": "Morning in Eden and Raphael’s Warning",
+      "video_id": "28ZCz561gC0"
+    },
+    {
+      "book": 6,
+      "roman": "VI",
+      "tagline": "The War in Heaven",
+      "video_id": "XMfvAerkRDw"
+    },
+    {
+      "book": 7,
+      "roman": "VII",
+      "tagline": "The Creation of the World",
+      "video_id": "EGpjiJmxSvs"
+    },
+    {
+      "book": 8,
+      "roman": "VIII",
+      "tagline": "Adam’s Awakening and the Creation of Eve",
+      "video_id": "hPXSdVYBt9I"
+    },
+    {
+      "book": 9,
+      "roman": "IX",
+      "tagline": "The Temptation and the Fall",
+      "video_id": "mzrLnNwhNII"
+    },
+    {
+      "book": 10,
+      "roman": "X",
+      "tagline": "Judgment, Sin, Death, and Repentance",
+      "video_id": "rXbXLJPAz1U"
+    },
+    {
+      "book": 11,
+      "roman": "XI",
+      "tagline": "Visions of the Future Before the Flood",
+      "video_id": "LVmFMASZeS8"
+    },
+    {
+      "book": 12,
+      "roman": "XII",
+      "tagline": "From Babel to the Cross and the Expulsion",
+      "video_id": "gCk_PsOzw98"
+    }
   ]
 }
