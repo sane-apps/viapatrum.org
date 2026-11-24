@@ -6901,6 +6901,74 @@ def confidence_text(base: str, checked: bool) -> str:
     return lead + base
 
 
+@functools.lru_cache(maxsize=1)
+def _psalms_crosswalk() -> dict:
+    p = ROOT / "data" / "psalms_kjv_lxx.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+
+
+def psalm_lxx_label(chap: int, crosswalk: dict | None = None) -> str:
+    """Return 'LXX 22' (or 'LXX 114–115' on split Psalms) when LXX numbering differs from KJV."""
+    cw = _psalms_crosswalk() if crosswalk is None else crosswalk
+    rows = (cw.get("kjv_to_lxx") or {}).get(str(chap)) or []
+    nums = [int(r["lxx"]) for r in rows if isinstance(r, dict) and r.get("lxx") is not None]
+    if not nums or (len(nums) == 1 and nums[0] == chap):
+        return ""
+    if len(nums) == 1:
+        return f"LXX {nums[0]}"
+    return f"LXX {nums[0]}–{nums[-1]}"
+
+
+@functools.lru_cache(maxsize=1)
+def _chapter_summaries() -> dict:
+    p = ROOT / "data" / "chapter_summaries.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+
+
+def chapter_summary_text(bslug: str, chap: int, summaries: dict | None = None) -> str:
+    """Public-domain Challoner chapter summary label for navigation and chapter headings."""
+    data = _chapter_summaries() if summaries is None else summaries
+    ch = (((data.get("books") or {}).get(bslug) or {}).get("chapters") or {}).get(str(chap)) or {}
+    val = ch.get("summary")
+    return str(val).strip() if isinstance(val, str) and val.strip() else ""
+
+
+@functools.lru_cache(maxsize=1)
+def load_vulgate_gospels() -> dict:
+    p = ROOT / "data" / "bibles" / "vul.json.gz"
+    return json.loads(gzip.decompress(p.read_bytes())) if p.is_file() else {}
+
+
+def gospel_latin_button(book: str, chap: int, vul: dict | None = None) -> str:
+    """Latin (Clementine Vulgate) switcher button, shown only on Gospel chapters present in vul.json.gz."""
+    data = load_vulgate_gospels() if vul is None else vul
+    if not ((data.get("books") or {}).get(book) or {}).get(str(chap)):
+        return ""
+    lic = data.get("license") or "Bibbia Vulgata Clementina (1598), Public Domain."
+    name = data.get("name") or "Clementine Vulgate (Latin, 1598)"
+    return (
+        f'<button type="button" data-tr="vul" aria-pressed="false" '
+        f'title="{escape(name)}" data-credit="{escape(lic)}">Latin</button>'
+    )
+
+
+def check_status_strip_html(work: dict, checked: bool) -> str:
+    """Compact per-work verification status strip under the title (Lectio gap B5)."""
+    if work.get("english_original") or work.get("author_slug") == "john-wesley":
+        state = "orig"
+        label = "Original English text"
+    elif checked:
+        state = "true"
+        label = "Checked: 2 independent AI checkers + readability pass"
+    else:
+        state = "false"
+        label = "Early edition: not yet re-checked against its source"
+    return (
+        f'<p class="check-strip" data-checked="{state}">'
+        f'<span>{escape(label)}</span> · <a href="#about-this-text">Details</a></p>'
+    )
+
+
 def section_orientation_html(section: dict) -> str:
     """One existing reader note for this section. Empty when the row has none."""
     note = str(section.get("orientation") or section.get("reader_note") or "").strip()
@@ -11046,7 +11114,8 @@ def build() -> None:
             conf = CONFIDENCE_NOTE_WITH_LATIN
         else:
             conf = CONFIDENCE_NOTE
-        conf = confidence_text(conf, work_source_checked(w, set(stale)))
+        work_checked = work_source_checked(w, set(stale))
+        conf = confidence_text(conf, work_checked)
         confidence = f"<p class='intro fine'>{escape(conf)}</p>"
         # The app and the privacy page promise a way to report a mistake.
         report_link = report_mistake_html(
@@ -11128,6 +11197,7 @@ def build() -> None:
             f"<h1>{escape(pub_title)}</h1>"
             f"{latin_html}"
             f"<p class=\"meta\">{mast_meta}{prior_mark}</p>"
+            f"{check_status_strip_html(w, work_checked)}"
             f"</header>"
         )
         # Book intro: a short first paragraph may lead the page; the rest
@@ -11157,7 +11227,7 @@ def build() -> None:
                             report_link, zwi_page.signed_html(w["slug"])) if x
             )
             return (
-                f'<details class="reader-about"><summary>About this text</summary>{bits}</details>'
+                f'<details class="reader-about" id="about-this-text"><summary>About this text</summary>{bits}</details>'
                 if bits
                 else ""
             )
@@ -11707,12 +11777,20 @@ def build() -> None:
         bslug = slugify(book_name(book))
         all_chaps = sorted({int(c) for c in text_chaps} | set(b["chapters"]))
         most = max([len(b["chapters"].get(c, [])) for c in all_chaps] + [1])
-        chip_html = "".join(
-            f'<a class="sc-chap{" quiet" if not b["chapters"].get(c) else ""}" href="/scripture/{bslug}/{c}/" '
-            f'style="--w:{round(len(b["chapters"].get(c, [])) / most, 2)}">'
-            f'<span class="n">{c}</span><span class="c">{len(b["chapters"].get(c, [])) or ""}</span></a>'
-            for c in all_chaps
-        )
+        def _chip(c: int) -> str:
+            lxx = psalm_lxx_label(c) if book == "Psalm" else ""
+            csum = chapter_summary_text(bslug, c)
+            tparts = [f"{ref_name(book)} {c}" + (f" ({lxx})" if lxx else "")]
+            if csum:
+                tparts.append(csum)
+            title_attr = f' title="{escape(" — ".join(tparts))}"' if (lxx or csum) else ""
+            lxx_html = f'<span class="lxx">{escape(lxx)}</span>' if lxx else ""
+            return (
+                f'<a class="sc-chap{" quiet" if not b["chapters"].get(c) else ""}" href="/scripture/{bslug}/{c}/"'
+                f'{title_attr} style="--w:{round(len(b["chapters"].get(c, [])) / most, 2)}">'
+                f'<span class="n">{c}</span>{lxx_html}<span class="c">{len(b["chapters"].get(c, [])) or ""}</span></a>'
+            )
+        chip_html = "".join(_chip(c) for c in all_chaps)
         vcount: dict[tuple[int, str], int] = defaultdict(int)
         for c, rows in b["chapters"].items():
             for r in rows:
@@ -11849,6 +11927,17 @@ def build() -> None:
                     tdest = DIST / "data" / "bible" / key / bslug / f"{c}.json"
                     tdest.parent.mkdir(parents=True, exist_ok=True)
                     tdest.write_text(json.dumps(tv, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            vul_data = load_vulgate_gospels()
+            vul_ch = ((vul_data.get("books") or {}).get(book) or {}).get(str(c))
+            if vul_ch:
+                vdest = DIST / "data" / "bible" / "vul" / bslug / f"{c}.json"
+                vdest.parent.mkdir(parents=True, exist_ok=True)
+                vdest.write_text(json.dumps(vul_ch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            lxx_tag = psalm_lxx_label(c) if book == "Psalm" else ""
+            lxx_head = f' <span class="bx-lxx">({escape(lxx_tag)})</span>' if lxx_tag else ""
+            ch_summary = chapter_summary_text(bslug, c)
+            ch_label_html = f'<p class="bx-ch-label">{escape(ch_summary)}</p>' if ch_summary else ""
+            chap_tr_buttons = tr_buttons + gospel_latin_button(book, c, vul_data)
             write(
                 DIST / "scripture" / bslug / str(c) / "index.html",
                 layout(
@@ -11856,10 +11945,11 @@ def build() -> None:
                     f"""<div class="bx" data-bx>
 <header class="bx-head">
   <p class="eyebrow"><a href="/scripture/{bslug}/">{escape(book_name(book))}</a></p>
-  <h1>{escape(ref_name(book))} {c} <span class="bx-h-sub">with the Church Fathers</span></h1>
+  <h1>{escape(ref_name(book))} {c}{lxx_head} <span class="bx-h-sub">with the Church Fathers</span></h1>
+  {ch_label_html}
   <p class="lede">{lede}</p>
   {psalm_note}
-  <div class="bx-tools"{f' data-yv-key="{escape(yv_key)}"' if yv_key else ''}><div class="bx-tr" role="group" aria-label="Bible translation">{tr_buttons}</div>{nav}</div>
+  <div class="bx-tools"{f' data-yv-key="{escape(yv_key)}"' if yv_key else ''}><div class="bx-tr" role="group" aria-label="Bible translation">{chap_tr_buttons}</div>{nav}</div>
   <p class="bx-tr-credit" aria-live="polite" hidden></p>
 </header>
 <div class="bx-grid">

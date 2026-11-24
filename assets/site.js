@@ -347,10 +347,11 @@
         }
         delete bx.dataset.loading;
         bx.dataset.tr = key;
+        text.lang = key === "vul" ? "la" : "en";
         told({ key, phase: "done" });
         if (credit) {
-          // Hosted versions are credited in the note below; loaded ones need their own notice.
-          credit.textContent = notice || (btn && btn.dataset.remote && btn.dataset.credit) || "";
+          // Hosted versions are credited in the note below; loaded or Latin versions show their own notice.
+          credit.textContent = notice || (btn && btn.dataset.credit) || "";
           credit.hidden = !credit.textContent;
         }
         try {
@@ -364,6 +365,7 @@
         paint(original);
         press("bsb");
         bx.dataset.tr = "bsb";
+        text.lang = "en";
         told({ key: "bsb", failed: key, phase: "done" });
         if (credit) {
           credit.textContent = "";
@@ -415,12 +417,73 @@
         }
         body.replaceChildren(frag);
         d.dataset.loaded = "1";
+        linkifySource(body, d.getAttribute("lang") || (kind === "l" ? "la" : "grc"));
       } catch {
         /* keep the links to each section page */
       }
     },
     true
   );
+
+  // B2: Logeion dictionary links on Greek/Latin source words when a source panel opens.
+  const GREEK_WORD_RE = /[\u0370-\u03ff\u1f00-\u1fff]+/g;
+  const LATIN_WORD_RE = /[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017f]{2,}/g;
+  const linkifySource = (root, lang) => {
+    if (!root || root.dataset.logeion === "1") return;
+    const isGreek = lang === "grc";
+    const isLatin = lang === "la";
+    if (!isGreek && !isLatin) return;
+    const re = isGreek ? GREEK_WORD_RE : LATIN_WORD_RE;
+    const paras = root.querySelectorAll("p.src");
+    if (!paras.length) return;
+    const hint = document.createElement("p");
+    hint.className = "src-hint";
+    hint.textContent = "Select any word to open its entry in Logeion (University of Chicago).";
+    paras[0].parentNode.insertBefore(hint, paras[0]);
+    paras.forEach((p) => {
+      const txt = p.textContent || "";
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(txt)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        const word = m[0];
+        const a = document.createElement("a");
+        a.className = "src-w";
+        a.href = "https://logeion.uchicago.edu/" + encodeURIComponent(word);
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.title = "Look up in Logeion";
+        a.textContent = word;
+        frag.appendChild(a);
+        last = m.index + word.length;
+      }
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      p.replaceChildren(frag);
+    });
+    root.dataset.logeion = "1";
+  };
+
+  // Inline source panels on section/cite pages (not .src-lazy).
+  document.addEventListener(
+    "toggle",
+    (e) => {
+      const d = e.target;
+      if (!(d instanceof HTMLDetailsElement) || !d.open || d.classList.contains("src-lazy")) return;
+      const lang = d.getAttribute("lang") || "";
+      if (lang === "grc" || lang === "la") linkifySource(d, lang);
+    },
+    true
+  );
+
+  // Auto-open About this text when clicking Details in the check-status strip.
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest && e.target.closest("a[href=\"#about-this-text\"]");
+    if (!a) return;
+    const box = document.getElementById("about-this-text");
+    if (box instanceof HTMLDetailsElement) box.open = true;
+  });
 
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {

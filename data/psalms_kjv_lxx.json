@@ -1,0 +1,914 @@
+{
+ "source": "standard LXX/Vulgate numbering; see the docstring of build_psalms_crosswalk.py",
+ "note": "Psalm-level map. Verse numbers can differ by 1-2 where the LXX counts the title as a verse.",
+ "kjv_to_lxx": {
+  "1": [
+   {
+    "lxx": 1,
+    "kjv_verses": null
+   }
+  ],
+  "2": [
+   {
+    "lxx": 2,
+    "kjv_verses": null
+   }
+  ],
+  "3": [
+   {
+    "lxx": 3,
+    "kjv_verses": null
+   }
+  ],
+  "4": [
+   {
+    "lxx": 4,
+    "kjv_verses": null
+   }
+  ],
+  "5": [
+   {
+    "lxx": 5,
+    "kjv_verses": null
+   }
+  ],
+  "6": [
+   {
+    "lxx": 6,
+    "kjv_verses": null
+   }
+  ],
+  "7": [
+   {
+    "lxx": 7,
+    "kjv_verses": null
+   }
+  ],
+  "8": [
+   {
+    "lxx": 8,
+    "kjv_verses": null
+   }
+  ],
+  "9": [
+   {
+    "lxx": 9,
+    "kjv_verses": null
+   }
+  ],
+  "10": [
+   {
+    "lxx": 9,
+    "kjv_verses": null
+   }
+  ],
+  "11": [
+   {
+    "lxx": 10,
+    "kjv_verses": null
+   }
+  ],
+  "12": [
+   {
+    "lxx": 11,
+    "kjv_verses": null
+   }
+  ],
+  "13": [
+   {
+    "lxx": 12,
+    "kjv_verses": null
+   }
+  ],
+  "14": [
+   {
+    "lxx": 13,
+    "kjv_verses": null
+   }
+  ],
+  "15": [
+   {
+    "lxx": 14,
+    "kjv_verses": null
+   }
+  ],
+  "16": [
+   {
+    "lxx": 15,
+    "kjv_verses": null
+   }
+  ],
+  "17": [
+   {
+    "lxx": 16,
+    "kjv_verses": null
+   }
+  ],
+  "18": [
+   {
+    "lxx": 17,
+    "kjv_verses": null
+   }
+  ],
+  "19": [
+   {
+    "lxx": 18,
+    "kjv_verses": null
+   }
+  ],
+  "20": [
+   {
+    "lxx": 19,
+    "kjv_verses": null
+   }
+  ],
+  "21": [
+   {
+    "lxx": 20,
+    "kjv_verses": null
+   }
+  ],
+  "22": [
+   {
+    "lxx": 21,
+    "kjv_verses": null
+   }
+  ],
+  "23": [
+   {
+    "lxx": 22,
+    "kjv_verses": null
+   }
+  ],
+  "24": [
+   {
+    "lxx": 23,
+    "kjv_verses": null
+   }
+  ],
+  "25": [
+   {
+    "lxx": 24,
+    "kjv_verses": null
+   }
+  ],
+  "26": [
+   {
+    "lxx": 25,
+    "kjv_verses": null
+   }
+  ],
+  "27": [
+   {
+    "lxx": 26,
+    "kjv_verses": null
+   }
+  ],
+  "28": [
+   {
+    "lxx": 27,
+    "kjv_verses": null
+   }
+  ],
+  "29": [
+   {
+    "lxx": 28,
+    "kjv_verses": null
+   }
+  ],
+  "30": [
+   {
+    "lxx": 29,
+    "kjv_verses": null
+   }
+  ],
+  "31": [
+   {
+    "lxx": 30,
+    "kjv_verses": null
+   }
+  ],
+  "32": [
+   {
+    "lxx": 31,
+    "kjv_verses": null
+   }
+  ],
+  "33": [
+   {
+    "lxx": 32,
+    "kjv_verses": null
+   }
+  ],
+  "34": [
+   {
+    "lxx": 33,
+    "kjv_verses": null
+   }
+  ],
+  "35": [
+   {
+    "lxx": 34,
+    "kjv_verses": null
+   }
+  ],
+  "36": [
+   {
+    "lxx": 35,
+    "kjv_verses": null
+   }
+  ],
+  "37": [
+   {
+    "lxx": 36,
+    "kjv_verses": null
+   }
+  ],
+  "38": [
+   {
+    "lxx": 37,
+    "kjv_verses": null
+   }
+  ],
+  "39": [
+   {
+    "lxx": 38,
+    "kjv_verses": null
+   }
+  ],
+  "40": [
+   {
+    "lxx": 39,
+    "kjv_verses": null
+   }
+  ],
+  "41": [
+   {
+    "lxx": 40,
+    "kjv_verses": null
+   }
+  ],
+  "42": [
+   {
+    "lxx": 41,
+    "kjv_verses": null
+   }
+  ],
+  "43": [
+   {
+    "lxx": 42,
+    "kjv_verses": null
+   }
+  ],
+  "44": [
+   {
+    "lxx": 43,
+    "kjv_verses": null
+   }
+  ],
+  "45": [
+   {
+    "lxx": 44,
+    "kjv_verses": null
+   }
+  ],
+  "46": [
+   {
+    "lxx": 45,
+    "kjv_verses": null
+   }
+  ],
+  "47": [
+   {
+    "lxx": 46,
+    "kjv_verses": null
+   }
+  ],
+  "48": [
+   {
+    "lxx": 47,
+    "kjv_verses": null
+   }
+  ],
+  "49": [
+   {
+    "lxx": 48,
+    "kjv_verses": null
+   }
+  ],
+  "50": [
+   {
+    "lxx": 49,
+    "kjv_verses": null
+   }
+  ],
+  "51": [
+   {
+    "lxx": 50,
+    "kjv_verses": null
+   }
+  ],
+  "52": [
+   {
+    "lxx": 51,
+    "kjv_verses": null
+   }
+  ],
+  "53": [
+   {
+    "lxx": 52,
+    "kjv_verses": null
+   }
+  ],
+  "54": [
+   {
+    "lxx": 53,
+    "kjv_verses": null
+   }
+  ],
+  "55": [
+   {
+    "lxx": 54,
+    "kjv_verses": null
+   }
+  ],
+  "56": [
+   {
+    "lxx": 55,
+    "kjv_verses": null
+   }
+  ],
+  "57": [
+   {
+    "lxx": 56,
+    "kjv_verses": null
+   }
+  ],
+  "58": [
+   {
+    "lxx": 57,
+    "kjv_verses": null
+   }
+  ],
+  "59": [
+   {
+    "lxx": 58,
+    "kjv_verses": null
+   }
+  ],
+  "60": [
+   {
+    "lxx": 59,
+    "kjv_verses": null
+   }
+  ],
+  "61": [
+   {
+    "lxx": 60,
+    "kjv_verses": null
+   }
+  ],
+  "62": [
+   {
+    "lxx": 61,
+    "kjv_verses": null
+   }
+  ],
+  "63": [
+   {
+    "lxx": 62,
+    "kjv_verses": null
+   }
+  ],
+  "64": [
+   {
+    "lxx": 63,
+    "kjv_verses": null
+   }
+  ],
+  "65": [
+   {
+    "lxx": 64,
+    "kjv_verses": null
+   }
+  ],
+  "66": [
+   {
+    "lxx": 65,
+    "kjv_verses": null
+   }
+  ],
+  "67": [
+   {
+    "lxx": 66,
+    "kjv_verses": null
+   }
+  ],
+  "68": [
+   {
+    "lxx": 67,
+    "kjv_verses": null
+   }
+  ],
+  "69": [
+   {
+    "lxx": 68,
+    "kjv_verses": null
+   }
+  ],
+  "70": [
+   {
+    "lxx": 69,
+    "kjv_verses": null
+   }
+  ],
+  "71": [
+   {
+    "lxx": 70,
+    "kjv_verses": null
+   }
+  ],
+  "72": [
+   {
+    "lxx": 71,
+    "kjv_verses": null
+   }
+  ],
+  "73": [
+   {
+    "lxx": 72,
+    "kjv_verses": null
+   }
+  ],
+  "74": [
+   {
+    "lxx": 73,
+    "kjv_verses": null
+   }
+  ],
+  "75": [
+   {
+    "lxx": 74,
+    "kjv_verses": null
+   }
+  ],
+  "76": [
+   {
+    "lxx": 75,
+    "kjv_verses": null
+   }
+  ],
+  "77": [
+   {
+    "lxx": 76,
+    "kjv_verses": null
+   }
+  ],
+  "78": [
+   {
+    "lxx": 77,
+    "kjv_verses": null
+   }
+  ],
+  "79": [
+   {
+    "lxx": 78,
+    "kjv_verses": null
+   }
+  ],
+  "80": [
+   {
+    "lxx": 79,
+    "kjv_verses": null
+   }
+  ],
+  "81": [
+   {
+    "lxx": 80,
+    "kjv_verses": null
+   }
+  ],
+  "82": [
+   {
+    "lxx": 81,
+    "kjv_verses": null
+   }
+  ],
+  "83": [
+   {
+    "lxx": 82,
+    "kjv_verses": null
+   }
+  ],
+  "84": [
+   {
+    "lxx": 83,
+    "kjv_verses": null
+   }
+  ],
+  "85": [
+   {
+    "lxx": 84,
+    "kjv_verses": null
+   }
+  ],
+  "86": [
+   {
+    "lxx": 85,
+    "kjv_verses": null
+   }
+  ],
+  "87": [
+   {
+    "lxx": 86,
+    "kjv_verses": null
+   }
+  ],
+  "88": [
+   {
+    "lxx": 87,
+    "kjv_verses": null
+   }
+  ],
+  "89": [
+   {
+    "lxx": 88,
+    "kjv_verses": null
+   }
+  ],
+  "90": [
+   {
+    "lxx": 89,
+    "kjv_verses": null
+   }
+  ],
+  "91": [
+   {
+    "lxx": 90,
+    "kjv_verses": null
+   }
+  ],
+  "92": [
+   {
+    "lxx": 91,
+    "kjv_verses": null
+   }
+  ],
+  "93": [
+   {
+    "lxx": 92,
+    "kjv_verses": null
+   }
+  ],
+  "94": [
+   {
+    "lxx": 93,
+    "kjv_verses": null
+   }
+  ],
+  "95": [
+   {
+    "lxx": 94,
+    "kjv_verses": null
+   }
+  ],
+  "96": [
+   {
+    "lxx": 95,
+    "kjv_verses": null
+   }
+  ],
+  "97": [
+   {
+    "lxx": 96,
+    "kjv_verses": null
+   }
+  ],
+  "98": [
+   {
+    "lxx": 97,
+    "kjv_verses": null
+   }
+  ],
+  "99": [
+   {
+    "lxx": 98,
+    "kjv_verses": null
+   }
+  ],
+  "100": [
+   {
+    "lxx": 99,
+    "kjv_verses": null
+   }
+  ],
+  "101": [
+   {
+    "lxx": 100,
+    "kjv_verses": null
+   }
+  ],
+  "102": [
+   {
+    "lxx": 101,
+    "kjv_verses": null
+   }
+  ],
+  "103": [
+   {
+    "lxx": 102,
+    "kjv_verses": null
+   }
+  ],
+  "104": [
+   {
+    "lxx": 103,
+    "kjv_verses": null
+   }
+  ],
+  "105": [
+   {
+    "lxx": 104,
+    "kjv_verses": null
+   }
+  ],
+  "106": [
+   {
+    "lxx": 105,
+    "kjv_verses": null
+   }
+  ],
+  "107": [
+   {
+    "lxx": 106,
+    "kjv_verses": null
+   }
+  ],
+  "108": [
+   {
+    "lxx": 107,
+    "kjv_verses": null
+   }
+  ],
+  "109": [
+   {
+    "lxx": 108,
+    "kjv_verses": null
+   }
+  ],
+  "110": [
+   {
+    "lxx": 109,
+    "kjv_verses": null
+   }
+  ],
+  "111": [
+   {
+    "lxx": 110,
+    "kjv_verses": null
+   }
+  ],
+  "112": [
+   {
+    "lxx": 111,
+    "kjv_verses": null
+   }
+  ],
+  "113": [
+   {
+    "lxx": 112,
+    "kjv_verses": null
+   }
+  ],
+  "114": [
+   {
+    "lxx": 113,
+    "kjv_verses": null
+   }
+  ],
+  "115": [
+   {
+    "lxx": 113,
+    "kjv_verses": null
+   }
+  ],
+  "116": [
+   {
+    "lxx": 114,
+    "kjv_verses": "1-9"
+   },
+   {
+    "lxx": 115,
+    "kjv_verses": "10-19"
+   }
+  ],
+  "117": [
+   {
+    "lxx": 116,
+    "kjv_verses": null
+   }
+  ],
+  "118": [
+   {
+    "lxx": 117,
+    "kjv_verses": null
+   }
+  ],
+  "119": [
+   {
+    "lxx": 118,
+    "kjv_verses": null
+   }
+  ],
+  "120": [
+   {
+    "lxx": 119,
+    "kjv_verses": null
+   }
+  ],
+  "121": [
+   {
+    "lxx": 120,
+    "kjv_verses": null
+   }
+  ],
+  "122": [
+   {
+    "lxx": 121,
+    "kjv_verses": null
+   }
+  ],
+  "123": [
+   {
+    "lxx": 122,
+    "kjv_verses": null
+   }
+  ],
+  "124": [
+   {
+    "lxx": 123,
+    "kjv_verses": null
+   }
+  ],
+  "125": [
+   {
+    "lxx": 124,
+    "kjv_verses": null
+   }
+  ],
+  "126": [
+   {
+    "lxx": 125,
+    "kjv_verses": null
+   }
+  ],
+  "127": [
+   {
+    "lxx": 126,
+    "kjv_verses": null
+   }
+  ],
+  "128": [
+   {
+    "lxx": 127,
+    "kjv_verses": null
+   }
+  ],
+  "129": [
+   {
+    "lxx": 128,
+    "kjv_verses": null
+   }
+  ],
+  "130": [
+   {
+    "lxx": 129,
+    "kjv_verses": null
+   }
+  ],
+  "131": [
+   {
+    "lxx": 130,
+    "kjv_verses": null
+   }
+  ],
+  "132": [
+   {
+    "lxx": 131,
+    "kjv_verses": null
+   }
+  ],
+  "133": [
+   {
+    "lxx": 132,
+    "kjv_verses": null
+   }
+  ],
+  "134": [
+   {
+    "lxx": 133,
+    "kjv_verses": null
+   }
+  ],
+  "135": [
+   {
+    "lxx": 134,
+    "kjv_verses": null
+   }
+  ],
+  "136": [
+   {
+    "lxx": 135,
+    "kjv_verses": null
+   }
+  ],
+  "137": [
+   {
+    "lxx": 136,
+    "kjv_verses": null
+   }
+  ],
+  "138": [
+   {
+    "lxx": 137,
+    "kjv_verses": null
+   }
+  ],
+  "139": [
+   {
+    "lxx": 138,
+    "kjv_verses": null
+   }
+  ],
+  "140": [
+   {
+    "lxx": 139,
+    "kjv_verses": null
+   }
+  ],
+  "141": [
+   {
+    "lxx": 140,
+    "kjv_verses": null
+   }
+  ],
+  "142": [
+   {
+    "lxx": 141,
+    "kjv_verses": null
+   }
+  ],
+  "143": [
+   {
+    "lxx": 142,
+    "kjv_verses": null
+   }
+  ],
+  "144": [
+   {
+    "lxx": 143,
+    "kjv_verses": null
+   }
+  ],
+  "145": [
+   {
+    "lxx": 144,
+    "kjv_verses": null
+   }
+  ],
+  "146": [
+   {
+    "lxx": 145,
+    "kjv_verses": null
+   }
+  ],
+  "147": [
+   {
+    "lxx": 146,
+    "kjv_verses": "1-11"
+   },
+   {
+    "lxx": 147,
+    "kjv_verses": "12-20"
+   }
+  ],
+  "148": [
+   {
+    "lxx": 148,
+    "kjv_verses": null
+   }
+  ],
+  "149": [
+   {
+    "lxx": 149,
+    "kjv_verses": null
+   }
+  ],
+  "150": [
+   {
+    "lxx": 150,
+    "kjv_verses": null
+   }
+  ]
+ }
+}

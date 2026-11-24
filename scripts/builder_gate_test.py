@@ -509,5 +509,43 @@ class StaleCitationFlagTests(unittest.TestCase):
         self.assertNotIn(("bk", "7"), got)
 
 
+
+
+class LectioSketch12Test(unittest.TestCase):
+    def test_psalm_lxx_label(self) -> None:
+        self.assertEqual(build_site.psalm_lxx_label(1), "")
+        self.assertEqual(build_site.psalm_lxx_label(8), "")
+        self.assertEqual(build_site.psalm_lxx_label(23), "LXX 22")
+        self.assertEqual(build_site.psalm_lxx_label(116), "LXX 114\u2013115")
+        self.assertEqual(build_site.psalm_lxx_label(147), "LXX 146\u2013147")
+        self.assertEqual(build_site.psalm_lxx_label(150), "")
+
+    def test_chapter_summary_text(self) -> None:
+        self.assertIn("genealogy", build_site.chapter_summary_text("matthew", 1).lower())
+        self.assertIn("divinity", build_site.chapter_summary_text("john", 1).lower())
+        self.assertTrue(len(build_site.chapter_summary_text("psalms", 23)) > 10)
+        self.assertEqual(build_site.chapter_summary_text("job", 1), "")
+
+    def test_gospel_latin_button_only_on_gospels(self) -> None:
+        btn = build_site.gospel_latin_button("John", 1)
+        self.assertIn("data-tr=\"vul\"", btn)
+        self.assertIn(">Latin</button>", btn)
+        self.assertIn("Clementine", btn)
+        self.assertEqual(build_site.gospel_latin_button("Psalm", 23), "")
+        self.assertEqual(build_site.gospel_latin_button("Genesis", 1), "")
+
+    def test_check_status_strip_html(self) -> None:
+        h_checked = build_site.check_status_strip_html({"slug": "didache"}, True)
+        self.assertIn("data-checked=\"true\"", h_checked)
+        self.assertIn("2 independent AI checkers", h_checked)
+        self.assertIn("#about-this-text", h_checked)
+        h_unchecked = build_site.check_status_strip_html({"slug": "other"}, False)
+        self.assertIn("data-checked=\"false\"", h_unchecked)
+        self.assertIn("not yet re-checked", h_unchecked)
+        h_orig = build_site.check_status_strip_html({"slug": "w", "english_original": True}, False)
+        self.assertIn("data-checked=\"orig\"", h_orig)
+        self.assertIn("Original English text", h_orig)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
