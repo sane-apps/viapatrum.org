@@ -1069,7 +1069,7 @@ def main() -> int:
 
     catalog = json.loads((app_dir / "catalog.json").read_text(encoding="utf-8"))
     authors = {a["slug"]: a for a in catalog["authors"]}
-    works = catalog["works"]
+    works = [w for w in catalog["works"] if not w.get("standalone")]  # Paradise Lost: its own files
     if args.only:
         want = {s.strip() for s in args.only.split(",") if s.strip()}
         unknown = want - {w["slug"] for w in works}

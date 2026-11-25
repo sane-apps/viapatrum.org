@@ -328,7 +328,8 @@ def word(app_dir: Path, only: str, jobs: int, force: bool, rekey: bool = False) 
     site_dir = app_dir.parent.parent
     catalog = json.loads((app_dir / "catalog.json").read_text(encoding="utf-8"))
     authors = {a["slug"]: a for a in catalog["authors"]}
-    works = [w for w in catalog["works"] if w["slug"] in site and w["slug"] not in HOLD]
+    works = [w for w in catalog["works"] if w["slug"] in site and w["slug"] not in HOLD
+             and not w.get("standalone")]
     if only:
         want = {x.strip() for x in only.split(",") if x.strip()}
         works = [w for w in works if w["slug"] in want]

@@ -12386,8 +12386,11 @@ def build() -> None:
 
     # Via Patrum app: same published works, excerpts and Scripture index (docs/APP_DATA.md).
     import app_export
+    # Paradise Lost is built by paradise_lost_page, outside `works`; the app must still get it (25 Nov 2026).
+    pl_app = paradise_lost_page.app_work()
     print("app export:", app_export.write(
-        DIST, ROOT, sys.modules[__name__], works=works, by_topic=by_topic, topic_meta=topic_meta,
+        DIST, ROOT, sys.modules[__name__], works=[*works, *([pl_app] if pl_app else [])], by_topic=by_topic,
+        topic_meta=topic_meta,
         tax=tax, sc_entries=sc_entries, wrong_cites=wrong_cites))
     # The edition log this build would publish: the books, Word files, audiobooks and ZWI archives read it from
     # here (app/v1 is not crawled); ship.sh copies it to data/editions.json only after a verified deploy.

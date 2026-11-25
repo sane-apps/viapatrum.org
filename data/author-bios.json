@@ -408,5 +408,10 @@
     "name": "Anonymous (2 Clement)",
     "dates": "fl. c. 150 AD",
     "bio": "The unknown preacher of the oldest complete Christian sermon outside the New Testament, from about 150. It was long copied with Clement of Rome's letter, so it is called Second Clement. He calls his hearers to repent while there is time, to keep their baptism pure and to show their faith in deeds, and he teaches that the flesh will rise and be judged."
+  },
+  "john-milton": {
+    "name": "John Milton",
+    "dates": "1608–1674 AD",
+    "bio": "English poet and Puritan writer who served the Commonwealth and wrote a landmark argument against censorship. Blind from 1652, he dictated Paradise Lost after the Restoration; it appeared in ten books in 1667 and in twelve in 1674, the year he died."
   }
 }

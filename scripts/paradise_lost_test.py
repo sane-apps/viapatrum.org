@@ -106,6 +106,26 @@ class ParadiseLostPageTest(unittest.TestCase):
             self.assertEqual(len(tjson), 2)
             self.assertEqual(tjson[1]["line_end"], 25)
 
+    def test_app_work_carries_all_twelve_books_or_nothing(self) -> None:
+        """The app export gets Paradise Lost (25 Nov 2026: the app showed no Milton) and never half of it."""
+        with tempfile.TemporaryDirectory() as td:
+            stage = Path(td)
+            self.assertIsNone(PL.app_work(stage_dir=stage / "empty-stage"))  # no text staged: nothing exported
+            (stage / "text").mkdir()
+            for bn in range(1, 13):
+                (stage / "text" / f"book{bn}-modernized.txt").write_text(
+                    f"Line one of book {bn},\nends here.\nA second sentence.\n", encoding="utf-8")
+            w = PL.app_work(stage_dir=stage)
+            self.assertEqual(w["slug"], "paradise-lost")
+            self.assertEqual(w["author_slug"], "john-milton")
+            self.assertTrue(w["standalone"])
+            secs = w["_export_sections"]
+            self.assertEqual([s["id"] for s in secs], [str(n) for n in range(1, 13)])
+            self.assertEqual(secs[0]["head"], "Book I: The Burning Lake and Pandemonium")
+            self.assertEqual(secs[0]["p"], [{"t": "Line one of book 1,\nends here."}, {"t": "A second sentence."}])
+            (stage / "text" / "book7-modernized.txt").unlink()
+            self.assertIsNone(PL.app_work(stage_dir=stage))  # one book missing: nothing exported
+
     def test_works_catalog_feature_and_search_docs(self) -> None:
         cw = PL.catalog_work()
         self.assertEqual(cw["author"], "John Milton")

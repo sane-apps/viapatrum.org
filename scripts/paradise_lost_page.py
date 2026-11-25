@@ -460,6 +460,59 @@ def catalog_work(data_dir: Path | None = None) -> dict:
     }
 
 
+_SENTENCE_END = re.compile(r'[.!?]["\u201d\'\u2019)]*$')
+
+
+def app_work(data_dir: Path | None = None, stage_dir: Path | None = None) -> dict | None:
+    """Paradise Lost as a work row for the iPhone/iPad app export (scripts/app_export.py, docs/APP_DATA.md).
+
+    The poem pages are built here, not by build_site's works list, so without this the app never saw
+    Milton (owner, 25 Nov 2026). One section per book: id "1".."12", head "Book I: <tagline>". Each
+    paragraph is one verse sentence, its lines joined by newlines (the app's Text keeps them), split
+    where a line ends a sentence: the same rule the page uses when no timing file is staged.
+    None (with a printed reason) unless all twelve books have text, so the app never gets half a poem.
+    """
+    ddir = data_dir or DATA_DIR
+    sdir = stage_dir if stage_dir is not None else STAGE_DEFAULT
+    if not (ddir / "manifest.json").is_file():
+        return None
+    manifest = json.loads((ddir / "manifest.json").read_text(encoding="utf-8"))
+    roots = [sdir, ddir]
+    sections = []
+    for bm in manifest.get("books") or []:
+        bn = int(bm["book"])
+        lines = _find_book_text(bn, roots)
+        if not lines:
+            print(f"paradise-lost app export: no text for Book {bn}; the app keeps its last copy", flush=True)
+            return None
+        paras, cur = [], []
+        for ln in lines:
+            cur.append(ln.strip())
+            if _SENTENCE_END.search(ln.strip()):
+                paras.append({"t": "\n".join(cur)})
+                cur = []
+        if cur:
+            paras.append({"t": "\n".join(cur)})
+        sections.append({"id": str(bn), "n": str(bn), "head": f"Book {bm['roman']}: {bm['tagline']}", "p": paras})
+    if len(sections) != 12:
+        print(f"paradise-lost app export: {len(sections)} books in the manifest, want 12", flush=True)
+        return None
+    w = catalog_work(ddir)
+    return {
+        "slug": w["slug"],
+        "title": TITLE,
+        "author": w["author"],
+        "author_slug": w["author_slug"],
+        # No per-book MP3 is staged yet; the app asks /assets/audio/paradise-lost/<n>.json and hides Listen on 404.
+        "has_audio": False,
+        "related_topics": w["related_topics"],
+        "first_english": False,
+        # The page, Word, EPUB and audiobook files for this edition come from Spark, not build_ebooks/library_sync.
+        "standalone": True,
+        "_export_sections": sections,
+    }
+
+
 def works_feature_html(data_dir: Path | None = None) -> str:
     """Compact featured edition strip shown at the top of /works/ so readers find Paradise Lost immediately."""
     w = catalog_work(data_dir)

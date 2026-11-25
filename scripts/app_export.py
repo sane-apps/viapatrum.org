@@ -126,6 +126,8 @@ def write(dist: Path, root: Path, b: ModuleType, *, works: list[dict], by_topic:
         # A partial work says so, as on its page ("Part only: Homilies 5 and 6
         # of 50"). The same reader-facing scope the page mast prints; the paid
         # shelf (library_sync.site_catalog) reads it from here too.
+        if w.get("standalone"):  # its own edition files (Paradise Lost); shelf and ebook builders skip it
+            work_rows[-1]["standalone"] = True
         scope = " ".join(str(w.get("scope") or "").split())
         if scope:
             work_rows[-1]["part_only"] = scope
