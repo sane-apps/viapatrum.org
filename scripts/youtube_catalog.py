@@ -161,7 +161,7 @@ def author_youtube_fact(author_slug: str, *, path: Path | None = None) -> tuple[
         return (
             "YouTube",
             f'<a class="fa-yt-link" href="{escape(playlist_url(pl["id"]))}" target="_blank" rel="noopener">'
-            f'Watch {escape(pl["title"])} playlist{suffix} ↗</a>',
+            f'Watch {escape(pl["title"])} playlist{suffix} ↗</a>',
         )
     vids = author_videos(author_slug, path=path)
     if len(vids) == 1:
@@ -170,13 +170,13 @@ def author_youtube_fact(author_slug: str, *, path: Path | None = None) -> tuple[
         return (
             "YouTube",
             f'<a class="fa-yt-link" href="{escape(watch_url(v["id"]))}" target="_blank" rel="noopener">'
-            f'Watch on YouTube{dur} ↗</a>',
+            f'Watch on YouTube{dur} ↗</a>',
         )
     if len(vids) > 1:
         return (
             "YouTube",
             f'<a class="fa-yt-link" href="{escape(CHANNEL_URL)}" target="_blank" rel="noopener">'
-            f'{len(vids)} videos on YouTube ↗</a>',
+            f'{len(vids)} videos on YouTube ↗</a>',
         )
     return None
 
@@ -212,7 +212,7 @@ def listen_watch_link_html(slug: str, work_title: str = "", *, path: Path | None
     aria = f"Watch {work_title} on YouTube" if work_title else "Watch on YouTube"
     return (
         f'<a class="ls-watch" href="{escape(href)}" target="_blank" rel="noopener" '
-        f'aria-label="{escape(aria)}"><span aria-hidden="true">▶</span> {escape(label)} ↗</a>'
+        f'aria-label="{escape(aria)}"><span aria-hidden="true">▶</span> {escape(label)} ↗</a>'
     )
 
 
@@ -232,7 +232,7 @@ def listen_extra_groups_html(published_slugs: set[str], *, path: Path | None = N
             f'<a class="ls-work" href="/paradise-lost/"><span class="t">Paradise Lost, in Modern English</span>'
             f'<span class="c">12 books</span></a>'
             f'<a class="ls-watch" href="{escape(playlist_url(pl_id))}" target="_blank" rel="noopener" '
-            f'aria-label="Watch Paradise Lost playlist on YouTube"><span aria-hidden="true">▶</span> Watch (12) ↗</a>'
+            f'aria-label="Watch Paradise Lost playlist on YouTube"><span aria-hidden="true">▶</span> Watch (12) ↗</a>'
             f'</li></ul></section>'
         )
 
@@ -254,12 +254,12 @@ def listen_extra_groups_html(published_slugs: set[str], *, path: Path | None = N
                 f'<a class="ls-work" href="{escape(href)}" target="_blank" rel="noopener">'
                 f'<span class="t">{escape(v["title"])}</span>{dur}</a>'
                 f'<a class="ls-watch" href="{escape(href)}" target="_blank" rel="noopener" '
-                f'aria-label="Watch {escape(v["title"])} on YouTube"><span aria-hidden="true">▶</span> Watch ↗</a>'
+                f'aria-label="Watch {escape(v["title"])} on YouTube"><span aria-hidden="true">▶</span> Watch ↗</a>'
                 f'</li>'
             )
         groups.append(
             f'<section class="ls-group ls-group-yt" data-has-video="1">'
-            f'<h2><a href="{escape(CHANNEL_URL)}" target="_blank" rel="noopener">More on YouTube ↗</a> '
+            f'<h2><a href="{escape(CHANNEL_URL)}" target="_blank" rel="noopener">More on YouTube ↗</a> '
             f'<span class="author-dates">{len(extras)} videos</span></h2>'
             f'<ul class="ls-list">{"".join(lis)}</ul></section>'
         )

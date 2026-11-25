@@ -4197,7 +4197,7 @@ def author_works_list_html(ww: list[dict]) -> str:
                 (
                     f'<li class="work-series" id="{escape(series_anchor(base))}"><details>'
                     f'<summary><span class="work-series-title">{escape(base)}</span>'
-                    f' <span class="meta">({escape(span)} · {total} sections)</span>{series_yt}</summary>'
+                    f' <span class="meta">({escape(span)} · {total} sections){series_yt}</span></summary>'
                     f'<ul class="series-parts">{lis}</ul></details></li>'
                 ),
             )

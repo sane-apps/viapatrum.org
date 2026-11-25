@@ -3141,10 +3141,11 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
 /* ---- Read / Listen / Watch format options (owner 2026-11-24) -------------- */
 .yt-mark { color: var(--rubric); font-weight: 650; white-space: nowrap; }
 .yt-mark::before { content: "▶ "; font-size: 0.78em; }
+.fa-shelf .author-works .au-mark,
+.fa-shelf .series-parts .au-mark { color: var(--lapis); font-size: 0.85rem; margin-right: 0.6rem; }
 .fa-shelf .author-works .yt-mark,
-.fa-shelf .series-parts .au-mark,
-.fa-shelf .series-parts .yt-mark { font-size: 0.85rem; margin-right: 0.6rem; }
-.fa-shelf .work-series > details > summary .yt-mark { font-size: 0.82rem; margin-left: 0.35rem; }
+.fa-shelf .series-parts .yt-mark { color: var(--rubric); font-size: 0.85rem; margin-right: 0.6rem; }
+.fa-shelf .work-series > details > summary .yt-mark { color: var(--rubric); font-size: 0.82rem; margin-left: 0.45rem; display: inline; }
 .cat-formats { display: inline-flex; gap: 0.45rem; margin-left: 0.35rem; font-size: 0.82rem; }
 .fa-yt-link { color: var(--rubric); font-weight: 600; text-decoration: none; }
 .fa-yt-link:hover, .fa-yt-link:focus-visible { text-decoration: underline; }
@@ -3185,8 +3186,25 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
 .fmt-watch:hover, .fmt-watch:focus-visible { border-color: var(--rubric); color: var(--rubric); }
 .fmt-play { font-size: 0.78em; }
 .fmt-ext { font-size: 0.82em; opacity: 0.85; }
-.fmt-watch-menu { display: inline-block; max-width: 100%; }
-.fmt-watch-menu > summary { list-style: none; }
+details.fmt-watch-menu {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+details.fmt-watch-menu > summary {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.82rem;
+  border: 1px solid color-mix(in srgb, var(--rubric) 42%, var(--rule));
+  border-radius: 999px;
+  background: var(--leaf);
+  color: var(--rubric);
+}
 .fmt-watch-menu > summary::-webkit-details-marker { display: none; }
 .fmt-watch-menu > summary::after { content: " ▾"; font-size: 0.85em; }
 .fmt-watch-menu[open] > summary::after { content: " ▴"; }
