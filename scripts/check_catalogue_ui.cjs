@@ -244,7 +244,7 @@ async function run(base,out) {
   await menu.click();
   assert(await nav.isVisible(),"Menu did not open the primary nav");
   assert.equal(await menu.getAttribute("aria-expanded"),"true","Menu aria-expanded not set");
-  assert.equal(await page.locator("#site-nav a:visible").count(),6,"Primary nav links incomplete on mobile");
+  assert.equal(await page.locator("#site-nav a:visible").count(),8,"Primary nav links incomplete on mobile");
   await shot("mobile-menu",390);
   await menu.click();
   assert.equal(await nav.isVisible(),false,"Menu did not close the primary nav");
