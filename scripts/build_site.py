@@ -11516,7 +11516,7 @@ def build() -> None:
                 layout(
                     title_by(pub_title, w_author, canonical_author_slug(w.get("author_slug"), w.get("author"))),
                     f"""{work_mast}
-                    <nav class="book-jump" aria-label="Books">{jump}</nav>
+                    <nav class="book-jump" id="read" aria-label="Books">{jump}</nav>
                     {''.join(overview_toc)}
                     <div class="hub-about">{book_about}{author_link}{hub_topics}</div>
                     {disclosure_html(intro_note)}{anchor_js}""",
