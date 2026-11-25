@@ -280,9 +280,10 @@ test('beliefs: eleven church chips, four new questions, new churches filter (own
 
 test('timeline: 100 reader questions, static pages with quotes and the chart (owner 2026-10-13)', ()=>{
   const doc=page('explore/index.html');
-  assert.equal(doc.querySelector('.tl h1').textContent,'Ask the early Church');
-  const links=[...doc.querySelectorAll('.tl .group li > a')];
+  assert.equal(doc.querySelector('.tl h1').textContent,'Topics & Questions Through Time');
+  const links=[...doc.querySelectorAll('.tl .group li:not(.topic-item) > a')];
   assert.equal(links.length,100,'every question links to its page');
+  assert.ok(doc.querySelectorAll('.tl .group li.topic-item > a').length>=50,'doctrinal topics merged into Timeline');
   assert.ok(doc.querySelector('#q[type="search"]'));
   assert.equal(doc.querySelector('a[href="/explore/churches/"]').textContent,'Where the churches stand');
   const s=JSON.parse(readFileSync(new URL('data/timeline-search.json',DIST),'utf8'));
