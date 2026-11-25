@@ -117,7 +117,10 @@ def live_origin(origin, site, quality):
                 status = response.status
                 headers = dict(response.headers.items())
         except HTTPError as exc:
-            body = exc.read()
+            try:
+                body = exc.read()
+            except Exception as read_exc:  # noqa: BLE001 - a slow 404 body is a miss for the retry loop below
+                return {"path": path, "error": f"HTTP {exc.code}, body read failed: {read_exc}"}
             status = exc.code
             headers = dict(exc.headers.items())
         except Exception as exc:
