@@ -787,3 +787,35 @@ test('author pages fold Against Celsus and the Wesley discourses into one row ea
   assert.match(tpl,/Against Celsus<\/span><span class="meta">[^<]*Preface, Books I–VIII/,'Works title view: one Against Celsus row');
   assert.doesNotMatch(tpl,/Against Celsus, Book IV</,'no separate Book IV title row');
 });
+
+test('youtube: Read, Listen, and Watch options appear on work pages, Father pages, and /listen/ (owner 2026-11-24)',()=>{
+  const ign=builtPage('/works/ignatius-letters/');
+  assert.ok(ign.getElementById('read'),'reader main has #read anchor');
+  const bar=ign.querySelector('.work-formats');
+  assert.ok(bar,'single-video work shows format bar');
+  assert.ok(bar.querySelector('.fmt-read[href="#read"]'),'Read below pill');
+  assert.ok(bar.querySelector('.fmt-listen[data-jump-audio]'),'Listen pill');
+  assert.ok(bar.querySelector('a.fmt-watch[href*="Sl-SpZDU5-g"]'),'Watch on YouTube link');
+
+  const cel=builtPage('/works/origen-contra-celsum-book-1/');
+  const menu=cel.querySelector('.work-formats details.fmt-watch-menu');
+  assert.ok(menu,'multi-part work uses collapsible Watch menu');
+  for(const id of ['shvamBd5HyI','wr8qvS8BBOE','KvzHU8GBQa0']){
+    assert.ok(menu.querySelector(`a[href*="${id}"]`),'part video '+id);
+  }
+  assert.ok(menu.querySelector('a[href*="PLE2FLcTPvoe0"]'),'Origen playlist link');
+
+  const origen=builtPage('/authors/origen/');
+  assert.ok(origen.querySelector('.fa-facts a[href*="PLE2FLcTPvoe0"]'),'Origen author page links playlist');
+  assert.ok(origen.querySelector('.fa-yt-extras a[href*="ui0xti5QFnY"]'),'Origen Short Works video shown');
+  const basil=builtPage('/authors/basil-of-caesarea/');
+  assert.ok(basil.querySelector('.fa-facts a[href*="PLcm-lYX25ids"]'),'Basil author page links playlist');
+  assert.ok(basil.querySelector('.fa-yt-extras a[href*="C8G1Y2RnZx0"]'),'Basil Hexaemeron video shown');
+
+  const listen=builtPage('/listen/');
+  assert.ok(listen.querySelector('.ls-filters button[data-ls-filter="video"]'),'Listen page has video filter');
+  assert.ok(listen.querySelector('a.ls-watch[href*="Sl-SpZDU5-g"]'),'Ignatius Watch link on /listen/');
+  assert.ok(listen.querySelector('a.ls-watch[href*="PLYzkGznBx9CU"]'),'Paradise Lost playlist on /listen/');
+  assert.ok(listen.querySelector('a[href*="OPHI2WlK79w"]'),'Bible Latin words video on /listen/');
+  assert.ok(listen.querySelector('a[href*="TWh8LZ_ZBgY"]'),'Predestined video on /listen/');
+});

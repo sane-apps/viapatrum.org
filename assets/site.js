@@ -1083,6 +1083,39 @@
 
   // Links from data are site paths only ("/works/..."), never another scheme
   // or host (the same rule as assets/ask.js).
+
+  // Work reader: "Listen (read-along)" scrolls straight to the first audio player.
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-jump-audio]");
+    if (!btn) return;
+    const player = document.querySelector(".rdl-player");
+    if (!player) return;
+    e.preventDefault();
+    player.scrollIntoView({ behavior: "smooth", block: "center" });
+    player.querySelector(".rdl-play")?.focus({ preventScroll: true });
+  });
+
+  // /listen/: filter between all audio works and works with YouTube video.
+  const lsFilters = document.querySelector(".ls-filters");
+  if (lsFilters) {
+    const btns = [...lsFilters.querySelectorAll("button[data-ls-filter]")];
+    const groups = [...document.querySelectorAll(".ls-group")];
+    const applyListen = (mode) => {
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lsFilter === mode)));
+      groups.forEach((g) => {
+        const rows = [...g.querySelectorAll("li.ls-row")];
+        let shown = 0;
+        rows.forEach((li) => {
+          const ok = mode !== "video" || li.dataset.hasVideo === "1";
+          li.hidden = !ok;
+          if (ok) shown += 1;
+        });
+        g.hidden = mode === "video" && shown === 0;
+      });
+    };
+    btns.forEach((b) => b.addEventListener("click", () => applyListen(b.dataset.lsFilter || "all")));
+  }
+
   function sitePath(h) {
     h = String(h || "");
     return h.charAt(0) === "/" && h.charAt(1) !== "/" ? h : "/works/";

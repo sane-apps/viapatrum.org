@@ -3136,3 +3136,140 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
   .tl-views { border-radius: 12px; width: 100%; }
   .tl-vtab { font-size: 0.82rem; padding: 0.2rem 0.7rem; }
 }
+
+
+/* ---- Read / Listen / Watch format options (owner 2026-11-24) -------------- */
+.yt-mark { color: var(--rubric); font-weight: 650; white-space: nowrap; }
+.yt-mark::before { content: "▶ "; font-size: 0.78em; }
+.fa-shelf .author-works .yt-mark,
+.fa-shelf .series-parts .au-mark,
+.fa-shelf .series-parts .yt-mark { font-size: 0.85rem; margin-right: 0.6rem; }
+.fa-shelf .work-series > details > summary .yt-mark { font-size: 0.82rem; margin-left: 0.35rem; }
+.cat-formats { display: inline-flex; gap: 0.45rem; margin-left: 0.35rem; font-size: 0.82rem; }
+.fa-yt-link { color: var(--rubric); font-weight: 600; text-decoration: none; }
+.fa-yt-link:hover, .fa-yt-link:focus-visible { text-decoration: underline; }
+.fa-yt-extras { margin-top: 1.5rem; }
+
+.work-formats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.fmt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.4rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--leaf);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fmt-pill:hover, .fmt-pill:focus-visible {
+  border-color: var(--lapis);
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+.fmt-listen { color: var(--lapis); border-color: color-mix(in srgb, var(--lapis) 38%, var(--rule)); }
+.fmt-watch { color: var(--rubric); border-color: color-mix(in srgb, var(--rubric) 42%, var(--rule)); }
+.fmt-watch:hover, .fmt-watch:focus-visible { border-color: var(--rubric); color: var(--rubric); }
+.fmt-play { font-size: 0.78em; }
+.fmt-ext { font-size: 0.82em; opacity: 0.85; }
+.fmt-watch-menu { display: inline-block; max-width: 100%; }
+.fmt-watch-menu > summary { list-style: none; }
+.fmt-watch-menu > summary::-webkit-details-marker { display: none; }
+.fmt-watch-menu > summary::after { content: " ▾"; font-size: 0.85em; }
+.fmt-watch-menu[open] > summary::after { content: " ▴"; }
+.fmt-watch-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+.fmt-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--leaf);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.fmt-part:hover, .fmt-part:focus-visible {
+  border-color: var(--rubric);
+  color: var(--rubric);
+  text-decoration: none;
+}
+.fmt-part .fmt-dur { color: var(--ink-soft); font-weight: 500; font-size: 0.8rem; }
+.fmt-part.fmt-playlist { color: var(--rubric); border-style: dashed; }
+
+.ls-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.ls-filters button {
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--leaf);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ls-filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.ls-list li.ls-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.ls-list li.ls-row a.ls-work { flex: 1 1 auto; min-width: 0; }
+.ls-list li.ls-row a.ls-watch {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--rubric) 40%, var(--rule));
+  background: var(--leaf);
+  color: var(--rubric);
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ls-list li.ls-row a.ls-watch:hover,
+.ls-list li.ls-row a.ls-watch:focus-visible {
+  border-color: var(--rubric);
+  background: var(--paper-2);
+  color: var(--rubric);
+  text-decoration: none;
+}
+.ls-group[hidden], .ls-row[hidden] { display: none !important; }

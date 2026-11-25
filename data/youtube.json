@@ -1,0 +1,1019 @@
+{
+  "schema": "viapatrum-youtube-1",
+  "channel_url": "https://www.youtube.com/@viapatrums",
+  "channel_id": "UC2RSHueEjjHVS9a8UzNy1Lg",
+  "fetched_at": "2026-11-24",
+  "playlists": [
+    {
+      "id": "PLYzkGznBx9CU",
+      "title": "Paradise Lost, in Modern English",
+      "count": 12,
+      "work_slug": "paradise-lost",
+      "author_slugs": []
+    },
+    {
+      "id": "PLcm-lYX25ids",
+      "title": "Basil of Caesarea",
+      "count": 3,
+      "author_slugs": [
+        "basil-of-caesarea"
+      ]
+    },
+    {
+      "id": "PLW_BC7z3liqs",
+      "title": "Apostolic Fathers",
+      "count": 6,
+      "author_slugs": [
+        "didache",
+        "church-of-smyrna",
+        "mathetes-epistle-to-diognetus",
+        "anonymous-2-clement"
+      ]
+    },
+    {
+      "id": "PLcOlDeTa3GH4",
+      "title": "John of Damascus",
+      "count": 3,
+      "author_slugs": [
+        "john-of-damascus"
+      ]
+    },
+    {
+      "id": "PLcxPpTOqPi5w",
+      "title": "Justin Martyr",
+      "count": 1,
+      "author_slugs": [
+        "justin-martyr"
+      ]
+    },
+    {
+      "id": "PLBwwwhs79by8",
+      "title": "John Wesley",
+      "count": 1,
+      "author_slugs": [
+        "john-wesley"
+      ]
+    },
+    {
+      "id": "PLOGDltw4Z-ps",
+      "title": "Polycarp of Smyrna",
+      "count": 1,
+      "author_slugs": [
+        "polycarp-of-smyrna"
+      ]
+    },
+    {
+      "id": "PLc7lJOWaAcKg",
+      "title": "Ignatius of Antioch",
+      "count": 1,
+      "author_slugs": [
+        "ignatius-of-antioch"
+      ]
+    },
+    {
+      "id": "PLaQXKsa7AyCs",
+      "title": "Cyprian of Carthage",
+      "count": 2,
+      "author_slugs": [
+        "cyprian"
+      ]
+    },
+    {
+      "id": "PLDtmSSrSRovA",
+      "title": "Minucius Felix",
+      "count": 2,
+      "author_slugs": [
+        "minucius-felix"
+      ]
+    },
+    {
+      "id": "PLb9qQXwrCJig",
+      "title": "Tertullian",
+      "count": 2,
+      "author_slugs": [
+        "tertullian"
+      ]
+    },
+    {
+      "id": "PLLn_b_VPYUL0",
+      "title": "Clement of Alexandria",
+      "count": 1,
+      "author_slugs": [
+        "clement-of-alexandria"
+      ]
+    },
+    {
+      "id": "PLfvLHiXWM6ig",
+      "title": "Cyril of Alexandria",
+      "count": 7,
+      "author_slugs": [
+        "cyril-of-alexandria"
+      ]
+    },
+    {
+      "id": "PLE2FLcTPvoe0",
+      "title": "Origen of Alexandria",
+      "count": 31,
+      "author_slugs": [
+        "origen"
+      ]
+    },
+    {
+      "id": "PLSwe5Wi1oCqg",
+      "title": "Epiphanius of Salamis",
+      "count": 2,
+      "author_slugs": [
+        "epiphanius-of-salamis"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "ZvHvoSGuWP4",
+      "duration": "41:34",
+      "title": "Paradise Lost, Book One — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book I",
+      "part_order": 1,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "1l_AHO1WtnU",
+      "duration": "54:45",
+      "title": "Paradise Lost, Book Two — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book II",
+      "part_order": 2,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "jlZJ7PtJD30",
+      "duration": "38:14",
+      "title": "Paradise Lost, Book Three — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book III",
+      "part_order": 3,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "6ZqmfCEFX8s",
+      "duration": "52:30",
+      "title": "Paradise Lost, Book Four — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book IV",
+      "part_order": 4,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "28ZCz561gC0",
+      "duration": "46:55",
+      "title": "Paradise Lost, Book Five — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book V",
+      "part_order": 5,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "XMfvAerkRDw",
+      "duration": "46:17",
+      "title": "Paradise Lost, Book Six — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book VI",
+      "part_order": 6,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "EGpjiJmxSvs",
+      "duration": "32:16",
+      "title": "Paradise Lost, Book Seven — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book VII",
+      "part_order": 7,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "hPXSdVYBt9I",
+      "duration": "33:08",
+      "title": "Paradise Lost, Book Eight — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book VIII",
+      "part_order": 8,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "mzrLnNwhNII",
+      "duration": "1:00:19",
+      "title": "Paradise Lost, Book Nine — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book IX",
+      "part_order": 9,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "rXbXLJPAz1U",
+      "duration": "56:02",
+      "title": "Paradise Lost, Book Ten — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book X",
+      "part_order": 10,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "LVmFMASZeS8",
+      "duration": "46:12",
+      "title": "Paradise Lost, Book Eleven — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book XI",
+      "part_order": 11,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "gCk_PsOzw98",
+      "duration": "32:59",
+      "title": "Paradise Lost, Book Twelve — Milton in Modern English (Full Audiobook)",
+      "work_slug": "paradise-lost",
+      "author_slug": null,
+      "part_label": "Book XII",
+      "part_order": 12,
+      "playlist_id": "PLYzkGznBx9CU",
+      "kind": "paradise_lost"
+    },
+    {
+      "id": "EbExNLFtNKE",
+      "duration": "17:43",
+      "title": "Anonymous — The Didache (The Teaching of the Twelve Apostles)",
+      "work_slug": "didache",
+      "author_slug": "didache",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLW_BC7z3liqs",
+      "kind": "work"
+    },
+    {
+      "id": "Sl-SpZDU5-g",
+      "duration": "1:02:13",
+      "title": "Ignatius of Antioch — The Letters of Ignatius",
+      "work_slug": "ignatius-letters",
+      "author_slug": "ignatius-of-antioch",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLc7lJOWaAcKg",
+      "kind": "work"
+    },
+    {
+      "id": "DpxuTCCCI6o",
+      "duration": "13:57",
+      "title": "Polycarp of Smyrna — Polycarp to the Philippians",
+      "work_slug": "polycarp-philippians",
+      "author_slug": "polycarp-of-smyrna",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLOGDltw4Z-ps",
+      "kind": "work"
+    },
+    {
+      "id": "cswhgCyqwpc",
+      "duration": "21:29",
+      "title": "Church of Smyrna — The Martyrdom of Polycarp",
+      "work_slug": "martyrdom-polycarp",
+      "author_slug": "church-of-smyrna",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLW_BC7z3liqs",
+      "kind": "work"
+    },
+    {
+      "id": "xQiWz9V3QLE",
+      "duration": "21:55",
+      "title": "Anonymous — The Epistle to Diognetus",
+      "work_slug": "diognetus-epistle",
+      "author_slug": "mathetes-epistle-to-diognetus",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLW_BC7z3liqs",
+      "kind": "work"
+    },
+    {
+      "id": "4kE3K6cyySs",
+      "duration": "23:52",
+      "title": "Anonymous (2 Clement) — Second Clement: An Ancient Homily",
+      "work_slug": "second-clement",
+      "author_slug": "anonymous-2-clement",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLW_BC7z3liqs",
+      "kind": "work"
+    },
+    {
+      "id": "WdBhacMDm4U",
+      "duration": "8:06",
+      "title": "Justin Martyr — The Acts of Justin and His Companions",
+      "work_slug": "acts-of-justin",
+      "author_slug": "acts-of-the-martyrs",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLcxPpTOqPi5w",
+      "kind": "work"
+    },
+    {
+      "id": "TZ1Yjnu3mQQ",
+      "duration": "1:13:26",
+      "title": "Clement of Alexandria — Who Is the Rich Man That Shall Be Saved?",
+      "work_slug": "clement-alexandria-rich-man",
+      "author_slug": "clement-of-alexandria",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLLn_b_VPYUL0",
+      "kind": "work"
+    },
+    {
+      "id": "bcvTjXzRxOc",
+      "duration": "43:09",
+      "title": "Tertullian — On Patience",
+      "work_slug": "tertullian-on-patience",
+      "author_slug": "tertullian",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLb9qQXwrCJig",
+      "kind": "work"
+    },
+    {
+      "id": "c0h5ASBHraI",
+      "duration": "14:56",
+      "title": "Tertullian — To the Martyrs",
+      "work_slug": "tertullian-to-the-martyrs",
+      "author_slug": "tertullian",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLb9qQXwrCJig",
+      "kind": "work"
+    },
+    {
+      "id": "W1D4hf84Re0",
+      "duration": "33:14",
+      "title": "Minucius Felix — Octavius, Part 1",
+      "work_slug": "minucius-felix-octavius",
+      "author_slug": "minucius-felix",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLDtmSSrSRovA",
+      "kind": "work"
+    },
+    {
+      "id": "Ft0FWfBCR9w",
+      "duration": "1:12:44",
+      "title": "Minucius Felix — Octavius, Part 2",
+      "work_slug": "minucius-felix-octavius",
+      "author_slug": "minucius-felix",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLDtmSSrSRovA",
+      "kind": "work"
+    },
+    {
+      "id": "RDQoobfVz0g",
+      "duration": "45:29",
+      "title": "Cyprian of Carthage — On the Unity of the Church",
+      "work_slug": "cyprian-on-the-unity-of-the-church",
+      "author_slug": "cyprian",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLaQXKsa7AyCs",
+      "kind": "work"
+    },
+    {
+      "id": "f6kh1mS7L84",
+      "duration": "56:13",
+      "title": "Cyprian of Carthage — On the Lord’s Prayer",
+      "work_slug": "cyprian-on-the-lords-prayer",
+      "author_slug": "cyprian",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLaQXKsa7AyCs",
+      "kind": "work"
+    },
+    {
+      "id": "NTGBlgI2OcQ",
+      "duration": "13:45",
+      "title": "Origen of Alexandria — Against Celsus, Preface",
+      "work_slug": "origen-contra-celsum-preface",
+      "author_slug": "origen",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "shvamBd5HyI",
+      "duration": "1:09:25",
+      "title": "Origen of Alexandria — Against Celsus, Book 1, Part 1",
+      "work_slug": "origen-contra-celsum-book-1",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "wr8qvS8BBOE",
+      "duration": "1:11:11",
+      "title": "Origen of Alexandria — Against Celsus, Book 1, Part 2",
+      "work_slug": "origen-contra-celsum-book-1",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "KvzHU8GBQa0",
+      "duration": "35:47",
+      "title": "Origen of Alexandria — Against Celsus, Book 1, Part 3",
+      "work_slug": "origen-contra-celsum-book-1",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "1gLkdKY1qKI",
+      "duration": "1:10:12",
+      "title": "Origen of Alexandria — Against Celsus, Book 2, Part 1",
+      "work_slug": "origen-contra-celsum-book-2",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "jsycnqicx-s",
+      "duration": "1:09:39",
+      "title": "Origen of Alexandria — Against Celsus, Book 2, Part 2",
+      "work_slug": "origen-contra-celsum-book-2",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "AdSNDYV7lR4",
+      "duration": "58:36",
+      "title": "Origen of Alexandria — Against Celsus, Book 2, Part 3",
+      "work_slug": "origen-contra-celsum-book-2",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "loUPqNF67ts",
+      "duration": "1:08:33",
+      "title": "Origen of Alexandria — Against Celsus, Book 3, Part 1",
+      "work_slug": "origen-contra-celsum-book-3",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "twtkNOQH-xw",
+      "duration": "1:09:11",
+      "title": "Origen of Alexandria — Against Celsus, Book 3, Part 2",
+      "work_slug": "origen-contra-celsum-book-3",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "ZS7lwVL6_B0",
+      "duration": "29:20",
+      "title": "Origen of Alexandria — Against Celsus, Book 3, Part 3",
+      "work_slug": "origen-contra-celsum-book-3",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "aNQ-Mo3yZHU",
+      "duration": "1:07:28",
+      "title": "Origen of Alexandria — Against Celsus, Book 4, Part 1",
+      "work_slug": "origen-contra-celsum-book-4",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "XxnXz5ijbxo",
+      "duration": "1:09:35",
+      "title": "Origen of Alexandria — Against Celsus, Book 4, Part 2",
+      "work_slug": "origen-contra-celsum-book-4",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "hDcYXTtiAm8",
+      "duration": "1:08:39",
+      "title": "Origen of Alexandria — Against Celsus, Book 4, Part 3",
+      "work_slug": "origen-contra-celsum-book-4",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "bDHl4672OkU",
+      "duration": "36:45",
+      "title": "Origen of Alexandria — Against Celsus, Book 4, Part 4",
+      "work_slug": "origen-contra-celsum-book-4",
+      "author_slug": "origen",
+      "part_label": "Part 4",
+      "part_order": 4,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "J08eK6PzDBg",
+      "duration": "1:08:22",
+      "title": "Origen of Alexandria — Against Celsus, Book 5, Part 1",
+      "work_slug": "origen-contra-celsum-book-5",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "4KdhMBar3nA",
+      "duration": "1:08:46",
+      "title": "Origen of Alexandria — Against Celsus, Book 5, Part 2",
+      "work_slug": "origen-contra-celsum-book-5",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "Nf-LCr_nT7Y",
+      "duration": "22:22",
+      "title": "Origen of Alexandria — Against Celsus, Book 5, Part 3",
+      "work_slug": "origen-contra-celsum-book-5",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "X-qmH5FSdxU",
+      "duration": "1:10:44",
+      "title": "Origen of Alexandria — Against Celsus, Book 6, Part 1",
+      "work_slug": "origen-contra-celsum-book-6",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "LTzTmWGJGUY",
+      "duration": "1:09:54",
+      "title": "Origen of Alexandria — Against Celsus, Book 6, Part 2",
+      "work_slug": "origen-contra-celsum-book-6",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "Y18Zk0H2mi0",
+      "duration": "1:07:35",
+      "title": "Origen of Alexandria — Against Celsus, Book 6, Part 3",
+      "work_slug": "origen-contra-celsum-book-6",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "NVUN-BgXxw8",
+      "duration": "1:10:32",
+      "title": "Origen of Alexandria — Against Celsus, Book 7, Part 1",
+      "work_slug": "origen-contra-celsum-book-7",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "bgoiM2_eFv4",
+      "duration": "1:10:11",
+      "title": "Origen of Alexandria — Against Celsus, Book 7, Part 2",
+      "work_slug": "origen-contra-celsum-book-7",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "sUxbZdRM_H0",
+      "duration": "29:45",
+      "title": "Origen of Alexandria — Against Celsus, Book 7, Part 3",
+      "work_slug": "origen-contra-celsum-book-7",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "aojwgJmrjIQ",
+      "duration": "1:11:57",
+      "title": "Origen of Alexandria — Against Celsus, Book 8, Part 1",
+      "work_slug": "origen-contra-celsum-book-8",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "qtpKo48IQSk",
+      "duration": "1:08:29",
+      "title": "Origen of Alexandria — Against Celsus, Book 8, Part 2",
+      "work_slug": "origen-contra-celsum-book-8",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "4y4k6hQPHoQ",
+      "duration": "36:44",
+      "title": "Origen of Alexandria — Against Celsus, Book 8, Part 3",
+      "work_slug": "origen-contra-celsum-book-8",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "U2yTCa7FXFE",
+      "duration": "1:16:26",
+      "title": "Origen of Alexandria — On Prayer, Part 1 of 3",
+      "work_slug": "origen-on-prayer",
+      "author_slug": "origen",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "rE5iARZOM2k",
+      "duration": "1:18:47",
+      "title": "Origen of Alexandria — On Prayer, Part 2 of 3",
+      "work_slug": "origen-on-prayer",
+      "author_slug": "origen",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "hlGkLvsQaqE",
+      "duration": "1:01:06",
+      "title": "Origen of Alexandria — On Prayer, Part 3 of 3",
+      "work_slug": "origen-on-prayer",
+      "author_slug": "origen",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "Self5HyjwO8",
+      "duration": "51:06",
+      "title": "Origen of Alexandria — Exhortation to Martyrdom",
+      "work_slug": "origen-exhortation-to-martyrdom",
+      "author_slug": "origen",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "work"
+    },
+    {
+      "id": "ui0xti5QFnY",
+      "duration": "12:26",
+      "title": "Origen of Alexandria — Short Works & Fragments",
+      "work_slug": null,
+      "author_slug": "origen",
+      "part_label": "Short Works & Fragments",
+      "part_order": 1,
+      "playlist_id": "PLE2FLcTPvoe0",
+      "kind": "author_compilation"
+    },
+    {
+      "id": "Q7xc4K5jalU",
+      "duration": "28:40",
+      "title": "Eustathius of Antioch — Short Works & Fragments",
+      "work_slug": null,
+      "author_slug": "eustathius-of-antioch",
+      "part_label": "Short Works & Fragments",
+      "part_order": 1,
+      "playlist_id": null,
+      "kind": "author_compilation"
+    },
+    {
+      "id": "C8G1Y2RnZx0",
+      "duration": "1:11:13",
+      "title": "Basil of Caesarea — Homilies on the Six Days of Creation, Part 2",
+      "work_slug": "basil-homiliae-hexaemeron",
+      "author_slug": "basil-of-caesarea",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLcm-lYX25ids",
+      "kind": "work"
+    },
+    {
+      "id": "XHc5wK0MaaM",
+      "duration": "1:07:21",
+      "title": "Basil of Caesarea — Homilies on the Six Days of Creation, Part 3",
+      "work_slug": "basil-homiliae-hexaemeron",
+      "author_slug": "basil-of-caesarea",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLcm-lYX25ids",
+      "kind": "work"
+    },
+    {
+      "id": "eNXnXVcdmtM",
+      "duration": "31:27",
+      "title": "Basil of Caesarea — Homilies on the Six Days of Creation, Part 5",
+      "work_slug": "basil-homiliae-hexaemeron",
+      "author_slug": "basil-of-caesarea",
+      "part_label": "Part 5",
+      "part_order": 5,
+      "playlist_id": "PLcm-lYX25ids",
+      "kind": "work"
+    },
+    {
+      "id": "tCD6MdXCCTE",
+      "duration": "29:56",
+      "title": "Evagrius Ponticus — On the Eight Evil Spirits",
+      "work_slug": "evagrius-de-octo-spiritibus",
+      "author_slug": "evagrius-ponticus",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": null,
+      "kind": "work"
+    },
+    {
+      "id": "Pc8Q3xownII",
+      "duration": "39:23",
+      "title": "Evagrius Ponticus — The Practice (Praktikos)",
+      "work_slug": "evagrius-practicus",
+      "author_slug": "evagrius-ponticus",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": null,
+      "kind": "work"
+    },
+    {
+      "id": "2wGfvMmLSTs",
+      "duration": "5:52",
+      "title": "Evagrius the Monk — The Reasons for Monastic Life",
+      "work_slug": "evagrius-rerum-monachalium",
+      "author_slug": "evagrius-ponticus",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": null,
+      "kind": "work"
+    },
+    {
+      "id": "zD0ihfcLbpQ",
+      "duration": "1:19:52",
+      "title": "Epiphanius of Salamis — Testimonies from the Divine and Sacred Scriptures",
+      "work_slug": "epiphanius-testimonia-ex-divinis-et-sacris-scripturis",
+      "author_slug": "epiphanius-of-salamis",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLSwe5Wi1oCqg",
+      "kind": "work"
+    },
+    {
+      "id": "sv31g02S8RM",
+      "duration": "9:27",
+      "title": "Epiphanius of Salamis — Short Works & Fragments",
+      "work_slug": null,
+      "author_slug": "epiphanius-of-salamis",
+      "part_label": "Short Works & Fragments",
+      "part_order": 1,
+      "playlist_id": "PLSwe5Wi1oCqg",
+      "kind": "author_compilation"
+    },
+    {
+      "id": "TvCCy8Sfz18",
+      "duration": "1:11:20",
+      "title": "Cyril of Alexandria — On Adoration and Worship in Spirit and Truth, Book 9, Part 1",
+      "work_slug": "cyril-adoration-9",
+      "author_slug": "cyril-of-alexandria",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLfvLHiXWM6ig",
+      "kind": "work"
+    },
+    {
+      "id": "I_3CByfbX5c",
+      "duration": "48:36",
+      "title": "Cyril of Alexandria — On Adoration and Worship in Spirit and Truth, Book 9, Part 2",
+      "work_slug": "cyril-adoration-9",
+      "author_slug": "cyril-of-alexandria",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLfvLHiXWM6ig",
+      "kind": "work"
+    },
+    {
+      "id": "eynjPH-HCCo",
+      "duration": "2:56",
+      "title": "Cyril of Alexandria — On Adoration and Worship in Spirit and Truth, Book 10, Part 3",
+      "work_slug": "cyril-adoration-10",
+      "author_slug": "cyril-of-alexandria",
+      "part_label": "Part 3",
+      "part_order": 3,
+      "playlist_id": "PLfvLHiXWM6ig",
+      "kind": "work"
+    },
+    {
+      "id": "v7poNbRG3EU",
+      "duration": "37:47",
+      "title": "Cyril of Alexandria — On Adoration and Worship in Spirit and Truth, Book 11, Part 2",
+      "work_slug": "cyril-adoration-11",
+      "author_slug": "cyril-of-alexandria",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLfvLHiXWM6ig",
+      "kind": "work"
+    },
+    {
+      "id": "yzI7eYENydM",
+      "duration": "1:10:45",
+      "title": "Cyril of Alexandria — On Adoration and Worship in Spirit and Truth, Book 12, Part 1",
+      "work_slug": "cyril-adoration-12",
+      "author_slug": "cyril-of-alexandria",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLfvLHiXWM6ig",
+      "kind": "work"
+    },
+    {
+      "id": "BCMMBupkwzg",
+      "duration": "48:47",
+      "title": "Cyril of Alexandria — On Adoration and Worship in Spirit and Truth, Book 12, Part 2",
+      "work_slug": "cyril-adoration-12",
+      "author_slug": "cyril-of-alexandria",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLfvLHiXWM6ig",
+      "kind": "work"
+    },
+    {
+      "id": "osjRuzmA1zo",
+      "duration": "21:18",
+      "title": "Cyril of Alexandria — Short Works & Fragments",
+      "work_slug": null,
+      "author_slug": "cyril-of-alexandria",
+      "part_label": "Short Works & Fragments",
+      "part_order": 1,
+      "playlist_id": "PLfvLHiXWM6ig",
+      "kind": "author_compilation"
+    },
+    {
+      "id": "_TCYt39g7b4",
+      "duration": "3:29",
+      "title": "Hesychius of Jerusalem — Homily I on Saint Lazarus",
+      "work_slug": "hesychius-homilia-i-lazarum",
+      "author_slug": "hesychius-of-jerusalem",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": null,
+      "kind": "work"
+    },
+    {
+      "id": "RbTxk-cdpYs",
+      "duration": "1:12:46",
+      "title": "John of Damascus — Homilies on the Dormition of the Mother of God, Part 1",
+      "work_slug": "john-damascus-homiliae-in-dormitionem",
+      "author_slug": "john-of-damascus",
+      "part_label": "Part 1",
+      "part_order": 1,
+      "playlist_id": "PLcOlDeTa3GH4",
+      "kind": "work"
+    },
+    {
+      "id": "tLVFqT36pCQ",
+      "duration": "42:13",
+      "title": "John of Damascus — Homilies on the Dormition of the Mother of God, Part 2",
+      "work_slug": "john-damascus-homiliae-in-dormitionem",
+      "author_slug": "john-of-damascus",
+      "part_label": "Part 2",
+      "part_order": 2,
+      "playlist_id": "PLcOlDeTa3GH4",
+      "kind": "work"
+    },
+    {
+      "id": "NNTexhKSYRQ",
+      "duration": "11:03",
+      "title": "John of Damascus — Short Works & Fragments",
+      "work_slug": null,
+      "author_slug": "john-of-damascus",
+      "part_label": "Short Works & Fragments",
+      "part_order": 1,
+      "playlist_id": "PLcOlDeTa3GH4",
+      "kind": "author_compilation"
+    },
+    {
+      "id": "_xXeGJivROg",
+      "duration": "22:17",
+      "title": "John Wesley — The Almost Christian",
+      "work_slug": "john-wesley-the-almost-christian",
+      "author_slug": "john-wesley",
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": "PLBwwwhs79by8",
+      "kind": "work"
+    },
+    {
+      "id": "OPHI2WlK79w",
+      "duration": "28:06",
+      "title": "The Latin Words That Changed Your Bible",
+      "work_slug": null,
+      "author_slug": null,
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": null,
+      "kind": "documentary",
+      "related_pages": [
+        "/scripture/"
+      ]
+    },
+    {
+      "id": "TWh8LZ_ZBgY",
+      "duration": "19:56",
+      "title": "What the First Christians Meant by Predestined",
+      "work_slug": null,
+      "author_slug": null,
+      "part_label": null,
+      "part_order": 1,
+      "playlist_id": null,
+      "kind": "documentary",
+      "related_pages": [
+        "/explore/god-choose-will-saved-before/",
+        "/explore/have-free-will/"
+      ]
+    }
+  ]
+}

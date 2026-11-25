@@ -35,6 +35,7 @@ import timeline_page  # noqa: E402  (/explore/: 100 reader questions from checke
 import commentary_view  # noqa: E402  (Fathers' commentary tabs on a Scripture verse, owner 2026-11-08)
 import charts_page  # noqa: E402  (/charts/: the Fathers through time, after Adams 1871, owner 2026-11-08)
 import kjv_listen  # noqa: E402  (Listen bar: the KJV read aloud on chapter pages, owner 2026-11-08)
+import youtube_catalog  # noqa: E402  (Read / Listen / Watch options across works, Fathers, and /listen/, owner 2026-11-24)
 
 # FATHERS_DIST: build somewhere else to test without touching the ship staging dir.
 DIST = Path(os.environ["FATHERS_DIST"]) if os.environ.get("FATHERS_DIST") else ROOT / "dist"
@@ -4184,16 +4185,19 @@ def author_works_list_html(ww: list[dict]) -> str:
             f'<li><a href="/works/{escape(m["slug"])}/">'
             f'<span class="work-title">{escape(public_reader_title(m["title"], slug=m["slug"]))}</span>'
             f' {section_count_html(m["section_count"], m.get("scope") or "")}'
+            f'{"<span class='au-mark'>listen</span>" if m.get("has_audio") else ""}'
+            f'{youtube_catalog.video_badge_html(m["slug"])}'
             f'{work_teaser_html(m, skip=shared)}</a></li>'
             for _, m in parts
         )
+        series_yt = ' <span class="yt-mark">video</span>' if any(youtube_catalog.has_video(m["slug"]) for _, m in parts) else ""
         series_blocks.append(
             (
                 alpha_key(base),
                 (
                     f'<li class="work-series" id="{escape(series_anchor(base))}"><details>'
                     f'<summary><span class="work-series-title">{escape(base)}</span>'
-                    f' <span class="meta">({escape(span)} · {total} sections)</span></summary>'
+                    f' <span class="meta">({escape(span)} · {total} sections)</span>{series_yt}</summary>'
                     f'<ul class="series-parts">{lis}</ul></details></li>'
                 ),
             )
@@ -4206,6 +4210,7 @@ def author_works_list_html(ww: list[dict]) -> str:
                 f'<span class="work-title">{escape(public_reader_title(w["title"], slug=w["slug"]))}</span>'
                 f' {section_count_html(w["section_count"], w.get("scope") or "")}'
                 f'{"<span class='au-mark'>listen</span>" if w.get("has_audio") else ""}'
+                f'{youtube_catalog.video_badge_html(w["slug"])}'
                 f'{work_teaser_html(w, skip=shared)}</a></li>'
             ),
         )
@@ -4270,6 +4275,9 @@ def father_head_html(slug: str, display: str, *, n_works: int, n_passages: int, 
         q = f" on {n_questions} question{'s' if n_questions != 1 else ''}" if n_questions else ""
         facts.append(("Passages", f"{n_passages}{q}"))
     facts_html = "".join(f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in facts)
+    yt_fact = youtube_catalog.author_youtube_fact(slug)
+    if yt_fact:
+        facts_html += f"<dt>{escape(yt_fact[0])}</dt><dd>{yt_fact[1]}</dd>"
     start_html = ""
     if start:
         teaser = public_blurb(start.get("blurb") or "")
@@ -4281,6 +4289,8 @@ def father_head_html(slug: str, display: str, *, n_works: int, n_passages: int, 
         bits.append(f"{start['section_count']} sections")
         if start.get("has_audio"):
             bits.append("with audio")
+        if youtube_catalog.has_video(start["slug"]):
+            bits.append("with video")
         start_html = (
             f'<a class="fa-start" href="/works/{escape(start["slug"])}/">'
             f'<span class="eyebrow">Start here</span>'
@@ -4403,6 +4413,15 @@ def author_catalog_html(works: list[dict]) -> str:
             + (' data-standalone="1"' if n == 1 and ww_sorted[0].get("standalone") else "")
         )
         teaser = work_teaser_html(ww_sorted[0]) if n == 1 else ""
+        has_vid = any(youtube_catalog.has_video(w["slug"]) for w in ww_sorted) or bool(youtube_catalog.author_videos(slug))
+        has_aud = any(w.get("has_audio") for w in ww_sorted)
+        fmt_marks = ""
+        if has_vid:
+            marks = []
+            if has_aud:
+                marks.append('<span class="au-mark">listen</span>')
+            marks.append('<span class="yt-mark">video</span>')
+            fmt_marks = f' <span class="cat-formats">{" ".join(marks)}</span>'
         rows.append(
             (
                 year,
@@ -4412,7 +4431,7 @@ def author_catalog_html(works: list[dict]) -> str:
                     f'<a class="author-link" href="{escape(href)}" aria-label="{escape(label)}">'
                     f'<strong class="author-name">{escape(author)}</strong>'
                     f'<span class="author-sub">{escape(line2)}</span>'
-                    f'<span class="author-meta">{" · ".join(escape(b) for b in bits if b)}</span>'
+                    f'<span class="author-meta">{" · ".join(escape(b) for b in bits if b)}{fmt_marks}</span>'
                     f"{teaser}"
                     f"</a></li>"
                 ),
@@ -11203,6 +11222,9 @@ def build() -> None:
         )
         # Full date and edition for tools that read the page (build_ebooks
         # colophons); the visible mast line is shortened.
+        work_fmt_bar = youtube_catalog.work_format_bar_html(
+            w["slug"], has_audio=bool(w.get("has_audio")), author_slug=w.get("author_slug") or ""
+        )
         work_mast = (
             f"<header class=\"reader-mast\" data-period=\"{escape(period_full)}\" "
             f"data-edition=\"{escape(edition_about or edition_label)}\">"
@@ -11210,6 +11232,7 @@ def build() -> None:
             f"{latin_html}"
             f"<p class=\"meta\">{mast_meta}{prior_mark}</p>"
             f"{check_status_strip_html(w, work_checked)}"
+            f"{work_fmt_bar}"
             f"</header>"
         )
         # Book intro: a short first paragraph may lead the page; the rest
@@ -11438,7 +11461,7 @@ def build() -> None:
                 f"{author_link}{rel_topics}{book_about if book_page else rail_about}"
                 f"{edition_block(w['slug'], LIBRARY.work_block(w['slug']))}"
                 f"</aside>"
-                f'<div class="reader-main">{main}</div>'
+                f'<div class="reader-main" id="read">{main}</div>'
                 f"</div>"
                 f"{disclosure_html(intro_note)}"
                 f"{back_to_top}"
@@ -11533,6 +11556,7 @@ def build() -> None:
                     f"<h1>{escape(pub_title)} <span class=\"h1-book\">— {escape(g['title'])}</span></h1>"
                     f"{latin_html}"
                     f"<p class=\"meta\">{mast_meta}{book_prior}</p>"
+                    f"{work_fmt_bar}"
                     f"</header>"
                 )
                 write(
@@ -12033,7 +12057,8 @@ def build() -> None:
         ),
     )
 
-    # --- Listen: every work with read-along audio ------------------------
+    # --- Listen: every work with read-along audio (and YouTube video options) ----
+    published_work_slugs = {w["slug"] for w in works}
     listen_by_author: dict[str, list[dict]] = defaultdict(list)
     for w in works:
         if w.get("has_audio"):
@@ -12042,31 +12067,48 @@ def build() -> None:
     for a_slug, ws in sorted(listen_by_author.items(), key=lambda kv: (author_sort_year(kv[1][0]["author"], None, kv[0]), kv[0])):
         ws.sort(key=lambda w: alpha_key(public_reader_title(w["title"], slug=w["slug"])))
         name = display_author(ws[0]["author"])
-        lis = "".join(
-            f'<li><a href="/works/{escape(w["slug"])}/"><span class="t">{escape(public_reader_title(w["title"], slug=w["slug"]))}</span>'
-            f'<span class="c">{w["section_count"]} section{"s" if w["section_count"] != 1 else ""}</span></a></li>'
-            for w in ws
-        )
+        group_has_vid = any(youtube_catalog.has_video(w["slug"]) for w in ws)
+        lis_parts = []
+        for w in ws:
+            pub_t = public_reader_title(w["title"], slug=w["slug"])
+            watch_html = youtube_catalog.listen_watch_link_html(w["slug"], pub_t)
+            has_v = "1" if watch_html else "0"
+            lis_parts.append(
+                f'<li class="ls-row" data-has-video="{has_v}">'
+                f'<a class="ls-work" href="/works/{escape(w["slug"])}/"><span class="t">{escape(pub_t)}</span>'
+                f'<span class="c">{w["section_count"]} section{"s" if w["section_count"] != 1 else ""}</span></a>'
+                f'{watch_html}</li>'
+            )
         dates = author_dates_display(ws[0]["author"], a_slug)
         listen_groups.append(
-            f'<section class="ls-group"><h2><a href="/authors/{escape(a_slug)}/">{escape(name)}</a>'
+            f'<section class="ls-group" data-has-video="{"1" if group_has_vid else "0"}">'
+            f'<h2><a href="/authors/{escape(a_slug)}/">{escape(name)}</a>'
             f'{f" <span class=author-dates>{escape(dates)}</span>" if dates else ""}</h2>'
-            f'<ul class="ls-list">{lis}</ul></section>'
+            f'<ul class="ls-list">{"".join(lis_parts)}</ul></section>'
         )
     # One number from one place: the home page's "N works read aloud".
     n_listen = n_audio
     assert n_listen == sum(len(v) for v in listen_by_author.values())
+    n_yt_total = len(youtube_catalog.load_catalog().get("videos") or [])
+    extra_yt_groups = youtube_catalog.listen_extra_groups_html(published_work_slugs)
+    listen_filters = (
+        f'<div class="ls-filters" role="group" aria-label="Filter audio and video">'
+        f'<button type="button" data-ls-filter="all" aria-pressed="true">All audio ({n_listen})</button>'
+        f'<button type="button" data-ls-filter="video" aria-pressed="false">With YouTube video ({n_yt_total} videos)</button>'
+        f'</div>'
+    ) if n_yt_total else ""
     write(
         DIST / "listen" / "index.html",
         layout(
-            "Listen to the Church Fathers, read aloud in fresh English",
+            "Listen and watch the Church Fathers, read aloud in fresh English",
             f"""<p class="eyebrow">Listen</p>
 <h1>Hear the Fathers read aloud</h1>
-<p class="lede">{n_listen} works have read-along audio: press Play on any passage and the text follows the voice. The narration is a computer voice reading our fresh English translations.{f' To keep them, {LIBRARY.audio_count()} of these are free audiobooks on the <a href="/downloads/">downloads page</a>.' if LIBRARY and LIBRARY.audio_count() else ''}</p>
-<div class="ls-groups">{''.join(listen_groups)}</div>""",
+<p class="lede">{n_listen} works have read-along audio: press Play on any passage and the text follows the voice. {n_yt_total} full video readings are also linked directly to <a href="{escape(YOUTUBE_URL)}" target="_blank" rel="noopener">YouTube</a>.{f' To keep them, {LIBRARY.audio_count()} of these are free audiobooks on the <a href="/downloads/">downloads page</a>.' if LIBRARY and LIBRARY.audio_count() else ''}</p>
+{listen_filters}
+<div class="ls-groups">{''.join(listen_groups)}{extra_yt_groups}</div>""",
             crumb=[("Home", "/"), ("Listen", "")],
             active="listen",
-            description=f"{n_listen} works with read-along audio in fresh English translations: press Play and the text follows the voice.",
+            description=f"{n_listen} works with read-along audio and {n_yt_total} YouTube video readings in fresh English translations.",
             og_image="listen",
         ),
     )
@@ -12169,6 +12211,7 @@ def build() -> None:
                 f"""<div class="fa-page">
                 {head}
                 <div class="fa-shelf">{shelf_html or "<p>Whole works are on the way.</p>"}
+                {youtube_catalog.author_extra_videos_html(slug, published_work_slugs)}
                 {topics_ul}</div>
                 </div>
                 {passages_html}""",
