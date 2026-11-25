@@ -40,14 +40,14 @@ class ParadiseLostPageTest(unittest.TestCase):
             self.assertIn("Rorate Caeli", hub)
 
             b1 = (dist / "paradise-lost" / "book-1" / "index.html").read_text(encoding="utf-8")
-            self.assertIn("ZvHvoSGuWP4", b1)
+            self.assertIn("gyCv8OAPp3I", b1)
             self.assertIn('data-term="beelzebub"', b1)
             self.assertIn("The Argument", b1)
             self.assertIn("Pandemonium", b1)
 
-            # Book 7 live YouTube video ID
+            # Book 7 live YouTube video ID (25 Nov 2026 re-upload)
             b7 = (dist / "paradise-lost" / "book-7" / "index.html").read_text(encoding="utf-8")
-            self.assertIn("EGpjiJmxSvs", b7)
+            self.assertIn("rEOuiMaWeGY", b7)
 
             # Glossary page + runtime JSON carry all 489 entries
             gjson = json.loads((dist / "data" / "paradise-lost" / "glossary.json").read_text(encoding="utf-8"))
