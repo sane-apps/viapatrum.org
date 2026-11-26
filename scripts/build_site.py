@@ -10119,6 +10119,8 @@ def build() -> None:
                 continue
             if excerpt_is_anf(_x):
                 continue  # today's passage is always our own fresh translation
+            if _x.get("_repeat"):
+                continue  # left off topic pages and the app; the app hides Read the passage for it (25 Nov 2026)
             _lead = topic_lead_text(_x, keywords=topic_keywords(_meta))
             _words = len(_lead.split())
             if _words < 14 or _words > 70:
@@ -12392,6 +12394,16 @@ def build() -> None:
         DIST, ROOT, sys.modules[__name__], works=[*works, *([pl_app] if pl_app else [])], by_topic=by_topic,
         topic_meta=topic_meta,
         tax=tax, sc_entries=sc_entries, wrong_cites=wrong_cites))
+    # Every day's passage must open in the app: its id is in the topic the app downloads (25 Nov 2026:
+    # five Irenaeus repeats were today's passage, so the app showed no Read the passage button).
+    _app_ids: dict[str, set[str]] = {}
+    for _r in json.loads((DIST / "data" / "daily.json").read_text(encoding="utf-8")):
+        _tid, _eid = _r["th"].strip("/").split("/")[-1], _r["h"].strip("/").split("/")[-1]
+        if _tid not in _app_ids:
+            _tf = DIST / "app" / "v1" / "topics" / f"{_tid}.json"
+            _app_ids[_tid] = {e["id"] for e in json.loads(_tf.read_text(encoding="utf-8"))["excerpts"]} if _tf.exists() else set()
+        if _eid not in _app_ids[_tid]:
+            raise SystemExit(f"BLOCKED: today's passage {_eid} is not in the app's {_tid} topic")
     # The edition log this build would publish: the books, Word files, audiobooks and ZWI archives read it from
     # here (app/v1 is not crawled); ship.sh copies it to data/editions.json only after a verified deploy.
     exported = {p.stem for p in (DIST / "app" / "v1" / "works").glob("*.json")}
