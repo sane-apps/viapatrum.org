@@ -58,6 +58,10 @@ class Stop(Exception):
     """The run must end here. The message says why in plain words."""
 
 
+class Screened(Stop):
+    """The local screen held this sentence back; nothing was sent. The rest of the work does not depend on it."""
+
+
 def voice_label(voice: str) -> str:
     return "gemini-" + voice.lower()
 
@@ -152,7 +156,7 @@ class Speaker:
     def speak(self, say: str, wav: Path) -> dict:
         why = self.screen(say)
         if why:
-            raise Stop("not sent to Gemini: %s. Sentence starts: %r" % (why, say[:80]))
+            raise Screened("not sent to Gemini: %s. Sentence starts: %r" % (why, say[:80]))
         body = {"contents": [{"parts": [{"text": say}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.voice}}}}}
@@ -213,10 +217,13 @@ class Speaker:
         raise Stop("gave up on one sentence after %d tries (%s)" % (TECH_TRIES, last))
 
 
-def speak_all(speaker: Speaker, cache, says: list[str], max_usd: float) -> tuple[list[Path], dict]:
-    """A wav for every sentence, from the cache where it holds one. Stops before the money limit is passed."""
+def speak_all(speaker: Speaker, cache, says: list[str], max_usd: float, held: list | None = None) -> tuple[list[Path], dict]:
+    """A wav for every sentence, from the cache where it holds one. Stops before the money limit is passed.
+    With a `held` list, a sentence the local screen holds back is noted there and the reading goes on (its place in
+    the returned list is None); the caller must not publish while the list is not empty. 26 Nov 2026: one sentence
+    of 6,426 (Herod and the children of Bethlehem) stopped a nine-hour reading at its first hour."""
     wavs: list[Path] = []
-    stats = {"sentences": len(says), "reused": 0, "spoken": 0}
+    stats = {"sentences": len(says), "reused": 0, "spoken": 0, "held": 0}
     for say in says:
         got = cache.get(say)
         if got is None:
@@ -226,7 +233,16 @@ def speak_all(speaker: Speaker, cache, says: list[str], max_usd: float) -> tuple
             if final is None:
                 raise Stop("the resume cache cannot be written (disk short?), so nothing would survive a stop")
             scratch = cache.scratch(final)
-            speaker.speak(say, scratch)
+            try:
+                speaker.speak(say, scratch)
+            except Screened as e:
+                if held is None:
+                    raise
+                held.append({"say": say, "why": str(e)})
+                stats["held"] += 1
+                print("  held back, not sent: %s" % str(e)[:260], flush=True)
+                wavs.append(None)
+                continue
             cache.commit(scratch, final, say)
             got = final
             stats["spoken"] += 1
@@ -330,11 +346,15 @@ def cmd_publish(a) -> int:
         return 0
     run = a.run or _run_name(a.work, "work")
     speaker = Speaker(a.voice, run, planned=max(1, calls))
-    done = []
+    done, held = [], []
     for p in plans:   # every passage complete before anything is published
-        wavs, stats = speak_all(speaker, p["cache"], p["says"], a.max_usd)
-        print("  %s: %d spoken, %d from the cache" % (p["stem"], stats["spoken"], stats["reused"]), flush=True)
+        wavs, stats = speak_all(speaker, p["cache"], p["says"], a.max_usd, held)
+        print("  %s: %d spoken, %d from the cache, %d held back" % (p["stem"], stats["spoken"], stats["reused"], stats["held"]),
+              flush=True)
         done.append((p, wavs, stats))
+    if held:
+        raise Stop("every other sentence is kept, but %d sentence(s) were held back by the local screen and not sent, "
+                   "so nothing is published: %s" % (len(held), " | ".join(h["say"][:80] for h in held)))
     out_dir = ba.OUT / a.work
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {"work": a.work, "voice": label, "quote_voice": None, "passages": {}}

@@ -195,6 +195,24 @@ class SpeakTests(unittest.TestCase):
         with self.assertRaises(G.Stop):      # the retake is refused too: stop, never a third label
             speaker(FakeGate(done_settings=["*"]), poster((200, GOOD))).speak("Lost sentence.", self.dir / "c.wav")
 
+    def test_a_screened_sentence_is_held_back_and_the_rest_is_read(self):
+        # 26 Nov 2026: one screened sentence of 6,426 stopped a nine-hour reading in its first hour.
+        import build_audio as ba
+        cache = ba.PartialCache("w", "s_english", G.voice_label("Sadaltager"), {"engine": "gemini", "model": G.MODEL},
+                                root=self.dir / "partial")
+        screen = lambda s: "input looks like harm_to_children content" if "Herod" in s else None
+        gate, post = FakeGate(), poster((200, GOOD), (200, GOOD))
+        held = []
+        wavs, stats = G.speak_all(speaker(gate, post, screen=screen), cache, ["One.", "Herod did it.", "Three."], 1.0, held)
+        self.assertEqual(post.sent, ["One.", "Three."])                  # the held sentence never left the Mac
+        self.assertEqual((stats["spoken"], stats["held"], wavs[1]), (2, 1, None))
+        self.assertEqual([h["say"] for h in held], ["Herod did it."])
+        self.assertIsNone(cache.get("Herod did it."))
+        with self.assertRaises(G.Screened):                              # with no list to hold it, it stops as before
+            G.speak_all(speaker(FakeGate(), poster(), screen=screen), cache, ["Herod did it."], 1.0)
+        src = (HERE / "gemini_narrate.py").read_text()                   # publish refuses while anything is held
+        self.assertLess(src.index("if held:"), src.index("_join_mp3(wavs, mp3)"))
+
     def test_money_limit_stops_before_the_next_call(self):
         import build_audio as ba
         cache = ba.PartialCache("w", "s_english", G.voice_label("Sadaltager"), {"engine": "gemini", "model": G.MODEL},
