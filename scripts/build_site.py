@@ -10249,6 +10249,7 @@ def build() -> None:
 <div class="vp-home">
 <section class="vp-hero">
   <h1>The way of the Fathers</h1>
+  <p class="vp-verse">&ldquo;Stand by the roads, and look, and ask for the ancient paths, where the good way is; and walk in it.&rdquo; Jeremiah 6:16</p>
   <p class="vp-sub">How the Church Fathers spoke, acted, argued, lived and died, in their own words. {len(works)} works in fresh English translations, free to read and hear.</p>
   <form class="vp-ask" action="/ask/" method="get" role="search">
     <input id="home-q" name="q" type="search" maxlength="300" aria-label="Ask what the Fathers said" placeholder="{escape(hint_first)}" data-hints="{escape(json.dumps(hints, ensure_ascii=False))}" autocomplete="off">
@@ -10272,7 +10273,6 @@ def build() -> None:
 
 <section class="vp-mission">
   <h2>Via Patrum, the way of the Fathers</h2>
-  <p class="vp-verse">&ldquo;Stand by the roads, and look, and ask for the ancient paths, where the good way is; and walk in it.&rdquo; Jeremiah 6:16</p>
   <p>Two thousand years of Christian writing, most of it untranslated, out of print, or behind paywalls. We are putting all of it, every Father and every work, into fresh English translations and audio, so anyone can learn how the Fathers spoke, acted, argued, lived and died. Reading and listening here stay free for the whole world, forever.</p>
 </section>
 </div>
