@@ -21,4 +21,22 @@ export KOKORO_ENGINE=torch KOKORO_DEVICE=cpu
 export AUDIO_REVOICE=0
 unset NARRATION_USD_PER_DAY DRAIN_NEW_WORKS_CLOUD CF_TTS_SPEAKER CF_TTS_QUOTE_VOICE CF_TTS_WORKERS SANE_CF_CALLER
 cd "$HOME/SaneApps/websites/viapatrum.org" || exit 1
-exec /usr/bin/nice -n 10 "$HOME/Models/kokoro/.venv/bin/python" scripts/build_audio.py --drain
+# More than one pass a night (26 Nov 2026). build_audio.drain() works for three hours and ends; night_window.py then
+# ended too, and launchd restarts this job only after a failure. On 24-25 and 25-26 Nov the pass read new audiobooks,
+# ended at 4:27 AM and 3:02 AM, and the long re-read waiting behind them (Le Blanc, about 5,400 sentences left) got
+# no time on either night. Now another pass starts while the night lasts. A pass that fails still ends the job with
+# its own exit code (75 when the cloud drain holds the narrator lock: launchd retries, as before). night_window.py
+# stops everything at 7 AM. NARRATION_PY, NARRATION_HOUR and NARRATION_IDLE_S exist for the test.
+PY="${NARRATION_PY:-$HOME/Models/kokoro/.venv/bin/python}"
+for pass in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  started=$(date +%s)
+  /usr/bin/nice -n 10 "$PY" scripts/build_audio.py --drain
+  rc=$?
+  [ "$rc" -eq 0 ] || exit "$rc"
+  hour="${NARRATION_HOUR:-$(date +%-H)}"
+  # Night is 22:00 to 07:00. No new pass after 6 AM: it would be cut off before it finished a sentence batch.
+  if [ "$hour" -ge 6 ] && [ "$hour" -lt 22 ]; then exit 0; fi
+  # A pass that ended within five minutes had nothing to read: look again in twenty minutes, not at once.
+  if [ $(( $(date +%s) - started )) -lt 300 ]; then sleep "${NARRATION_IDLE_S:-1200}"; fi
+done
+exit 0
