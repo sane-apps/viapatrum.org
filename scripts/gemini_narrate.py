@@ -304,6 +304,99 @@ def adopt(cache, rows: list[dict], wav_dir: Path, stem: str, to_say) -> dict:
     return out
 
 
+STANDIN_VOICE = "bm_daniel"      # the site's own free narrator (build_audio.VOICE), on the Mini, no network
+
+
+def _local_speak(say: str, wav: Path, voice: str) -> None:
+    """One sentence in the local Kokoro voice, 24 kHz mono."""
+    import soundfile as sf
+    import torch
+    sys.path.insert(0, str(HERE))
+    import build_audio as ba
+    pipeline, _fallback, _mlx = ba._load_engine()
+    if pipeline is None:
+        raise Stop("the local voice is not loaded (KOKORO_ENGINE must be torch for a stand-in)")
+    clip = torch.cat([audio for _, _, audio in pipeline(say, voice=voice, speed=ba.SPEED)])
+    sf.write(str(wav), clip.numpy(), 24000, format="WAV", subtype="PCM_16")
+
+
+def _match_loudness(wav: Path, neighbours: list[Path]) -> float:
+    """Bring wav to the average loudness (RMS) of its neighbours, peak kept under 0.98. Returns the gain used."""
+    import numpy as np
+    import soundfile as sf
+
+    def rms(path) -> float:
+        data, _rate = sf.read(str(path), dtype="float32")
+        return float(np.sqrt(np.mean(data ** 2))) if len(data) else 0.0
+    want = [r for r in (rms(n) for n in neighbours) if r > 0]
+    data, rate = sf.read(str(wav), dtype="float32")
+    have = float(np.sqrt(np.mean(data ** 2))) if len(data) else 0.0
+    if not want or have <= 0:
+        return 1.0
+    gain = min((sum(want) / len(want)) / have, 0.98 / (float(np.max(np.abs(data))) or 1.0))
+    sf.write(str(wav), data * gain, rate, format="WAV", subtype="PCM_16")
+    return round(gain, 3)
+
+
+def stand_in(cache, says: list[str], screen, local, voice: str = STANDIN_VOICE) -> list[dict]:
+    """A local-voice recording, at the loudness of its neighbours, for each sentence that has no audio and that the
+    screen will not let go to Gemini (held by the word list, or refused once and never to be resent). A sentence the
+    screen allows is never stood in for: it is Gemini's to speak. 27 Nov 2026, Origen, Against Celsus: Google
+    refused one sentence of 6,426 and the screen holds one more."""
+    out = []
+    for i, say in enumerate(says):
+        if cache.get(say) is not None:
+            continue
+        why = screen(say)
+        if not why:
+            continue
+        final = cache.target(say)
+        if final is None:
+            raise Stop("the resume cache cannot be written (disk short?)")
+        scratch = cache.scratch(final)
+        local(say, scratch, voice)
+        near = [w for w in (cache.get(says[j]) for j in (i - 2, i - 1, i + 1, i + 2) if 0 <= j < len(says)) if w is not None]
+        gain = _match_loudness(scratch, near)
+        cache.commit(scratch, final, say)
+        out.append({"sentence": i + 1, "voice": voice, "why": why[:160], "gain": gain,
+                    "seconds": round(_duration(final), 2), "starts": say[:60]})
+    cache.hits = 0
+    return out
+
+
+def _standins_path(ba, work: str) -> Path:
+    return ba._partial_root() / work / "stand-ins.jsonl"
+
+
+def cmd_standin(a) -> int:
+    sys.path.insert(0, str(HERE))
+    import build_audio as ba
+    from speak_text import speak_text
+    lock = ba._hold_next_lock()      # never a second Kokoro model beside the narrator
+    if lock is None:
+        print("stand-in: another narrator holds the lock; try again later", flush=True)
+        return ba.EX_TEMPFAIL
+    label = voice_label(a.voice)
+    rows = []
+    for eng in sorted((ba.BOOKS / a.work / "translations").glob("*_english.json")):
+        sentences, _parts, _sig, _qv = ba._passage_plan(eng, None)
+        if not sentences:
+            continue
+        cache = ba.PartialCache(a.work, eng.stem, label, SETTINGS)
+        for r in stand_in(cache, [speak_text(x) for x in sentences], _screen, _local_speak, a.local_voice):
+            rows.append(dict(r, stem=eng.stem, at=time.strftime("%Y-%m-%dT%H:%M:%S%z")))
+    if rows:
+        path = _standins_path(ba, a.work)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    for r in rows:
+        print("stand-in %s sentence %d: %s, %.1f s, gain %.2f (%s)" % (r["stem"], r["sentence"], r["voice"], r["seconds"],
+                                                                      r["gain"], r["why"][:70]), flush=True)
+    print(json.dumps({"work": a.work, "stand_ins": len(rows)}))
+    return 0
+
+
 def cmd_publish(a) -> int:
     sys.path.insert(0, str(HERE))
     import build_audio as ba
@@ -385,6 +478,11 @@ def cmd_publish(a) -> int:
     row = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "work": a.work, "voice": label, "model": MODEL, "run": run,
            "passages": len(done), "sentences": total, "spoken": sum(s["spoken"] for _p, _w, s in done),
            "audio_tokens": speaker.audio_tokens, "text_tokens": speaker.text_tokens, "usd": round(usd, 4)}
+    try:   # sentences read in the local stand-in voice, so the record of the recording says so
+        row["stand_ins"] = [{k: r.get(k) for k in ("stem", "sentence", "voice")}
+                            for r in map(json.loads, _standins_path(ba, a.work).read_text().splitlines())]
+    except (OSError, ValueError):
+        pass
     with open(ba.OUT / "gemini-narration-ledger.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(row) + "\n")
     check = subprocess.run([sys.executable, str(HERE / "check_audiobook.py"), a.work], capture_output=True, text=True,
@@ -459,9 +557,13 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--adopt-dir", default="")
     w.add_argument("--run", default="")
     w.add_argument("--dry-run", action="store_true")
+    d = sub.add_parser("standin")
+    d.add_argument("work")
+    d.add_argument("--voice", default="Sadaltager")
+    d.add_argument("--local-voice", default=STANDIN_VOICE)
     a = ap.parse_args(argv)
     try:
-        return {"smoke": cmd_smoke, "pilot": cmd_pilot, "publish": cmd_publish}[a.cmd](a)
+        return {"smoke": cmd_smoke, "pilot": cmd_pilot, "publish": cmd_publish, "standin": cmd_standin}[a.cmd](a)
     except Stop as e:
         print("STOPPED: %s" % e, file=sys.stderr)
         return 3

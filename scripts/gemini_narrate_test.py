@@ -213,6 +213,38 @@ class SpeakTests(unittest.TestCase):
         src = (HERE / "gemini_narrate.py").read_text()                   # publish refuses while anything is held
         self.assertLess(src.index("if held:"), src.index("_join_mp3(wavs, mp3)"))
 
+    def test_stand_in_only_for_held_sentences_at_the_loudness_of_its_neighbours(self):
+        # 27 Nov 2026: Google refused one sentence of Origen and the screen holds one more; neither may go to Gemini.
+        import numpy as np
+        import soundfile as sf
+        import build_audio as ba
+        cache = ba.PartialCache("w", "s_english", G.voice_label("Sadaltager"), G.SETTINGS, root=self.dir / "partial")
+
+        def tone(path, amp):
+            sf.write(str(path), (amp * np.sin(np.arange(12000) / 10.0)).astype("float32"), 24000, format="WAV", subtype="PCM_16")
+
+        def rms(path):
+            data, _ = sf.read(str(path), dtype="float32")
+            return float(np.sqrt(np.mean(data ** 2)))
+        says = ["One.", "Herod did it.", "Three.", "Not spoken yet."]
+        for say in ("One.", "Three."):                      # Gemini's own recordings, quiet
+            final = cache.target(say)
+            scratch = cache.scratch(final)
+            tone(scratch, 0.1)
+            cache.commit(scratch, final, say)
+        spoken = []
+
+        def local(say, wav, voice):
+            spoken.append((say, voice))
+            tone(wav, 0.6)                                  # the local voice comes out much louder
+        screen = lambda s: "input looks like harm_to_children content" if "Herod" in s else None
+        rows = G.stand_in(cache, says, screen, local)
+        self.assertEqual(spoken, [("Herod did it.", G.STANDIN_VOICE)])       # the unscreened gap is Gemini's to speak
+        self.assertEqual([(r["sentence"], r["voice"]) for r in rows], [(2, "bm_daniel")])
+        self.assertIsNone(cache.get("Not spoken yet."))
+        self.assertAlmostEqual(rms(cache.get("Herod did it.")), rms(cache.get("One.")), delta=0.005)
+        self.assertEqual(G.stand_in(cache, says, screen, local), [])         # a second pass does nothing
+
     def test_money_limit_stops_before_the_next_call(self):
         import build_audio as ba
         cache = ba.PartialCache("w", "s_english", G.voice_label("Sadaltager"), {"engine": "gemini", "model": G.MODEL},
