@@ -147,7 +147,7 @@ class Speaker:
             self.gate.open_batch(run, planned=planned, max_parallel=1)
         except Denied as d:
             raise Stop("the provider guard will not open this batch (%s): %s" % (getattr(d, "code", ""), str(d)[:300]))
-        self.audio_tokens = self.text_tokens = self.calls = 0
+        self.audio_tokens = self.text_tokens = self.calls = self.retakes = 0
 
     def speak(self, say: str, wav: Path) -> dict:
         why = self.screen(say)
@@ -156,12 +156,28 @@ class Speaker:
         body = {"contents": [{"parts": [{"text": say}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.voice}}}}}
-        input_id = "vp-tts-" + hashlib.sha256((self.voice + "\x00" + say).encode()).hexdigest()[:16]
+        digest = hashlib.sha256((self.voice + "\x00" + say).encode()).hexdigest()
+        input_id = "vp-tts-" + digest[:16]
+        # Each sentence is its own job, so its fingerprint is in the setting (the guard's guide: "A different
+        # question about the same text is a different job: say so in setting"). Without it the guard takes a
+        # sentence that is nearly the same as an earlier one for a repeat and refuses it (already_done).
+        # speak() is called only when no audio for this exact sentence is in the cache, so "already_done" for the
+        # same sentence means its audio was lost after a good reply (26 Nov 2026: a frozen run). It is asked again
+        # once, labelled as a retake; a refused or blank input is never asked again, whatever the setting.
+        setting = "viapatrum-tts/%s/%s/s-%s" % (MODEL, self.voice, digest[:12])
         last = ""
         for _ in range(TECH_TRIES):
             try:
-                ticket = self.gate.reserve(say.encode(), input_id, setting="viapatrum-tts/%s/%s" % (MODEL, self.voice),
-                                           run=self.run, expect_min_bytes=MIN_AUDIO_BYTES)
+                try:
+                    ticket = self.gate.reserve(say.encode(), input_id, setting=setting,
+                                               run=self.run, expect_min_bytes=MIN_AUDIO_BYTES)
+                except self._Denied as d:
+                    if getattr(d, "code", "") != "already_done" or setting.endswith("/retake-1"):
+                        raise
+                    setting += "/retake-1"
+                    self.retakes += 1
+                    ticket = self.gate.reserve(say.encode(), input_id, setting=setting,
+                                               run=self.run, expect_min_bytes=MIN_AUDIO_BYTES)
             except self._Wait as w:
                 self.sleep(min(120.0, max(5.0, float(getattr(w, "retry_after", 0) or 5.0))))
                 last = "guard said wait (%s)" % getattr(w, "code", "")

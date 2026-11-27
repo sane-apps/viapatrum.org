@@ -26,9 +26,10 @@ BLOCKED = {"promptFeedback": {"blockReason": "PROHIBITED_CONTENT"}}
 class FakeGate:
     """Counts what a caller does; judges replies with the real classifier."""
 
-    def __init__(self, deny_open=None, deny_reserve=None):
+    def __init__(self, deny_open=None, deny_reserve=None, done_settings=()):
         self.opened, self.reserved, self.settled = [], [], []
         self.deny_open, self.deny_reserve = deny_open, deny_reserve
+        self.done_settings = set(done_settings)      # settings the guard already holds a good reply for
 
     def open_batch(self, run, planned, max_parallel=1):
         if self.deny_open:
@@ -38,6 +39,8 @@ class FakeGate:
     def reserve(self, data, input_id, **kw):
         if self.deny_reserve:
             raise Denied(self.deny_reserve, "test")
+        if kw.get("setting") in self.done_settings or "*" in self.done_settings:
+            raise Denied("already_done", "test")
         self.reserved.append((data.decode(), input_id, kw))
         return types.SimpleNamespace(expect_min_bytes=kw.get("expect_min_bytes"))
 
@@ -169,6 +172,28 @@ class SpeakTests(unittest.TestCase):
         for c in calls:
             self.assertIn('"-nostdin"', c, c)
         self.assertEqual(src.count("subprocess.run("), src.count("stdin=subprocess.DEVNULL"))
+
+    def test_each_sentence_is_its_own_job_for_the_guard(self):
+        gate, post = FakeGate(), poster((200, GOOD), (200, GOOD))
+        sp = speaker(gate, post)
+        sp.speak("And he said this.", self.dir / "a.wav")
+        sp.speak("And he said that.", self.dir / "b.wav")
+        a, b = gate.reserved[0][2]["setting"], gate.reserved[1][2]["setting"]
+        self.assertTrue(a.startswith("viapatrum-tts/%s/Sadaltager/s-" % G.MODEL))
+        self.assertNotEqual(a, b)
+
+    def test_audio_lost_after_a_good_reply_is_asked_again_once(self):
+        # 26 Nov 2026: a frozen run lost the audio of a sentence the guard had already answered.
+        first = FakeGate()
+        speaker(first, poster((200, GOOD))).speak("Lost sentence.", self.dir / "a.wav")
+        done = first.reserved[0][2]["setting"]
+        gate, post = FakeGate(done_settings=[done]), poster((200, GOOD))
+        sp = speaker(gate, post)
+        sp.speak("Lost sentence.", self.dir / "b.wav")
+        self.assertEqual(gate.reserved[0][2]["setting"], done + "/retake-1")
+        self.assertEqual((sp.retakes, post.sent), (1, ["Lost sentence."]))
+        with self.assertRaises(G.Stop):      # the retake is refused too: stop, never a third label
+            speaker(FakeGate(done_settings=["*"]), poster((200, GOOD))).speak("Lost sentence.", self.dir / "c.wav")
 
     def test_money_limit_stops_before_the_next_call(self):
         import build_audio as ba
