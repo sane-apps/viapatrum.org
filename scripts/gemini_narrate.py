@@ -110,12 +110,14 @@ def _write_wav(inline: dict, wav: Path) -> None:
     tmp.write_bytes(raw)
     try:
         if "wav" in mime:
-            cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(tmp)]
+            cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(tmp)]
         else:  # audio/L16;codec=pcm;rate=24000
             rate = mime.split("rate=")[1].split(";")[0].strip() if "rate=" in mime else "24000"
-            cmd = ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", rate, "-ac", "1", "-i", str(tmp)]
+            cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "s16le", "-ar", rate, "-ac", "1", "-i", str(tmp)]
+        # -nostdin and stdin from nowhere (26 Nov 2026): started from a tmux session, ffmpeg tried to read the
+        # keyboard, and the system froze it and this program after the first sentence.
         p = subprocess.run(cmd + ["-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", "-f", "wav", str(wav)],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL)
         if p.returncode:
             raise Stop("could not turn the reply into a wav file: %s" % p.stderr[-200:])
     finally:
@@ -220,7 +222,8 @@ def speak_all(speaker: Speaker, cache, says: list[str], max_usd: float) -> tuple
 
 def _duration(path: Path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                          "-of", "default=noprint_wrappers=1:nokey=1", str(path)], capture_output=True, text=True)
+                          "-of", "default=noprint_wrappers=1:nokey=1", str(path)], capture_output=True, text=True,
+                         stdin=subprocess.DEVNULL)
     try:
         return float(out.stdout.strip())
     except ValueError:
@@ -231,8 +234,8 @@ def _join_mp3(wavs: list[Path], mp3: Path) -> None:
     listing = mp3.with_suffix(".concat.txt")
     listing.write_text("".join("file '%s'\n" % w for w in wavs))
     try:
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
-                        "-b:a", "128k", str(mp3)], check=True)
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
+                        "-b:a", "128k", str(mp3)], check=True, stdin=subprocess.DEVNULL)
     finally:
         listing.unlink(missing_ok=True)
 
@@ -348,7 +351,8 @@ def cmd_publish(a) -> int:
            "audio_tokens": speaker.audio_tokens, "text_tokens": speaker.text_tokens, "usd": round(usd, 4)}
     with open(ba.OUT / "gemini-narration-ledger.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(row) + "\n")
-    check = subprocess.run([sys.executable, str(HERE / "check_audiobook.py"), a.work], capture_output=True, text=True)
+    check = subprocess.run([sys.executable, str(HERE / "check_audiobook.py"), a.work], capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL)
     print((check.stdout or check.stderr).strip()[-600:], flush=True)
     print(json.dumps(dict(row, done=True, check_audiobook_exit=check.returncode)))
     return 0 if check.returncode == 0 else 1

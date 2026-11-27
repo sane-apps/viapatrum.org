@@ -160,6 +160,16 @@ class SpeakTests(unittest.TestCase):
         self.assertIsNone(cache.get("Two."))
         self.assertEqual(G.adopt(cache, rows, old, "s_english", lambda x: x)["already"], 2)
 
+    def test_no_converter_call_can_read_the_keyboard(self):
+        # 26 Nov 2026: started from a tmux session, ffmpeg read the terminal and the whole run was frozen.
+        import re
+        src = (HERE / "gemini_narrate.py").read_text()
+        calls = re.findall(r'\["ffmpeg",[^\]]*\]', src)
+        self.assertGreaterEqual(len(calls), 3)
+        for c in calls:
+            self.assertIn('"-nostdin"', c, c)
+        self.assertEqual(src.count("subprocess.run("), src.count("stdin=subprocess.DEVNULL"))
+
     def test_money_limit_stops_before_the_next_call(self):
         import build_audio as ba
         cache = ba.PartialCache("w", "s_english", G.voice_label("Sadaltager"), {"engine": "gemini", "model": G.MODEL},
