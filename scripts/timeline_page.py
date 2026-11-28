@@ -13,6 +13,7 @@ import re
 from html import escape
 from pathlib import Path
 
+import ask_page
 import question_dossiers as QD
 
 # One time scale for every view: the first five centuries get most of the width.
@@ -241,9 +242,17 @@ def question_page(d: dict, group_title: str, church_url: dict[str, str]) -> str:
     for t in rel.get("topics") or []:
         if t in TOPICS_LIVE:  # only topics the build actually wrote; the link check fails a ship on any other
             links.append(f'<a href="/topics/{escape(t)}/">More passages on this topic →</a>')
+    for a in rel.get("articles") or []:
+        if a.get("href") and a.get("label"):
+            links.append(f'<a href="{escape(a["href"])}">{escape(a["label"])}</a>')
     related = f'<p class="related">{" · ".join(links)}</p>' if links else ""
-    church = (f'<p class="related"><a href="{escape(church_url[rel["timeline"]])}">Where each church stands on this today →</a></p>'
-              if rel.get("timeline") in church_url else "")
+    church_links = []
+    if rel.get("timeline") in church_url:
+        church_links.append(f'<a href="{escape(church_url[rel["timeline"]])}">Where each church stands on this today →</a>')
+    for a in rel.get("articles") or []:
+        if a.get("href") and a.get("label"):
+            church_links.append(f'<a href="{escape(a["href"])}">{escape(a["label"])}</a>')
+    church = f'<p class="related">{" · ".join(church_links)}</p>' if church_links else ""
     data = {"answers": [a["id"] for a in d["answers"]],
             "tags": [a.get("tag") or a["short"] for a in d["answers"]],
             "quotes": [{"id": q["id"], "y": year(q), "a": ans_index(d, q["answer"]), "who": q["author"], "d": date_label(q),
@@ -367,12 +376,14 @@ def search_index(data: dict, topics: list[dict] | None = None) -> dict:
            "k": " ".join((data["dossiers"].get(q["id"]) or {}).get("search") or [])} for q in data["questions"]]
     ts = [{"id": t["id"], "t": t["title"], "l": t.get("locus_title") or "", "c": int(t.get("count") or 0)}
           for t in (topics or [])]
+    arts = [{"href": a["href"], "q": a["question"], "s": a.get("short") or "",
+             "k": " ".join(a.get("also") or [])} for a in ask_page.ARTICLES]
     quotes = []
     for d in data["dossiers"].values():
         for q in d["quotes"]:
             quotes.append({"q": d["id"], "id": q["id"], "who": q["author"], "y": year(q), "w": q.get("work") or "",
                            "e": (q.get("english") or "")[:240], "a": ans_index(d, q["answer"])})
-    return {"topics": ts, "questions": qs, "quotes": quotes}
+    return {"topics": ts, "articles": arts, "questions": qs, "quotes": quotes}
 
 
 CHURCHES = "churches"  # /explore/churches/: the church-lane overview and belief pages whose id a question now uses

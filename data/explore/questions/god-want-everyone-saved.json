@@ -14,7 +14,18 @@
     "for whom did christ die",
     "did christ die for all",
     "did jesus die for everyone",
-    "christ died for all"
+    "christ died for all",
+    "definite atonement",
+    "tulip",
+    "five points of calvinism",
+    "four-point calvinism",
+    "hypothetical universalism",
+    "amyraldianism",
+    "calvinism",
+    "arminianism",
+    "canons of dort",
+    "sufficiency and efficiency",
+    "extent of the atonement"
   ],
   "answers": [
     {
@@ -31,6 +42,41 @@
     }
   ],
   "overview": [
+    {
+      "text": "The earliest writers spoke without qualification of Christ's death for all: Clement of Rome wrote that Christ's blood brought the grace of repentance to the whole world; Justin Martyr wrote that the Father willed Christ to take the curses of all for the whole human race; Clement of Alexandria wrote that he grants salvation to all humanity; and Athanasius wrote that because all were liable to death, Christ surrendered his body to death in the place of all.",
+      "cites": [
+        "clement-rome-1-corinthians-7",
+        "justin-trypho-95",
+        "clement-alexandria-paedagogus-1-11",
+        "athanasius-incarnation-8"
+      ],
+      "parts": [
+        {
+          "text": "Clement of Rome wrote that Christ's blood, poured out for our salvation, brought the grace of repentance to the whole world.",
+          "cites": [
+            "clement-rome-1-corinthians-7"
+          ]
+        },
+        {
+          "text": "Justin Martyr wrote that the Father of all willed Christ to take upon himself the curses of all for the whole human race.",
+          "cites": [
+            "justin-trypho-95"
+          ]
+        },
+        {
+          "text": "Clement of Alexandria wrote that Christ grants salvation to all humanity.",
+          "cites": [
+            "clement-alexandria-paedagogus-1-11"
+          ]
+        },
+        {
+          "text": "Athanasius wrote that because all were liable to death, Christ surrendered his body to death in the place of all.",
+          "cites": [
+            "athanasius-incarnation-8"
+          ]
+        }
+      ]
+    },
     {
       "text": "Chrysostom and Ambrose read 1 Timothy 2:4 plainly: God wills every person to be saved, but forces no one, so those who perish do so by their own fault.",
       "cites": [
@@ -154,6 +200,90 @@
     }
   ],
   "quotes": [
+    {
+      "id": "clement-rome-1-corinthians-7",
+      "author": "Clement of Rome",
+      "year": 96,
+      "date": "c. 96",
+      "work": "First Epistle to the Corinthians",
+      "locus": "7.4",
+      "lang": "grc",
+      "answer": "all",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "Let us fix our eyes on the blood of Christ and understand how precious it is to his Father, because poured out for our salvation it brought the grace of repentance to the whole world.",
+      "original": "ἀτενίσωμεν εἰς τὸ αἷμα τοῦ Χριστοῦ καὶ γνῶμεν, ὡς ἔστιν τίμιον τῷ πατρὶ αὐτοῦ, ὅτι διὰ τὴν ἡμετέραν σωτηρίαν ἐκχυθὲν παντὶ τῷ κόσμῳ μετανοίας χάριν ὑπήνεγκεν.",
+      "context": "One of the earliest Christian writings outside the New Testament. Clement links the shedding of Christ's blood directly to the offer of repentance held out to the whole world.",
+      "source": {
+        "book": "clement-rome-corinthians",
+        "section": "7"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "justin-trypho-95",
+      "author": "Justin Martyr",
+      "year": 160,
+      "date": "c. 160",
+      "work": "Dialogue with Trypho",
+      "locus": "95.2",
+      "lang": "grc",
+      "answer": "all",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "If then the Father of all willed his own Christ, on behalf of people from every race, to take upon himself the curses of all, knowing that he would raise him after he was crucified and died, why do you speak as if he were accursed who endured to suffer these things according to the Father's will, and do not rather weep for yourselves?",
+      "original": "Εἰ οὖν καὶ τὸν ἑαυτοῦ Χριστὸν ὑπὲρ τῶν ἐκ παντὸς γένους ἀνθρώπων ὁ πατὴρ τῶν ὅλων τὰς πάντων κατάρας ἀναδέξασθαι ἐβουλήθη, εἰδὼς ὅτι ἀναστήσει αὐτὸν σταυρωθέντα καὶ ἀποθανόντα, διὰ τί ὡς κεκατηραμένου τοῦ ὑπομείναντος κατὰ τὴν τοῦ πατρὸς βουλὴν ταῦτα παθεῖν τὸν λόγον ποιεῖτε, καὶ οὐχὶ μᾶλλον ἑαυτοὺς θρηνεῖτε;",
+      "context": "Answering Trypho on Deuteronomy 21:23 and Galatians 3:13, Justin says the Father willed Christ to take on the curses of all people for the whole human race, even while warning unbelievers who still reject him.",
+      "source": {
+        "book": "justin-dialogue-trypho",
+        "section": "95"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "clement-alexandria-paedagogus-1-11",
+      "author": "Clement of Alexandria",
+      "year": 198,
+      "date": "c. 198",
+      "work": "The Instructor (Paedagogus)",
+      "locus": "1.11",
+      "lang": "grc",
+      "answer": "all",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "supporting",
+      "english": "Through the small mustard seed of the allegory, then, he graciously grants a great thing, salvation, to all humanity.",
+      "original": "δι᾿ ὀλίγου γοῦν τοῦ κόκκου τοῦ ἀλληγορουμένου πάμπολυ, τὴν σωτηρίαν, ἁπάσῃ χαρίζεται τῇ ἀνθρωπότητι.",
+      "context": "Commenting on Christ's love for humanity (philanthropia) and the parable of the mustard seed, Clement says the Word extends salvation to all humankind.",
+      "source": {
+        "book": "clement-alexandria-paedagogus",
+        "section": "1.11"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "athanasius-incarnation-8",
+      "author": "Athanasius of Alexandria",
+      "year": 318,
+      "date": "c. 318",
+      "work": "On the Incarnation",
+      "locus": "8.4",
+      "lang": "grc",
+      "answer": "all",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "And thus, taking a body like ours from among us, because all were liable to the corruption of death, he surrendered it to death in the place of all and offered it to the Father, doing this out of love for humanity, so that as all died in him, the law concerning human corruption might be undone.",
+      "original": "Καὶ οὕτως ἀπὸ τῶν ἡμετέρων τὸ ὅμοιον λαβών, διὰ τὸ πάντας ὑπευθύνους εἶναι τῇ τοῦ θανάτου φθορᾷ, ἀντὶ πάντων αὐτὸ θανάτῳ παραδιδοὺς, προσῆγε τῷ Πατρί, καὶ τοῦτο φιλανθρώπως ποιῶν, ἵνα ὡς μὲν πάντων ἀποθανόντων ἐν αὐτῷ λυθῇ ὁ κατὰ τῆς φθορᾶς τῶν ἀνθρώπων νόμος",
+      "context": "Athanasius sets out why the Word took flesh: every human being stood under death's sentence, so Christ surrendered his own body to death in the place of all.",
+      "source": {
+        "book": "athanasius-incarnation",
+        "section": "8"
+      },
+      "translation": "dossier"
+    },
     {
       "id": "chrysostom-1-timothy-homily-7",
       "author": "John Chrysostom",
@@ -647,6 +777,12 @@
   "related": {
     "topics": [
       "predestination"
+    ],
+    "articles": [
+      {
+        "href": "/history/christ-died-for-all/",
+        "label": "Read the full history: Did Christ die for all? →"
+      }
     ]
   },
   "method": "Every early quote was read in its Greek or Latin and translated for this page by Claude (Opus 5.5) on 13 October 2026. The medieval and Reformation witnesses were added on 30 October 2026 from the site's quote verification report of 27 October 2026; each was checked against the printed edition named in its line, and the English wordings are the published translations named there. Each line names the printed edition it was read from.",

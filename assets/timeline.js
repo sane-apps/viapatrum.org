@@ -24,9 +24,11 @@
     function results(term) {
       var words = norm(term).split(/[^a-z0-9Ͱ-Ͽ]+/).filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; });
       // Everyday words readers type, mapped to the words the questions use.
-      var SYN = { babies: 'infant', baby: 'infant', kids: 'infant', children: 'infant', newborns: 'infant', communion: 'eucharist', mass: 'eucharist', bible: 'scripture', pope: 'rome', virgin: 'mary' };
+      var SYN = { babies: 'infant', baby: 'infant', kids: 'infant', children: 'infant', newborns: 'infant', communion: 'eucharist', mass: 'eucharist', bible: 'scripture', pope: 'rome', virgin: 'mary', calvinist: 'calvinism', arminian: 'arminianism', catholic: 'tradition', protestant: 'sola', cross: 'atonement', tongues: 'glossolalia' };
       words = words.map(function (w) { return SYN[w] || w; });
       if (!words.length) return '';
+      var arts = (S.articles || []).map(function (a) { return { a: a, s: score(a.q + ' ' + a.s + ' ' + a.k, words) }; })
+        .filter(function (x) { return x.s > 1; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
       var qs = S.questions.map(function (q) { return { q: q, s: score(q.q + ' ' + q.s + ' ' + q.k, words) }; })
         .filter(function (x) { return x.s > 1; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 7);
       var quotes = S.quotes.map(function (x) { return { x: x, s: score(x.who + ' ' + x.w + ' ' + x.e, words) }; })
@@ -34,11 +36,14 @@
       var ts = (S.topics || []).map(function (t) { return { t: t, s: score(t.t + ' ' + t.l, words) }; })
         .filter(function (x) { return x.s > 1; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5);
       var h = '';
+      if (arts.length) h += '<h3>History</h3>' + arts.map(function (x, i) {
+        return '<a class="r-q" role="option" href="' + esc(x.a.href) + '"' + (i === 0 ? ' aria-selected="true"' : '') + '><span class="num">History</span><span class="t">' + esc(x.a.q) + '</span>' + (x.a.s ? '<span class="soon">' + esc(x.a.s) + '</span>' : '') + '</a>';
+      }).join('');
       if (ts.length) h += '<h3>Topics</h3>' + ts.map(function (x, i) {
-        return '<a class="r-q" role="option" href="/topics/' + esc(x.t.id) + '/"' + (i === 0 && !qs.length ? ' aria-selected="true"' : '') + '><span class="num">Topic</span><span class="t">' + esc(x.t.t) + '</span>' + (x.t.c ? '<span class="soon">' + x.t.c + ' passages</span>' : '') + '</a>';
+        return '<a class="r-q" role="option" href="/topics/' + esc(x.t.id) + '/"' + (i === 0 && !arts.length && !qs.length ? ' aria-selected="true"' : '') + '><span class="num">Topic</span><span class="t">' + esc(x.t.t) + '</span>' + (x.t.c ? '<span class="soon">' + x.t.c + ' passages</span>' : '') + '</a>';
       }).join('');
       if (qs.length) h += '<h3>Questions</h3>' + qs.map(function (x, i) {
-        return '<a class="r-q" role="option" href="/explore/' + esc(x.q.id) + '/"' + (i === 0 ? ' aria-selected="true"' : '') + '><span class="num">' + x.q.n + '</span><span class="t">' + esc(x.q.q) + '</span></a>';
+        return '<a class="r-q" role="option" href="/explore/' + esc(x.q.id) + '/"' + (i === 0 && !arts.length ? ' aria-selected="true"' : '') + '><span class="num">' + x.q.n + '</span><span class="t">' + esc(x.q.q) + '</span></a>';
       }).join('');
       if (quotes.length) {
         var short = {}; S.questions.forEach(function (q) { short[q.id] = q.s; });

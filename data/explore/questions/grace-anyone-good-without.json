@@ -11,7 +11,16 @@
     "semi-pelagian",
     "prevenient grace",
     "council of orange",
-    "free gift"
+    "free gift",
+    "semi-pelagianism",
+    "synergism",
+    "monergism",
+    "irresistible grace",
+    "effectual calling",
+    "total depravity",
+    "tulip",
+    "calvinism",
+    "arminianism"
   ],
   "answers": [
     {
@@ -29,6 +38,27 @@
   ],
   "overview": [
     {
+      "text": "Long before Pelagius, Clement of Rome wrote that Christians are not justified by their own wisdom, piety, or works, and Cyprian gathered John 3:27 and 1 Corinthians 4:7 under the rule that nothing good is ours except what God gives.",
+      "cites": [
+        "clement-rome-1-corinthians-32",
+        "cyprian-testimonies-3-4"
+      ],
+      "parts": [
+        {
+          "text": "Long before Pelagius, Clement of Rome wrote that Christians are called through God's will and not justified by their own wisdom, piety, or works.",
+          "cites": [
+            "clement-rome-1-corinthians-32"
+          ]
+        },
+        {
+          "text": "Cyprian gathered John 3:27 and 1 Corinthians 4:7 under the rule that nothing good is ours except what God gives, a passage Augustine later cited repeatedly against Pelagius.",
+          "cites": [
+            "cyprian-testimonies-3-4"
+          ]
+        }
+      ]
+    },
+    {
       "text": "Pelagius, about 416, taught that a person can be without sin and keep God's commands easily, if he wishes. For him grace meant our God-given nature, the law, and Christ's teaching and example.",
       "cites": [
         "pelagius-in-proceedings-54"
@@ -44,6 +74,48 @@
     }
   ],
   "quotes": [
+    {
+      "id": "clement-rome-1-corinthians-32",
+      "author": "Clement of Rome",
+      "year": 96,
+      "date": "c. 96",
+      "work": "First Epistle to the Corinthians",
+      "locus": "32.4",
+      "lang": "grc",
+      "answer": "needed",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "And we therefore, called through his will in Christ Jesus, are not justified through ourselves, nor through our own wisdom or understanding or piety or works which we have wrought in holiness of heart, but through faith.",
+      "original": "καὶ ἡμεῖς οὖν, διὰ θελήματος αὐτοῦ ἐν Χριστῷ Ἰησοῦ κληθέντες, οὐ δἰ ἑαυτῶν δικαιούμεθα, οὐδὲ διὰ τῆς ἡμετέρας σοφίας ἢ συνέσεως ἢ εὐσεβείας ἢ ἔργων ὦν κατειργασάμεθα ἐν ὁσιότητι καρδίας, ἀλλὰ διὰ τῆς πίστεως",
+      "context": "Three centuries before Pelagius, Clement denies that our own wisdom, piety, or works justify us, grounding our calling in God's will and faith.",
+      "source": {
+        "book": "clement-rome-corinthians",
+        "section": "32"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "cyprian-testimonies-3-4",
+      "author": "Cyprian of Carthage",
+      "year": 249,
+      "date": "c. 249",
+      "work": "Testimonies to Quirinus",
+      "locus": "3.4",
+      "lang": "la",
+      "answer": "needed",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "In the Gospel according to John: 'No one can receive anything unless it has been given to him from heaven.' Likewise in the first epistle of Paul to the Corinthians: 'For what do you have that you did not receive? And if you received it, why do you boast as though you had not received it?'",
+      "original": "In euangelio secundum Iohannem: Nemo potest quicquam accipere, nisi datum fuerit illi de caelo. Item in epistula Pauli ad Corinthios prima: Quid enim habes, quod non acceperis? si autem accepisti, quid gloriaris, quasi non acceperis ?",
+      "context": "Cyprian placed these verses under the heading 'We must boast in nothing, since nothing is ours.' Augustine later cited this exact section repeatedly in the Pelagian debate as early proof that every good gift comes from God.",
+      "source": {
+        "book": "cyprian-testimonies-to-quirinus",
+        "section": "3.4"
+      },
+      "translation": "dossier"
+    },
     {
       "id": "pelagius-in-proceedings-54",
       "author": "Pelagius (quoted by Augustine)",
