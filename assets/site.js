@@ -1437,6 +1437,75 @@
     }
   })();
 
+  /* Site-wide kinetic timelines & data presentation (#over-time, /history/, /creeds/, /explore/churches/). */
+  (() => {
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const overTime = document.getElementById("over-time");
+    if (overTime) {
+      const rows = Array.from(overTime.querySelectorAll(".tl-row"));
+      rows.forEach((row) => {
+        row.querySelectorAll(".tl-pt").forEach((pt, idx) => {
+          pt.style.setProperty("--vi", String(Math.min(idx, 20)));
+        });
+      });
+
+      const tip = document.createElement("p");
+      tip.className = "vp-tl-tip";
+      tip.setAttribute("aria-live", "polite");
+      tip.textContent = "Point at any dot to inspect that witness, or select it to jump to the passage.";
+      const anchor = overTime.querySelector(".tl-pos, .tl-lanes");
+      if (anchor) anchor.insertAdjacentElement("afterend", tip);
+      else overTime.appendChild(tip);
+
+      const clearFocus = () => {
+        overTime.classList.remove("has-focus");
+        rows.forEach((r) => r.classList.remove("is-active"));
+        tip.textContent = "Point at any dot to inspect that witness, or select it to jump to the passage.";
+      };
+
+      overTime.querySelectorAll(".tl-pt").forEach((pt) => {
+        const show = () => {
+          const row = pt.closest(".tl-row");
+          if (row) {
+            overTime.classList.add("has-focus");
+            rows.forEach((r) => r.classList.toggle("is-active", r === row));
+          }
+          const label = pt.getAttribute("title") || pt.getAttribute("aria-label") || pt.textContent.trim();
+          if (label) tip.innerHTML = `<strong>${escapeHtml(label)}</strong>`;
+        };
+        pt.addEventListener("mouseenter", show);
+        pt.addEventListener("focus", show);
+      });
+      overTime.addEventListener("mouseleave", clearFocus);
+      overTime.addEventListener("focusout", (e) => { if (!overTime.contains(e.relatedTarget)) clearFocus(); });
+
+      if (!reduceMotion) {
+        if ("IntersectionObserver" in window) {
+          const oio = new IntersectionObserver((es) => {
+            es.forEach((e) => { if (e.isIntersecting) { overTime.classList.add("vp-in"); oio.disconnect(); } });
+          }, { threshold: 0.14 });
+          oio.observe(overTime);
+        } else {
+          overTime.classList.add("vp-in");
+        }
+      }
+    }
+
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const revealEls = Array.from(document.querySelectorAll(".hp-timeline li, .cr-item, .bpos"));
+      if (revealEls.length) {
+        revealEls.forEach((el, i) => { el.style.setProperty("--vi", String(i % 6)); });
+        const rio = new IntersectionObserver((es) => {
+          es.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add("vp-in"); rio.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => rio.observe(el));
+      }
+    }
+  })();
+
   function escapeHtml(s) {
     return String(s)
       .replace(/&/g, "&amp;")

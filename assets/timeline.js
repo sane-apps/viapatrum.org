@@ -114,6 +114,8 @@
     function stopPlay() {
       if (!playing) return;
       playing = false;
+      var root = document.querySelector('.tl');
+      if (root) root.classList.remove('tour-playing');
       if (playTimer) { clearTimeout(playTimer); playTimer = 0; }
       if (tourBtn) {
         tourBtn.setAttribute('aria-pressed', 'false');
@@ -137,6 +139,8 @@
       var vis = visibleCards();
       if (!vis.length) return;
       playing = true;
+      var root = document.querySelector('.tl');
+      if (root) root.classList.add('tour-playing');
       if (tourBtn) {
         tourBtn.setAttribute('aria-pressed', 'true');
         tourBtn.textContent = '❚❚ Pause tour';
@@ -281,7 +285,28 @@
     if (h) { var cs = getComputedStyle(h); if (cs.position === 'sticky' || cs.position === 'fixed') top = h.getBoundingClientRect().height; }
     document.documentElement.style.setProperty('--tl-top', top + 'px');
   }
+  function wireIndexMotion() {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.tl .group'));
+    if (!groups.length) return;
+    groups.forEach(function (g) {
+      g.querySelectorAll('.spark').forEach(function (sp) {
+        sp.querySelectorAll('i').forEach(function (dot, i) { dot.style.setProperty('--si', Math.min(i, 16)); });
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      var gio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); gio.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      groups.forEach(function (g) { gio.observe(g); });
+    } else {
+      groups.forEach(function (g) { g.classList.add('is-in'); });
+    }
+  }
   headerTop(); window.addEventListener('resize', headerTop);
-  if (document.getElementById('tl-index')) wireSearch();
+  if (document.getElementById('tl-index')) { wireSearch(); wireIndexMotion(); }
   if (document.getElementById('tl-q')) wireQuestion();
 })();

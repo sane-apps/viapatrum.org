@@ -219,8 +219,16 @@
 .tl .rail .rdot { transition: opacity .22s ease, stroke-width .2s ease; }
 .tl .rail .rdot.hide { opacity: .12; }
 .tl .rail .rdot.on { stroke: var(--ink); stroke-width: 2.6; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ink) 35%, transparent)); }
-.tl .group li > a .spark i { transition: opacity .18s ease, top .18s ease; opacity: .78; }
-.tl .group li > a:hover .spark i, .tl .group li > a:focus-visible .spark i { opacity: 1; top: 2px; }
+.tl .group li > a .spark i { transition: opacity .18s ease, top .18s ease, transform .2s cubic-bezier(.22,1,.36,1); opacity: .78; }
+.tl .group li > a:hover .spark i, .tl .group li > a:focus-visible .spark i { opacity: 1; top: 2px; transform: scale(1.22); }
+.tl .group.is-in li > a .spark i { animation: tlSparkPop .36s cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(var(--si, 0) * 18ms); }
+@keyframes tlSparkPop { from { opacity: 0; transform: scale(.25); } to { opacity: .78; transform: scale(1); } }
+.tl.tour-playing .g-dot.on { animation: tlPulse 1.6s ease-out infinite; }
+@keyframes tlPulse {
+  0% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent); }
+  70% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--c) 0%, transparent); }
+  100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 0%, transparent); }
+}
 .tl .results:not([hidden]) { animation: tlDropIn .18s ease-out both; }
 @keyframes tlDropIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 560px) {

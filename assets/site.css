@@ -3449,3 +3449,62 @@ details.fmt-watch-menu > summary {
   font-weight: 600;
   color: var(--lapis);
 }
+
+/* Site-wide kinetic timelines & data presentation (28 Nov 2026).
+   Progressive enhancement only: static HTML is fully readable without JS, and
+   all motion disables cleanly under prefers-reduced-motion. */
+@keyframes vpSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes vpDotPop {
+  from { opacity: 0; transform: scale(0.25); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes vpTrackSweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Topic #over-time timelines (.tl-row, .tl-pt, .tl-turn) */
+#over-time .tl-row { transition: opacity 0.2s ease, background-color 0.2s ease; border-radius: 8px; }
+#over-time .tl-track { transform-origin: 0 50%; }
+#over-time.vp-in .tl-track { animation: vpTrackSweep 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+#over-time.vp-in .tl-pt {
+  animation: vpDotPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--vi, 0) * 30ms + 160ms);
+}
+#over-time .tl-pt .dot { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease; }
+#over-time .tl-pt:hover .dot, #over-time .tl-pt:focus-visible .dot {
+  transform: scale(1.38);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 38%, transparent);
+}
+#over-time.has-focus .tl-row:not(.is-active) { opacity: 0.42; }
+#over-time .vp-tl-tip {
+  margin: 0.5rem 0 0;
+  min-height: 1.4em;
+  font: 600 0.86rem/1.4 var(--font-body);
+  color: var(--ink-soft);
+}
+#over-time .vp-tl-tip strong { color: var(--ink); }
+
+/* Chronological history timelines (/history/*), creeds (/creeds/), and church positions */
+.hp-timeline li, .cr-item, .bpos {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.hp-timeline li.vp-in, .cr-item.vp-in, .bpos.vp-in {
+  animation: vpSlideIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--vi, 0) * 40ms);
+}
+.hp-timeline li:hover { background: color-mix(in srgb, var(--gold) 6%, transparent); border-radius: 0 6px 6px 0; }
+.cr-item:hover { background: color-mix(in srgb, var(--gold) 5%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  #over-time.vp-in .tl-track, #over-time.vp-in .tl-pt,
+  .hp-timeline li.vp-in, .cr-item.vp-in, .bpos.vp-in {
+    animation: none !important; opacity: 1; transform: none;
+  }
+  #over-time .tl-row, #over-time .tl-pt .dot, .hp-timeline li, .cr-item, .bpos {
+    transition: none !important;
+  }
+}
