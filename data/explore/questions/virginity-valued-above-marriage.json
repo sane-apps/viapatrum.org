@@ -120,6 +120,27 @@
       "translation": "dossier"
     },
     {
+      "id": "jerome-against-jovinian-1-7",
+      "author": "Jerome",
+      "year": 393,
+      "date": "393",
+      "work": "Against Jovinian (quoted in Letter 48.8)",
+      "locus": "Book 1 (Letter 48.8)",
+      "lang": "en",
+      "answer": "higher",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "The difference between marriage and virginity is as great as that between not doing evil and doing good, or, to speak more favorably still, as that between what is good and what is still better.",
+      "original": "The difference between marriage and virginity is as great as that between not doing evil and doing good... or, to speak more favorably still, as that between what is good and what is still better.",
+      "context": "Answering Jovinian's claim that marriage and celibacy carry equal spiritual merit, Jerome defended his ranking of virginity above marriage as choosing 'what is still better' over 'what is good'.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-LettersAndSelectWorks.txt",
+        "edition": "Fremantle English, NPNF II.6 (1893), Letter 48.8 (quoting Against Jovinian 1)"
+      },
+      "translation": "published"
+    },
+    {
       "id": "augustine-holy-virginity-15",
       "author": "Augustine of Hippo",
       "year": 401,
@@ -186,14 +207,6 @@
     }
   ],
   "gaps": [
-    {
-      "author": "Jerome",
-      "work": "Against Jovinian",
-      "year": 393,
-      "why": "The sharpest ranking of virginity over marriage, against Jovinian.",
-      "action": "intake",
-      "source_hint": "Migne PL 23"
-    },
     {
       "author": "Council of Gangra",
       "work": "Canons 1, 9–10",

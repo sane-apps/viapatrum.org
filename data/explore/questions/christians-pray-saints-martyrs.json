@@ -175,6 +175,27 @@
       "translation": "dossier"
     },
     {
+      "id": "jerome-against-vigilantius-6",
+      "author": "Jerome",
+      "year": 406,
+      "date": "406",
+      "work": "Against Vigilantius",
+      "locus": "6",
+      "lang": "en",
+      "answer": "intercede",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "If Apostles and martyrs while still in the body can pray for others, when they ought still to be anxious for themselves, how much more must they do so when once they have won their crowns, overcome, and triumphed? ... And when, after his dissolution, he has begun to be with Christ, must he shut his mouth, and be unable to say a word for those who throughout the whole world have believed in his Gospel?",
+      "original": "If Apostles and martyrs while still in the body can pray for others, when they ought still to be anxious for themselves, how much more must they do so when once they have won their crowns, overcome, and triumphed? ... and when, after his dissolution, he has begun to be with Christ, must he shut his mouth, and be unable to say a word for those who throughout the whole world have believed in his Gospel?",
+      "context": "Responding directly to Vigilantius's claim that the departed saints cannot pray for the living, Jerome argues that their intercession grows stronger once they are with Christ.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-LettersAndSelectWorks.txt",
+        "edition": "Fremantle English, NPNF II.6 (1893), Against Vigilantius 6"
+      },
+      "translation": "published"
+    },
+    {
       "id": "augsburg-1530-21",
       "author": "Augsburg Confession (Lutheran)",
       "year": 1530,
@@ -267,14 +288,6 @@
       "why": "The earliest direct prayers to saints, in stone.",
       "action": "intake",
       "source_hint": "De Rossi, Inscriptiones christianae (1861); Diehl, ILCV (1925)"
-    },
-    {
-      "author": "Jerome",
-      "work": "Against Vigilantius 6",
-      "year": 406,
-      "why": "Defends the cult of martyrs against a critic.",
-      "action": "intake",
-      "source_hint": "Migne PL 23"
     }
   ],
   "related": {

@@ -155,6 +155,29 @@
       "translation": "dossier"
     },
     {
+      "id": "basil-letter-93-communion",
+      "author": "Basil of Caesarea",
+      "year": 372,
+      "date": "c. 372",
+      "work": "Letter 93 (to the Patrician Caesaria)",
+      "locus": "Letter 93",
+      "lang": "grc",
+      "answer": "often",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "To partake every day of the holy body and blood of Christ is good and beneficial... 'He who eats my flesh and drinks my blood has eternal life.' For who doubts that to share continually in life is nothing else than to live in many ways? We ourselves, however, communicate four times each week: on the Lord's day, on Wednesday, on Friday, and on Saturday, and on the other days if there is a commemoration of any saint.",
+      "original": "τοῦ ἁγίου σώματος καὶ αἵματος τοῦ Χριστοῦ, καλὸν καὶ ἐπωφελές... Ὁ τρώγων μου τὴν σάρκα, καὶ πίνων μου τὸ αἷμα, ἔχει ζωὴν αἰώνιον. Τίς γὰρ ἀμφιβάλλει, ὅτι τὸ μετέχειν συνεχῶς τῆς ζωῆς οὐδὲν ἄλλο ἐστὶν ἢ ζῆν πολλαχῶς; Ἡμεῖς μέντοιγε τέταρτον... ἐν τῇ Κυριακῇ, ἐν τῇ τετράδι, καὶ ἐν τῇ παρασκευῇ, καὶ τῷ Σαββάτῳ, καὶ ἐν ταῖς ἄλλαις ἡμέραις, ἐὰν ᾖ μνήμη ἁγίου τινός.",
+      "context": "Basil praises daily communion as good and beneficial while reporting Cappadocia's regular four-times-a-week schedule (Sunday, Wednesday, Friday, Saturday, plus feast days).",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-patrologiae-cursus-completus-gr-vol-032.txt",
+        "ia": "patrologiae_cursus_completus_gr_vol_032",
+        "ocr_poor": true,
+        "edition": "Migne PG 32.484-485 (scan text)"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "chrysostom-ephesians-homily-3-4",
       "author": "John Chrysostom",
       "year": 395,
@@ -174,6 +197,26 @@
         "section": "4.6"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "augustine-letter-54-2",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 400,
+      "work": "Letter 54 (to Januarius)",
+      "locus": "2.2",
+      "answer": "often",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "alii cotidie communicant corpori et sanguini dominico, alii certis diebus accipiunt, alibi nullus dies intermittitur, quo non offeratur. alibi sabbato tantum et dominico, alibi tantum dominico... totum hoc genus rerum liberas habet obseruationes",
+      "english": "Some receive communion in the Lord's body and blood every day, while others receive on certain days; in some places no day passes without the offering, in others only on Saturday and Sunday, and in still others on Sunday alone... All matters of this kind allow free variation in practice.",
+      "context": "Augustine documents wide local diversity around AD 400 (daily, weekend, or Sunday-only communion) and counsels Christians to follow the custom of whichever church they visit.",
+      "source": {
+        "book": "augustine-letters",
+        "section": "54.2"
+      }
     },
     {
       "id": "lateran-iv-1215-canon-21",
@@ -197,38 +240,9 @@
         "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 437"
       },
       "translation": "dossier"
-    },
-    {
-      "id": "augustine-letter-54-2",
-      "author": "Augustine of Hippo",
-      "dates": "354–430",
-      "year": 400,
-      "work": "Letter 54 (to Januarius)",
-      "locus": "2.2",
-      "answer": "often",
-      "voice": "own",
-      "strength": "explicit",
-      "lang": "la",
-      "weight": "key",
-      "original": "alii cotidie communicant corpori et sanguini dominico, alii certis diebus accipiunt, alibi nullus dies intermittitur, quo non offeratur. alibi sabbato tantum et dominico, alibi tantum dominico... totum hoc genus rerum liberas habet obseruationes",
-      "english": "Some receive communion in the Lord's body and blood every day, while others receive on certain days; in some places no day passes without the offering, in others only on Saturday and Sunday, and in still others on Sunday alone... All matters of this kind allow free variation in practice.",
-      "context": "Augustine documents wide local diversity around AD 400 (daily, weekend, or Sunday-only communion) and counsels Christians to follow the custom of whichever church they visit.",
-      "source": {
-        "book": "augustine-letters",
-        "section": "54.2"
-      }
     }
   ],
-  "gaps": [
-    {
-      "author": "Basil of Caesarea",
-      "work": "Letter 93",
-      "year": 372,
-      "why": "\"We communicate four times a week.\"",
-      "action": "intake",
-      "source_hint": "Courtonne (copyright) as note; Migne PG 32 (fetched scan)"
-    }
-  ],
+  "gaps": [],
   "related": {
     "topics": [
       "eucharist-practice"

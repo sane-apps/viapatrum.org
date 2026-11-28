@@ -101,6 +101,27 @@
       "translation": "dossier"
     },
     {
+      "id": "irenaeus-ah-3-1-1-four-gospels",
+      "author": "Irenaeus of Lyons",
+      "year": 180,
+      "date": "c. 180",
+      "work": "Against Heresies (quoted in Eusebius, Church History)",
+      "locus": "3.1.1 (Eusebius HE 5.8.2-4)",
+      "lang": "grc",
+      "answer": "four",
+      "strength": "explicit",
+      "voice": "quoted",
+      "weight": "key",
+      "english": "Matthew issued a written Gospel among the Hebrews in their own dialect, while Peter and Paul were preaching the Gospel and founding the church in Rome. After their departure, Mark, the disciple and interpreter of Peter, also handed down to us in writing what was preached by Peter. And Luke, the follower of Paul, set down in a book the Gospel preached by him. Afterward John, the disciple of the Lord who also leaned upon his breast, himself published the Gospel while staying at Ephesus in Asia.",
+      "original": "ὁ μὲν δὴ Ματθαῖος ἐν τοῖς Ἑβραίοις τῇ ἰδίᾳ αὐτῶν διαλέκτῳ καὶ γραφὴν ἐξήνεγκεν εὐαγγελίου, τοῦ Πέτρου καὶ τοῦ Παύλου ἐν Ῥώμῃ εὐαγγελιζομένων καὶ θεμελιούντων τὴν ἐκκλησίαν. μετὰ δὲ τὴν τούτων ἔξοδον Μάρκος ὁ μαθητὴς καὶ ἑρμηνευτὴς Πέτρου καὶ αὐτὸς τὰ ὑπὸ Πέτρου κηρυσσόμενα ἐγγράφως ἡμῖν παραδέδωκε, καὶ Λουκᾶς δέ, ὁ ἀκόλουθος Παύλου, τὸ ὑπ' ἐκείνου κηρυσσόμενον εὐαγγέλιον ἐν βίβλῳ κατέθετο. ἔπειτα Ἰωάννης, ὁ μαθητὴς τοῦ κυρίου, ὁ καὶ ἐπὶ τὸ στῆθος αὐτοῦ ἀναπεσών, καὶ αὐτὸς ἐξέδωκε τὸ εὐαγγέλιον, ἐν Ἐφέσῳ τῆς Ἀσίας διατρίβων.",
+      "context": "Preserved in Irenaeus's original Greek by Eusebius, this is the earliest full patristic account naming all four Gospel writers and linking each to apostolic preaching.",
+      "source": {
+        "book": "eusebius-church-history",
+        "section": "5.8"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "irenaeus-ah-3-11-8",
       "author": "Irenaeus of Lyons",
       "year": 180,
@@ -271,14 +292,6 @@
     }
   ],
   "gaps": [
-    {
-      "author": "Irenaeus of Lyons",
-      "work": "Against Heresies 3.1.1",
-      "year": 180,
-      "why": "Says who wrote each Gospel and where. Latin only; the Latin of Book 3 is not yet fetched.",
-      "action": "intake",
-      "source_hint": "Harvey 1857 vol. 2 or Massuet, Migne PG 7"
-    },
     {
       "author": "Tatian",
       "work": "Diatessaron",

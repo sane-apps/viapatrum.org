@@ -166,23 +166,24 @@
       "translation": "dossier"
     },
     {
-      "id": "ccc-499",
-      "author": "Catechism of the Catholic Church",
-      "year": 1992,
-      "date": "1992",
-      "work": "Catechism of the Catholic Church",
-      "locus": "499",
+      "id": "jerome-against-helvidius-16",
+      "author": "Jerome",
+      "year": 383,
+      "date": "383",
+      "work": "Against Helvidius (The Perpetual Virginity of Blessed Mary)",
+      "locus": "16",
       "lang": "en",
       "answer": "ever-virgin",
       "strength": "explicit",
-      "voice": "confession",
-      "weight": "supporting",
-      "english": "The deepening of faith in the virginal motherhood led the Church to confess Mary's real and perpetual virginity even in the act of giving birth to the Son of God made man.",
-      "original": "The deepening of faith in the virginal motherhood led the Church to confess Mary's real and perpetual virginity even in the act of giving birth to the Son of God made man.",
-      "context": "Catholic and Orthodox teaching. Luther, Zwingli and Calvin also held Mary's perpetual virginity.",
+      "voice": "own",
+      "weight": "key",
+      "english": "How then, says Helvidius, do you make out that they were called the Lord's brethren who were not his brethren? I will show how that is. In Holy Scripture there are four kinds of brethren: by nature, race, kindred, love.",
+      "original": "How then, says Helvidius, do yon make out that they were called the Lord's brethren who were not his brethren? I will show how that is. In Holy Scripture there are four kinds of brethren... by nature, race, kindred, love.",
+      "context": "Answering Helvidius's claim that Mary had later children by Joseph, Jerome argued that the Gospel 'brothers of the Lord' were cousins ('kindred'), setting the Western standard view.",
       "source": {
-        "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM",
-        "edition": "Catechism of the Catholic Church, 499"
+        "witness": "outputs/question-dossiers/witnesses/ia-LettersAndSelectWorks.txt",
+        "ocr_poor": true,
+        "edition": "Fremantle English, NPNF II.6 (1893), Against Helvidius 16"
       },
       "translation": "published"
     },
@@ -206,17 +207,30 @@
         "edition": "Confession of Dositheus (Synod of Jerusalem), Decree 7 (1672)"
       },
       "translation": "published"
+    },
+    {
+      "id": "ccc-499",
+      "author": "Catechism of the Catholic Church",
+      "year": 1992,
+      "date": "1992",
+      "work": "Catechism of the Catholic Church",
+      "locus": "499",
+      "lang": "en",
+      "answer": "ever-virgin",
+      "strength": "explicit",
+      "voice": "confession",
+      "weight": "supporting",
+      "english": "The deepening of faith in the virginal motherhood led the Church to confess Mary's real and perpetual virginity even in the act of giving birth to the Son of God made man.",
+      "original": "The deepening of faith in the virginal motherhood led the Church to confess Mary's real and perpetual virginity even in the act of giving birth to the Son of God made man.",
+      "context": "Catholic and Orthodox teaching. Luther, Zwingli and Calvin also held Mary's perpetual virginity.",
+      "source": {
+        "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM",
+        "edition": "Catechism of the Catholic Church, 499"
+      },
+      "translation": "published"
     }
   ],
   "gaps": [
-    {
-      "author": "Jerome",
-      "work": "Against Helvidius",
-      "year": 383,
-      "why": "The brothers as cousins, against Helvidius.",
-      "action": "intake",
-      "source_hint": "Migne PL 23"
-    },
     {
       "author": "Protoevangelium of James",
       "work": "Chapters 9 and 19–20",

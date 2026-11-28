@@ -142,25 +142,27 @@
       "translation": "dossier"
     },
     {
-      "id": "gregory-nyssa-canonical-letter-b",
-      "author": "Gregory of Nyssa",
-      "year": 390,
-      "date": "c. 390",
-      "work": "Canonical Letter to Letoius",
-      "locus": "canon 4",
+      "id": "basil-letter-217-canons-58-59",
+      "author": "Basil of Caesarea",
+      "year": 375,
+      "date": "375",
+      "work": "Letter 217 (Third Canonical Letter to Amphilochius)",
+      "locus": "Canons 58-59",
       "lang": "grc",
       "answer": "restored",
       "strength": "explicit",
       "voice": "own",
-      "weight": "supporting",
-      "english": "... the choice of the penitent being tested in this too, so that if his turning is trustworthy, the number of years need not be kept in every case, but he may be brought quickly to restoration in the Church and to sharing in the good.",
-      "original": "ὴ καὶ ἐν τούτῳ τῆς προαιρέσεως τοῦ με τανοοῦντος δοκιμαζομένης· ὥστε εἰ ἀξιόπιστος γένοιτο ἡ ἐπιστροφὴ, μὴ πάντως παραφυλαχθῆναι τὸν ἀριθμὸν τῶν ἐτῶν, ἀλλὰ διὰ συντομίας ἀγαγεῖν αὐτὸν εἰς τὴν τῆς Ἐκκλησίας ἀποκατάστασιν, καὶ εἰς τὴν τοῦ ἀγαθοῦ μετουσίαν.",
-      "context": "Penance came in years and grades (weepers, hearers, kneelers, standers), but a bishop could shorten them.",
+      "weight": "key",
+      "english": "Canon 58: He who has committed adultery shall be excluded from the holy sacraments for fifteen years: four years as a weeper, five as a hearer, four as a kneeler, and two standing with the faithful without communion. Canon 59: The fornicator shall be excluded from the holy sacraments for seven years: two weeping, two hearing, two kneeling, and one standing only; in the eighth year he shall be received into communion.",
+      "original": "Ὁ μοιχεύσας ἐν ιε' ἔτεσιν ἀκοινώνητος ἔσται τῶν ἁγιασμάτων· ἐν τέσσαρσι μὲν προσκλαίων ἔτεσιν, ἐν πέντε δὲ ἀκροώμενος· ἐν τέσσαρσιν ὑποπίπτων, ἐν δυσὶ συνεστὼς ἄνευ κοινωνίας. ... Ὁ πόρνος ἐν ἑπτὰ ἔτεσιν ἀκοινώνητος ἔσται τῶν ἁγιασμάτων· δύο προσκλαίων, καὶ δύο ἀκροώμενος· καὶ δύο ὑποπίπτων, καὶ ἑνὶ συνεστὼς μόνον· τῷ ὀγδόῳ δεχθήσεται εἰς τὴν κοινωνίαν.",
+      "context": "Basil's canonical letters codified the Eastern Church's four graded stages of public penance (weeping, hearing, kneeling, standing) leading back to full restoration at the Eucharist.",
       "source": {
-        "witness": "books/gregory-nyssa-epistula-canonica-letoium/sources/epistula_canonica_ad_letoium_khazarzar.txt",
-        "edition": "Migne PG 45, Khazarzar text"
+        "witness": "outputs/question-dossiers/witnesses/ia-patrologiae-cursus-completus-gr-vol-032.txt",
+        "ia": "patrologiae_cursus_completus_gr_vol_032",
+        "ocr_poor": true,
+        "edition": "Migne PG 32.796-797 (scan text)"
       },
-      "translation": "dossier"
+      "translation": "ours"
     },
     {
       "id": "ambrose-theodosius-sozomen-7-25",
@@ -182,18 +184,30 @@
         "section": "7.25"
       },
       "translation": "dossier"
-    }
-  ],
-  "gaps": [
+    },
     {
-      "author": "Basil of Caesarea",
-      "work": "Canonical Letters 188, 199, 217",
-      "year": 375,
-      "why": "The fullest early penitential canons, still used in the East.",
-      "action": "intake",
-      "source_hint": "Migne PG 32 (fetched scan)"
+      "id": "gregory-nyssa-canonical-letter-b",
+      "author": "Gregory of Nyssa",
+      "year": 390,
+      "date": "c. 390",
+      "work": "Canonical Letter to Letoius",
+      "locus": "canon 4",
+      "lang": "grc",
+      "answer": "restored",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "supporting",
+      "english": "... the choice of the penitent being tested in this too, so that if his turning is trustworthy, the number of years need not be kept in every case, but he may be brought quickly to restoration in the Church and to sharing in the good.",
+      "original": "ὴ καὶ ἐν τούτῳ τῆς προαιρέσεως τοῦ με τανοοῦντος δοκιμαζομένης· ὥστε εἰ ἀξιόπιστος γένοιτο ἡ ἐπιστροφὴ, μὴ πάντως παραφυλαχθῆναι τὸν ἀριθμὸν τῶν ἐτῶν, ἀλλὰ διὰ συντομίας ἀγαγεῖν αὐτὸν εἰς τὴν τῆς Ἐκκλησίας ἀποκατάστασιν, καὶ εἰς τὴν τοῦ ἀγαθοῦ μετουσίαν.",
+      "context": "Penance came in years and grades (weepers, hearers, kneelers, standers), but a bishop could shorten them.",
+      "source": {
+        "witness": "books/gregory-nyssa-epistula-canonica-letoium/sources/epistula_canonica_ad_letoium_khazarzar.txt",
+        "edition": "Migne PG 45, Khazarzar text"
+      },
+      "translation": "dossier"
     }
   ],
+  "gaps": [],
   "related": {
     "topics": [
       "penance-and-reconciliation"

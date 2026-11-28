@@ -95,48 +95,6 @@
       "translation": "dossier"
     },
     {
-      "id": "augustine-against-faustus-20-21-b",
-      "author": "Augustine of Hippo",
-      "year": 400,
-      "date": "c. 400",
-      "work": "Against Faustus the Manichaean",
-      "locus": "20.21",
-      "lang": "la",
-      "answer": "honoured",
-      "strength": "explicit",
-      "voice": "own",
-      "weight": "key",
-      "english": "The Christian people celebrate the memorials of the martyrs with religious solemnity, both to stir up imitation and to share in their merits and be helped by their prayers; but in such a way that we set up altars not to any martyr, but to the God of the martyrs, even at the martyrs' memorials. For what bishop, standing at the altar where the holy bodies rest, ever said: We offer to you, Peter, or Paul, or Cyprian? What is offered is offered to God, who crowned the martyrs.",
-      "original": "populus autem christianus memorias martyrum religiosa sollemnitate concelebrat et ad excitandam imitationem et ut meritis eorum consocietur atque orationibus adiuuetur, ita tamen, ut nulli martyrum, sed ipsi deo martyrum quamuis in memoriis martyrum constituamus altaria. quis enim antistitum in locis sanctorum corporum adsistens altari aliquando dixit: offerimus tibi, Petre aut Paule aut Cypriane, sed quod offertur, offertur deo, qui martyres coronauit",
-      "context": "Altars stood over the martyrs' bodies, but the sacrifice was offered to God.",
-      "source": {
-        "book": "augustine-against-faustus",
-        "section": "20.21"
-      },
-      "translation": "dossier"
-    },
-    {
-      "id": "thirty-nine-articles-22",
-      "author": "Church of England",
-      "year": 1571,
-      "date": "1571",
-      "work": "Thirty-Nine Articles",
-      "locus": "Article XXII",
-      "lang": "en",
-      "answer": "rejected",
-      "strength": "explicit",
-      "voice": "confession",
-      "weight": "supporting",
-      "english": "The Romish Doctrine concerning Purgatory, Pardons, Worshipping, and Adoration, as well of Images as of Reliques, and also invocation of Saints, is a fond thing vainly invented",
-      "original": "The Romish Doctrine concerning Purgatory, Pardons, Worshipping, and Adoration, as well of Images as of Reliques, and also invocation of Saints, is a fond thing vainly invented",
-      "context": "The Anglican Articles reject the \"worshipping and adoration\" of relics, as Calvin's Treatise on Relics (1543) had.",
-      "source": {
-        "url": "https://www.churchofengland.org/prayer-and-worship/worship-texts-and-resources/book-common-prayer/articles-religion",
-        "edition": "Thirty-Nine Articles, Article XXII (1571)"
-      },
-      "translation": "published"
-    },
-    {
       "id": "gregory-nyssa-forty-martyrs-ii-5",
       "author": "Gregory of Nyssa",
       "dates": "c. 335–c. 395",
@@ -176,6 +134,48 @@
       }
     },
     {
+      "id": "augustine-against-faustus-20-21-b",
+      "author": "Augustine of Hippo",
+      "year": 400,
+      "date": "c. 400",
+      "work": "Against Faustus the Manichaean",
+      "locus": "20.21",
+      "lang": "la",
+      "answer": "honoured",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "The Christian people celebrate the memorials of the martyrs with religious solemnity, both to stir up imitation and to share in their merits and be helped by their prayers; but in such a way that we set up altars not to any martyr, but to the God of the martyrs, even at the martyrs' memorials. For what bishop, standing at the altar where the holy bodies rest, ever said: We offer to you, Peter, or Paul, or Cyprian? What is offered is offered to God, who crowned the martyrs.",
+      "original": "populus autem christianus memorias martyrum religiosa sollemnitate concelebrat et ad excitandam imitationem et ut meritis eorum consocietur atque orationibus adiuuetur, ita tamen, ut nulli martyrum, sed ipsi deo martyrum quamuis in memoriis martyrum constituamus altaria. quis enim antistitum in locis sanctorum corporum adsistens altari aliquando dixit: offerimus tibi, Petre aut Paule aut Cypriane, sed quod offertur, offertur deo, qui martyres coronauit",
+      "context": "Altars stood over the martyrs' bodies, but the sacrifice was offered to God.",
+      "source": {
+        "book": "augustine-against-faustus",
+        "section": "20.21"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "jerome-against-vigilantius-5",
+      "author": "Jerome",
+      "year": 406,
+      "date": "406",
+      "work": "Against Vigilantius",
+      "locus": "5",
+      "lang": "en",
+      "answer": "honoured",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "For we may not serve the creature rather than the Creator, who is blessed for ever. Still we honor the relics of the martyrs, that we may adore Him whose martyrs they are. We honor the servants that their honor may be reflected upon their Lord who Himself says: 'he that receiveth you receiveth me.'",
+      "original": "For we may not \"serve the creature rather than the Creator, who is blessed for ever. Still we honor the relics of the martyrs, that we may adore Him whose martyrs they are. We honor the servants that their honor may be reflected upon their Lord who Himself says... \"he that receiveth you receiveth me.\"",
+      "context": "Jerome draws the distinction that later Western and Eastern theology kept: Christians do not worship relics as idols, but honor the martyrs' remains to adore Christ.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-LettersAndSelectWorks.txt",
+        "edition": "Fremantle English, NPNF II.6 (1893), Against Vigilantius 5"
+      },
+      "translation": "published"
+    },
+    {
       "id": "augustine-care-dead-1",
       "author": "Augustine of Hippo",
       "dates": "354–430",
@@ -192,6 +192,25 @@
       "source": {
         "book": "augustine-care-for-the-dead",
         "section": "1"
+      }
+    },
+    {
+      "id": "augustine-city-of-god-22-8-relics",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 426,
+      "work": "City of God",
+      "locus": "22.8",
+      "answer": "honoured",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "Ad aquas Tibilitanas episcopo adferente Praeiecto martyris gloriosissimi Stephani memoria ueniebat magnae multitudinis concursu et occursu. Ibi caeca mulier, ut ad episcopum portantem duceretur, orauit; flores, quos ferebat, dedit, recepit. oculis admouit, protinus uidit.",
+      "english": "At Aquae Tibilitanae, as Bishop Praeiectus was bringing the relics of the most glorious martyr Stephen amid a great throng of people, a blind woman asked to be led to the bishop carrying them; she gave the flowers she held, received them back, touched them to her eyes, and immediately saw.",
+      "context": "Augustine catalogs eyewitness healings at shrines of St. Stephen across North Africa, testifying to widespread fifth-century veneration of martyr relics.",
+      "source": {
+        "book": "augustine-city-of-god",
+        "section": "22.8"
       }
     },
     {
@@ -214,34 +233,28 @@
       }
     },
     {
-      "id": "augustine-city-of-god-22-8-relics",
-      "author": "Augustine of Hippo",
-      "dates": "354–430",
-      "year": 426,
-      "work": "City of God",
-      "locus": "22.8",
-      "answer": "honoured",
-      "voice": "own",
+      "id": "thirty-nine-articles-22",
+      "author": "Church of England",
+      "year": 1571,
+      "date": "1571",
+      "work": "Thirty-Nine Articles",
+      "locus": "Article XXII",
+      "lang": "en",
+      "answer": "rejected",
       "strength": "explicit",
-      "lang": "la",
-      "original": "Ad aquas Tibilitanas episcopo adferente Praeiecto martyris gloriosissimi Stephani memoria ueniebat magnae multitudinis concursu et occursu. Ibi caeca mulier, ut ad episcopum portantem duceretur, orauit; flores, quos ferebat, dedit, recepit. oculis admouit, protinus uidit.",
-      "english": "At Aquae Tibilitanae, as Bishop Praeiectus was bringing the relics of the most glorious martyr Stephen amid a great throng of people, a blind woman asked to be led to the bishop carrying them; she gave the flowers she held, received them back, touched them to her eyes, and immediately saw.",
-      "context": "Augustine catalogs eyewitness healings at shrines of St. Stephen across North Africa, testifying to widespread fifth-century veneration of martyr relics.",
+      "voice": "confession",
+      "weight": "supporting",
+      "english": "The Romish Doctrine concerning Purgatory, Pardons, Worshipping, and Adoration, as well of Images as of Reliques, and also invocation of Saints, is a fond thing vainly invented",
+      "original": "The Romish Doctrine concerning Purgatory, Pardons, Worshipping, and Adoration, as well of Images as of Reliques, and also invocation of Saints, is a fond thing vainly invented",
+      "context": "The Anglican Articles reject the \"worshipping and adoration\" of relics, as Calvin's Treatise on Relics (1543) had.",
       "source": {
-        "book": "augustine-city-of-god",
-        "section": "22.8"
-      }
+        "url": "https://www.churchofengland.org/prayer-and-worship/worship-texts-and-resources/book-common-prayer/articles-religion",
+        "edition": "Thirty-Nine Articles, Article XXII (1571)"
+      },
+      "translation": "published"
     }
   ],
   "gaps": [
-    {
-      "author": "Jerome",
-      "work": "Against Vigilantius 5–8",
-      "year": 406,
-      "why": "Defends honoring relics.",
-      "action": "intake",
-      "source_hint": "Migne PL 23"
-    },
     {
       "author": "Second Council of Nicaea",
       "work": "Canon 7",

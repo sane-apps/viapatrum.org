@@ -78,27 +78,6 @@
   ],
   "quotes": [
     {
-      "id": "didache-15",
-      "author": "Didache",
-      "year": 100,
-      "date": "c. 100",
-      "work": "Didache",
-      "locus": "15.1–2",
-      "lang": "grc",
-      "answer": "two",
-      "strength": "explicit",
-      "voice": "own",
-      "weight": "key",
-      "english": "Appoint for yourselves bishops and deacons worthy of the Lord, men who are gentle, not lovers of money, truthful and tested. For they too perform for you the ministry of the prophets and teachers. So do not despise them; for they are the honored ones among you, together with the prophets and teachers.",
-      "original": "Χειροτονήσατε οὖν ἑαυτοῖς ἐπισκόπους καὶ διακόνους ἀξίους τοῦ κυρίου, ἄνδρας πραεῖς καὶ ἀφιλαργύρους καὶ ἀληθεῖς καὶ δεδοκιμασμένους: ὑμῖν γὰρ λειτουργοῦσι καὶ αὐτοὶ τὴν λειτουργίαν τῶν προφητῶν καὶ διδασκάλων. μὴ οὖν ὑπερίδητε αὐτούς: αὐτοὶ γάρ εἰσιν οἱ τετιμημένοι ὑμῶν μετὰ τῶν προφητῶν καὶ διδασκ",
-      "context": "Two offices, chosen by the congregation, beside traveling prophets and teachers.",
-      "source": {
-        "book": "didache",
-        "section": "15"
-      },
-      "translation": "dossier"
-    },
-    {
       "id": "1-clement-42",
       "author": "Clement of Rome",
       "year": 96,
@@ -120,23 +99,23 @@
       "translation": "dossier"
     },
     {
-      "id": "polycarp-philippians-5",
-      "author": "Polycarp of Smyrna",
-      "year": 135,
-      "date": "c. 135",
-      "work": "Letter to the Philippians",
-      "locus": "5.3",
+      "id": "didache-15",
+      "author": "Didache",
+      "year": 100,
+      "date": "c. 100",
+      "work": "Didache",
+      "locus": "15.1–2",
       "lang": "grc",
       "answer": "two",
       "strength": "explicit",
       "voice": "own",
-      "weight": "supporting",
-      "english": "... being subject to the presbyters and deacons as to God and Christ.",
-      "original": "ὑποτασσομένους τοῖς πρεσβυτέροις καὶ διακόνοις ὡς θεῷ καὶ Χριστῷ",
-      "context": "Polycarp, himself a bishop, names no bishop at Philippi, only presbyters and deacons.",
+      "weight": "key",
+      "english": "Appoint for yourselves bishops and deacons worthy of the Lord, men who are gentle, not lovers of money, truthful and tested. For they too perform for you the ministry of the prophets and teachers. So do not despise them; for they are the honored ones among you, together with the prophets and teachers.",
+      "original": "Χειροτονήσατε οὖν ἑαυτοῖς ἐπισκόπους καὶ διακόνους ἀξίους τοῦ κυρίου, ἄνδρας πραεῖς καὶ ἀφιλαργύρους καὶ ἀληθεῖς καὶ δεδοκιμασμένους: ὑμῖν γὰρ λειτουργοῦσι καὶ αὐτοὶ τὴν λειτουργίαν τῶν προφητῶν καὶ διδασκάλων. μὴ οὖν ὑπερίδητε αὐτούς: αὐτοὶ γάρ εἰσιν οἱ τετιμημένοι ὑμῶν μετὰ τῶν προφητῶν καὶ διδασκ",
+      "context": "Two offices, chosen by the congregation, beside traveling prophets and teachers.",
       "source": {
-        "book": "polycarp-philippians",
-        "section": "5"
+        "book": "didache",
+        "section": "15"
       },
       "translation": "dossier"
     },
@@ -162,6 +141,27 @@
       "translation": "dossier"
     },
     {
+      "id": "polycarp-philippians-5",
+      "author": "Polycarp of Smyrna",
+      "year": 135,
+      "date": "c. 135",
+      "work": "Letter to the Philippians",
+      "locus": "5.3",
+      "lang": "grc",
+      "answer": "two",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "supporting",
+      "english": "... being subject to the presbyters and deacons as to God and Christ.",
+      "original": "ὑποτασσομένους τοῖς πρεσβυτέροις καὶ διακόνοις ὡς θεῷ καὶ Χριστῷ",
+      "context": "Polycarp, himself a bishop, names no bishop at Philippi, only presbyters and deacons.",
+      "source": {
+        "book": "polycarp-philippians",
+        "section": "5"
+      },
+      "translation": "dossier"
+    },
+    {
       "id": "hermas-vision-2-4-presbyters",
       "author": "Shepherd of Hermas",
       "year": 140,
@@ -183,25 +183,25 @@
       "translation": "dossier"
     },
     {
-      "id": "bcp-1662-ordinal",
-      "author": "Church of England",
-      "year": 1662,
-      "date": "1662",
-      "work": "Book of Common Prayer, Preface to the Ordinal",
-      "locus": "Preface",
-      "lang": "en",
-      "answer": "threefold",
+      "id": "jerome-letter-146-evangelus",
+      "author": "Jerome",
+      "year": 400,
+      "date": "c. 400",
+      "work": "Letter 146 (to Evangelus)",
+      "locus": "1",
+      "lang": "la",
+      "answer": "two",
       "strength": "explicit",
-      "voice": "confession",
-      "weight": "supporting",
-      "english": "It is evident unto all men diligently reading holy Scripture and ancient Authors, that from the Apostles' time there have been these Orders of Ministers in Christ's Church; Bishops, Priests, and Deacons.",
-      "original": "It is evident unto all men diligently reading holy Scripture and ancient Authors, that from the Apostles' time there have been these Orders of Ministers in Christ's Church; Bishops, Priests, and Deacons.",
-      "context": "The Anglican Ordinal claims the three orders from the apostles' time.",
+      "voice": "own",
+      "weight": "key",
+      "english": "For since the apostle clearly teaches that presbyters are the same as bishops, what possesses a minister of tables and widows to puff himself up above those at whose prayers the body and blood of Christ are made? ... That afterwards one was chosen to be placed over the rest was done as a remedy against schism, lest each one drawing the Church of Christ to himself should tear it apart.",
+      "original": "nam cum apostolus perspicue doceat eosdem esse presbyteros, quos episcopos, quid patitur mensarum et uiduarum minister, ut super eos se tumidus efferat, ad quorum preces Christi corpus sanguisque conficitur? ... quod autem postea unus electus est, qui ceteris praeponeretur, in scismatis remedium factum est, ne unusquisque ad se trahens Christi ecclesiam rumperet.",
+      "context": "Jerome's famous argument that 'bishop' and 'presbyter' named the same office in the New Testament, with single-bishop oversight emerging to prevent schism, was cited constantly by Reformation presbyterians.",
       "source": {
-        "url": "https://www.churchofengland.org/prayer-and-worship/worship-texts-and-resources/book-common-prayer/form-and-manner-making-ordaining",
-        "edition": "Book of Common Prayer, Preface to the Ordinal (1662)"
+        "book": "jerome-letters",
+        "section": "146.1"
       },
-      "translation": "published"
+      "translation": "ours"
     },
     {
       "id": "belgic-1561-31",
@@ -221,6 +221,27 @@
       "source": {
         "url": "https://www.crcna.org/welcome/beliefs/confessions/belgic-confession",
         "edition": "Belgic Confession, Article 31 (1561)"
+      },
+      "translation": "published"
+    },
+    {
+      "id": "bcp-1662-ordinal",
+      "author": "Church of England",
+      "year": 1662,
+      "date": "1662",
+      "work": "Book of Common Prayer, Preface to the Ordinal",
+      "locus": "Preface",
+      "lang": "en",
+      "answer": "threefold",
+      "strength": "explicit",
+      "voice": "confession",
+      "weight": "supporting",
+      "english": "It is evident unto all men diligently reading holy Scripture and ancient Authors, that from the Apostles' time there have been these Orders of Ministers in Christ's Church; Bishops, Priests, and Deacons.",
+      "original": "It is evident unto all men diligently reading holy Scripture and ancient Authors, that from the Apostles' time there have been these Orders of Ministers in Christ's Church; Bishops, Priests, and Deacons.",
+      "context": "The Anglican Ordinal claims the three orders from the apostles' time.",
+      "source": {
+        "url": "https://www.churchofengland.org/prayer-and-worship/worship-texts-and-resources/book-common-prayer/form-and-manner-making-ordaining",
+        "edition": "Book of Common Prayer, Preface to the Ordinal (1662)"
       },
       "translation": "published"
     },
@@ -249,9 +270,9 @@
   "gaps": [
     {
       "author": "Jerome",
-      "work": "Letter 146; Commentary on Titus 1:5",
+      "work": "Commentary on Titus 1:5",
       "year": 387,
-      "why": "\"A presbyter is the same as a bishop\": the patristic text the Reformed cited.",
+      "why": "Letter 146 to Evangelus is now quoted; Jerome's Commentary on Titus 1:5 (making the same argument in detail) is not yet in the library.",
       "action": "intake",
       "source_hint": "Hilberg, CSEL 56 (1918); Migne PL 26"
     }
