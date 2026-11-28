@@ -2013,18 +2013,61 @@ h1, h2, h3,
 .au-mark::before { content: "♪ "; }
 
 /* ---- Home ---------------------------------------------------------------- */
-.vp-home { display: grid; gap: 3rem; padding-top: 1rem; }
-.vp-hero { text-align: center; display: grid; gap: 0.9rem; justify-items: center; padding: 1.5rem 0 0.5rem; }
+.vp-home { display: grid; gap: 2.25rem; padding-top: 0.75rem; }
+.vp-hero { text-align: center; display: grid; gap: 0.85rem; justify-items: center; padding: 1.1rem 0 0; }
 .vp-hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-size: clamp(2.15rem, 4.6vw, 3.55rem);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   margin: 0;
-  max-width: 16ch;
+  max-width: none;
+  text-wrap: balance;
 }
-.vp-hero .vp-verse { font-family: var(--font-read); font-style: italic; color: var(--ink-soft); max-width: 34rem; margin: 0; }
-.vp-hero .vp-sub { font-size: 1.12rem; color: var(--ink-soft); max-width: 36rem; margin: 0; }
+.vp-hero .vp-sub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  max-width: 40rem;
+  margin: -0.15rem 0 0.2rem;
+}
+.vp-hero .vp-dot { color: var(--gold); margin-inline: 0.5rem; font-weight: 700; }
+@media (max-width: 520px) {
+  .vp-hero .vp-sub { font-size: 0.94rem; row-gap: 0.1rem; }
+  .vp-hero .vp-dot-2 { display: none; }
+  .vp-hero .vp-sub-end { flex-basis: 100%; }
+}
+.vp-hero .vp-verse {
+  font-family: var(--font-read);
+  font-style: normal;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 38rem;
+  width: min(38rem, 100%);
+  margin: 0.75rem 0 0;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--rule);
+  text-wrap: balance;
+}
+.vp-hero .vp-verse-ref {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-left: 0.55rem;
+  white-space: nowrap;
+}
 .vp-ask {
   width: min(38rem, 100%);
   display: flex;

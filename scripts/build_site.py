@@ -10251,9 +10251,8 @@ def build() -> None:
     home = f"""
 <div class="vp-home">
 <section class="vp-hero">
-  <h1>The way of the Fathers</h1>
-  <p class="vp-verse">&ldquo;Stand by the roads, and look, and ask for the ancient paths, where the good way is; and walk in it.&rdquo; Jeremiah 6:16</p>
-  <p class="vp-sub">How the Church Fathers spoke, acted, argued, lived and died, in their own words. {len(works)} works in fresh English translations, free to read and hear.</p>
+  <h1>The Way of the Fathers</h1>
+  <p class="vp-sub"><span>{len(works)} early Christian works</span><span class="vp-dot" aria-hidden="true">·</span><span>Fresh English &amp; audio</span><span class="vp-dot vp-dot-2" aria-hidden="true">·</span><span class="vp-sub-end">Free forever</span></p>
   <form class="vp-ask" action="/ask/" method="get" role="search">
     <input id="home-q" name="q" type="search" maxlength="300" aria-label="Ask what the Fathers said" placeholder="{escape(hint_first)}" data-hints="{escape(json.dumps(hints, ensure_ascii=False))}" autocomplete="off">
     <button type="submit">Ask</button>
@@ -10264,6 +10263,7 @@ def build() -> None:
     <li>{APP_BADGE}</li>
     <li>{GAMES_BADGE}</li>
   </ul>
+  <p class="vp-verse">Stand by the roads, and look, and ask for the ancient paths, where the good way is; and walk in it. <cite class="vp-verse-ref">Jeremiah 6:16</cite></p>
 </section>
 
 <section class="vp-today" aria-label="Start reading">
