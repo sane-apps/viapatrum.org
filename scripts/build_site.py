@@ -10252,7 +10252,7 @@ def build() -> None:
 <div class="vp-home">
 <section class="vp-hero">
   <h1>The Way of the Fathers</h1>
-  <p class="vp-sub"><span>{len(works)} early Christian works</span><span class="vp-dot" aria-hidden="true">·</span><span>Fresh English &amp; audio</span><span class="vp-dot vp-dot-2" aria-hidden="true">·</span><span class="vp-sub-end">Free forever</span></p>
+  <p class="vp-sub"><span>{len(works)} early Christian works</span><span class="vp-dot" aria-hidden="true">·</span><span>Modern English &amp; audio</span><span class="vp-dot vp-dot-2" aria-hidden="true">·</span><span class="vp-sub-end">Free forever</span></p>
   <form class="vp-ask" action="/ask/" method="get" role="search">
     <input id="home-q" name="q" type="search" maxlength="300" aria-label="Ask what the Fathers said" placeholder="{escape(hint_first)}" data-hints="{escape(json.dumps(hints, ensure_ascii=False))}" autocomplete="off">
     <button type="submit">Ask</button>
