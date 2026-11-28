@@ -56,6 +56,52 @@ class ParadiseLostPageTest(unittest.TestCase):
             ghtml = (dist / "paradise-lost" / "glossary" / "index.html").read_text(encoding="utf-8")
             self.assertEqual(ghtml.count('class="pl-gentry"'), 489)
 
+    def test_nov25_audio_name_goes_to_r2_with_audio_base(self) -> None:
+        # Spark's Nov 25 MP3s are named paradise-lost-bookNN.mp3 and are ~60 MB: with AUDIO_BASE set the page
+        # must point at R2 and list the file for upload, never copy it into dist (Pages file limit).
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            stage = root / "stage"
+            (stage / "audio").mkdir(parents=True)
+            mp3 = stage / "audio" / "paradise-lost-book03.mp3"
+            mp3.write_bytes(b"ID3fake")
+            PL.AUDIO_PENDING.clear()
+            import audio_r2
+            old_sha = audio_r2._sha256
+            audio_r2._sha256 = lambda src: "ab" * 32  # keep the real outputs/audio-key-cache.json untouched
+            old = os.environ.get("AUDIO_BASE")
+            os.environ["AUDIO_BASE"] = "https://audio.example.org"
+            try:
+                url = PL._find_and_stage_audio(3, [stage], root / "dist")
+            finally:
+                audio_r2._sha256 = old_sha
+                if old is None:
+                    os.environ.pop("AUDIO_BASE", None)
+                else:
+                    os.environ["AUDIO_BASE"] = old
+            self.assertTrue(url.startswith("https://audio.example.org/paradise-lost/book-03."), url)
+            self.assertFalse((root / "dist").exists())
+            self.assertEqual(len(PL.AUDIO_PENDING), 1)
+            self.assertEqual(PL.AUDIO_PENDING[0]["src"], str(mp3))
+            out = root / "pending.jsonl"
+            self.assertEqual(PL.write_pending(out), 1)
+            self.assertIn('"key": "paradise-lost/book-03.', out.read_text())
+            PL.AUDIO_PENDING.clear()
+
+    def test_first_stage_with_timing_wins(self) -> None:
+        # The MP3-time timing folder comes before Spark's video-time timing.
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            a, b = root / "a", root / "b"
+            for d, start in ((a, 1.5), (b, 99.0)):
+                (d / "timing" / "book2").mkdir(parents=True)
+                (d / "timing" / "book2" / "manifest.json").write_text(json.dumps(
+                    {"total_duration_s": 10.0, "sentences": [{"line_start": 1, "line_end": 2, "start": start, "end": 5.0}]}))
+            url, dur, l2s, ends = PL._find_and_stage_timing(2, [a, b], root / "dist")
+            data = json.loads((root / "dist" / url.lstrip("/")).read_text())
+            self.assertEqual(data[0]["start"], 1.5)
+
     def test_auto_hydrates_staged_poem_text_art_and_audio(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

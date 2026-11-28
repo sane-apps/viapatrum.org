@@ -9413,6 +9413,9 @@ def _list_kjv_audio() -> None:
         if listen.pending and inject_audio._labels_on():
             n = listen.write_pending(inject_audio.R2_PENDING)
             print(f"kjv listen: {n} mp3s listed for the R2 upload", flush=True)
+    if paradise_lost_page.AUDIO_PENDING and inject_audio._labels_on():
+        n = paradise_lost_page.write_pending(inject_audio.R2_PENDING)
+        print(f"paradise-lost: {n} audiobook mp3s listed for the R2 upload", flush=True)
 
 
 def _default_dist() -> bool:

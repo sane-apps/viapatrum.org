@@ -14,6 +14,7 @@ Generates 14 pages + compact runtime glossary JSON:
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -24,7 +25,20 @@ from typing import Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "paradise-lost"
-STAGE_DEFAULT = Path("/Volumes/SaneBulk/viapatrum/paradise-lost-2026-11-24")
+# Staged deliveries, first match wins (27 Nov 2026): MP3-time sentence timing (Claude, aligned to the Nov 25
+# audiobooks; Spark's Nov 25 timing/ is in video time and drifts from the MP3s), then Spark's Nov 25 package
+# (rebuilt audiobook MP3s, PDFs, revised intros), then the Nov 24 package (poem text, artwork; its text is
+# byte-identical to the final display text per the Nov 25 README).
+STAGE_DIRS = (
+    Path("/Volumes/SaneBulk/viapatrum/paradise-lost-2026-11-27-audiotime"),
+    Path("/Volumes/SaneBulk/viapatrum/paradise-lost-2026-11-25"),
+    Path("/Volumes/SaneBulk/viapatrum/paradise-lost-2026-11-24"),
+)
+STAGE_DEFAULT = STAGE_DIRS[-1]  # kept for callers that read one folder
+# Audiobook MP3s go to R2 like every other Via Patrum recording (audio_r2.py): ~60 MB each, over the Pages file
+# limit. With AUDIO_BASE set (ship.sh sets it) the page points at the R2 key and the row waits here until
+# build_site._list_kjv_audio writes it to the upload list, after _attach_players resets that list.
+AUDIO_PENDING: list[dict] = []
 WEB_ART_CACHE = ROOT / "outputs" / "paradise-lost-web-art"
 CWEBP_BIN = shutil.which("cwebp") or ("/opt/homebrew/bin/cwebp" if Path("/opt/homebrew/bin/cwebp").is_file() else None)
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
@@ -303,14 +317,31 @@ def _find_and_stage_audio(book_num: int, roots: list[Path], dist: Path) -> str |
             f"audio/book{book_num:02d}.mp3",
             f"audio/book{book_num}.mp3",
             f"audio/paradise-lost-book-{book_num:02d}.mp3",
+            f"audio/paradise-lost-book{book_num:02d}.mp3",  # Spark's Nov 25 names
         ):
             ap = base / rel
             if ap.is_file():
+                audio_base = os.environ.get("AUDIO_BASE", "").rstrip("/")
+                if audio_base:
+                    from audio_r2 import file_key
+                    key = file_key(ap, "paradise-lost", f"book-{book_num:02d}")
+                    AUDIO_PENDING.append({"src": str(ap), "key": key})
+                    return f"{audio_base}/{key}"
                 dest = dist / "assets" / "paradise-lost" / "audio" / f"book-{book_num:02d}.mp3"
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ap, dest)
                 return f"/assets/paradise-lost/audio/book-{book_num:02d}.mp3"
     return None
+
+
+def write_pending(path: Path) -> int:
+    """Append this build's audiobook rows to the R2 upload list ship.sh syncs; returns the count."""
+    rows = list({r["key"]: r for r in AUDIO_PENDING}.values())
+    if rows:
+        with open(path, "a") as fh:
+            for r in rows:
+                fh.write(json.dumps(r) + "\n")
+    return len(rows)
 
 
 def _pick_scene_positions(lines: list[str], count: int, sent_ends: list[int]) -> list[int]:
@@ -473,11 +504,11 @@ def app_work(data_dir: Path | None = None, stage_dir: Path | None = None) -> dic
     None (with a printed reason) unless all twelve books have text, so the app never gets half a poem.
     """
     ddir = data_dir or DATA_DIR
-    sdir = stage_dir if stage_dir is not None else STAGE_DEFAULT
+    sdirs = [stage_dir] if stage_dir is not None else list(STAGE_DIRS)
     if not (ddir / "manifest.json").is_file():
         return None
     manifest = json.loads((ddir / "manifest.json").read_text(encoding="utf-8"))
-    roots = [sdir, ddir]
+    roots = [*sdirs, ddir]
     sections = []
     for bm in manifest.get("books") or []:
         bn = int(bm["book"])
@@ -600,7 +631,7 @@ def build(
 ) -> dict:
     """Build /paradise-lost/, /paradise-lost/book-1..12/, and /paradise-lost/glossary/."""
     ddir = data_dir or DATA_DIR
-    sdir = stage_dir if stage_dir is not None else STAGE_DEFAULT
+    sdirs = [stage_dir] if stage_dir is not None else list(STAGE_DIRS)
     if not (ddir / "manifest.json").is_file():
         return {"pages": 0, "books": 0, "glossary": 0}
 
@@ -655,7 +686,7 @@ def build(
     playlist_url = f"https://www.youtube.com/playlist?list={playlist_id}" if playlist_id else ""
     live_video_count = sum(1 for b in books_meta if b.get("video_id"))
 
-    roots = [sdir, ddir]
+    roots = [*sdirs, ddir]
     book_cards: list[str] = []
     pages_written = 0
     books_with_text = 0

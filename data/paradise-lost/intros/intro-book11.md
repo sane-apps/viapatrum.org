@@ -4,7 +4,7 @@ A prayer whispered in a ruined garden rises to Heaven's throne, and Heaven answe
 Welcome to Via Patrum, where the great Christian classics are read aloud.
 Milton had watched a revolution fail, and he gives Adam a view of history, its violence and its mercies.
 The Son intercedes for Adam and Eve, God accepts their prayer but decrees they must leave Paradise, and Michael, the archangel sent in judgment and mercy, puts Eve to sleep and leads Adam up a hill.
-Adam sees Cain murder Abel, a house of diseases, violence filling the earth, Enoch, the man who walked with God and was taken, and finally the Flood, with Noah's ark and the rainbow of promise.
+Adam sees Cain, his first son, murder Abel, his brother, a house of diseases, violence filling the earth, Enoch, the man who walked with God and was taken up alive, and finally the Flood, with Noah's ark and the rainbow of promise.
 If this reading serves you, like, subscribe, and share it with someone who has always meant to read Milton.
 Now, Milton, on Paradise Lost, Book Eleven.
 
@@ -12,7 +12,7 @@ Now, Milton, on Paradise Lost, Book Eleven.
 
 Book Eleven begins on its knees. Adam and Eve stand repentant in prayer, and their sighs, carried by the Spirit, rise past the heavenly doors to the throne of God. There the Son presents their prayers like incense and intercedes for them, pointing to the grace already planted in their hearts. The Father accepts their prayer. Pardon is real, and so is consequence: they cannot stay in Paradise. God sends the archangel Michael to lead them out, and to soften the sentence by showing Adam what will come of his line.
 
-Michael arrives with a band of cherubim to guard the garden. He first puts Eve to sleep, so that she receives the future in dreams, and leads Adam up the highest hill in Paradise. There Adam's eyes are opened, stage by stage, to the ages ahead. He sees Cain strike down his brother Abel, the first murder, and learns that death has many doors: a house of sickness where diseases crowd together, and the deaths that come by violence, by excess, and by age. He sees mankind given over to pleasure and feasting, then to giants and war, until violence fills the earth.
+Michael arrives with a band of cherubim, mighty angels of the highest rank, to guard the garden. He first puts Eve to sleep, so that she receives the future in dreams, and leads Adam up the highest hill in Paradise. There Adam's eyes are opened, stage by stage, to the ages ahead. He sees Cain strike down his brother Abel, the first murder, and learns that death has many doors: a house of sickness where diseases crowd together, and the deaths that come by violence, by excess, and by age. He sees mankind given over to pleasure and feasting, then to giants and war, until violence fills the earth.
 
 In the middle of the corruption one man stands apart. Enoch warns his generation, is hated for it, and is taken up alive by God rather than left to die at violent hands. Then the vision darkens to its worst and turns. The Flood comes, the waters cover the hills Adam can see, and Noah's ark rides alone on the waste. At last the waters fall, a dove returns, and a rainbow stands in the clouds as the sign of God's covenant never to drown the world again. Adam weeps through these visions, and Michael steadies him at each stage.
 

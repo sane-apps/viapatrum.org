@@ -4,7 +4,7 @@ Everything in Eden has been building toward this morning, and by nightfall nothi
 Welcome to Via Patrum, where the great Christian classics are read aloud.
 Milton warned from the first book that his song would turn this way, and here he changes his notes, as he says, to tragic.
 Satan returns by night and enters the serpent, the animal he possesses, and finds Eve alone after she persuades Adam to let them work apart.
-The serpent flatters her, claims the forbidden fruit, from the Tree of the Knowledge of Good and Evil, gave him speech, and she eats; Adam eats knowingly, choosing to die with her rather than live without her, and shame and blame follow.
+The serpent flatters her, claims the forbidden fruit, from the Tree of the Knowledge of Good and Evil, the one tree God had told them not to eat from, gave him speech, and she eats; Adam eats knowingly, choosing to die with her rather than live without her, and shame and blame follow.
 If this reading serves you, like, subscribe, and share it with someone who has always meant to read Milton.
 Now, Milton, on Paradise Lost, Book Nine.
 
