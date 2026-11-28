@@ -599,12 +599,32 @@
         "edition": "Southern Baptist Convention text"
       },
       "translation": "published"
+    },
+    {
+      "id": "augustine-letter-98-9",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 408,
+      "work": "Letter 98 (to Boniface)",
+      "locus": "9",
+      "answer": "sign",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "sicut ergo secundum quendam modum sacramentum corporis Christi corpus Christi est, sacramentum sanguinis Christi sanguis Christi est, ita sacramentum fidei fides est.",
+      "english": "Therefore, just as in a certain manner the sacrament of the body of Christ is the body of Christ, and the sacrament of the blood of Christ is the blood of Christ, so the sacrament of faith is faith.",
+      "context": "One of the most contested patristic lines in Reformation debates: Augustine explains that sacraments bear the names of the realities they signify because of their real likeness and bond.",
+      "source": {
+        "book": "augustine-letters",
+        "section": "98.9"
+      }
     }
   ],
   "gaps": [
     {
       "author": "Augustine of Hippo",
-      "work": "Sermons 227 and 272; Tractates on John 26; Expositions of the Psalms 98.9; Letter 98.9",
+      "work": "Sermons 227 and 272; Tractates on John 26; Expositions of the Psalms 98.9",
       "year": 410,
       "why": "Augustine's most quoted Eucharist passages (\"If you are the body of Christ, your mystery lies on the Lord's table\"; \"Believe, and you have eaten\"; no one eats that flesh without first adoring it). None is in the library, and the usual web text refused automated download.",
       "action": "intake",

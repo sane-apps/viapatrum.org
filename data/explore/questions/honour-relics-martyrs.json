@@ -212,17 +212,28 @@
         "book": "sozomen-ecclesiastical-history",
         "section": "5.9"
       }
+    },
+    {
+      "id": "augustine-city-of-god-22-8-relics",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 426,
+      "work": "City of God",
+      "locus": "22.8",
+      "answer": "honoured",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "Ad aquas Tibilitanas episcopo adferente Praeiecto martyris gloriosissimi Stephani memoria ueniebat magnae multitudinis concursu et occursu. Ibi caeca mulier, ut ad episcopum portantem duceretur, orauit; flores, quos ferebat, dedit, recepit. oculis admouit, protinus uidit.",
+      "english": "At Aquae Tibilitanae, as Bishop Praeiectus was bringing the relics of the most glorious martyr Stephen amid a great throng of people, a blind woman asked to be led to the bishop carrying them; she gave the flowers she held, received them back, touched them to her eyes, and immediately saw.",
+      "context": "Augustine catalogs eyewitness healings at shrines of St. Stephen across North Africa, testifying to widespread fifth-century veneration of martyr relics.",
+      "source": {
+        "book": "augustine-city-of-god",
+        "section": "22.8"
+      }
     }
   ],
   "gaps": [
-    {
-      "author": "Augustine of Hippo",
-      "work": "City of God 22.8",
-      "year": 426,
-      "why": "Miracles at the shrine of Stephen's relics in Africa. The fetched Latin Library copy lacks chapters 6–11.",
-      "action": "intake",
-      "source_hint": "Dombart and Kalb (Teubner 1877–1905)"
-    },
     {
       "author": "Jerome",
       "work": "Against Vigilantius 5–8",

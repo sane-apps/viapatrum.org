@@ -267,17 +267,29 @@
         "edition": "Vatican English text"
       },
       "translation": "published"
+    },
+    {
+      "id": "augustine-letter-102-12",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 409,
+      "work": "Letter 102 (to Deogratias)",
+      "locus": "2.12",
+      "answer": "logos",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "Itaque ab eiordio generis humani quicumque in eum crediderunt eumque utcumque intellexerunt et secundum eius praecepta pie iusteque uixerunt, quando libet et ubi libet fuerint, per eum procul dubio salui facti sunt.",
+      "english": "Therefore from the beginning of the human race, whoever believed in him and understood him in whatever measure and lived devoutly and justly according to his precepts, whenever and wherever they lived, were without doubt saved through him.",
+      "context": "Answering Porphyry's question about all who lived before Christ's coming, Augustine says salvation has always been through Christ, known in varying degrees before the Incarnation.",
+      "source": {
+        "book": "augustine-letters",
+        "section": "102.12"
+      }
     }
   ],
   "gaps": [
-    {
-      "author": "Augustine of Hippo",
-      "work": "Letter 102, question 2",
-      "year": 409,
-      "why": "Why Christ came so late, and the saved before him.",
-      "action": "intake",
-      "source_hint": "Goldbacher, CSEL 34 (1895)"
-    },
     {
       "author": "Huldrych Zwingli",
       "work": "Exposition of the Christian Faith",

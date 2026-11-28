@@ -327,18 +327,29 @@
         "edition": "Huldrych Zwingli, Sixty-Seven Articles, Article 18 (1523)"
       },
       "translation": "published"
-    }
-  ],
-  "gaps": [
+    },
     {
+      "id": "augustine-city-of-god-10-20",
       "author": "Augustine of Hippo",
-      "work": "City of God 10.20",
+      "dates": "354–430",
       "year": 417,
-      "why": "The Church offers itself in the sacrifice of Christ.",
-      "action": "intake",
-      "source_hint": "thelatinlibrary.com/augustine/civ10.shtml"
+      "work": "City of God",
+      "locus": "10.20",
+      "answer": "offering",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "Per hoc et sacerdos est, ipse offerens, ipse et oblatio. Cuius rei sacramentum cottidianum esse uoluit ecclesiae sacrificium, quae cum ipsius capitis corpus sit, se ipsam per ipsum discit offerre.",
+      "english": "Thus he is both the priest, himself making the offering, and himself the oblation. And he willed the Church's daily sacrifice to be the sacrament of this reality: since the Church is the body of him who is her head, she learns to offer herself through him.",
+      "context": "Augustine unites Christ's once-for-all sacrifice with the Eucharist: the Church does not repeat Calvary, but is joined to Christ's self-offering as his body.",
+      "source": {
+        "book": "augustine-city-of-god",
+        "section": "10.20"
+      }
     }
   ],
+  "gaps": [],
   "related": {
     "timeline": "eucharist-sacrifice",
     "topics": [

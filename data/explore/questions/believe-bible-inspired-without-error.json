@@ -191,18 +191,29 @@
         "section": "27"
       },
       "translation": "dossier"
-    }
-  ],
-  "gaps": [
+    },
     {
+      "id": "augustine-letter-82-3",
       "author": "Augustine of Hippo",
-      "work": "Letter 82.3, to Jerome",
+      "dates": "354–430",
       "year": 405,
-      "why": "\"I firmly believe that none of their authors erred in writing anything.\" Augustine's letters are not in the library yet.",
-      "action": "intake",
-      "source_hint": "Maurist text, Migne PL 33"
+      "work": "Letter 82 (to Jerome)",
+      "locus": "1.3",
+      "answer": "no-error",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "solis eis scripturarum libris, qui iam canonici appellantur, didici hunc timorem honoremque deferre, ut nullum eorum auctorem scribendo errasse aliquid firmissime credam ac, si aliquid in eis offendero litteris, quod uideatur contrarium ueritati, nihil aliud quam uel mendosum esse codicem uel interpretem non adsecutum esse, quod dictum est, uel me minime intellexisse non ambigam.",
+      "english": "Only to those books of Scripture which are now called canonical have I learned to give such reverence and honor that I most firmly believe none of their authors erred in writing anything; and if I encounter anything in those writings that seems contrary to truth, I do not hesitate to conclude either that the manuscript is faulty, or that the translator missed what was said, or that I have failed to understand it.",
+      "context": "Debating Jerome over Paul's rebuke of Peter in Galatians 2, Augustine states the classic patristic rule of scriptural inerrancy.",
+      "source": {
+        "book": "augustine-letters",
+        "section": "82.3"
+      }
     }
   ],
+  "gaps": [],
   "related": {
     "topics": [
       "scripture-inspiration"

@@ -305,17 +305,29 @@
         "edition": "Savoy Declaration of Faith and Order (1658)"
       },
       "translation": "published"
+    },
+    {
+      "id": "origen-first-principles-2-11-2",
+      "author": "Origen of Alexandria",
+      "dates": "c. 185–c. 253",
+      "year": 225,
+      "work": "On First Principles (Latin of Rufinus)",
+      "locus": "2.11.2",
+      "answer": "church",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "Quidam ergo laborem quodammodo intellegentiae recusantes et superficiem quandam legis litterae consectantes... repromissiones futuras in voluptate et luxuria corporis exspectandas; et propter hoc praecipue carnes iterum desiderant post resurrectionem tales, quibus manducandi et bibendi et omnia, quae carnis et sanguinis sunt, agendi nusquam desit facultas",
+      "english": "Some, refusing the labor of deeper understanding and clinging to the surface of the letter, expect the future promises to be fulfilled in bodily pleasure and luxury; for this reason they long after the resurrection for bodies that never lack the means of eating, drinking, and doing everything that belongs to flesh and blood.",
+      "context": "Origen launches the first major theological critique of earthly millennialism (chiliasm), urging a spiritual reading of Revelation's promises.",
+      "source": {
+        "book": "origen-principiis",
+        "section": "2.6-2.11"
+      }
     }
   ],
   "gaps": [
-    {
-      "author": "Origen of Alexandria",
-      "work": "On First Principles 2.11.2",
-      "year": 225,
-      "why": "Quoted from the Lommatzsch witness: origen-principiis-2-11. Still open: the library's origen-principiis book holds working summaries, not the text; lock the real De Principiis text (Koetschau, GCS 22, 1913) as library sections.",
-      "action": "relock-source",
-      "source_hint": "Koetschau GCS 22 (1913); Lommatzsch vol. 21 (quoted)"
-    },
     {
       "author": "John Nelson Darby",
       "work": "Writings on the rapture",

@@ -231,17 +231,29 @@
         "book": "cyprian-on-mortality",
         "section": "25"
       }
+    },
+    {
+      "id": "augustine-letter-199-52",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 419,
+      "work": "Letter 199 (to Hesychius)",
+      "locus": "13.52",
+      "answer": "unknown",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "error quidem in utroque uitandus est. quantum ab homine uitari potest. siue citius siue tardius, quam futurum est, dominus uenturus esse credatur; sed mihi quisquam non uidetur errare, cum aliquid nescire se scit, sed cum se putat scire. quod nescit.",
+      "english": "Error is to be avoided on both sides as far as a human being can, whether one believes the Lord will come sooner or later than he actually will; yet it seems to me a person does not err when he knows he does not know something, but when he thinks he knows what he does not know.",
+      "context": "Answering Bishop Hesychius, who tried to calculate the end of the world from Daniel's weeks, Augustine turns date-setting aside in favor of humble readiness.",
+      "source": {
+        "book": "augustine-letters",
+        "section": "199.52"
+      }
     }
   ],
   "gaps": [
-    {
-      "author": "Augustine of Hippo",
-      "work": "Letters 197–199, to Hesychius",
-      "year": 419,
-      "why": "A bishop who expected the end soon, and Augustine's reply.",
-      "action": "intake",
-      "source_hint": "Goldbacher, CSEL 57 (1911)"
-    },
     {
       "author": "Montanists",
       "work": "The descent of the New Jerusalem at Pepuza",

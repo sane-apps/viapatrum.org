@@ -197,6 +197,26 @@
         "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 437"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "augustine-letter-54-2",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 400,
+      "work": "Letter 54 (to Januarius)",
+      "locus": "2.2",
+      "answer": "often",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "alii cotidie communicant corpori et sanguini dominico, alii certis diebus accipiunt, alibi nullus dies intermittitur, quo non offeratur. alibi sabbato tantum et dominico, alibi tantum dominico... totum hoc genus rerum liberas habet obseruationes",
+      "english": "Some receive communion in the Lord's body and blood every day, while others receive on certain days; in some places no day passes without the offering, in others only on Saturday and Sunday, and in still others on Sunday alone... All matters of this kind allow free variation in practice.",
+      "context": "Augustine documents wide local diversity around AD 400 (daily, weekend, or Sunday-only communion) and counsels Christians to follow the custom of whichever church they visit.",
+      "source": {
+        "book": "augustine-letters",
+        "section": "54.2"
+      }
     }
   ],
   "gaps": [
@@ -207,14 +227,6 @@
       "why": "\"We communicate four times a week.\"",
       "action": "intake",
       "source_hint": "Courtonne (copyright) as note; Migne PG 32 (fetched scan)"
-    },
-    {
-      "author": "Augustine of Hippo",
-      "work": "Letter 54.2–3",
-      "year": 400,
-      "why": "Some receive daily, some on certain days; follow your church's custom.",
-      "action": "intake",
-      "source_hint": "Goldbacher, CSEL 34 (1895)"
     }
   ],
   "related": {

@@ -441,6 +441,44 @@
         "edition": "Orthodox Presbyterian Church text"
       },
       "translation": "published"
+    },
+    {
+      "id": "cyril-jerusalem-cat-4-33",
+      "author": "Cyril of Jerusalem",
+      "dates": "c. 313–386",
+      "year": 350,
+      "work": "Catechetical Lectures",
+      "locus": "4.33",
+      "answer": "hebrew",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Ἀναγίνωσκε τὰς θείας γραφὰς, τὰς εἴκοσι δύο βίβλους τῆς παλαιᾶς διαθήκης ταύτας, τὰς ὑπὸ τῶν ἑβδομήκοντα δύο Ἑρμηνευτῶν ἑρμηνευθείσας.",
+      "english": "Read the divine Scriptures, these twenty-two books of the Old Testament, which were translated by the seventy-two interpreters.",
+      "context": "Instructing baptismal candidates in Jerusalem, Cyril urges them to stick to the twenty-two canonical Old Testament books (including Baruch with Jeremiah) and leave disputed works aside.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/khaz-cyrillus-hierosolymitanus-pg-33-catecheses-ad-illuminandos.txt",
+        "edition": "PG 33 (Catecheses ad illuminandos)"
+      }
+    },
+    {
+      "id": "amphilochius-iambi-ot-canon",
+      "author": "Amphilochius of Iconium",
+      "dates": "c. 340–c. 395",
+      "year": 380,
+      "work": "Iambics for Seleucus",
+      "locus": "261–288",
+      "answer": "hebrew",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "τὰς τῆς παλαιᾶς πρῶτα διαθήκης ἐρῶ. ἡ πεντάτευχος τὴν κτίσιν, εἶτ' ἔξοδον, λευιτικὸν δὲ τὴν μέσην βίβλον ἔχει, μεθ' ἣν ἀριθμούς, εἶτα δευτερονόμιον. τούτοις Ἰησοῦν προστίθει καὶ τοὺς κριτάς, ἔπειτα τὴν Ῥοὺθ βασιλειῶν τε τέσσαρας βίβλους",
+      "english": "First I will name the books of the Old Testament: the Pentateuch has Creation, then Exodus, Leviticus as the middle book, after that Numbers, then Deuteronomy. To these add Joshua and Judges, then Ruth and the four books of Kingdoms.",
+      "context": "Writing in Asia Minor, Amphilochius lists the twenty-two Hebrew Old Testament books (noting that some add Esther) and excludes the deuterocanonicals.",
+      "source": {
+        "book": "amphilochius-iambi-seleucum",
+        "section": "u01-rem-close"
+      }
     }
   ],
   "gaps": [
@@ -453,28 +491,12 @@
       "source_hint": "Greek fragments, Migne PG 26.1176–1180; Coptic in Lefort (1955, check copyright) or older Schmidt edition"
     },
     {
-      "author": "Cyril of Jerusalem",
-      "work": "Catechetical Lecture 4.33–36",
-      "year": 350,
-      "why": "Gives the twenty-two books and tells catechumens to read nothing of the apocrypha.",
-      "action": "intake",
-      "source_hint": "Reischl and Rupp, Cyrilli opera (1848), vol. 1"
-    },
-    {
       "author": "Council of Carthage (397) / Hippo (393)",
       "work": "Canon on the Scriptures",
       "year": 397,
       "why": "The African list that matches Augustine's forty-four books.",
       "action": "intake",
       "source_hint": "Bruns, Canones apostolorum et conciliorum (1839), vol. 1"
-    },
-    {
-      "author": "Amphilochius of Iconium",
-      "work": "Iambics to Seleucus",
-      "year": 394,
-      "why": "A verse list that notes some add Esther.",
-      "action": "intake",
-      "source_hint": "Migne PG 37.1577–1600 (printed among Gregory of Nazianzus)"
     },
     {
       "author": "John of Damascus",

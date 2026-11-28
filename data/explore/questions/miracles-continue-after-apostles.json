@@ -180,18 +180,48 @@
         "book": "athanasius-vita-antonii",
         "section": "36"
       }
-    }
-  ],
-  "gaps": [
+    },
     {
+      "id": "augustine-city-of-god-22-8-miracles",
       "author": "Augustine of Hippo",
-      "work": "City of God 22.8; Retractations 1.13.7",
+      "dates": "354–430",
+      "year": 426,
+      "work": "City of God",
+      "locus": "22.8",
+      "answer": "continue",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "Nam etiam nunc fiunt miracula in eius nomine, siue per sacramenta eius siue per orationes uel memorias sanctorum eius; sed non eadem claritate inlustrantur, ut tanta quanta illa gloria diffamentur.",
+      "english": "For even now miracles take place in his name, whether through his sacraments or through the prayers or memorials of his saints; only they are not publicized with the same brilliance so as to be broadcast with the same fame as the biblical ones.",
+      "context": "In his mature work, Augustine catalogs more than twenty contemporary healings he witnessed or verified in North Africa.",
+      "source": {
+        "book": "augustine-city-of-god",
+        "section": "22.8"
+      }
+    },
+    {
+      "id": "augustine-retractations-1-13-miracles",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
       "year": 427,
-      "why": "His change of mind on present miracles.",
-      "action": "intake",
-      "source_hint": "Dombart (Teubner); Migne PL 32"
+      "work": "Retractations",
+      "locus": "1.13 (reviewing On True Religion 25.47)",
+      "answer": "continue",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "Alio loco, cum miracula commemorassem, quae dominus lesus fecit, cum hic esset in carne, adiunxi dicens: cur, inquies, ista modo non fiunt? atque respondi: quia non mouerent, nisi mira essent; si autem solita essent, mira non essent. hoc autem dixi, quia non tanta nec omnia modo, non quia nulla fiunt etiam modo.",
+      "english": "In another place, after recalling the miracles the Lord Jesus did while here in the flesh, I asked why they do not happen now, and answered that they would not move us if they were routine. Yet I said this because not so many or all kinds happen now, not because none happen even now.",
+      "context": "Reviewing his own earlier writings at age 73, Augustine explicitly corrects any cessationist reading of his youth.",
+      "source": {
+        "book": "augustine-retractations",
+        "section": "1.13"
+      }
     }
   ],
+  "gaps": [],
   "related": {
     "topics": [
       "miracles"

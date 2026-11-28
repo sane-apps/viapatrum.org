@@ -199,26 +199,48 @@
         "edition": "Orthodox Presbyterian Church text"
       },
       "translation": "published"
-    }
-  ],
-  "gaps": [
-    {
-      "author": "Augustine of Hippo",
-      "work": "City of God 18.43–44",
-      "year": 425,
-      "why": "Holds that both the Hebrew and the Seventy were given by the one Spirit.",
-      "action": "intake",
-      "source_hint": "Dombart, Teubner (1877); Maurist PL 41"
     },
     {
-      "author": "Augustine and Jerome",
-      "work": "Letters 71, 75, 82",
-      "year": 404,
-      "why": "Their argument over Jerome's translation, including the riot at Oea over Jonah's plant.",
-      "action": "intake",
-      "source_hint": "Maurist text, Migne PL 33"
+      "id": "augustine-letter-71-5",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 403,
+      "work": "Letter 71 (to Jerome)",
+      "locus": "3.5",
+      "answer": "septuagint",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "Nam quidam frater noster episcopus cum lectitari instituisset in ecclesia, cui praeest, interpretationem tuam, mouit quiddam longe aliter abs te positum apud Ionam prophetam, quam erat omnium sensibus memoriaeque inueteratum et tot aetatum successionibus decantatum. factus est tantus tumultus in plebe maxime Graecis arguentibus et inflammantibus calumniam falsitatis",
+      "english": "When a brother bishop introduced your translation to be read in the church he leads, people were upset by a word in the prophet Jonah rendered quite differently from what had been rooted in everyone's memory and chanted through so many generations; such an uproar broke out among the congregation, especially with Greek speakers shouting charges of falsification.",
+      "context": "Augustine warns Jerome that switching Jonah's plant from the familiar Old Latin/Septuagint 'gourd' to Hebrew 'ivy' sparked a church uproar in Oea.",
+      "source": {
+        "book": "augustine-letters",
+        "section": "71.5"
+      }
+    },
+    {
+      "id": "augustine-city-of-god-18-43",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 425,
+      "work": "City of God",
+      "locus": "18.43",
+      "answer": "both",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "De auctoritate septuaginta interpretum, quae, saluo honore Hebraei stili, omnibus sit interpretibus praeferenda... hanc tamen, quae Septuaginta est, tamquam sola esset, sic recepit ecclesia, eaque utuntur Graeci populi Christiani",
+      "english": "On the authority of the seventy translators, which, while keeping due honor for the Hebrew original, is to be preferred to all other translations... this version, the Septuagint, the Church received as though it were the only one, and Greek Christian peoples use it.",
+      "context": "Late in life, Augustine honors both Jerome's Hebrew learning and the Septuagint, treating both as guided by the same Spirit.",
+      "source": {
+        "book": "augustine-city-of-god",
+        "section": "18.43"
+      }
     }
   ],
+  "gaps": [],
   "related": {
     "topics": [
       "lxx-and-form"

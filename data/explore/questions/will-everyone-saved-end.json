@@ -236,17 +236,29 @@
         "edition": "Denzinger, Enchiridion Symbolorum, 11th ed. (1911), no. 211 (Latin)"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "origen-first-principles-1-6-1",
+      "author": "Origen of Alexandria",
+      "dates": "c. 185–c. 253",
+      "year": 225,
+      "work": "On First Principles (Latin of Rufinus)",
+      "locus": "1.6.1",
+      "answer": "all",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "Oportet enim el subiecta esse omnia... Subiectionis enim nomen, qua Christo subicimur, salutem quae a Christo est indicat subiectorum",
+      "english": "For all things must be subjected to him... Now the very word 'subjection,' by which we are subjected to Christ, indicates the salvation that comes from Christ to those who are subjected.",
+      "context": "In his most famous discussion of 1 Corinthians 15:28, Origen reads the final subjection of all things to Christ as their eventual healing and salvation.",
+      "source": {
+        "book": "origen-principiis",
+        "section": "1.6-1.8"
+      }
     }
   ],
   "gaps": [
-    {
-      "author": "Origen of Alexandria",
-      "work": "On First Principles 1.6 and 3.6",
-      "year": 225,
-      "why": "Quoted in Origen's own words (Rufinus's Latin) from the Lommatzsch witness: origen-principiis-1-6 and origen-principiis-3-6. Still open: the library's origen-principiis book holds working summaries, not the text; lock the real De Principiis text (Koetschau, GCS 22, 1913) as library sections.",
-      "action": "relock-source",
-      "source_hint": "Koetschau, GCS 22 (1913); Lommatzsch vol. 21 (quoted)"
-    },
     {
       "author": "Isaac of Nineveh",
       "work": "Second Part, Discourses 39–41",

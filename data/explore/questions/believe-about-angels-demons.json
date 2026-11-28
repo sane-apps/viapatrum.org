@@ -222,6 +222,25 @@
         "book": "augustine-divination-of-demons",
         "section": "1"
       }
+    },
+    {
+      "id": "augustine-city-of-god-12-9",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 417,
+      "work": "City of God",
+      "locus": "12.9",
+      "answer": "fallen",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "mala scilicet uoluntate hoc ipso quod a bona defecerunt; a qua non defecissent. si utique noluissent. Si autem boni angeli fuerunt prius sine bona uoluntate eamque in se ipsi Deo non operante fecerunt, ergo meliores a se ipsis quam ab illo facti sunt. Absit.",
+      "english": "The fallen angels became evil by a bad will, simply by falling away from the good, from which they would not have fallen had they not willed it. Yet if the good angels first existed without a good will and produced it in themselves without God working in them, then they made themselves better than God made them. Far be it!",
+      "context": "Augustine moves angelology decisively away from the Genesis 6 Watchers story: angels were created good together, and some fell through prideful turning of the will.",
+      "source": {
+        "book": "augustine-city-of-god",
+        "section": "12.9"
+      }
     }
   ],
   "gaps": [
@@ -232,14 +251,6 @@
       "why": "The nine choirs of angels.",
       "action": "intake",
       "source_hint": "Migne PG 3"
-    },
-    {
-      "author": "Augustine of Hippo",
-      "work": "City of God 11.9–15 and 12.1–9",
-      "year": 417,
-      "why": "The creation and fall of the angels.",
-      "action": "intake",
-      "source_hint": "thelatinlibrary.com/augustine/civ11.shtml"
     }
   ],
   "related": {

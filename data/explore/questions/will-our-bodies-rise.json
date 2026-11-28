@@ -207,17 +207,29 @@
         "edition": "The Latin Library text (Dombart)"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "origen-first-principles-2-10-1",
+      "author": "Origen of Alexandria",
+      "dates": "c. 185–c. 253",
+      "year": 225,
+      "work": "On First Principles (Latin of Rufinus)",
+      "locus": "2.10.1",
+      "answer": "spiritual",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "Arbitror apostolo Paulo dicente quia seminatur corpus animale, resurget corpus spiritale, istos negare non posse quod corpus resurgat vel quia in resurrectione corporibus utamur.",
+      "english": "Since the apostle Paul says, 'It is sown a natural body, it will rise a spiritual body,' I think they cannot deny that a body rises or that we will use bodies in the resurrection.",
+      "context": "Origen insists on a real bodily resurrection while arguing from 1 Corinthians 15 that the risen body is transformed into a glorious 'spiritual body' rather than mere mortal flesh.",
+      "source": {
+        "book": "origen-principiis",
+        "section": "2.6-2.11"
+      }
     }
   ],
   "gaps": [
-    {
-      "author": "Origen of Alexandria",
-      "work": "On First Principles 2.10-11; fragment in Methodius",
-      "year": 225,
-      "why": "Quoted from the Lommatzsch witness: origen-principiis-2-10. Still open: the library's origen-principiis book holds working summaries, not the text; lock the real De Principiis 2.10-11 text (Koetschau, GCS 22, 1913) as library sections.",
-      "action": "relock-source",
-      "source_hint": "Koetschau, GCS 22 (1913); Lommatzsch vol. 21 (quoted); Methodius, On the Resurrection (Bonwetsch, GCS 27)"
-    },
     {
       "author": "Methodius of Olympus",
       "work": "On the Resurrection",

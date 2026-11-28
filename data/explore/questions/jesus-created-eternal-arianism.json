@@ -258,18 +258,29 @@
         "book": "didymus-de-trinitate",
         "section": "u03-rem-early"
       }
-    }
-  ],
-  "gaps": [
+    },
     {
-      "author": "Alexander of Alexandria",
-      "work": "Letter to Alexander of Thessalonica",
+      "id": "alexander-alexandria-theodoret-1-4",
+      "author": "Alexander of Alexandria (in Theodoret, Church History)",
+      "dates": "c. 250–328",
       "year": 324,
-      "why": "Arius's bishop explains the controversy. Preserved in Theodoret's Church History 1.4.",
-      "action": "intake",
-      "source_hint": "Theodoret HE, Parmentier GCS (1911)"
+      "work": "Letter to Alexander of Thessalonica (in Theodoret, Church History)",
+      "locus": "1.4",
+      "answer": "eternal",
+      "voice": "quoted",
+      "strength": "explicit",
+      "lang": "grc",
+      "weight": "key",
+      "original": "δηλῶσαι ὑμῖν τὴν τῶν τοιούτων ἀπιστίαν ἐμαυτὸν διανέστηοα, λεγόντων ὅτι... οὐκ ἦν ὁ υἱὸς τοῦ θεοῦ, καὶ γέγονεν ὕστερον ὁ πρότερον μὴ ὑπάρχων... πάντα γάρ... ὁ θεὸς ἐξ οὐκ ὄντων ἐποίησε, συναναλαμβάνοντες τῇ τῶν ἁπάντων λογιχῶν τε καὶ ἀλόγων κτίσει καὶ τὸν υἱὸν τοῦ θεοῦ.",
+      "english": "I have roused myself to expose to you the unbelief of such men, who say that once the Son of God was not, and that he who previously did not exist came into being later... 'For God made all things out of nothing,' they say, lumping the Son of God in with the whole creation of rational and irrational beings.",
+      "context": "On the eve of Nicaea, Arius's own bishop warns other churches across the empire about Arius's novel claim that the Son is a creature.",
+      "source": {
+        "book": "theodoret-ecclesiastical-history",
+        "section": "1.4"
+      }
     }
   ],
+  "gaps": [],
   "related": {
     "topics": [
       "father-son-spirit"
