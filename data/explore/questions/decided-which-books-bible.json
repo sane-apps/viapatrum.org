@@ -111,6 +111,27 @@
       "translation": "dossier"
     },
     {
+      "id": "muratorian-fragment",
+      "author": "Muratorian Fragment (author unknown)",
+      "year": 190,
+      "date": "c. 190",
+      "work": "Muratorian Fragment",
+      "locus": "lines 2–9, 73–80",
+      "lang": "la",
+      "answer": "listed",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "The third book of the Gospel is that according to Luke. Luke, the physician, after Christ's ascension, when Paul had taken him along as a companion on his travels, wrote it in his own name from what he heard; he himself did not see the Lord in the flesh. ... But Hermas wrote the Shepherd very recently, in our own times, in the city of Rome, while his brother Pius the bishop sat in the chair of the church of Rome. So it ought to be read, but it cannot be read publicly to the people in church, either among the prophets, whose number is complete, or among the apostles, for it is after their time.",
+      "original": "tertium euangelii librum secundum Lucam. Lucas iste medicus post ascensum Christi cum eum Paulus quasi itineris sui socium secum adsumsisset nomine suo ex opinione conscripsit — Dominum tamen nec ipse uidit in carne ... Pastorem uero nuperrime temporibus nostris in Urbe Roma Hermas conscripsit, sedente cathedra Urbis Romae ecclesiae Pio Episcopo fratre eius; et ideo legi eum quidem oportet, se publicare uero in ecclesia populo, neque inter Prophetas, completum numero, neque inter apostolos, in finem temporum potest.",
+      "context": "The oldest surviving list of New Testament books, known from an eighth-century Latin copy. Most date it about 180 to 200; a few scholars argue for the fourth century. The Latin is barely grammatical; the text here is the usual restored reading. The test it applies to the Shepherd is apostolic date.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/url-muratorian-fragment.txt",
+        "edition": "Restored Latin from Theron, Evidence of Tradition (1957), as given at earlychristianwritings.com; single manuscript, Milan, Ambrosian Library I 101 sup."
+      },
+      "translation": "dossier"
+    },
+    {
       "id": "serapion-in-eusebius-6-12",
       "author": "Serapion of Antioch",
       "year": 200,
@@ -171,27 +192,6 @@
       "source": {
         "book": "eusebius-church-history",
         "section": "6.25"
-      },
-      "translation": "dossier"
-    },
-    {
-      "id": "muratorian-fragment",
-      "author": "Muratorian Fragment (author unknown)",
-      "year": 190,
-      "date": "c. 190",
-      "work": "Muratorian Fragment",
-      "locus": "lines 2–9, 73–80",
-      "lang": "la",
-      "answer": "listed",
-      "strength": "explicit",
-      "voice": "own",
-      "weight": "key",
-      "english": "The third book of the Gospel is that according to Luke. Luke, the physician, after Christ's ascension, when Paul had taken him along as a companion on his travels, wrote it in his own name from what he heard; he himself did not see the Lord in the flesh. ... But Hermas wrote the Shepherd very recently, in our own times, in the city of Rome, while his brother Pius the bishop sat in the chair of the church of Rome. So it ought to be read, but it cannot be read publicly to the people in church, either among the prophets, whose number is complete, or among the apostles, for it is after their time.",
-      "original": "tertium euangelii librum secundum Lucam. Lucas iste medicus post ascensum Christi cum eum Paulus quasi itineris sui socium secum adsumsisset nomine suo ex opinione conscripsit — Dominum tamen nec ipse uidit in carne ... Pastorem uero nuperrime temporibus nostris in Urbe Roma Hermas conscripsit, sedente cathedra Urbis Romae ecclesiae Pio Episcopo fratre eius; et ideo legi eum quidem oportet, se publicare uero in ecclesia populo, neque inter Prophetas, completum numero, neque inter apostolos, in finem temporum potest.",
-      "context": "The oldest surviving list of New Testament books, known from an eighth-century Latin copy. Most date it about 180 to 200; a few scholars argue for the fourth century. The Latin is barely grammatical; the text here is the usual restored reading. The test it applies to the Shepherd is apostolic date.",
-      "source": {
-        "witness": "outputs/question-dossiers/witnesses/url-muratorian-fragment.txt",
-        "edition": "Restored Latin from Theron, Evidence of Tradition (1957), as given at earlychristianwritings.com; single manuscript, Milan, Ambrosian Library I 101 sup."
       },
       "translation": "dossier"
     },
@@ -280,6 +280,27 @@
       "translation": "dossier"
     },
     {
+      "id": "carthage-419-canon-29-scriptures",
+      "author": "Council of Carthage",
+      "year": 419,
+      "date": "419",
+      "work": "Canons of Carthage",
+      "locus": "Canon 24 (29)",
+      "lang": "la",
+      "answer": "listed",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "That besides the canonical Scriptures nothing be read in church under the name of divine Scriptures. ... Of the New Testament: four books of the Gospels, one book of the Acts of the Apostles, fourteen letters of the apostle Paul, two of the apostle Peter, three of the apostle John, one of the apostle James, one of the apostle Jude, one book of the Apocalypse of John. Let this also be made known to our brother and fellow priest Boniface, bishop of the city of Rome, or to the other bishops of those parts, for confirming this canon, because we have received from the Fathers that these are to be read in church.",
+      "original": "Ut praeter canonicas Scripturas nihil in Ecclesia legatur sub nomine divinarum Scripturarum. ... Novi Testamenti: Evangeliorum libri quatuor, Actuum Apostolorum liber unus, Epistolae Pauli apostoli numero quatuordecim, Petri apostoli duae, Joannis apostoli tres, Jacobi apostoli una, Judae apostoli una, Apocalypsis Joannis liber unus. Hoc etiam fratri et consacerdoti nostro Bonifacio urbis Romae episcopo, vel aliis earum partium episcopis pro confirmando isto canone innotescat: quia a Patribus ita accepimus in Ecclesia legendum.",
+      "context": "Reaffirms the African list first drawn up at Hippo (393) and Carthage (397), naming all twenty-seven New Testament books and appealing to what they received from the Fathers.",
+      "source": {
+        "book": "council-of-carthage-419-canons",
+        "section": "29"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "trent-1546-canon",
       "author": "Council of Trent (Catholic)",
       "year": 1546,
@@ -330,14 +351,6 @@
       "why": "The first list of exactly our 27 New Testament books.",
       "action": "intake",
       "source_hint": "Greek fragments, Migne PG 26"
-    },
-    {
-      "author": "Councils of Hippo (393) and Carthage (397)",
-      "work": "Canon on the Scriptures",
-      "year": 397,
-      "why": "The African list of both Testaments.",
-      "action": "intake",
-      "source_hint": "Bruns, Canones apostolorum et conciliorum (1839)"
     },
     {
       "author": "Innocent I",

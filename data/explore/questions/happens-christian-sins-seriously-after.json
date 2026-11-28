@@ -205,6 +205,52 @@
       "translation": "dossier"
     },
     {
+      "id": "nicaea-325-canon-13-viaticum",
+      "author": "First Council of Nicaea",
+      "year": 325,
+      "date": "325",
+      "work": "Canons of Nicaea",
+      "locus": "Canon 13",
+      "lang": "grc",
+      "answer": "restored",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "Concerning the departing, the ancient and canonical law shall be kept even now, so that if anyone is departing this life, he shall not be deprived of the last and most necessary provision for the journey (viaticum). ... And in general, for anyone at all who is departing and asks to partake of the Eucharist, let the bishop impart it after examination.",
+      "original": "Περὶ δὲ τῶν ἐξοδευόντων ὁ παλαιὸς καὶ κανονικὸς νόμος φυλαχθήσεται καὶ νῦν, ὥστε εἴτις ἐξοδεύοι, τοῦ τελευταίου καὶ ἀναγκαιοτάτου ἐφοδίου μὴ ἀποστερεῖσθαι. ... Καθόλου δὲ καὶ περὶ παντὸς οὐτινοσοῦν ἐξοδεύοντος, αἰτοῦντος δὲ μετασχεῖν εὐχαριστίας, ὁ ἐπίσκοπος μετὰ δοκιμασίας ἐπιδότω.",
+      "context": "Even during long years of public penance (canons 11-12), Nicaea ordered that no dying penitent be refused communion.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Nicaea canon 13"
+      },
+      "translation": "ours"
+    },
+    {
+      "id": "nicaea-325-canon-8-novatians",
+      "author": "First Council of Nicaea",
+      "year": 325,
+      "date": "325",
+      "work": "Canons of Nicaea",
+      "locus": "Canon 8",
+      "lang": "grc",
+      "answer": "restored",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "Concerning those who once called themselves the Pure (Cathari), if they come over to the catholic and apostolic Church, it seemed good to the holy and great synod that they remain in the clergy after receiving the laying on of hands. Before all things, it is fitting that they profess in writing that they will agree to and follow the teachings of the catholic and apostolic Church, that is, to hold communion both with those who have married a second time and with those who fell in the persecution, for whom a time has been appointed and a season fixed.",
+      "original": "Περὶ τῶν ὀνομαζόντων μὲν ἑαυτοὺς Καθαρούς ποτε, προσερχομένων δὲ τῇ καθολικῇ καὶ ἀποστολικῇ ἐκκλησίᾳ, ἔδοξε τῇ ἁγίᾳ καὶ μεγάλῃ συνόδῳ, ὥστε χειροθετουμένους αὐτοὺς μένειν οὕτως ἐν τῷ κλήρῳ. Πρὸ πάντων δὲ τοῦτο ὁμολογῆσαι αὐτοὺς ἐγγράφως προσήκει, ὅτι συνθήσονται καὶ ἀκολουθήσουσι τοῖς τῆς καθολικῆς καὶ ἀποστολικῆς ἐκκλησίας δόγμασι, τοῦτ' ἔστι, καὶ διγάμοις κοινωνεῖν, καὶ τοῖς ἐν τῷ διωγμῷ παραπεπτωκόσιν, ἐφ' ὧν καὶ χρόνος τέτακται, καὶ καιρὸς ὥρισται.",
+      "context": "Nicaea required returning Novatianist clergy to promise in writing that they would commune with penitent lapsed Christians rather than exclude them forever.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Nicaea canon 8"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "gregory-nyssa-canonical-letter",
       "author": "Gregory of Nyssa",
       "year": 390,
@@ -313,16 +359,7 @@
       "translation": "published"
     }
   ],
-  "gaps": [
-    {
-      "author": "Council of Nicaea",
-      "work": "Canons 8, 11–13",
-      "year": 325,
-      "why": "Rules for receiving the Novatianists and the lapsed, and viaticum for the dying.",
-      "action": "intake",
-      "source_hint": "Bruns, Canones apostolorum et conciliorum (1839)"
-    }
-  ],
+  "gaps": [],
   "related": {
     "topics": [
       "penance-and-reconciliation"

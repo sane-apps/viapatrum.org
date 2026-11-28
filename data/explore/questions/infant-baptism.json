@@ -355,6 +355,29 @@
       "translation": "dossier"
     },
     {
+      "id": "carthage-418-canon-2-infants",
+      "author": "Council of Carthage",
+      "year": 418,
+      "date": "418",
+      "work": "Canons against the Pelagians",
+      "locus": "Canon 2",
+      "lang": "la",
+      "answer": "baptize",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "It has likewise pleased the council that whoever denies that newborn infants fresh from their mothers' wombs are to be baptized, or says that they are indeed baptized for the remission of sins yet draw nothing of original sin from Adam to be cleansed by the washing of rebirth, let him be anathema. ... Because of this rule of faith, even little ones who could not yet commit any sin of themselves are therefore truly baptized for the remission of sins, so that what they contracted by birth may be cleansed in them by rebirth.",
+      "original": "Item placuit, ut quicunque parvulos recentes ab uteris matrum baptizandos negat, aut dicit in remissionem quidem peccatorum eos baptizari, sed nihil ex Adam trahere originalis peccati, quod lavacro regenerationis expietur... Propter hanc enim regulam fidei etiam parvuli, qui nihil peccatorum in se ipsis adhuc committere potuerunt, ideo in peccatorum remissionem veraciter baptizantur, ut in eis regeneratione mundetur, quod generatione traxerunt.",
+      "context": "The African council of 418 (approved by Pope Zosimus and later quoted verbatim by Trent) formally tied infant baptism to the doctrine of original sin.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-enchiridionsymbo00denz.txt",
+        "ia": "enchiridionsymbo00denz",
+        "ocr_poor": true,
+        "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 102"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "pelagians-two-letters-4-2",
       "author": "Julian of Eclanum and the Pelagian bishops",
       "year": 418,
@@ -418,27 +441,6 @@
       "translation": "published"
     },
     {
-      "id": "lbcf-1689-29-2",
-      "author": "Second London Baptist Confession",
-      "year": 1689,
-      "date": "1689",
-      "work": "Second London Baptist Confession",
-      "locus": "29.2",
-      "lang": "en",
-      "answer": "believers",
-      "strength": "explicit",
-      "voice": "confession",
-      "weight": "supporting",
-      "english": "Those who do actually profess repentance towards God, faith in, and obedience to, our Lord Jesus Christ, are the only proper subjects of this ordinance.",
-      "original": "Those who do actually profess repentance towards God, faith in, and obedience to, our Lord Jesus Christ, are the only proper subjects of this ordinance.",
-      "context": "Reformed Baptists keep Westminster's theology but reject infant baptism. The First London Confession of 1644 already said the same.",
-      "source": {
-        "url": "https://www.reformedreader.org/ccc/1689lbc/english/Chapter29.htm",
-        "edition": "Reformed Reader"
-      },
-      "translation": "published"
-    },
-    {
       "id": "westminster-1646-28-4",
       "author": "Westminster Confession (Reformed)",
       "year": 1646,
@@ -456,6 +458,27 @@
       "source": {
         "url": "https://www.opc.org/wcf.html",
         "edition": "Orthodox Presbyterian Church text"
+      },
+      "translation": "published"
+    },
+    {
+      "id": "lbcf-1689-29-2",
+      "author": "Second London Baptist Confession",
+      "year": 1689,
+      "date": "1689",
+      "work": "Second London Baptist Confession",
+      "locus": "29.2",
+      "lang": "en",
+      "answer": "believers",
+      "strength": "explicit",
+      "voice": "confession",
+      "weight": "supporting",
+      "english": "Those who do actually profess repentance towards God, faith in, and obedience to, our Lord Jesus Christ, are the only proper subjects of this ordinance.",
+      "original": "Those who do actually profess repentance towards God, faith in, and obedience to, our Lord Jesus Christ, are the only proper subjects of this ordinance.",
+      "context": "Reformed Baptists keep Westminster's theology but reject infant baptism. The First London Confession of 1644 already said the same.",
+      "source": {
+        "url": "https://www.reformedreader.org/ccc/1689lbc/english/Chapter29.htm",
+        "edition": "Reformed Reader"
       },
       "translation": "published"
     },
@@ -489,14 +512,6 @@
       "why": "Tells the church to baptize the little ones first, with parents or relatives speaking for those who cannot answer. The section survives in Coptic, Arabic and Ethiopic versions, not in the Latin.",
       "action": "intake",
       "source_hint": "Horner, The Statutes of the Apostles (1904), Sahidic, Arabic and Ethiopic texts"
-    },
-    {
-      "author": "Council of Carthage (418)",
-      "work": "Canon 2",
-      "year": 418,
-      "why": "Condemns anyone who denies that newborn infants are to be baptized.",
-      "action": "intake",
-      "source_hint": "Bruns, Canones apostolorum et conciliorum (1839), vol. 1"
     },
     {
       "author": "John Chrysostom",

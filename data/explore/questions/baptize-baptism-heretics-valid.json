@@ -110,6 +110,27 @@
       "translation": "dossier"
     },
     {
+      "id": "anonymous-on-rebaptism-10",
+      "author": "Anonymous",
+      "year": 256,
+      "date": "c. 256",
+      "work": "On Rebaptism",
+      "locus": "10",
+      "lang": "la",
+      "answer": "valid",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "Therefore help should be given to those who repent and are corrected by the teaching of the truth and by their own faith, which was afterwards set right and their heart purified, only by the baptism of the Spirit, that is, by the laying on of the bishop's hand and the giving of the Holy Spirit.",
+      "original": "idcircoque paenitentiam agentibus correctisque per doctrinam ueritatis et per fidem ipsorum, quae postea emendata est purificato corde eorum, tantummodo baptismate spiritali id est manus impositione episcopi et spiritus sancti subministratione subueniri debeat.",
+      "context": "The anonymous author, answering Cyprian in the rebaptism controversy, defends the old custom: a baptism in the name of Jesus, though given in heresy, is not repeated; what the returning heretic still lacks is the Spirit, given by the bishop's hand. The work circulated with Cyprian's writings and is ascribed to him in the manuscripts.",
+      "source": {
+        "book": "pseudo-cyprian-on-rebaptism",
+        "section": "10"
+      },
+      "translation": "dossier"
+    },
+    {
       "id": "caecilius-bilta-carthage-256",
       "author": "Council of Carthage (Caecilius of Bilta)",
       "year": 256,
@@ -127,6 +148,27 @@
       "source": {
         "book": "council-carthage-256-opinions-of-the-bishops",
         "section": "1"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "firmilian-cyprian-letter-75-8",
+      "author": "Firmilian of Caesarea",
+      "year": 256,
+      "date": "c. 256",
+      "work": "Letter to Cyprian (Letter 75 among Cyprian's letters)",
+      "locus": "75.8",
+      "lang": "la",
+      "answer": "rebaptize",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "Since Stephen and those who agree with him claim that forgiveness of sins and a second birth can proceed through heretics' baptism, among whom even they confess the Holy Spirit is not, let them consider and understand that a spiritual birth cannot be without the Spirit. ... What then of this: when we see that Paul baptized his disciples again with a spiritual baptism after John's baptism, do we hesitate to baptize those who come to the Church from heresy after their unlawful and profane dipping?",
+      "original": "Et quoniam Stephanus et qui illi consentiunt contendunt dimissionem peccatorum et secundam natiuitatem in haereticorum baptisma posse procedere, apud quos etiam ipsi confitentur spiritum sanctum non esse, considerent et intellegant spiritalem natiuitatem sine spiritu esse non posse ... quale est autem ut cum Paulum post Iohannis baptisma iterato discipulos suos baptizasse uideamus, nos eos qui ab haeresi ad ecclesiam ueniunt post inlicitam et profanam eorum tinctionem baptizare dubitemus?",
+      "context": "Firmilian, bishop of Caesarea in Cappadocia, writes to Cyprian in full agreement with the African council of 256: heretical baptism is no baptism, so those who come from heresy are to be baptized. His letter survives as Letter 75 in Cyprian's collection.",
+      "source": {
+        "book": "cyprian-letters",
+        "section": "75.8"
       },
       "translation": "dossier"
     },
@@ -152,46 +194,50 @@
       "translation": "dossier"
     },
     {
-      "id": "anonymous-on-rebaptism-10",
-      "author": "Anonymous",
-      "year": 256,
-      "date": "c. 256",
-      "work": "On Rebaptism",
-      "locus": "10",
-      "lang": "la",
-      "answer": "valid",
-      "strength": "explicit",
-      "voice": "own",
-      "weight": "key",
-      "english": "Therefore help should be given to those who repent and are corrected by the teaching of the truth and by their own faith, which was afterwards set right and their heart purified, only by the baptism of the Spirit, that is, by the laying on of the bishop's hand and the giving of the Holy Spirit.",
-      "original": "idcircoque paenitentiam agentibus correctisque per doctrinam ueritatis et per fidem ipsorum, quae postea emendata est purificato corde eorum, tantummodo baptismate spiritali id est manus impositione episcopi et spiritus sancti subministratione subueniri debeat.",
-      "context": "The anonymous author, answering Cyprian in the rebaptism controversy, defends the old custom: a baptism in the name of Jesus, though given in heresy, is not repeated; what the returning heretic still lacks is the Spirit, given by the bishop's hand. The work circulated with Cyprian's writings and is ascribed to him in the manuscripts.",
-      "source": {
-        "book": "pseudo-cyprian-on-rebaptism",
-        "section": "10"
-      },
-      "translation": "dossier"
-    },
-    {
-      "id": "firmilian-cyprian-letter-75-8",
-      "author": "Firmilian of Caesarea",
-      "year": 256,
-      "date": "c. 256",
-      "work": "Letter to Cyprian (Letter 75 among Cyprian's letters)",
-      "locus": "75.8",
-      "lang": "la",
+      "id": "nicaea-325-canon-19-paulianists",
+      "author": "First Council of Nicaea",
+      "year": 325,
+      "date": "325",
+      "work": "Canons of Nicaea",
+      "locus": "Canon 19",
+      "lang": "grc",
       "answer": "rebaptize",
       "strength": "explicit",
-      "voice": "own",
+      "voice": "council",
       "weight": "key",
-      "english": "Since Stephen and those who agree with him claim that forgiveness of sins and a second birth can proceed through heretics' baptism, among whom even they confess the Holy Spirit is not, let them consider and understand that a spiritual birth cannot be without the Spirit. ... What then of this: when we see that Paul baptized his disciples again with a spiritual baptism after John's baptism, do we hesitate to baptize those who come to the Church from heresy after their unlawful and profane dipping?",
-      "original": "Et quoniam Stephanus et qui illi consentiunt contendunt dimissionem peccatorum et secundam natiuitatem in haereticorum baptisma posse procedere, apud quos etiam ipsi confitentur spiritum sanctum non esse, considerent et intellegant spiritalem natiuitatem sine spiritu esse non posse ... quale est autem ut cum Paulum post Iohannis baptisma iterato discipulos suos baptizasse uideamus, nos eos qui ab haeresi ad ecclesiam ueniunt post inlicitam et profanam eorum tinctionem baptizare dubitemus?",
-      "context": "Firmilian, bishop of Caesarea in Cappadocia, writes to Cyprian in full agreement with the African council of 256: heretical baptism is no baptism, so those who come from heresy are to be baptized. His letter survives as Letter 75 in Cyprian's collection.",
+      "english": "Concerning the followers of Paul of Samosata who have then taken refuge in the catholic Church, a rule has been set forth that they must by all means be rebaptized.",
+      "original": "Περὶ τῶν Παυλιανισάντων, εἶτα προσφυγόντων τῇ καθολικῇ ἐκκλησίᾳ, ὅρος ἐκτέθειται ἀναβαπτίζεσθαι αὐτοὺς ἐξάπαντος.",
+      "context": "Unlike the Novatianists in canon 8, Paul of Samosata's followers denied the Trinity, so Nicaea drew the line that became standard: baptisms outside Trinitarian faith are repeated.",
       "source": {
-        "book": "cyprian-letters",
-        "section": "75.8"
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Nicaea canon 19"
       },
-      "translation": "dossier"
+      "translation": "ours"
+    },
+    {
+      "id": "nicaea-325-canon-8-cathari",
+      "author": "First Council of Nicaea",
+      "year": 325,
+      "date": "325",
+      "work": "Canons of Nicaea",
+      "locus": "Canon 8",
+      "lang": "grc",
+      "answer": "valid",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "Concerning those who once called themselves the Pure (Novatianists), if they come over to the catholic and apostolic Church, it seemed good to the holy and great synod that they remain in the clergy after receiving the laying on of hands.",
+      "original": "Περὶ τῶν ὀνομαζόντων μὲν ἑαυτοὺς Καθαρούς ποτε, προσερχομένων δὲ τῇ καθολικῇ καὶ ἀποστολικῇ ἐκκλησίᾳ, ἔδοξε τῇ ἁγίᾳ καὶ μεγάλῃ συνόδῳ, ὥστε χειροθετουμένους αὐτοὺς μένειν οὕτως ἐν τῷ κλήρῳ.",
+      "context": "Because the Novatianists were orthodox on the Trinity, Nicaea received them by the laying on of hands without repeating baptism.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Nicaea canon 8"
+      },
+      "translation": "ours"
     },
     {
       "id": "augustine-on-baptism-4-24",

@@ -138,6 +138,29 @@
       "translation": "dossier"
     },
     {
+      "id": "leo-tome-to-flavian-449",
+      "author": "Leo I of Rome",
+      "year": 449,
+      "date": "449",
+      "work": "Tome to Flavian (Letter 28)",
+      "locus": "4",
+      "lang": "la",
+      "answer": "two",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "For he who is true God is also true man, and there is no falsehood in this unity, while the lowliness of man and the loftiness of the Godhead exist together. For just as God is not changed by mercy, so man is not swallowed up by dignity. Each form does what is proper to it in communion with the other: the Word performing what belongs to the Word, and the flesh carrying out what belongs to the flesh.",
+      "original": "Qui enim verus est Deus, idem verus est homo, et nullum est in hac unitate mendacium, dum invicem sunt et humilitas hominis et altitudo Deitatis. Sicut enim Deus non mutatur miseratione, ita homo non consumitur dignitate. Agit enim utraque forma cum alterius communione quod proprium est; Verbo scilicet operante quod Verbi est, et carne exequente quod carnis est.",
+      "context": "Read aloud and received at Chalcedon (451), Leo's formula became the West's classic summary of two active natures united in one person, while non-Chalcedonians worried it divided Christ.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-enchiridionsymbo00denz.txt",
+        "ia": "enchiridionsymbo00denz",
+        "ocr_poor": true,
+        "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 144 (Migne PL 54.767)"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "chalcedon-451",
       "author": "Council of Chalcedon",
       "year": 451,
@@ -222,27 +245,6 @@
       "translation": "published"
     },
     {
-      "id": "church-of-the-east-qnome",
-      "author": "Assyrian Church of the East",
-      "year": 2000,
-      "date": "present-day statement",
-      "work": "Diocese of California, FAQ",
-      "locus": "On Christology",
-      "lang": "en",
-      "answer": "east",
-      "strength": "explicit",
-      "voice": "confession",
-      "weight": "supporting",
-      "english": "The Church is diaphysite, and thus holds two natures in Christ—the Godhead or divine, and the human—which are preserved in their respective 'qnome', or substances. The two natures are united in the one Person of Filiation of the Son of God.",
-      "original": "The Church is diaphysite, and thus holds two natures in Christ—the Godhead or divine, and the human—which are preserved in their respective 'qnome', or substances. The two natures are united in the one Person of Filiation of the Son of God.",
-      "context": "The Church of the East did not accept Ephesus (431) and is often called \"Nestorian\", a name it rejects.",
-      "source": {
-        "url": "https://acoecalifornia.org/faq",
-        "edition": "Assyrian Church of the East, Diocese of California, FAQ"
-      },
-      "translation": "published"
-    },
-    {
       "id": "catholic-assyrian-1994",
       "author": "Catholic Church and Assyrian Church of the East",
       "year": 1994,
@@ -262,6 +264,27 @@
         "edition": "Common Christological Declaration, Catholic Church and Assyrian Church of the East (1994)"
       },
       "translation": "published"
+    },
+    {
+      "id": "church-of-the-east-qnome",
+      "author": "Assyrian Church of the East",
+      "year": 2000,
+      "date": "present-day statement",
+      "work": "Diocese of California, FAQ",
+      "locus": "On Christology",
+      "lang": "en",
+      "answer": "east",
+      "strength": "explicit",
+      "voice": "confession",
+      "weight": "supporting",
+      "english": "The Church is diaphysite, and thus holds two natures in Christ—the Godhead or divine, and the human—which are preserved in their respective 'qnome', or substances. The two natures are united in the one Person of Filiation of the Son of God.",
+      "original": "The Church is diaphysite, and thus holds two natures in Christ—the Godhead or divine, and the human—which are preserved in their respective 'qnome', or substances. The two natures are united in the one Person of Filiation of the Son of God.",
+      "context": "The Church of the East did not accept Ephesus (431) and is often called \"Nestorian\", a name it rejects.",
+      "source": {
+        "url": "https://acoecalifornia.org/faq",
+        "edition": "Assyrian Church of the East, Diocese of California, FAQ"
+      },
+      "translation": "published"
     }
   ],
   "gaps": [
@@ -272,14 +295,6 @@
       "why": "The phrase \"one incarnate nature of God the Word\" in Cyril's own words. His letters are not yet in the library.",
       "action": "intake",
       "source_hint": "Migne PG 77; Pusey (1875–1877)"
-    },
-    {
-      "author": "Leo I",
-      "work": "Tome to Flavian",
-      "year": 449,
-      "why": "\"Each form does what is proper to it in communion with the other.\" The Latin was not fetched.",
-      "action": "intake",
-      "source_hint": "Migne PL 54"
     },
     {
       "author": "Severus of Antioch",

@@ -133,6 +133,27 @@
       "translation": "dossier"
     },
     {
+      "id": "gregory-nazianzus-oration-24-11",
+      "author": "Gregory of Nazianzus",
+      "year": 379,
+      "date": "379",
+      "work": "Oration 24 (In Praise of Cyprian)",
+      "locus": "11",
+      "lang": "grc",
+      "answer": "intercede",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "Invoking these examples and more than these, and beseeching the Virgin Mary to come to the aid of a virgin in peril, she puts forward the remedy of fasting and sleeping on the ground.",
+      "original": "Ταῦτα καὶ πλείω τούτων ἐπιφημίζουσα, καὶ τὴν Παρθένον Μαρίαν ἱκετεύουσα βοηθῆσαι παρθένῳ κινδυνευούσῃ, τὸ τῆς νηστείας καὶ χαμευνίας προβάλλεται φάρμακον.",
+      "context": "One of the earliest surviving patristic narratives of a Christian woman (Justina) directly asking the Virgin Mary for help in prayer, told approvingly by Gregory in Constantinople in 379.",
+      "source": {
+        "book": "gregory-nazianzus-oration-24",
+        "section": "4"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "augustine-against-faustus-20-21",
       "author": "Augustine of Hippo",
       "year": 400,
@@ -152,48 +173,6 @@
         "section": "20.21"
       },
       "translation": "dossier"
-    },
-    {
-      "id": "trent-1563-saints",
-      "author": "Council of Trent",
-      "year": 1563,
-      "date": "1563",
-      "work": "Session 25",
-      "locus": "On the invocation of saints",
-      "lang": "en",
-      "answer": "intercede",
-      "strength": "explicit",
-      "voice": "council",
-      "weight": "supporting",
-      "english": "the saints, who reign together with Christ, offer up their own prayers to God for men; that it is good and useful suppliantly to invoke them",
-      "original": "the saints, who reign together with Christ, offer up their own prayers to God for men; that it is good and useful suppliantly to invoke them",
-      "context": "Trent called it \"good and useful\" to invoke the saints, while Christ remains the one Redeemer.",
-      "source": {
-        "url": "https://www.papalencyclicals.net/councils/trent/twenty-fifth-session.htm",
-        "edition": "Council of Trent, Session 25, On the invocation of saints (1563)"
-      },
-      "translation": "published"
-    },
-    {
-      "id": "dositheus-1672-decree-8",
-      "author": "Synod of Jerusalem (Orthodox)",
-      "year": 1672,
-      "date": "1672",
-      "work": "Confession of Dositheus",
-      "locus": "Decree 8",
-      "lang": "en",
-      "answer": "intercede",
-      "strength": "explicit",
-      "voice": "confession",
-      "weight": "supporting",
-      "english": "Notwithstanding, in [our] prayers and supplications unto Him, we say the Saints are intercessors, and, above all, the undefiled Mother of the very God the Word",
-      "original": "Notwithstanding, in [our] prayers and supplications unto Him, we say the Saints are intercessors, and, above all, the undefiled Mother of the very God the Word",
-      "context": "The Orthodox ask the saints' intercession in every service.",
-      "source": {
-        "url": "https://www.crivoice.org/creeddositheus.html",
-        "edition": "Confession of Dositheus (Synod of Jerusalem), Decree 8 (1672)"
-      },
-      "translation": "published"
     },
     {
       "id": "augsburg-1530-21",
@@ -217,6 +196,27 @@
       "translation": "published"
     },
     {
+      "id": "trent-1563-saints",
+      "author": "Council of Trent",
+      "year": 1563,
+      "date": "1563",
+      "work": "Session 25",
+      "locus": "On the invocation of saints",
+      "lang": "en",
+      "answer": "intercede",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "supporting",
+      "english": "the saints, who reign together with Christ, offer up their own prayers to God for men; that it is good and useful suppliantly to invoke them",
+      "original": "the saints, who reign together with Christ, offer up their own prayers to God for men; that it is good and useful suppliantly to invoke them",
+      "context": "Trent called it \"good and useful\" to invoke the saints, while Christ remains the one Redeemer.",
+      "source": {
+        "url": "https://www.papalencyclicals.net/councils/trent/twenty-fifth-session.htm",
+        "edition": "Council of Trent, Session 25, On the invocation of saints (1563)"
+      },
+      "translation": "published"
+    },
+    {
       "id": "westminster-1646-21-2",
       "author": "Westminster Assembly",
       "year": 1646,
@@ -236,6 +236,27 @@
         "edition": "Westminster Confession of Faith, 21.2 (1646)"
       },
       "translation": "published"
+    },
+    {
+      "id": "dositheus-1672-decree-8",
+      "author": "Synod of Jerusalem (Orthodox)",
+      "year": 1672,
+      "date": "1672",
+      "work": "Confession of Dositheus",
+      "locus": "Decree 8",
+      "lang": "en",
+      "answer": "intercede",
+      "strength": "explicit",
+      "voice": "confession",
+      "weight": "supporting",
+      "english": "Notwithstanding, in [our] prayers and supplications unto Him, we say the Saints are intercessors, and, above all, the undefiled Mother of the very God the Word",
+      "original": "Notwithstanding, in [our] prayers and supplications unto Him, we say the Saints are intercessors, and, above all, the undefiled Mother of the very God the Word",
+      "context": "The Orthodox ask the saints' intercession in every service.",
+      "source": {
+        "url": "https://www.crivoice.org/creeddositheus.html",
+        "edition": "Confession of Dositheus (Synod of Jerusalem), Decree 8 (1672)"
+      },
+      "translation": "published"
     }
   ],
   "gaps": [
@@ -246,14 +267,6 @@
       "why": "The earliest direct prayers to saints, in stone.",
       "action": "intake",
       "source_hint": "De Rossi, Inscriptiones christianae (1861); Diehl, ILCV (1925)"
-    },
-    {
-      "author": "Gregory of Nazianzus",
-      "work": "Oration 24.11",
-      "year": 379,
-      "why": "Justina's prayer to the Virgin Mary.",
-      "action": "intake",
-      "source_hint": "Migne PG 35"
     },
     {
       "author": "Jerome",

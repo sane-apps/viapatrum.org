@@ -113,6 +113,27 @@
   ],
   "quotes": [
     {
+      "id": "didache-14-sacrifice",
+      "author": "Didache",
+      "year": 100,
+      "date": "c. 100",
+      "work": "Didache",
+      "locus": "14.1–3",
+      "lang": "grc",
+      "answer": "sign",
+      "strength": "indirect",
+      "voice": "own",
+      "weight": "supporting",
+      "english": "On the Lord's own day, gather together, break bread and give thanks, having first confessed your sins, so that your sacrifice may be pure. Anyone who has a quarrel with his companion must not join you until they are reconciled, so that your sacrifice may not be defiled. For this is what was spoken by the Lord: 'In every place and time, offer me a pure sacrifice, for I am a great king, says the Lord, and my name is wonderful among the nations.'",
+      "original": "Κατὰ κυριακὴν δὲ κυρίου συναχθέντες κλάσατε ἄρτον καὶ εὐχαριστήσατε, προεξομολογησάμενοι τὰ παραπτώματα ὑμῶν, ὅπως καθαρὰ ἡ θυσία ὑμῶν ᾖ. πᾶς δὲ ἔχων τὴν ἀμφιβολίαν μετὰ τοῦ ἑταίρου αὐτοῦ μὴ συνελθέτω ὑμῖν, ἕως ... διαλλαγῶσιν, ἵνα μὴ κοινωθῇ ἡ θυσία ὑμῶν. αὕτη γάρ ἐστιν ἡ ῥηθεῖσα ὑπὸ κυρίον: Ἐν παντὶ τόπῳ καὶ χρόνῳ προσφέρειν μοι θυσίαν καθαράν. ὅτι βασιλεὺς μέγας εἰμί, λέγει κύριος, καὶ τὸ ὄνομά μου θαυμαστὸν ἐν τοῖς ἔθνεσι.",
+      "context": "Chapter 14 calls the Sunday breaking of bread a sacrifice, quoting Malachi 1:11 and 14, and puts confession and reconciliation before it. It still says nothing about what the bread is or becomes.",
+      "source": {
+        "book": "didache",
+        "section": "14"
+      },
+      "translation": "dossier"
+    },
+    {
       "id": "didache-9-10-eucharist",
       "author": "Didache",
       "year": 100,
@@ -134,27 +155,6 @@
           "book": "didache",
           "section": "10"
         }
-      },
-      "translation": "dossier"
-    },
-    {
-      "id": "didache-14-sacrifice",
-      "author": "Didache",
-      "year": 100,
-      "date": "c. 100",
-      "work": "Didache",
-      "locus": "14.1–3",
-      "lang": "grc",
-      "answer": "sign",
-      "strength": "indirect",
-      "voice": "own",
-      "weight": "supporting",
-      "english": "On the Lord's own day, gather together, break bread and give thanks, having first confessed your sins, so that your sacrifice may be pure. Anyone who has a quarrel with his companion must not join you until they are reconciled, so that your sacrifice may not be defiled. For this is what was spoken by the Lord: 'In every place and time, offer me a pure sacrifice, for I am a great king, says the Lord, and my name is wonderful among the nations.'",
-      "original": "Κατὰ κυριακὴν δὲ κυρίου συναχθέντες κλάσατε ἄρτον καὶ εὐχαριστήσατε, προεξομολογησάμενοι τὰ παραπτώματα ὑμῶν, ὅπως καθαρὰ ἡ θυσία ὑμῶν ᾖ. πᾶς δὲ ἔχων τὴν ἀμφιβολίαν μετὰ τοῦ ἑταίρου αὐτοῦ μὴ συνελθέτω ὑμῖν, ἕως ... διαλλαγῶσιν, ἵνα μὴ κοινωθῇ ἡ θυσία ὑμῶν. αὕτη γάρ ἐστιν ἡ ῥηθεῖσα ὑπὸ κυρίον: Ἐν παντὶ τόπῳ καὶ χρόνῳ προσφέρειν μοι θυσίαν καθαράν. ὅτι βασιλεὺς μέγας εἰμί, λέγει κύριος, καὶ τὸ ὄνομά μου θαυμαστὸν ἐν τοῖς ἔθνεσι.",
-      "context": "Chapter 14 calls the Sunday breaking of bread a sacrifice, quoting Malachi 1:11 and 14, and puts confession and reconciliation before it. It still says nothing about what the bread is or becomes.",
-      "source": {
-        "book": "didache",
-        "section": "14"
       },
       "translation": "dossier"
     },
@@ -433,6 +433,47 @@
       "translation": "dossier"
     },
     {
+      "id": "augustine-letter-98-9",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 408,
+      "work": "Letter 98 (to Boniface)",
+      "locus": "9",
+      "answer": "sign",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "sicut ergo secundum quendam modum sacramentum corporis Christi corpus Christi est, sacramentum sanguinis Christi sanguis Christi est, ita sacramentum fidei fides est.",
+      "english": "Therefore, just as in a certain manner the sacrament of the body of Christ is the body of Christ, and the sacrament of the blood of Christ is the blood of Christ, so the sacrament of faith is faith.",
+      "context": "One of the most contested patristic lines in Reformation debates: Augustine explains that sacraments bear the names of the realities they signify because of their real likeness and bond.",
+      "source": {
+        "book": "augustine-letters",
+        "section": "98.9"
+      }
+    },
+    {
+      "id": "augustine-tractates-john-26-13",
+      "author": "Augustine of Hippo",
+      "year": 416,
+      "date": "c. 416",
+      "work": "Tractates on the Gospel of John",
+      "locus": "26.13",
+      "lang": "la",
+      "answer": "sign",
+      "strength": "indirect",
+      "voice": "own",
+      "weight": "key",
+      "english": "The faithful know the body of Christ, if they do not neglect to be the body of Christ. Let them become the body of Christ, if they wish to live from the Spirit of Christ. ... O sacrament of devotion! O sign of unity! O bond of charity! Whoever wishes to live has where to live, has from what to live. Let him draw near, let him believe, so that he may be incorporated and made alive.",
+      "original": "Norunt fideles corpus Christi, si corpus Christi esse non neglegant. Fiant corpus Christi, si volunt vivere de Spiritu Christi. ... O Sacramentum pietatis! o signum unitatis! o vinculum caritatis! Qui vult vivere, habet ubi vivat, habet unde vivat. Accedat, credat ut incorporetur, ut vivificetur.",
+      "context": "Augustine ties eating Christ's flesh in John 6 directly to faith and incorporation into Christ's mystical body the Church, language later quoted by both Catholic and Reformed theologians.",
+      "source": {
+        "book": "augustine-tractates-on-john",
+        "section": "T026.5"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "theodoret-eranistes-2",
       "author": "Theodoret of Cyrrhus",
       "year": 447,
@@ -475,25 +516,27 @@
       "translation": "dossier"
     },
     {
-      "id": "strimesius-on-irenaeus",
-      "author": "Samuel Strimesius (Reformed)",
-      "year": 1708,
-      "date": "1708",
-      "work": "Annotations on the Lord's Supper",
-      "locus": "§514",
+      "id": "lateran-iv-1215-canon-1",
+      "author": "Fourth Lateran Council",
+      "year": 1215,
+      "date": "1215",
+      "work": "Constitution 1 (Firmiter credimus)",
+      "locus": "Canon 1",
       "lang": "la",
-      "answer": "sign",
+      "answer": "becomes",
       "strength": "explicit",
-      "voice": "own",
-      "weight": "supporting",
-      "english": "Note, please, that the holy martyr calls it bread after the consecration has been made: no longer common, but set apart from all common use, and yet still bread. He does not say that this bread, set apart from common use, is itself the body of Christ, as though changed into it, but that it is the Eucharist, that is, bread appointed and consecrated for the holy Eucharist.",
-      "original": "Ubi observes velim, divum Martyrem (1) Panem post consecrationem factam, non amplius communem, sed ab omni communi usu sejunctum, interim tamen adhuc panem salutare. (2) Panem hunc ab omni communi usu separatum, non dicere ipsum corpus Christi, quasi in hoc transmutatum, sed verò Eucharistiam, i. e. panem, Eucharistiæ S. destinatum consecratumque.",
-      "context": "A Reformed professor at Frankfurt on the Oder reading Irenaeus 4.18.5 against transubstantiation. It shows how the same early sentence is read in the later debate.",
+      "voice": "council",
+      "weight": "key",
+      "english": "There is indeed one universal Church of the faithful, outside of which no one at all is saved, in which Jesus Christ is himself both priest and sacrifice, whose body and blood are truly contained in the sacrament of the altar under the appearances of bread and wine, the bread being transubstantiated into the body and the wine into the blood by divine power.",
+      "original": "Una vero est fidelium universalis Ecclesia, extra quam nullus omnino salvatur, in qua idem ipse sacerdos est sacrificium Iesus Christus, cuius corpus et sanguis in sacramento altaris sub speciebus panis et vini veraciter continentur, transsubstantiatis pane in corpus, et vino in sanguinem potestate divina.",
+      "context": "The first conciliar use of the Latin verb 'transsubstantiatis' (transubstantiated) to describe the change of bread and wine at the Eucharist.",
       "source": {
-        "witness": "books/strimesius-in-controversias-evangelicorum/sources/_strimesius_hexades_annotationum_hexas_coena_annotatio_iv_svi_densify_latin_lock.txt",
-        "edition": "Strimesius, Ingenua in Controversias Evangelicorum (Frankfurt an der Oder, 1708)"
+        "witness": "outputs/question-dossiers/witnesses/ia-enchiridionsymbo00denz.txt",
+        "ia": "enchiridionsymbo00denz",
+        "ocr_poor": true,
+        "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 430"
       },
-      "translation": "dossier"
+      "translation": "ours"
     },
     {
       "id": "zwingli-1523-18",
@@ -580,6 +623,27 @@
       "translation": "published"
     },
     {
+      "id": "strimesius-on-irenaeus",
+      "author": "Samuel Strimesius (Reformed)",
+      "year": 1708,
+      "date": "1708",
+      "work": "Annotations on the Lord's Supper",
+      "locus": "§514",
+      "lang": "la",
+      "answer": "sign",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "supporting",
+      "english": "Note, please, that the holy martyr calls it bread after the consecration has been made: no longer common, but set apart from all common use, and yet still bread. He does not say that this bread, set apart from common use, is itself the body of Christ, as though changed into it, but that it is the Eucharist, that is, bread appointed and consecrated for the holy Eucharist.",
+      "original": "Ubi observes velim, divum Martyrem (1) Panem post consecrationem factam, non amplius communem, sed ab omni communi usu sejunctum, interim tamen adhuc panem salutare. (2) Panem hunc ab omni communi usu separatum, non dicere ipsum corpus Christi, quasi in hoc transmutatum, sed verò Eucharistiam, i. e. panem, Eucharistiæ S. destinatum consecratumque.",
+      "context": "A Reformed professor at Frankfurt on the Oder reading Irenaeus 4.18.5 against transubstantiation. It shows how the same early sentence is read in the later debate.",
+      "source": {
+        "witness": "books/strimesius-in-controversias-evangelicorum/sources/_strimesius_hexades_annotationum_hexas_coena_annotatio_iv_svi_densify_latin_lock.txt",
+        "edition": "Strimesius, Ingenua in Controversias Evangelicorum (Frankfurt an der Oder, 1708)"
+      },
+      "translation": "dossier"
+    },
+    {
       "id": "bfm-2000-7",
       "author": "Baptist Faith and Message",
       "year": 2000,
@@ -599,34 +663,14 @@
         "edition": "Southern Baptist Convention text"
       },
       "translation": "published"
-    },
-    {
-      "id": "augustine-letter-98-9",
-      "author": "Augustine of Hippo",
-      "dates": "354–430",
-      "year": 408,
-      "work": "Letter 98 (to Boniface)",
-      "locus": "9",
-      "answer": "sign",
-      "voice": "own",
-      "strength": "explicit",
-      "lang": "la",
-      "weight": "key",
-      "original": "sicut ergo secundum quendam modum sacramentum corporis Christi corpus Christi est, sacramentum sanguinis Christi sanguis Christi est, ita sacramentum fidei fides est.",
-      "english": "Therefore, just as in a certain manner the sacrament of the body of Christ is the body of Christ, and the sacrament of the blood of Christ is the blood of Christ, so the sacrament of faith is faith.",
-      "context": "One of the most contested patristic lines in Reformation debates: Augustine explains that sacraments bear the names of the realities they signify because of their real likeness and bond.",
-      "source": {
-        "book": "augustine-letters",
-        "section": "98.9"
-      }
     }
   ],
   "gaps": [
     {
       "author": "Augustine of Hippo",
-      "work": "Sermons 227 and 272; Tractates on John 26; Expositions of the Psalms 98.9",
+      "work": "Sermons 227 and 272; Expositions of the Psalms 98.9",
       "year": 410,
-      "why": "Augustine's most quoted Eucharist passages (\"If you are the body of Christ, your mystery lies on the Lord's table\"; \"Believe, and you have eaten\"; no one eats that flesh without first adoring it). None is in the library, and the usual web text refused automated download.",
+      "why": "Tractates on John 26.13 is now quoted. Sermons 227 and 272 ('If you are the body of Christ, your mystery lies on the Lord's table') and Psalms 98.9 are not yet in the library.",
       "action": "intake",
       "source_hint": "Maurist text, Migne PL 35, 37, 38 and 33"
     },
@@ -645,14 +689,6 @@
       "why": "The first treatises written on this exact question, giving opposite answers.",
       "action": "intake",
       "source_hint": "Migne PL 120 and 121"
-    },
-    {
-      "author": "Fourth Lateran Council",
-      "work": "Canon 1",
-      "year": 1215,
-      "why": "First official use of transubstantiation.",
-      "action": "intake",
-      "source_hint": "Mansi, vol. 22"
     }
   ],
   "related": {

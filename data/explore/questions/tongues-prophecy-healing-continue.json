@@ -195,6 +195,48 @@
       "translation": "dossier"
     },
     {
+      "id": "augustine-city-of-god-22-8-miracles",
+      "author": "Augustine of Hippo",
+      "year": 426,
+      "date": "426",
+      "work": "City of God",
+      "locus": "22.8",
+      "lang": "la",
+      "answer": "continue",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "'Why,' they ask, 'do those miracles which you preach happened not happen now?' I could indeed say that they were necessary before the world believed, in order that the world might believe. ... Yet miracles are still done even now in his name, whether through his sacraments or through the prayers or memorials of his saints... They came into the basilica where we were, bringing her healed from the martyr's shrine.",
+      "original": "Quur, inquiunt, nunc illa miracula, quae praedicatis facta esse, non fiunt? Possem quidem dicere necessaria fuisse, priusquam crederet mundus, ad hoc ut crederet mundus. ... ingressi sunt cum illa in basilicam, ubi eramus, adducentes eam sanam de martyris loco.",
+      "context": "In his late masterpiece, Augustine revises his earlier assumption that miracles had ceased, cataloging dozens of contemporary healings witnessed in North Africa, including one at St. Stephen's shrine during his own Easter sermon.",
+      "source": {
+        "book": "augustine-city-of-god",
+        "section": "22.8"
+      },
+      "translation": "ours"
+    },
+    {
+      "id": "westminster-1646-1-1-ceased",
+      "author": "Westminster Assembly",
+      "year": 1646,
+      "date": "1646",
+      "work": "Westminster Confession of Faith",
+      "locus": "1.1",
+      "lang": "en",
+      "answer": "ceased",
+      "strength": "explicit",
+      "voice": "confession",
+      "weight": "supporting",
+      "english": "those former ways of God's revealing his will unto his people being now ceased.",
+      "original": "those former ways of God's revealing his will unto his people being now ceased.",
+      "context": "The Reformed view that revelatory gifts ceased with the apostles.",
+      "source": {
+        "url": "https://www.opc.org/wcf.html",
+        "edition": "Westminster Confession of Faith (1646)"
+      },
+      "translation": "published"
+    },
+    {
       "id": "assemblies-of-god-tongues",
       "author": "Assemblies of God",
       "year": 1916,
@@ -235,35 +277,14 @@
         "edition": "Catechism of the Catholic Church 2003"
       },
       "translation": "published"
-    },
-    {
-      "id": "westminster-1646-1-1-ceased",
-      "author": "Westminster Assembly",
-      "year": 1646,
-      "date": "1646",
-      "work": "Westminster Confession of Faith",
-      "locus": "1.1",
-      "lang": "en",
-      "answer": "ceased",
-      "strength": "explicit",
-      "voice": "confession",
-      "weight": "supporting",
-      "english": "those former ways of God's revealing his will unto his people being now ceased.",
-      "original": "those former ways of God's revealing his will unto his people being now ceased.",
-      "context": "The Reformed view that revelatory gifts ceased with the apostles.",
-      "source": {
-        "url": "https://www.opc.org/wcf.html",
-        "edition": "Westminster Confession of Faith (1646)"
-      },
-      "translation": "published"
     }
   ],
   "gaps": [
     {
       "author": "Augustine of Hippo",
-      "work": "Homilies on 1 John 6.10; City of God 22.8",
+      "work": "Homilies on 1 John 6.10",
       "year": 416,
-      "why": "Tongues were a sign for the beginning; yet miracles still happen at the martyrs' shrines.",
+      "why": "City of God 22.8 is now quoted; Homilies on 1 John 6.10 (where Augustine says speaking in tongues was a sign for the early Church) is not yet in the library.",
       "action": "intake",
       "source_hint": "Migne PL 35; Dombart (Teubner)"
     }

@@ -254,6 +254,50 @@
       "translation": "dossier"
     },
     {
+      "id": "chalcedon-451-canon-28",
+      "author": "Council of Chalcedon",
+      "year": 451,
+      "date": "451",
+      "work": "Canons of Chalcedon",
+      "locus": "Canon 28",
+      "lang": "grc",
+      "answer": "honour",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "For the Fathers rightly gave privileges to the throne of older Rome because that city was the imperial capital. And moved by the same purpose, the hundred and fifty most God-beloved bishops awarded equal privileges to the most holy throne of New Rome, rightly judging that the city honored with the imperial rule and senate, and enjoying equal privileges with the older imperial Rome, should also be magnified like her in ecclesiastical matters, being second after her.",
+      "original": "Καὶ γὰρ τῷ θρόνῳ τῆς πρεσβυτέρας Ῥώμης, διὰ τὸ βασιλεύειν τὴν πόλιν ἐκείνην, οἱ πατέρες εἰκότως ἀποδεδώκασι τὰ πρεσβεῖα· καὶ τῷ αὐτῷ σκοπῷ κινούμενοι οἱ ἑκατὸν πεντήκοντα θεοφιλέστατοι ἐπίσκοποι τὰ ἴσα πρεσβεῖα ἀπένειμαν τῷ τῆς νέας Ῥώμης ἁγιωτάτῳ θρόνῳ, εὐλόγως κρίναντες τὴν βασιλείᾳ καὶ συγκλήτῳ τιμηθεῖσαν πόλιν, καὶ τῶν ἴσων ἀπολαύουσαν πρεσβείων τῇ πρεσβυτέρᾳ βασιλίδι Ῥώμῃ, καὶ ἐν τοῖς ἐκκλησιαστικοῖς ὡς ἐκείνην μεγαλύνεσθαι πράγμασι, δευτέραν μετ' ἐκείνην ὑπάρχουσαν.",
+      "context": "Chalcedon tied Rome's ancient privileges to its status as the imperial capital and granted equal privileges to Constantinople as New Rome; Pope Leo I rejected this canon, insisting Rome's primacy rested on Peter.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Chalcedon canon 28"
+      },
+      "translation": "ours"
+    },
+    {
+      "id": "westminster-1646-25-6",
+      "author": "Westminster Assembly",
+      "year": 1646,
+      "date": "1646",
+      "work": "Westminster Confession of Faith",
+      "locus": "25.6",
+      "lang": "en",
+      "answer": "none",
+      "strength": "explicit",
+      "voice": "confession",
+      "weight": "key",
+      "english": "There is no other head of the church but the Lord Jesus Christ. Nor can the pope of Rome, in any sense, be head thereof.",
+      "original": "There is no other head of the church but the Lord Jesus Christ. Nor can the pope of Rome, in any sense, be head thereof.",
+      "context": "The 1646 text goes on to call the pope \"that Antichrist\". American Presbyterians removed the phrase in 1788.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/url-westminster-confession.txt",
+        "edition": "Orthodox Presbyterian Church text"
+      },
+      "translation": "published"
+    },
+    {
       "id": "vatican-i-1870-pastor-aeternus-2",
       "author": "First Vatican Council",
       "year": 1870,
@@ -315,27 +359,6 @@
         "edition": "Moscow Patriarchate, Position on the problem of primacy in the Universal Church (2013)"
       },
       "translation": "published"
-    },
-    {
-      "id": "westminster-1646-25-6",
-      "author": "Westminster Assembly",
-      "year": 1646,
-      "date": "1646",
-      "work": "Westminster Confession of Faith",
-      "locus": "25.6",
-      "lang": "en",
-      "answer": "none",
-      "strength": "explicit",
-      "voice": "confession",
-      "weight": "key",
-      "english": "There is no other head of the church but the Lord Jesus Christ. Nor can the pope of Rome, in any sense, be head thereof.",
-      "original": "There is no other head of the church but the Lord Jesus Christ. Nor can the pope of Rome, in any sense, be head thereof.",
-      "context": "The 1646 text goes on to call the pope \"that Antichrist\". American Presbyterians removed the phrase in 1788.",
-      "source": {
-        "witness": "outputs/question-dossiers/witnesses/url-westminster-confession.txt",
-        "edition": "Orthodox Presbyterian Church text"
-      },
-      "translation": "published"
     }
   ],
   "gaps": [
@@ -349,9 +372,9 @@
     },
     {
       "author": "Council of Chalcedon",
-      "work": "Canon 28 and Leo's reply (Letter 105)",
+      "work": "Letter 105 (reply to Chalcedon canon 28)",
       "year": 451,
-      "why": "Equal privileges for New Rome, which Leo rejected.",
+      "why": "Chalcedon canon 28 is now quoted; Pope Leo's Latin reply rejecting it (Letter 105) is not yet in the library.",
       "action": "intake",
       "source_hint": "Schwartz, ACO (copyright) as note; Bruns (1839)"
     },

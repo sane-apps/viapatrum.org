@@ -208,6 +208,25 @@
       "translation": "dossier"
     },
     {
+      "id": "cyril-jerusalem-cat-4-33",
+      "author": "Cyril of Jerusalem",
+      "dates": "c. 313–386",
+      "year": 350,
+      "work": "Catechetical Lectures",
+      "locus": "4.33",
+      "answer": "hebrew",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Ἀναγίνωσκε τὰς θείας γραφὰς, τὰς εἴκοσι δύο βίβλους τῆς παλαιᾶς διαθήκης ταύτας, τὰς ὑπὸ τῶν ἑβδομήκοντα δύο Ἑρμηνευτῶν ἑρμηνευθείσας.",
+      "english": "Read the divine Scriptures, these twenty-two books of the Old Testament, which were translated by the seventy-two interpreters.",
+      "context": "Instructing baptismal candidates in Jerusalem, Cyril urges them to stick to the twenty-two canonical Old Testament books (including Baruch with Jeremiah) and leave disputed works aside.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/khaz-cyrillus-hierosolymitanus-pg-33-catecheses-ad-illuminandos.txt",
+        "edition": "PG 33 (Catecheses ad illuminandos)"
+      }
+    },
+    {
       "id": "laodicea-59-60",
       "author": "Council of Laodicea",
       "year": 363,
@@ -275,6 +294,25 @@
       "translation": "dossier"
     },
     {
+      "id": "amphilochius-iambi-ot-canon",
+      "author": "Amphilochius of Iconium",
+      "dates": "c. 340–c. 395",
+      "year": 380,
+      "work": "Iambics for Seleucus",
+      "locus": "261–288",
+      "answer": "hebrew",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "τὰς τῆς παλαιᾶς πρῶτα διαθήκης ἐρῶ. ἡ πεντάτευχος τὴν κτίσιν, εἶτ' ἔξοδον, λευιτικὸν δὲ τὴν μέσην βίβλον ἔχει, μεθ' ἣν ἀριθμούς, εἶτα δευτερονόμιον. τούτοις Ἰησοῦν προστίθει καὶ τοὺς κριτάς, ἔπειτα τὴν Ῥοὺθ βασιλειῶν τε τέσσαρας βίβλους",
+      "english": "First I will name the books of the Old Testament: the Pentateuch has Creation, then Exodus, Leviticus as the middle book, after that Numbers, then Deuteronomy. To these add Joshua and Judges, then Ruth and the four books of Kingdoms.",
+      "context": "Writing in Asia Minor, Amphilochius lists the twenty-two Hebrew Old Testament books (noting that some add Esther) and excludes the deuterocanonicals.",
+      "source": {
+        "book": "amphilochius-iambi-seleucum",
+        "section": "u01-rem-close"
+      }
+    },
+    {
       "id": "gregory-nazianzus-carmen-1-1-12",
       "author": "Gregory of Nazianzus",
       "year": 385,
@@ -317,27 +355,6 @@
       "translation": "dossier"
     },
     {
-      "id": "jerome-preface-solomon",
-      "author": "Jerome",
-      "year": 398,
-      "date": "c. 398",
-      "work": "Preface to the Books of Solomon",
-      "locus": "Preface",
-      "lang": "la",
-      "answer": "read",
-      "strength": "explicit",
-      "voice": "own",
-      "weight": "key",
-      "english": "The Church reads Judith, Tobit and the books of Maccabees, but does not receive them among the canonical Scriptures. In the same way let it read these two volumes [Wisdom and Sirach] for the building up of the people, not to confirm the authority of the Church's teachings.",
-      "original": "Sicut ergo Judith, et Tobiæ, et Machabæorum libros legit quidem Ecclesia, sed inter canonicas scripturas non recipit : sic et hæc duo volumina legat ad ædificationem plebis, non ad auctoritatem Ecclesiasticorum dogmatum confirmandam.",
-      "context": "This sentence is the source of the Anglican rule. Article VI of the Thirty-Nine Articles quotes Jerome by name.",
-      "source": {
-        "book": "jerome-prefaces-to-the-scriptures",
-        "section": "solomon"
-      },
-      "translation": "dossier"
-    },
-    {
       "id": "augustine-christian-doctrine-2-8-13",
       "author": "Augustine of Hippo",
       "year": 397,
@@ -355,6 +372,27 @@
       "source": {
         "book": "augustine-on-christian-doctrine",
         "section": "2.13"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "jerome-preface-solomon",
+      "author": "Jerome",
+      "year": 398,
+      "date": "c. 398",
+      "work": "Preface to the Books of Solomon",
+      "locus": "Preface",
+      "lang": "la",
+      "answer": "read",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "The Church reads Judith, Tobit and the books of Maccabees, but does not receive them among the canonical Scriptures. In the same way let it read these two volumes [Wisdom and Sirach] for the building up of the people, not to confirm the authority of the Church's teachings.",
+      "original": "Sicut ergo Judith, et Tobiæ, et Machabæorum libros legit quidem Ecclesia, sed inter canonicas scripturas non recipit : sic et hæc duo volumina legat ad ædificationem plebis, non ad auctoritatem Ecclesiasticorum dogmatum confirmandam.",
+      "context": "This sentence is the source of the Anglican rule. Article VI of the Thirty-Nine Articles quotes Jerome by name.",
+      "source": {
+        "book": "jerome-prefaces-to-the-scriptures",
+        "section": "solomon"
       },
       "translation": "dossier"
     },
@@ -378,6 +416,48 @@
         "section": "38"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "carthage-419-canon-29-ot",
+      "author": "Council of Carthage",
+      "year": 419,
+      "date": "419",
+      "work": "Canons of Carthage",
+      "locus": "Canon 24 (29)",
+      "lang": "la",
+      "answer": "wider",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "The canonical Scriptures are these, that is, of the Old Testament: Genesis, Exodus, Leviticus, Numbers, Deuteronomy, Joshua, Judges, Ruth, four books of Kingdoms, two books of Chronicles, Job, the Psalter, five books of Solomon; of the Prophets: Isaiah, Jeremiah, Ezekiel, Daniel, the book of the twelve Prophets; Tobit, Judith, Esther, two books of Ezra, two books of Maccabees.",
+      "original": "Sunt autem canonicae Scripturae, id est, veteris Testamenti: Genesis, Exodus, Leviticus, Numeri, Deuteronomium, Jesu Nave, Judicum, Ruth, Regnorum libri quatuor, Paralipomenon libri duo, Job, Psalterium, Salomonis libri quinque. Prophetarum Esaias, Hieremias, Ezechiel, Daniel; liber duodecim Prophetarum; Tobias, Judith, Esther, Esdrae libri duo. Machabaeorum libri duo.",
+      "context": "Carthage's 'five books of Solomon' include Wisdom and Sirach alongside Proverbs, Ecclesiastes, and Song of Songs, matching Augustine's forty-four-book Old Testament list.",
+      "source": {
+        "book": "council-of-carthage-419-canons",
+        "section": "29"
+      },
+      "translation": "ours"
+    },
+    {
+      "id": "john-damascus-exposition-4-17",
+      "author": "John of Damascus",
+      "year": 740,
+      "date": "c. 740",
+      "work": "Exact Exposition of the Orthodox Faith",
+      "locus": "4.17",
+      "lang": "grc",
+      "answer": "read",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "Therefore in this way the books are counted as twenty-two, though twenty-seven are found because five of them are doubled. ... As for the Panaretos, that is, the Wisdom of Solomon, and the Wisdom of Jesus, which the father of Sirach set forth in Hebrew and his grandson Jesus son of Sirach translated into Greek, they are virtuous and noble, yet they are not counted, nor were they laid up in the ark.",
+      "original": "Διὸ καὶ αἱ βίβλοι κατὰ τοῦτον τὸν τρόπον εἴκοσι δύο μὲν ἀριθμοῦνται, εἴκοσι ἑπτὰ δὲ εὑρίσκονται διὰ τὸ πέντε ἐξ αὐτῶν διπλοῦσθαι. ... Ἡ δὲ Πανάρετος, τουτέστιν ἡ Σοφία τοῦ Σολομῶντος, καὶ ἡ Σοφία τοῦ Ἰησοῦ, ἣν ὁ πατὴρ μὲν τοῦ Σιρὰχ ἐξέθετο Ἑβραϊστί, Ἑλληνιστιδὲ ἡρμήνευσεν ὁ τούτου μὲν ἔγγονος Ἰησοῦς, τοῦ δὲ Σιρὰχ υἱός, ἐνάρετοι μὲν καὶ καλαί, ἀλλ' οὐκ ἀριθμοῦνται οὐδὲ ἔκειντο ἐν τῇ κιβωτῷ.",
+      "context": "The great eighth-century Eastern synthesizer still counts twenty-two Hebrew Old Testament books and treats Wisdom and Sirach as admirable books outside the numbered canon.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/khaz-john-of-damascus-pg-94-96-expositio-fidei.txt",
+        "edition": "Migne PG 94.1176-1180, Khazarzar text"
+      },
+      "translation": "ours"
     },
     {
       "id": "trent-1546",
@@ -441,44 +521,6 @@
         "edition": "Orthodox Presbyterian Church text"
       },
       "translation": "published"
-    },
-    {
-      "id": "cyril-jerusalem-cat-4-33",
-      "author": "Cyril of Jerusalem",
-      "dates": "c. 313–386",
-      "year": 350,
-      "work": "Catechetical Lectures",
-      "locus": "4.33",
-      "answer": "hebrew",
-      "voice": "own",
-      "strength": "explicit",
-      "lang": "grc",
-      "original": "Ἀναγίνωσκε τὰς θείας γραφὰς, τὰς εἴκοσι δύο βίβλους τῆς παλαιᾶς διαθήκης ταύτας, τὰς ὑπὸ τῶν ἑβδομήκοντα δύο Ἑρμηνευτῶν ἑρμηνευθείσας.",
-      "english": "Read the divine Scriptures, these twenty-two books of the Old Testament, which were translated by the seventy-two interpreters.",
-      "context": "Instructing baptismal candidates in Jerusalem, Cyril urges them to stick to the twenty-two canonical Old Testament books (including Baruch with Jeremiah) and leave disputed works aside.",
-      "source": {
-        "witness": "outputs/question-dossiers/witnesses/khaz-cyrillus-hierosolymitanus-pg-33-catecheses-ad-illuminandos.txt",
-        "edition": "PG 33 (Catecheses ad illuminandos)"
-      }
-    },
-    {
-      "id": "amphilochius-iambi-ot-canon",
-      "author": "Amphilochius of Iconium",
-      "dates": "c. 340–c. 395",
-      "year": 380,
-      "work": "Iambics for Seleucus",
-      "locus": "261–288",
-      "answer": "hebrew",
-      "voice": "own",
-      "strength": "explicit",
-      "lang": "grc",
-      "original": "τὰς τῆς παλαιᾶς πρῶτα διαθήκης ἐρῶ. ἡ πεντάτευχος τὴν κτίσιν, εἶτ' ἔξοδον, λευιτικὸν δὲ τὴν μέσην βίβλον ἔχει, μεθ' ἣν ἀριθμούς, εἶτα δευτερονόμιον. τούτοις Ἰησοῦν προστίθει καὶ τοὺς κριτάς, ἔπειτα τὴν Ῥοὺθ βασιλειῶν τε τέσσαρας βίβλους",
-      "english": "First I will name the books of the Old Testament: the Pentateuch has Creation, then Exodus, Leviticus as the middle book, after that Numbers, then Deuteronomy. To these add Joshua and Judges, then Ruth and the four books of Kingdoms.",
-      "context": "Writing in Asia Minor, Amphilochius lists the twenty-two Hebrew Old Testament books (noting that some add Esther) and excludes the deuterocanonicals.",
-      "source": {
-        "book": "amphilochius-iambi-seleucum",
-        "section": "u01-rem-close"
-      }
     }
   ],
   "gaps": [
@@ -489,22 +531,6 @@
       "why": "The best-known early list: the Hebrew books plus Baruch, with Wisdom, Sirach, Esther, Judith and Tobit \"not canonized but appointed to be read\" by new believers. Survives in Greek fragments and in Coptic.",
       "action": "intake",
       "source_hint": "Greek fragments, Migne PG 26.1176–1180; Coptic in Lefort (1955, check copyright) or older Schmidt edition"
-    },
-    {
-      "author": "Council of Carthage (397) / Hippo (393)",
-      "work": "Canon on the Scriptures",
-      "year": 397,
-      "why": "The African list that matches Augustine's forty-four books.",
-      "action": "intake",
-      "source_hint": "Bruns, Canones apostolorum et conciliorum (1839), vol. 1"
-    },
-    {
-      "author": "John of Damascus",
-      "work": "Exact Exposition of the Orthodox Faith 4.17",
-      "year": 740,
-      "why": "The twenty-two books; Wisdom and Sirach \"noble and good, but not counted\".",
-      "action": "intake",
-      "source_hint": "Migne PG 94.1176–1180"
     },
     {
       "author": "Origen of Alexandria",

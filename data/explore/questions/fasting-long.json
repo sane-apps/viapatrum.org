@@ -90,23 +90,23 @@
       "translation": "dossier"
     },
     {
-      "id": "tertullian-on-fasting-1-stations",
-      "author": "Tertullian",
-      "year": 213,
-      "date": "c. 213",
-      "work": "On Fasting",
-      "locus": "1.4",
-      "lang": "la",
-      "answer": "weekly",
+      "id": "hermas-similitude-5-3-fast",
+      "author": "Shepherd of Hermas",
+      "year": 140,
+      "date": "c. 140",
+      "work": "Shepherd of Hermas",
+      "locus": "Similitude 5.3.7",
+      "lang": "grc",
+      "answer": "why",
       "strength": "explicit",
       "voice": "own",
-      "weight": "supporting",
-      "english": "They charge us with keeping fasts of our own, with prolonging the station fasts until evening, and with observing dry diets, drying our food of all meat, all juice and all moister fruit, and neither eating nor drinking anything with wine.",
-      "original": "arguunt nos, quod ieiunia propria custodiamus, quod stationes plerumque in uesperam producamus, quod etiam xerophagias obseruemus siccantes cibum ab omni carne et omni iurulentia et uuidioribus quibusque pomis nec quid uinositatis uel edamus uel potemus",
-      "context": "\"Stations\" were the Wednesday and Friday fasts, normally kept until the ninth hour (3 pm). The Montanists made them stricter.",
+      "weight": "key",
+      "english": "On the day you fast you shall taste nothing but bread and water; and reckoning the cost of the food you would have eaten that day, you shall give it to a widow, an orphan or someone in need.",
+      "original": "ἐν ἐκείνῃ τῇ ἡμέρᾳ ᾗ νηστεύεις μηδὲν γεύσῃ εἰ μὴ ἄρτον καὶ ὕδωρ, καὶ ἐκ τῶν ἐδεσμάτων σου ὧν ἔμελλες τρώγειν συμψηφίσας τὴν ποσότητα τῆς δαπάνης ἐκείνης τῆς ἡμέρας ἧς ἔμελλες ποιεῖν, δώσεις αὐτὸ χήρᾳ ἢ ὀρφανῷ ἢ ὑστερουμένῳ",
+      "context": "The purpose of fasting: humility, purity of heart, and gifts to the poor.",
       "source": {
-        "book": "tertullian-on-fasting",
-        "section": "1"
+        "book": "hermas-shepherd",
+        "section": "22"
       },
       "translation": "dossier"
     },
@@ -132,27 +132,6 @@
       "translation": "dossier"
     },
     {
-      "id": "hermas-similitude-5-3-fast",
-      "author": "Shepherd of Hermas",
-      "year": 140,
-      "date": "c. 140",
-      "work": "Shepherd of Hermas",
-      "locus": "Similitude 5.3.7",
-      "lang": "grc",
-      "answer": "why",
-      "strength": "explicit",
-      "voice": "own",
-      "weight": "key",
-      "english": "On the day you fast you shall taste nothing but bread and water; and reckoning the cost of the food you would have eaten that day, you shall give it to a widow, an orphan or someone in need.",
-      "original": "ἐν ἐκείνῃ τῇ ἡμέρᾳ ᾗ νηστεύεις μηδὲν γεύσῃ εἰ μὴ ἄρτον καὶ ὕδωρ, καὶ ἐκ τῶν ἐδεσμάτων σου ὧν ἔμελλες τρώγειν συμψηφίσας τὴν ποσότητα τῆς δαπάνης ἐκείνης τῆς ἡμέρας ἧς ἔμελλες ποιεῖν, δώσεις αὐτὸ χήρᾳ ἢ ὀρφανῷ ἢ ὑστερουμένῳ",
-      "context": "The purpose of fasting: humility, purity of heart, and gifts to the poor.",
-      "source": {
-        "book": "hermas-shepherd",
-        "section": "22"
-      },
-      "translation": "dossier"
-    },
-    {
       "id": "clement-stromata-7-12-fasting",
       "author": "Clement of Alexandria",
       "dates": "c. 150–c. 215",
@@ -170,6 +149,50 @@
         "book": "clement-alexandria-stromata",
         "section": "7.12"
       }
+    },
+    {
+      "id": "tertullian-on-fasting-1-stations",
+      "author": "Tertullian",
+      "year": 213,
+      "date": "c. 213",
+      "work": "On Fasting",
+      "locus": "1.4",
+      "lang": "la",
+      "answer": "weekly",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "supporting",
+      "english": "They charge us with keeping fasts of our own, with prolonging the station fasts until evening, and with observing dry diets, drying our food of all meat, all juice and all moister fruit, and neither eating nor drinking anything with wine.",
+      "original": "arguunt nos, quod ieiunia propria custodiamus, quod stationes plerumque in uesperam producamus, quod etiam xerophagias obseruemus siccantes cibum ab omni carne et omni iurulentia et uuidioribus quibusque pomis nec quid uinositatis uel edamus uel potemus",
+      "context": "\"Stations\" were the Wednesday and Friday fasts, normally kept until the ninth hour (3 pm). The Montanists made them stricter.",
+      "source": {
+        "book": "tertullian-on-fasting",
+        "section": "1"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "nicaea-325-canon-5-lent",
+      "author": "First Council of Nicaea",
+      "year": 325,
+      "date": "325",
+      "work": "Canons of Nicaea",
+      "locus": "Canon 5",
+      "lang": "grc",
+      "answer": "before-easter",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "Let these synods be held, one before the forty-day fast (Lent), so that with all pettiness removed, the gift may be offered pure to God, and the second about the autumn season.",
+      "original": "Αἱ δὲ σύνοδοι γινέσθωσαν, μία μὲν πρὸ τῆς τεσσαρακοστῆς, ἵνα πάσης μικροψυχίας ἀναιρουμένης, τὸ δῶρον καθαρὸν προσφέρηται τῷ Θεῷ, δευτέρα δὲ περὶ τὸν τοῦ μετοπώρου καιρόν.",
+      "context": "The earliest surviving use of 'tessarakoste' (the forty days, Lent) as an already familiar church season across the empire.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Nicaea canon 5"
+      },
+      "translation": "ours"
     },
     {
       "id": "laodicea-canon-50-lent",
@@ -256,14 +279,6 @@
       "why": "The forty days of Lent in Egypt.",
       "action": "intake",
       "source_hint": "Syriac (Cureton 1848); Greek fragments in Migne PG 26"
-    },
-    {
-      "author": "Council of Nicaea",
-      "work": "Canon 5",
-      "year": 325,
-      "why": "Synods to be held \"before Lent\" (tessarakoste): the first mention of the forty days.",
-      "action": "intake",
-      "source_hint": "Bruns (1839)"
     }
   ],
   "related": {

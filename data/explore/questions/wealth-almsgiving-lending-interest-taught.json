@@ -138,6 +138,29 @@
       "translation": "dossier"
     },
     {
+      "id": "nicaea-325-canon-17-usury",
+      "author": "First Council of Nicaea",
+      "year": 325,
+      "date": "325",
+      "work": "Canons of Nicaea",
+      "locus": "Canon 17",
+      "lang": "grc",
+      "answer": "no-usury",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "Since many enrolled among the clergy, pursuing greed and shameful gain, have forgotten the divine Scripture which says, 'He has not lent his money at interest,' and when lending demand one percent a month, the holy and great synod has judged that if anyone is found after this decree taking interest by any arrangement, or otherwise carrying on the trade, or demanding fifty percent extra, or devising anything else for shameful gain, he shall be deposed from the clergy and removed from the list.",
+      "original": "Ἐπειδὴ πολλοὶ ἐν τῷ κανόνι ἐξεταζόμενοι τὴν πλεονεξίαν καὶ τὴν αἰσχροκερδίαν διώκοντες, ἐπελάθοντο τοῦ θείου γράμματος λέγοντος, Τὸ ἀργύριον αὑτοῦ οὐκ ἔδωκεν ἐπὶ τόκῳ, καὶ δανείζοντες ἑκατοστὰς ἀπαιτοῦσιν· ἐδικαίωσεν ἡ ἁγία καὶ μεγάλη σύνοδος, ὡς εἴτις εὑρεθείη μετὰ τὸν ὅρον τοῦτον τόκους λαμβάνειν, ἐκ μεταχειρίσεως, ἢ ἄλλως μετερχόμενος τὸ πρᾶγμα, ἢ ἡμιολίας ἀπαιτῶν, ἢ ὅλως ἕτερόν τι ἐπινοῶν αἰσχροῦ κέρδους ἕνεκα, καθαιρεθήσεται τοῦ κλήρου, καὶ ἀλλότριος τοῦ κανόνος ἔσται.",
+      "context": "The first ecumenical council cited Psalm 15:5 and ordered the deposition of any cleric who lent money at interest.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Nicaea canon 17"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "basil-destruam-7",
       "author": "Basil of Caesarea",
       "year": 368,
@@ -201,17 +224,30 @@
         "section": "7"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "carthage-419-canon-5-usury",
+      "author": "Council of Carthage",
+      "year": 419,
+      "date": "419",
+      "work": "Canons of Carthage",
+      "locus": "Canon 5",
+      "lang": "la",
+      "answer": "no-usury",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "supporting",
+      "english": "Let no cleric lend at interest. Nor shall it be lawful at all for any of the clergy to receive interest on anything whatsoever. ... Indeed, what is blamed in laypeople ought all the more to be condemned in clergy.",
+      "original": "Ut nullus clericus feneret. Nec omnino cuiquam clericorum liceat de qualibet re fenus accipere. ... Proinde quod in laicis reprehenditur, id multo magis debet et in clericis praedamnari.",
+      "context": "Carthage treats lending at interest as blameworthy even among lay Christians and strictly forbids it for clergy.",
+      "source": {
+        "book": "council-of-carthage-419-canons",
+        "section": "5"
+      },
+      "translation": "ours"
     }
   ],
   "gaps": [
-    {
-      "author": "Council of Nicaea",
-      "work": "Canon 17",
-      "year": 325,
-      "why": "Clergy who lend at interest are to be deposed.",
-      "action": "intake",
-      "source_hint": "Bruns (1839)"
-    },
     {
       "author": "John Calvin",
       "work": "Letter on usury (to Sachinus)",

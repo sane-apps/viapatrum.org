@@ -160,6 +160,50 @@
       "translation": "dossier"
     },
     {
+      "id": "remonstrance-1610-article-5",
+      "author": "Dutch Remonstrants (Arminians)",
+      "year": 1610,
+      "date": "1610",
+      "work": "Five Articles of Remonstrance",
+      "locus": "Article 5",
+      "lang": "en",
+      "answer": "can-fall",
+      "strength": "indirect",
+      "voice": "confession",
+      "weight": "key",
+      "english": "That those who are incorporated into Christ by a true faith, and have thereby become partakers of his life-giving Spirit, have thereby full power to strive against Satan, sin, the world, and their own flesh, and to win the victory... But whether they are capable, through negligence, of forsaking again the first beginnings of their life in Christ, of again returning to this present evil world, of turning away from the holy doctrine which was delivered them, of losing a good conscience, of becoming devoid of grace, that must be more particularly determined out of the Holy Scripture, before we ourselves can teach it with the full persuasion of our minds.",
+      "original": "That those who are incorporated into Christ by a true faith, and have thereby become partakers of his life-giving Spirit, have thereby full power to strive against Satan, sin, the world, and their own flesh, and to win the victory... But whether they are capable, through negligence, of forsaking again the first beginnings of their life in Christ... of turning away from the holy doctrine which was delivered them, of losing a good conscience, of becoming devoid of grace, that must be more particularly determined out of the Holy Scripture, before we ourselves can teach it with the full persuasion of our minds.",
+      "context": "In 1610 the followers of Jacobus Arminius deliberately left the question open pending further study of Scripture; later Remonstrants concluded believers can fall away.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-creedsofchristen028262mbp.txt",
+        "ocr_poor": true,
+        "edition": "Five Arminian Articles (1610), as printed in Schaff, Creeds of Christendom, vol. 3 (1919), pp. 548-549"
+      },
+      "translation": "published"
+    },
+    {
+      "id": "dort-1619-fifth-head-art-3",
+      "author": "Synod of Dort (Reformed)",
+      "year": 1619,
+      "date": "1619",
+      "work": "Canons of Dort",
+      "locus": "Fifth Head, Article 3",
+      "lang": "en",
+      "answer": "persevere",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "By reason of these remains of indwelling sin, and the temptations of sin and of the world, those who are converted could not persevere in a state of grace if left to their own strength. But God is faithful, who having conferred grace, mercifully confirms and powerfully preserves them therein, even to the end.",
+      "original": "By reason of these remains of indwelling sin, and the temptations of sin and of the world, those who are converted could not persevere in a state of grace if left to their own strength. But God is faithful, who having conferred grace, mercifully confirms and powerfully preserves them therein, even to the end.",
+      "context": "Answering the Remonstrants directly, the international Reformed synod grounded perseverance not in human willpower but in God's faithfulness to keep those he regenerates.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-creedsofchristen028262mbp.txt",
+        "ocr_poor": true,
+        "edition": "Canons of the Synod of Dort (1619), as printed in Schaff, Creeds of Christendom, vol. 3 (1919), p. 593"
+      },
+      "translation": "published"
+    },
+    {
       "id": "westminster-1646-17-1",
       "author": "Westminster Assembly",
       "year": 1646,
@@ -203,22 +247,6 @@
     }
   ],
   "gaps": [
-    {
-      "author": "Synod of Dort",
-      "work": "Canons, Fifth Head",
-      "year": 1619,
-      "why": "The Reformed article on perseverance, against the Remonstrants.",
-      "action": "intake",
-      "source_hint": "Acta Synodi Dordrechtanae (1620)"
-    },
-    {
-      "author": "Remonstrants",
-      "work": "Five Articles, article 5",
-      "year": 1610,
-      "why": "Left open whether believers can fall from grace.",
-      "action": "intake",
-      "source_hint": "Schaff, Creeds of Christendom vol. 3 (1877)"
-    },
     {
       "author": "Augustine of Hippo",
       "work": "On the Gift of Perseverance",

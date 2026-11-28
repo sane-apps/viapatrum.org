@@ -95,48 +95,6 @@
       "translation": "dossier"
     },
     {
-      "id": "chrysostom-romans-homily-30-phoebe",
-      "author": "John Chrysostom",
-      "year": 392,
-      "date": "c. 392",
-      "work": "Homilies on Romans",
-      "locus": "30, on Romans 16:1",
-      "lang": "grc",
-      "answer": "deaconesses",
-      "strength": "explicit",
-      "voice": "own",
-      "weight": "key",
-      "english": "\"I commend to you Phoebe our sister, who is a deacon of the church at Cenchreae.\" See how many ways he honors her: he mentions her before all the others and calls her sister. It is no small thing to be called Paul's sister. And he added her rank, calling her deacon.",
-      "original": "Συνίστημι δὲ ὑμῖν Φοίβην τὴν ἀδελφὴν, διάκονον οὖσαν τῆς Ἐκκλησίας τῆς ἐν Κεγχρεαῖς. Ὅρα διὰ πόσων αὐτὴν σεμνύνει· καὶ γὰρ πρὸ τῶν ἄλλων αὐτῆς ἐμνήσθη πάντων, καὶ ἀδελφὴν ἐκάλεσεν· οὐ μικρὸν δὲ Παύλου κληθῆναι ἀδελφήν. Καὶ τὸ ἀξίωμα προσέθηκε, διάκονον εἰπών·",
-      "context": "Chrysostom's friend Olympias was a deaconess of Constantinople.",
-      "source": {
-        "book": "chrysostom-homiliae-romanos",
-        "section": "31.3"
-      },
-      "translation": "dossier"
-    },
-    {
-      "id": "epiphanius-panarion-79-3",
-      "author": "Epiphanius of Salamis",
-      "year": 377,
-      "date": "c. 377",
-      "work": "Panarion",
-      "locus": "79.3.6",
-      "lang": "grc",
-      "answer": "deaconesses",
-      "strength": "explicit",
-      "voice": "own",
-      "weight": "key",
-      "english": "That there is an order of deaconesses in the Church is clear, but not for priestly service or for undertaking anything of the kind, but for the sake of the modesty of women, at the time of baptism or of visiting the sick or suffering, when a woman's body is uncovered, so that she may be seen not by the men who perform the rite but by the deaconess.",
-      "original": "καὶ ὅτι μὲν διακονισσῶν τάγμα ἐστὶν εἰς τὴν ἐκκλησίαν δῆλον· ἀλλ' οὐχὶ εἰς τὸ ἱερατεύειν οὐδέ τι ἐπιχειρεῖν ἐπιτρέπεται, ἕνεκεν δὲ σεμνότητος τοῦ γυναικείου γένους ἢ δι' ὥραν λουτροῦ ἢ ἐπισκέψεως πάθους ἢ πόνου καὶ ὅτε γυμνωθείη σῶμα γυναίου, ἵνα μὴ ὑπὸ ἀνδρῶν ἱερουργούντων θεαθείη, ἀλλ' ὑπὸ τῆς διακον",
-      "context": "Written against the Collyridians, women who offered cakes to Mary.",
-      "source": {
-        "witness": "outputs/question-dossiers/witnesses/khaz-epiphanius-pg-41-43-panarion.txt",
-        "edition": "Migne PG 42, Khazarzar text"
-      },
-      "translation": "dossier"
-    },
-    {
       "id": "tertullian-veiling-9",
       "author": "Tertullian",
       "year": 207,
@@ -158,25 +116,27 @@
       "translation": "dossier"
     },
     {
-      "id": "epiphanius-panarion-79-3-no-priestess",
-      "author": "Epiphanius of Salamis",
-      "year": 377,
-      "date": "c. 377",
-      "work": "Panarion",
-      "locus": "79.3.6",
+      "id": "nicaea-325-canon-19-deaconesses",
+      "author": "First Council of Nicaea",
+      "year": 325,
+      "date": "325",
+      "work": "Canons of Nicaea",
+      "locus": "Canon 19",
       "lang": "grc",
-      "answer": "no-priests",
+      "answer": "deaconesses",
       "strength": "explicit",
-      "voice": "own",
-      "weight": "supporting",
-      "english": "... but not for priestly service or for undertaking anything of the kind.",
-      "original": "ἀλλ' οὐχὶ εἰς τὸ ἱερατεύειν οὐδέ τι ἐπιχειρεῖν ἐπιτρέπεται",
-      "context": "Epiphanius argues that no woman, not even Mary, was made a priest.",
+      "voice": "council",
+      "weight": "key",
+      "english": "Likewise also concerning the deaconesses, and in general concerning all enrolled on the church list, the same rule shall be observed. We have mentioned the deaconesses who have been counted in that habit, since they have no laying on of hands at all, so that they are by all means to be counted among the laity.",
+      "original": "ὡσαύτως δὲ καὶ περὶ τῶν διακονισσῶν, καὶ ὅλως περὶ τῶν ἐν τῷ κανόνι ἐξεταζομένων, ὁ αὐτὸς τύπος παραφυλαχθήσεται· ἐμνήσθημεν δὲ τῶν διακονισσῶν τῶν ἐν τῷ σχήματι ἐξετασθεισῶν, ἐπεὶ μηδὲ χειροθεσίαν τινὰ ἔχουσιν, ὥστε ἐξάπαντος ἐν τοῖς λαϊκοῖς αὐτὰς ἐξετάζεσθαι.",
+      "context": "Speaking specifically of deaconesses coming over from Paul of Samosata's sect, Nicaea notes they had received no laying on of hands and counts them among the laity.",
       "source": {
-        "witness": "outputs/question-dossiers/witnesses/khaz-epiphanius-pg-41-43-panarion.txt",
-        "edition": "Migne PG 42, Khazarzar text"
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Nicaea canon 19"
       },
-      "translation": "dossier"
+      "translation": "ours"
     },
     {
       "id": "laodicea-canon-11",
@@ -219,6 +179,92 @@
         "edition": "Migne PG 41, Khazarzar text"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "epiphanius-panarion-79-3",
+      "author": "Epiphanius of Salamis",
+      "year": 377,
+      "date": "c. 377",
+      "work": "Panarion",
+      "locus": "79.3.6",
+      "lang": "grc",
+      "answer": "deaconesses",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "That there is an order of deaconesses in the Church is clear, but not for priestly service or for undertaking anything of the kind, but for the sake of the modesty of women, at the time of baptism or of visiting the sick or suffering, when a woman's body is uncovered, so that she may be seen not by the men who perform the rite but by the deaconess.",
+      "original": "καὶ ὅτι μὲν διακονισσῶν τάγμα ἐστὶν εἰς τὴν ἐκκλησίαν δῆλον· ἀλλ' οὐχὶ εἰς τὸ ἱερατεύειν οὐδέ τι ἐπιχειρεῖν ἐπιτρέπεται, ἕνεκεν δὲ σεμνότητος τοῦ γυναικείου γένους ἢ δι' ὥραν λουτροῦ ἢ ἐπισκέψεως πάθους ἢ πόνου καὶ ὅτε γυμνωθείη σῶμα γυναίου, ἵνα μὴ ὑπὸ ἀνδρῶν ἱερουργούντων θεαθείη, ἀλλ' ὑπὸ τῆς διακον",
+      "context": "Written against the Collyridians, women who offered cakes to Mary.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/khaz-epiphanius-pg-41-43-panarion.txt",
+        "edition": "Migne PG 42, Khazarzar text"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "epiphanius-panarion-79-3-no-priestess",
+      "author": "Epiphanius of Salamis",
+      "year": 377,
+      "date": "c. 377",
+      "work": "Panarion",
+      "locus": "79.3.6",
+      "lang": "grc",
+      "answer": "no-priests",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "supporting",
+      "english": "... but not for priestly service or for undertaking anything of the kind.",
+      "original": "ἀλλ' οὐχὶ εἰς τὸ ἱερατεύειν οὐδέ τι ἐπιχειρεῖν ἐπιτρέπεται",
+      "context": "Epiphanius argues that no woman, not even Mary, was made a priest.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/khaz-epiphanius-pg-41-43-panarion.txt",
+        "edition": "Migne PG 42, Khazarzar text"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "chrysostom-romans-homily-30-phoebe",
+      "author": "John Chrysostom",
+      "year": 392,
+      "date": "c. 392",
+      "work": "Homilies on Romans",
+      "locus": "30, on Romans 16:1",
+      "lang": "grc",
+      "answer": "deaconesses",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "\"I commend to you Phoebe our sister, who is a deacon of the church at Cenchreae.\" See how many ways he honors her: he mentions her before all the others and calls her sister. It is no small thing to be called Paul's sister. And he added her rank, calling her deacon.",
+      "original": "Συνίστημι δὲ ὑμῖν Φοίβην τὴν ἀδελφὴν, διάκονον οὖσαν τῆς Ἐκκλησίας τῆς ἐν Κεγχρεαῖς. Ὅρα διὰ πόσων αὐτὴν σεμνύνει· καὶ γὰρ πρὸ τῶν ἄλλων αὐτῆς ἐμνήσθη πάντων, καὶ ἀδελφὴν ἐκάλεσεν· οὐ μικρὸν δὲ Παύλου κληθῆναι ἀδελφήν. Καὶ τὸ ἀξίωμα προσέθηκε, διάκονον εἰπών·",
+      "context": "Chrysostom's friend Olympias was a deaconess of Constantinople.",
+      "source": {
+        "book": "chrysostom-homiliae-romanos",
+        "section": "31.3"
+      },
+      "translation": "dossier"
+    },
+    {
+      "id": "chalcedon-451-canon-15-deaconesses",
+      "author": "Council of Chalcedon",
+      "year": 451,
+      "date": "451",
+      "work": "Canons of Chalcedon",
+      "locus": "Canon 15",
+      "lang": "grc",
+      "answer": "deaconesses",
+      "strength": "explicit",
+      "voice": "council",
+      "weight": "key",
+      "english": "A woman shall not be ordained as a deacon before the age of forty, and then only after careful testing. And if, after receiving the laying on of hands and remaining for some time in the ministry, she gives herself in marriage, insulting the grace of God, let such a one be anathematized along with the man joined to her.",
+      "original": "Διάκονον μὴ χειροτονεῖσθαι γυναῖκα πρὸ ἐτῶν τεσσαράκοντα, καὶ ταύτην μετὰ ἀκριβοῦς δοκιμασίας· εἰ δέ γε δεξαμένη τὴν χειροθεσίαν, καὶ χρόνον τινὰ παραμείνασα τῇ λειτουργίᾳ, ἑαυτὴν ἐπιδῷ γάμῳ, ὑβρίσασα τὴν τοῦ Θεοῦ χάριν, ἡ τοιαύτη ἀναθεματιζέσθω μετὰ τοῦ αὐτῇ συναφθέντος.",
+      "context": "Chalcedon uses both ordination terms ('cheirotoneisthai' and 'cheirothesia', laying on of hands) for women deacons in the East while setting a minimum age of forty and requiring celibacy.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-canonsoffirstfou00brig.txt",
+        "ia": "canonsoffirstfou00brig",
+        "ocr_poor": true,
+        "edition": "Bright, The Canons of the First Four General Councils (2nd ed., 1892), Chalcedon canon 15"
+      },
+      "translation": "ours"
     }
   ],
   "gaps": [
@@ -229,14 +275,6 @@
       "why": "An ordination prayer for a deaconess, with the laying on of hands.",
       "action": "intake",
       "source_hint": "Funk, Didascalia et Constitutiones Apostolorum (1905)"
-    },
-    {
-      "author": "Council of Nicaea and Chalcedon",
-      "work": "Nicaea canon 19; Chalcedon canon 15",
-      "year": 451,
-      "why": "Deaconesses counted among the laity (Nicaea, for one sect); ordained only after 40 (Chalcedon).",
-      "action": "intake",
-      "source_hint": "Bruns (1839)"
     },
     {
       "author": "Origen of Alexandria",

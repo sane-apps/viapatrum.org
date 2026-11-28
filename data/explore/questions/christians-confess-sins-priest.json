@@ -160,6 +160,29 @@
       "translation": "dossier"
     },
     {
+      "id": "leo-letter-168-secret-confession",
+      "author": "Leo I of Rome",
+      "year": 459,
+      "date": "459",
+      "work": "Letter 168 (to the Bishops of Campania)",
+      "locus": "2",
+      "lang": "la",
+      "answer": "priest",
+      "strength": "explicit",
+      "voice": "own",
+      "weight": "key",
+      "english": "Concerning the penance required of the faithful, let no written statement of the nature of individual sins be read aloud publicly, since it is enough for the guilt of consciences to be disclosed to priests alone in secret confession. ... For that confession is sufficient which is offered first to God and then also to the priest, who draws near to pray for the sins of penitents.",
+      "original": "De poenitentia scilicet, quae a fidelibus postulatur, ne de singulorum peccatorum genere libello scripta professio publice recitetur, cum reatus conscientiarum sufficiat solis sacerdotibus indicari confessione secreta. ... Sufficit enim illa confessio, quae primum Deo offertur, tum etiam sacerdoti, qui pro delictis poenitentium precator accedit.",
+      "context": "A turning point in Western practice: Pope Leo forbids reading lists of private sins aloud in church and declares private confession to a priest sufficient.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-enchiridionsymbo00denz.txt",
+        "ia": "enchiridionsymbo00denz",
+        "ocr_poor": true,
+        "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 145 (Migne PL 54.1210)"
+      },
+      "translation": "ours"
+    },
+    {
       "id": "lateran-iv-1215-confession",
       "author": "Fourth Lateran Council",
       "year": 1215,
@@ -181,6 +204,28 @@
         "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 437"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "augsburg-confession-11-absolution",
+      "author": "Augsburg Confession (Lutheran)",
+      "year": 1530,
+      "date": "1530",
+      "work": "Augsburg Confession",
+      "locus": "Article 11",
+      "lang": "en",
+      "answer": "priest",
+      "strength": "explicit",
+      "voice": "confession",
+      "weight": "key",
+      "english": "Concerning confession they teach that private absolution be retained in the churches, though enumeration of all offenses be not necessary in confession.",
+      "original": "Concerning confession they teach that private absolution be retained... in the churches, though enumeration of all offenses be not necessary in confession.",
+      "context": "Lutheran churches kept private confession and absolution by the pastor while dropping the requirement to list every individual sin.",
+      "source": {
+        "witness": "outputs/question-dossiers/witnesses/ia-creedsofchristen028262mbp.txt",
+        "ocr_poor": true,
+        "edition": "Augsburg Confession, Article 11 (1530), as printed in Schaff, Creeds of Christendom, vol. 3 (1919)"
+      },
+      "translation": "published"
     },
     {
       "id": "trent-1551-penance-canon-6",
@@ -229,18 +274,10 @@
   ],
   "gaps": [
     {
-      "author": "Leo I",
-      "work": "Letter 168",
-      "year": 459,
-      "why": "Secret confession to the priest is enough; public reading of sins is forbidden.",
-      "action": "intake",
-      "source_hint": "Migne PL 54"
-    },
-    {
       "author": "Augsburg Confession",
-      "work": "Articles 11 and 25",
+      "work": "Article 25",
       "year": 1530,
-      "why": "Lutheran private absolution.",
+      "why": "Article 11 is now quoted; Article 25 (on retaining confession for the sake of absolution) is not yet extracted from a verified witness.",
       "action": "intake",
       "source_hint": "Bekenntnisschriften (1930, copyright) as note; Müller (1848)"
     }
