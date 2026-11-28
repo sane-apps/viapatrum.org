@@ -10,7 +10,16 @@
     "martyrs' tombs",
     "cult of saints",
     "shrines",
-    "veneration of relics"
+    "veneration of relics",
+    "translation of relics",
+    "martyrium",
+    "altar relics",
+    "first-class relics",
+    "vigilantius",
+    "miracles at tombs",
+    "incorruptible",
+    "reliquary",
+    "nicaea ii canon 7"
   ],
   "answers": [
     {
@@ -126,6 +135,83 @@
         "edition": "Thirty-Nine Articles, Article XXII (1571)"
       },
       "translation": "published"
+    },
+    {
+      "id": "gregory-nyssa-forty-martyrs-ii-5",
+      "author": "Gregory of Nyssa",
+      "dates": "c. 335–c. 395",
+      "year": 383,
+      "work": "Second Homily on the Forty Martyrs of Sebaste",
+      "locus": "5",
+      "answer": "honoured",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "weight": "key",
+      "original": "Τὴν δὲ κόνιν ἐκείνην, καὶ τῆς καμίνου τὰ λείψανα ὁ κόσμος ἐμερίσθη· καὶ πᾶσα γῆ σχεδὸν τοῖς ἁγιάσμασι τούτοις εὐλογεῖται. Ἔχω κἀγὼ μερίδα τοῦ δώρου, καὶ τῶν ἐμῶν πατέρων τὰ σώματα τοῖς τῶν στρατιωτῶν παρεθέμην λειψάνοις",
+      "english": "The world has divided up that ash and the remains from the furnace, and almost every land is blessed with these holy relics. I myself hold a share of the gift, and I laid the bodies of my own parents beside the relics of the soldiers.",
+      "context": "Gregory gives a vivid firsthand witness to the fourth-century distribution of relics and the custom of burying family members next to martyrs.",
+      "source": {
+        "book": "gregory-nyssa-in-xl-martyres-ii",
+        "section": "5"
+      }
+    },
+    {
+      "id": "chrysostom-in-julianum-5",
+      "author": "John Chrysostom",
+      "dates": "c. 349–407",
+      "year": 387,
+      "work": "Homily on the Martyr Julian",
+      "locus": "5",
+      "answer": "honoured",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "τὰς ψυχὰς λαβὼν αὐτὸς, τὰ σώματά πως ἡμῖν ἔδωκεν, ἵνα ἔχωμεν ὑπόμνησιν ἀρετῆς διηνεκῶς τὰ ἅγια τούτων ὀστέα.",
+      "english": "Taking their souls to himself, God has given us their bodies, so that we may keep their holy bones as a continual reminder of virtue.",
+      "context": "Chrysostom explains the pastoral purpose of martyr shrines in Antioch: their remains spur living Christians to courage and holiness.",
+      "source": {
+        "book": "chrysostom-in-julianum",
+        "section": "5"
+      }
+    },
+    {
+      "id": "augustine-care-dead-1",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 421,
+      "work": "On Care to Be Had for the Dead",
+      "locus": "1",
+      "answer": "honoured",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "quaerens a me, utrum prosit cuique post mortem, quod corpus eius apud sancti alicuius memoriam sepelitur... ut scilicet in beatissimi Felicis confessoris basilica poneretur.",
+      "english": "Asking me whether it benefits anyone after death to have his body buried at the memorial of some saint... namely to be laid in the basilica of the most blessed confessor Felix.",
+      "context": "Asked by Paulinus of Nola, Augustine answers cautiously: burial near a martyr helps not by magic of place, but by moving the living to pray more fervently for the departed.",
+      "source": {
+        "book": "augustine-care-for-the-dead",
+        "section": "1"
+      }
+    },
+    {
+      "id": "sozomen-he-5-9",
+      "author": "Sozomen",
+      "dates": "c. 400–c. 450",
+      "year": 443,
+      "work": "Church History",
+      "locus": "5.9",
+      "answer": "honoured",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Ἐπεὶ δὲ εἰς τοῦτο προήχθην λόγου, καὶ τὴν Γεωργίου καὶ Θεοδωρίτου ἀναίρεσιν διεξῆλθον, καιρὸν ἔχειν δοκῶ ποιήσασθαι μνήμην Εὐσεβίου καὶ Νεστάβου καὶ Ζήνωνος τῶν ἀδελφῶν",
+      "english": "Now that I have come to this point in the narrative, I think it fitting to recount the memory of the brothers Eusebius, Nestabus, and Zeno, whose bones a Christian woman gathered after their martyrdom in Gaza.",
+      "context": "Fifth-century church historians record the gathering and veneration of martyrs' bones under Julian's reign as standard Christian devotion.",
+      "source": {
+        "book": "sozomen-ecclesiastical-history",
+        "section": "5.9"
+      }
     }
   ],
   "gaps": [

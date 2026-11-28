@@ -12,7 +12,21 @@
     "watchers",
     "genesis 6",
     "exorcism",
-    "devil"
+    "devil",
+    "angelology",
+    "demonology",
+    "satan",
+    "lucifer",
+    "nephilim",
+    "1 enoch",
+    "spiritual warfare",
+    "archangels",
+    "nine choirs",
+    "celestial hierarchy",
+    "pagan gods as demons",
+    "possession",
+    "cherubim",
+    "seraphim"
   ],
   "answers": [
     {
@@ -151,6 +165,63 @@
         "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 428"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "lactantius-divine-institutes-2-14",
+      "author": "Lactantius",
+      "dates": "c. 250–c. 325",
+      "year": 310,
+      "work": "Divine Institutes",
+      "locus": "2.14",
+      "answer": "fallen",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "misit angelos ad tutelam cultumque generis humani: quibus praecepit ante omnia, ne terrae contagione maculati substantiae caelestis amitterent dignitatem... tum in caelum ob peccata quibus se inmerserant non recepti ceciderunt in terram. sic eos diabolus ex angelis dei suos fecit satellites ac ministros.",
+      "english": "God sent angels for the guardianship and care of the human race, commanding them above all not to lose the dignity of their heavenly nature through earthly defilement... Then, shut out of heaven for the sins into which they had plunged, they fell to earth; thus the devil turned them from angels of God into his own attendants and servants.",
+      "context": "Lactantius continues the early Watchers tradition of Genesis 6, linking guardian angels who fell with the origin of demons.",
+      "source": {
+        "book": "lactantius-divine-institutes",
+        "section": "2.14"
+      }
+    },
+    {
+      "id": "athanasius-life-antony-14-demons",
+      "author": "Athanasius of Alexandria",
+      "dates": "c. 296–373",
+      "year": 360,
+      "work": "Life of Antony",
+      "locus": "27–28 (sec. 14)",
+      "answer": "fallen",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Οὐ δεῖ δὲ φοβεῖσθαι αὐτοὺς, κἂν ἐπέρχεσθαι δοκῶσι, κἂν θάνατον ἀπειλῶσιν· ἀσθενεῖς γάρ εἰσι, καὶ οὐδὲν δύνανται, ἢ μόνον ἀπειλεῖν... Ἐπιδημήσαντος τοῦ Κυρίου, πέπτωκεν ὁ ἐχθρὸς, καὶ ἠσθένησαν αἱ δυνάμεις αὐτοῦ.",
+      "english": "We must not fear them, even if they seem to attack or threaten death; for they are weak and can do nothing except threaten... Since the Lord has dwelt among us, the enemy has fallen and his powers have been weakened.",
+      "context": "Antony's desert teaching shaped Christian demonology for a millennium: demons noise and bluff, but Christ has broken their power.",
+      "source": {
+        "book": "athanasius-vita-antonii",
+        "section": "14"
+      }
+    },
+    {
+      "id": "augustine-divination-demons-1",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 408,
+      "work": "On the Divination of Demons",
+      "locus": "1",
+      "answer": "fallen",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "respondi non esse mirandum, si istam euersionem templis et simulacris suis inminere daemones et scire et praedicere potuerunt sicut alia multa, quantum eis nosse et praenuntiare permittitur.",
+      "english": "I answered that it is no wonder if demons were able to know and foretell the coming overthrow of their own temples and idols, just as they do many other things, so far as they are permitted to know and announce them.",
+      "context": "Augustine explains why pagan oracles sometimes seemed accurate: demons possess swift perception and long experience, yet remain strictly bounded by God's permission.",
+      "source": {
+        "book": "augustine-divination-of-demons",
+        "section": "1"
+      }
     }
   ],
   "gaps": [

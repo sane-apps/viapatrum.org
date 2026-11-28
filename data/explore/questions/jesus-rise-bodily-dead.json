@@ -9,7 +9,19 @@
     "bodily resurrection",
     "empty tomb",
     "resurrection of the flesh",
-    "spiritual resurrection"
+    "spiritual resurrection",
+    "physical resurrection",
+    "resurrection of christ",
+    "resurrection of jesus",
+    "easter",
+    "docetism",
+    "gnosticism",
+    "glorified body",
+    "spiritual body",
+    "1 corinthians 15",
+    "soma pneumatikon",
+    "immortality of the soul",
+    "origen resurrection"
   ],
   "answers": [
     {
@@ -140,6 +152,102 @@
         "edition": "Migne PG 42, Panarion 64 (Methodius, On the Resurrection, quoted), Khazarzar text"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "tertullian-flesh-of-christ-5",
+      "author": "Tertullian",
+      "dates": "c. 155–c. 220",
+      "year": 206,
+      "work": "On the Flesh of Christ",
+      "locus": "5",
+      "answer": "flesh",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "nonne vere resuscitatus, ut vere scilicet mortuus? Falso se statuit inter nos scire Paulus tantum Iesum crucifixum, falso sepultum ingessit, falso resuscitatum inculcavit. Falsa est igitur et fides nostra, et phantasma erit totum quod speram",
+      "english": "Was he not truly raised again, precisely because he truly died? Otherwise Paul lied in claiming to know only Jesus crucified, lied in insisting he was buried, and lied in pressing that he was raised. Then our faith is false too, and everything we hope for is a phantom.",
+      "context": "Against Marcion's phantom-body Christ, Tertullian ties the reality of Christian hope directly to Christ's physical death and bodily rising.",
+      "source": {
+        "book": "tertullian-on-the-flesh-of-christ",
+        "section": "5"
+      }
+    },
+    {
+      "id": "origen-de-resurrectione-frag",
+      "author": "Origen of Alexandria (fragment in Pamphilus/Photius)",
+      "dates": "c. 185–c. 253",
+      "year": 225,
+      "work": "On the Resurrection (Greek fragment)",
+      "locus": "Fragment on Matt 22:30",
+      "answer": "flesh",
+      "voice": "quoted",
+      "strength": "indirect",
+      "lang": "grc",
+      "original": "οἱ τῆς ἀναστάσεως τευξόμενοι ἔσονται τότε ὡς ἄγγελοι... Οἱ δὲ ἄγγελοι ἐκτὸς ὄντες σαρκὸς ἐν μακαριότητος ἀκρότητι, διὰ τοῦτο καὶ δόξης εἰσί· καὶ ἡμᾶς δὲ ἄρα ἐξισάζεσθαι μέλλοντας ἀγγέλοις ἀνάγκη δὴ σαρκῶν ὡσαύτως ἐκείνοις γυμνοὺς ἔσεσθαι δεῖν.",
+      "english": "Those who attain the resurrection will then be like the angels... Now angels are without flesh at the height of blessedness and glory; so if we are to be equal to angels, we too must be stripped of flesh just as they are.",
+      "context": "Preserved by critics of Origen, this fragment shows why later Fathers like Methodius and Epiphanius fought fiercely over how transformed the risen body is.",
+      "source": {
+        "book": "origen-de-resurrectione-scrap",
+        "section": "frag-rem-close"
+      }
+    },
+    {
+      "id": "athanasius-incarnation-26",
+      "author": "Athanasius of Alexandria",
+      "dates": "c. 296–373",
+      "year": 318,
+      "work": "On the Incarnation",
+      "locus": "26",
+      "answer": "flesh",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "weight": "key",
+      "original": "τὸν δὲ ἑαυτοῦ ναὸν τὸ σῶμα οὐκ ἐπὶ πολὺ μένειν ἀνασχόμενος, ἀλλὰ μόνον δεῖξας νεκρὸν τῇ τοῦ θανάτου πρὸς αὐτὸ συμπλοκῇ, τριταῖον εὐθέως ἀνέστησε, τρόπαια καὶ νίκας κατὰ τοῦ θανάτου φέρων τὴν ἐν τῷ σώματι γενομένην ἀφθαρσίαν καὶ ἀπάθειαν.",
+      "english": "Not allowing the temple of his own body to remain dead for long, but having merely shown it dead in its clash with death, he raised it straightaway on the third day, bearing as trophies and victories over death the incorruption and impassibility achieved in his body.",
+      "context": "Athanasius explains why Jesus waited three days before rising: long enough to prove real death, swift enough to display real bodily incorruption.",
+      "source": {
+        "book": "athanasius-incarnation",
+        "section": "26"
+      }
+    },
+    {
+      "id": "chrysostom-resurrection-dead-10",
+      "author": "John Chrysostom",
+      "dates": "c. 349–407",
+      "year": 390,
+      "work": "On the Resurrection of the Dead",
+      "locus": "10",
+      "answer": "flesh",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Ἐνταῦθα τοῖς τοῦ σώματος διαβάλλουσι τὴν φύσιν, καὶ τῆς σαρκὸς τῆς ἡμετέρας κατηγοροῦσι καιρίαν ἔδωκε πληγήν... Οὐ τὴν σάρκα ἀποθέσθαι βουλόμεθα, φησὶν, ἀλλὰ τὴν φθοράν· οὐ τὸ σῶμα, ἀλλὰ τὸν θάνατον.",
+      "english": "Here Paul delivers a mortal blow to those who slander the nature of the body and accuse our flesh... We do not want to cast off the flesh, he says, but corruption; not the body, but death.",
+      "context": "Preaching on 2 Corinthians 5, Chrysostom insists the resurrection clothes the body with immortality rather than discarding it.",
+      "source": {
+        "book": "chrysostom-de-resurrectione-mortuorum",
+        "section": "10"
+      }
+    },
+    {
+      "id": "augustine-faith-creed-23",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 393,
+      "work": "On Faith and the Creed",
+      "locus": "10.23",
+      "answer": "flesh",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "resurrectionem, non tantum quia reparatur anima, quae nunc propter carnales affectiones caro nominatur, sed haec etiam uisibilis caro, quae naturaliter est caro... sine dubitatione credenda est resurgere.",
+      "english": "We believe in the resurrection not merely because the soul is restored, but this visible flesh too, which is flesh by nature, must without doubt be believed to rise again.",
+      "context": "Explaining the Apostles' Creed to North African bishops, Augustine rules out purely spiritualized readings of resurrection.",
+      "source": {
+        "book": "augustine-on-faith-and-the-creed",
+        "section": "23"
+      }
     }
   ],
   "gaps": [

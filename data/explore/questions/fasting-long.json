@@ -12,7 +12,19 @@
     "easter fast",
     "forty days",
     "abstinence",
-    "almsgiving"
+    "almsgiving",
+    "great lent",
+    "paschal fast",
+    "holy week",
+    "xerophagy",
+    "dry fast",
+    "ash wednesday",
+    "meatless friday",
+    "spiritual discipline",
+    "asceticism",
+    "eucharistic fast",
+    "ember days",
+    "monastic fasting"
   ],
   "answers": [
     {
@@ -139,6 +151,101 @@
         "section": "22"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "clement-stromata-7-12-fasting",
+      "author": "Clement of Alexandria",
+      "dates": "c. 150–c. 215",
+      "year": 200,
+      "work": "Stromata (Miscellanies)",
+      "locus": "7.12.75",
+      "answer": "weekly",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "οἶδεν αὐτὸς καὶ τῆς νηστείας τὰ αἰνίγματα τῶν ἡμερῶν τούτων, τῆς τετράδος καὶ τῆς παρασκευῆς λέγω.",
+      "english": "He also understands the deeper meaning of the fast on these days, I mean Wednesday and Friday.",
+      "context": "Clement confirms the second-century Wednesday and Friday fasts and connects bodily abstinence with fasting from greed and pleasure.",
+      "source": {
+        "book": "clement-alexandria-stromata",
+        "section": "7.12"
+      }
+    },
+    {
+      "id": "laodicea-canon-50-lent",
+      "author": "Council of Laodicea",
+      "dates": "c. 363",
+      "year": 363,
+      "work": "Canons of Laodicea",
+      "locus": "Canon 50",
+      "answer": "before-easter",
+      "voice": "council",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Ὅτι οὐ δεῖ ἐν τῇ Τεσσαρακοστῇ τῇ ὑστέρᾳ ἑβδομάδι τὴν πέμπτην λύειν, καὶ ὅλην τὴν Τεσσαρακοστὴν ἀτιμάζειν· ἀλλὰ δεῖ πᾶσαν τὴν Τεσσαρακοστὴν νηστεύειν ξηροφαγοῦντας.",
+      "english": "One must not break the fast on the Thursday of the final week of Lent and so dishonor the whole of Lent; rather one must fast throughout all of Lent on dry food.",
+      "context": "By the mid-fourth century, regional canons enforce a full forty-day Lenten fast culminating in Holy Week.",
+      "source": {
+        "book": "council-of-laodicea-canons",
+        "section": "50"
+      }
+    },
+    {
+      "id": "ambrose-elijah-fasting-1",
+      "author": "Ambrose of Milan",
+      "dates": "c. 339–397",
+      "year": 387,
+      "work": "On Elijah and Fasting",
+      "locus": "1.1",
+      "answer": "why",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "certamen nostrum ieiunium est. denique ieiunauit saluator, et sic ad eum temptator accessit.",
+      "english": "Our contest is fasting. Indeed, the Savior himself fasted, and it was then that the tempter came to him.",
+      "context": "Preaching on the approach of Lent in Milan, Ambrose frames fasting as spiritual training modeled on Christ's forty days in the wilderness.",
+      "source": {
+        "book": "ambrose-on-elijah-and-fasting",
+        "section": "1"
+      }
+    },
+    {
+      "id": "socrates-he-5-22-lent",
+      "author": "Socrates Scholasticus",
+      "dates": "c. 380–c. 440",
+      "year": 440,
+      "work": "Church History",
+      "locus": "5.22",
+      "answer": "before-easter",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Οἱ δὲ ἐν Ἰλλυριοῖς καὶ ὅλῃ τῇ Ἑλλάδι, καὶ οἱ ἐν Ἀλεξανδρείᾳ, πρὸ ἑβδομάδων ἓξ τὴν πρὸ τοῦ Πάσχα νηστείαν νηστεύουσι, Τεσσαρακοστὴν αὐτὴν ὀνομάζοντες. Ἄλλοι δὲ παρὰ τούτους, οἱ πρὸ ἑπτὰ τῆς ἑορτῆς ἑβδομάδων τῆς νηστείας ἀρχόμενοι",
+      "english": "Those in Illyricum, all of Greece, and Alexandria fast for six weeks before Easter, calling it the Forty Days (Lent). Others begin seven weeks before the feast and fast only fifteen days at intervals, yet they too call this period the Forty Days.",
+      "context": "Socrates documents wide regional freedom in how churches counted Lent and what foods they abstained from, noting no apostolic law mandated uniformity.",
+      "source": {
+        "book": "socrates-ecclesiastical-history",
+        "section": "5.22"
+      }
+    },
+    {
+      "id": "sozomen-he-7-19-lent",
+      "author": "Sozomen",
+      "dates": "c. 400–c. 450",
+      "year": 443,
+      "work": "Church History",
+      "locus": "7.19",
+      "answer": "before-easter",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Καὶ τὴν πρὸ ταύτης δὲ καλουμένην τεσσαρακοστὴν, ἐν ᾗ νηστεύει τὸ πλῆθος, οἱ μὲν εἰς ἓξ ἑβδομάδας ἡμερῶν λογίζονται, ὡς Ἰλλυριοὶ καὶ οἱ πρὸς δύσιν, Λιβύη τε πᾶσα καὶ Αἴγυπτος σὺν τοῖς Παλαιστινοῖς: οἱ δὲ, ἑπτὰ, ὡς ἐν Κωνσταντινουπόλει",
+      "english": "As for the season before Easter called the Forty Days, in which the people fast, some reckon it as six weeks, as in Illyricum, the West, all Libya, Egypt, and Palestine; while others reckon seven weeks, as in Constantinople.",
+      "context": "Sozomen independently confirms that East and West alike observed Lent while differing on its exact length.",
+      "source": {
+        "book": "sozomen-ecclesiastical-history",
+        "section": "7.19"
+      }
     }
   ],
   "gaps": [

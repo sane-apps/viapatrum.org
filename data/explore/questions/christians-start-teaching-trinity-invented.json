@@ -17,7 +17,24 @@
     "sabellianism",
     "tritheism",
     "homoousios",
-    "consubstantial"
+    "consubstantial",
+    "hypostasis",
+    "ousia",
+    "prosopon",
+    "mia ousia treis hypostaseis",
+    "perichoresis",
+    "circumincession",
+    "coinherence",
+    "monarchianism",
+    "patripassianism",
+    "oneness pentecostalism",
+    "cappadocian fathers",
+    "cappadocian settlement",
+    "athanasian creed",
+    "economic trinity",
+    "immanent trinity",
+    "inseparable operations",
+    "council of constantinople"
   ],
   "answers": [
     {
@@ -166,6 +183,102 @@
         "section": "1.8"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "1-clement-58-trinity",
+      "author": "Clement of Rome",
+      "dates": "fl. c. 96",
+      "year": 96,
+      "work": "First Letter to the Corinthians",
+      "locus": "58.2",
+      "answer": "practice",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "ζῇ γὰρ ὁ θεὸς καὶ ζῇ ὁ κύριος Ἰησοῦς Χριστὸς καὶ τὸ πνεῦμα τὸ ἅγιον, ἥ τε πίστις καὶ ἡ ἐλπὶς τῶν ἐκλεκτῶν",
+      "english": "For as God lives, and as the Lord Jesus Christ lives, and the Holy Spirit, who are the faith and the hope of the elect.",
+      "context": "In the first century, Clement invokes Father, Lord Jesus Christ, and Holy Spirit together in the form of a solemn Old Testament oath.",
+      "source": {
+        "book": "clement-rome-corinthians",
+        "section": "58"
+      }
+    },
+    {
+      "id": "ignatius-magnesians-13-1",
+      "author": "Ignatius of Antioch",
+      "dates": "c. 35–c. 110",
+      "year": 110,
+      "work": "Letter to the Magnesians",
+      "locus": "13.1",
+      "answer": "practice",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "ἵνα πάντα, ὅσα ποιεῖτε, κατευοδωθῆτε σαρκὶ καὶ πνεύματι, πίστει καὶ ἀγάπῃ, ἐν υἱῷ καὶ πατρὶ καὶ ἐν πνεύματι, ἐν ἀρχῇ καὶ ἐν τέλει",
+      "english": "So that in everything you do you may prosper in flesh and spirit, in faith and love, in the Son and the Father and in the Spirit, in the beginning and in the end.",
+      "context": "Writing two centuries before Nicaea, Ignatius naturally weaves Father, Son, and Spirit into everyday Christian benediction.",
+      "source": {
+        "book": "ignatius-letters",
+        "section": "2.13"
+      }
+    },
+    {
+      "id": "athenagoras-plea-10-trinity",
+      "author": "Athenagoras of Athens",
+      "dates": "c. 133–c. 190",
+      "year": 177,
+      "work": "Plea for the Christians",
+      "locus": "10.3",
+      "answer": "practice",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Ὄντος δὲ τοῦ υἱοῦ ἐν πατρὶ καὶ πατρὸς ἐν υἱῷ, ἑνότητι καὶ δυνάμει πνεύματος, νοῦς καὶ λόγος τοῦ πατρὸς ὁ υἱὸς τοῦ θεοῦ.",
+      "english": "With the Son being in the Father and the Father in the Son by the unity and power of the Spirit, the Son of God is the Mind and Word of the Father.",
+      "context": "One hundred and fifty years before Nicaea, Athenagoras explains Christian monotheism to the Roman emperor as Father, Son, and Spirit united in power.",
+      "source": {
+        "book": "athenagoras-plea",
+        "section": "10"
+      }
+    },
+    {
+      "id": "gregory-nazianzus-oration-31-10-trinity",
+      "author": "Gregory of Nazianzus",
+      "dates": "c. 329–390",
+      "year": 380,
+      "work": "Fifth Theological Oration (Oration 31)",
+      "locus": "31.10",
+      "answer": "defined",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "weight": "key",
+      "original": "Τί οὖν ; θεὸς τὸ πνεῦμα ; πάνυ γε. τί οὖν, ὁμοούσιον ; εἴπερ θεός.",
+      "english": "What then? Is the Spirit God? Most certainly. What then, is he of one substance? Yes, if he is God.",
+      "context": "On the eve of the Council of Constantinople (381), the Cappadocian Fathers completed the Trinitarian grammar Nicaea had left unfinished on the Spirit.",
+      "source": {
+        "book": "gregory-nazianzus-oration-31",
+        "section": "10"
+      }
+    },
+    {
+      "id": "augustine-faith-creed-17",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 393,
+      "work": "On Faith and the Creed",
+      "locus": "9.17",
+      "answer": "defined",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "tamen in hac trinitate aquam nominamus et cum de singulis quaeritur, singillatim aquam respondemus... nec tamen eas tres aquas, sed unam dicimus.",
+      "english": "Yet in this triad of spring, river, and drink we name water, and when asked about each one singly we answer 'water'... and still we do not call them three waters, but one.",
+      "context": "Augustine offers an early Latin illustration of how three distinct relations share one indivisible divine nature, while cautioning that no physical image is exact.",
+      "source": {
+        "book": "augustine-on-faith-and-the-creed",
+        "section": "17"
+      }
     }
   ],
   "gaps": [],

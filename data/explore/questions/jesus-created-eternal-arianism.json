@@ -15,7 +15,24 @@
     "homoousios",
     "consubstantial",
     "subordinationism",
-    "council of nicaea"
+    "council of nicaea",
+    "homoiousios",
+    "homoean",
+    "anomoean",
+    "heteroousios",
+    "semi-arianism",
+    "eunomianism",
+    "neo-arianism",
+    "athanasius",
+    "proverbs 8:22",
+    "firstborn of all creation",
+    "colossians 1:15",
+    "monogenes",
+    "logos endiathetos",
+    "logos prophorikos",
+    "two-stage logos",
+    "ex ouk onton",
+    "mormonism"
   ],
   "answers": [
     {
@@ -164,6 +181,83 @@
         "section": "1.8"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "athanasius-against-arians-1-9",
+      "author": "Athanasius of Alexandria",
+      "dates": "c. 296–373",
+      "year": 340,
+      "work": "Orations against the Arians",
+      "locus": "1.9",
+      "answer": "eternal",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "weight": "key",
+      "original": "οὐκ ἔστι κτίσμα οὔτε ποίημα, ἀλλʼ ἴδιον τῆς τοῦ Πατρὸς οὐσίας γέννημα. Διὸ Θεός ἐστιν ἀληθινὸς, ἀληθινοῦ Πατρὸς ὁμοούσιος ὑπάρχων... Ἀεὶ δὲ ἦν καὶ ἔστι, καὶ οὐδέποτε οὐκ ἦν. Ἀϊδίου γὰρ ὄντος τοῦ Πατρὸς, ἀΐδιος ἂν εἴη καὶ ὁ τούτου Λόγος καὶ ἡ Σοφία.",
+      "english": "He is not a creature nor a work made, but the proper offspring of the Father's substance. Therefore he is true God, being of one substance with the true Father... He always was and is, and never was not. For since the Father is eternal, his Word and Wisdom must also be eternal.",
+      "context": "Athanasius's core answer to Arius: if the Father was ever without his own Word and Wisdom, God himself would have changed.",
+      "source": {
+        "book": "athanasius-against-arians-1",
+        "section": "9"
+      }
+    },
+    {
+      "id": "athanasius-letter-afros-4",
+      "author": "Athanasius of Alexandria",
+      "dates": "c. 296–373",
+      "year": 369,
+      "work": "Letter to the Bishops of Africa",
+      "locus": "4",
+      "answer": "eternal",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Τῶν γὰρ συνελθόντων ἐπισκόπων βουλομένων τὰς μὲν παρὰ τῶν Ἀρειανῶν ἐφευρεθείσας τῆς ἀσεβείας λέξεις ἀνελεῖν· τὸ Ἐξ οὐκ ὄντων· καὶ τὸ λέγειν κτίσμα καὶ ποίημα τὸν Υἱόν· καὶ, Ἦν ποτε, ὅτε οὐκ ἦν· καὶ ὅτι τρεπτῆς ἐστι φύσεως",
+      "english": "For the assembled bishops wished to do away with the impious phrases invented by the Arians: 'out of nothing,' calling the Son a creature and a work made, 'there was once when he was not,' and saying that he is of a changeable nature.",
+      "context": "Athanasius recalls how Nicaea adopted 'of one substance' specifically to shut out every Arian evasion.",
+      "source": {
+        "book": "athanasius-epistula-afros",
+        "section": "4"
+      }
+    },
+    {
+      "id": "basil-in-principio-2",
+      "author": "Basil of Caesarea",
+      "dates": "c. 330–379",
+      "year": 370,
+      "work": "Homily on 'In the Beginning Was the Word'",
+      "locus": "2",
+      "answer": "eternal",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Τὸ, Ἦν, ἴσον δύναται τοῦ, Ἐν ἀρχῇ. Ποῦ ὁ βλάσφημος; ποῦ ἡ χριστομάχος γλῶττα; ἡ λέγουσα, Ἦν ποτε, ὅτε οὐκ ἦν; Ἄκουε τοῦ Εὐαγγελίου, Ἐν ἀρχῇ ἦν. Εἰ δὲ ἐν ἀρχῇ ἦν, πότε οὐκ ἦν;",
+      "english": "The word 'was' matches 'in the beginning.' Where is the blasphemer, where is the Christ-fighting tongue that says 'there was once when he was not'? Hear the Gospel: 'In the beginning was.' If he was in the beginning, when was he not?",
+      "context": "Basil answers neo-Arian arguments directly from the tense of John 1:1.",
+      "source": {
+        "book": "basil-in-principio-erat-verbum",
+        "section": "2"
+      }
+    },
+    {
+      "id": "didymus-de-trinitate-1-15",
+      "author": "Didymus the Blind",
+      "dates": "c. 313–398",
+      "year": 385,
+      "work": "On the Trinity",
+      "locus": "1.15.52",
+      "answer": "eternal",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "ὅτι γὰρ παντὸς χρόνου, ὃν ἂν νοήσῃ τις πολλὰ κυκλεύσας τῇ διανοίᾳ, ἀπεράντως ἀνώτατος καὶ ποσότητος πάσης ἀσυγκρίτως ἀμείνων καὶ τὴν οὐσίαν ἀπερινόητος",
+      "english": "For he stands infinitely above every stretch of time that anyone could conceive after turning it over in mind, incomparably beyond all measure, and incomprehensible in essence.",
+      "context": "Alexandria's blind catechetical teacher sums up the late fourth-century Nicene consensus on the Son's timeless eternity.",
+      "source": {
+        "book": "didymus-de-trinitate",
+        "section": "u03-rem-early"
+      }
     }
   ],
   "gaps": [

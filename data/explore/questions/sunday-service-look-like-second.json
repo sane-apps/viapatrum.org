@@ -11,7 +11,21 @@
     "mass",
     "early Church service",
     "hymn to christ",
-    "pliny"
+    "pliny",
+    "agape meal",
+    "love feast",
+    "kiss of peace",
+    "lectionary",
+    "sermon",
+    "homily",
+    "anaphora",
+    "sursum corda",
+    "sanctus",
+    "catechumens",
+    "liturgy of the word",
+    "house church",
+    "regulative principle",
+    "liturgical worship"
   ],
   "answers": [
     {
@@ -151,6 +165,102 @@
         "edition": "The Latin Library text"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "ignatius-magnesians-9-1-sunday",
+      "author": "Ignatius of Antioch",
+      "dates": "c. 35–c. 110",
+      "year": 110,
+      "work": "Letter to the Magnesians",
+      "locus": "9.1",
+      "answer": "pattern",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "μηκέτι σαββατίζοντες, ἀλλὰ κατὰ κυριακὴν ζῶντες, ἐν ᾗ καὶ ἡ ζωὴ ἡμῶν ἀνέτειλεν δἰ αὐτοῦ καὶ τοῦ θανάτου αὐτοῦ",
+      "english": "No longer keeping the Sabbath, but living in keeping with the Lord's Day, on which our life also rose again through him and through his death.",
+      "context": "Early in the second century, Ignatius already treats the Lord's Day (Sunday) as the defining mark of Christian worship and identity.",
+      "source": {
+        "book": "ignatius-letters",
+        "section": "2.9"
+      }
+    },
+    {
+      "id": "barnabas-15-8-sunday",
+      "author": "Epistle of Barnabas",
+      "dates": "fl. c. 130",
+      "year": 130,
+      "work": "Epistle of Barnabas",
+      "locus": "15.9",
+      "answer": "pattern",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "διὸ καὶ ἄγομεν τὴν ἡμέραν τὴν ὀγδόην εἰς εὐφροσύνην, ἐν ᾗ καὶ ὁ Ἰησοῦς ἀνέστη ἐκ νεκρῶν καὶ φανερωθεὶς ἀνέβη εἰς οὐρανούς.",
+      "english": "Therefore we also celebrate the eighth day with gladness, on which Jesus too rose from the dead, and after appearing ascended into heaven.",
+      "context": "Barnabas calls Sunday the 'eighth day,' marking the beginning of the new creation with joy rather than fasting.",
+      "source": {
+        "book": "barnabas-epistle",
+        "section": "15"
+      }
+    },
+    {
+      "id": "justin-1apol-65-service",
+      "author": "Justin Martyr",
+      "dates": "c. 100–c. 165",
+      "year": 155,
+      "work": "First Apology",
+      "locus": "65",
+      "answer": "pattern",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "weight": "key",
+      "original": "κοινὰς εὐχὰς ποιησόμενοι ὑπέρ τε ἑαυτῶν καὶ τοῦ φωτισθέντος καὶ ἄλλων πανταχοῦ πάντων εὐτόνως... Ἀλλήλους φιλήματι ἀσπαζόμεθα παυσάμενοι τῶν εὐχῶν. Ἔπειτα προσφέρεται τῷ προεστῶτι τῶν ἀδελφῶν ἄρτος καὶ ποτήριον ὕδατος καὶ κράματος",
+      "english": "We offer common prayers earnestly for ourselves, for the newly baptized, and for all others everywhere... When we finish the prayers we greet one another with a kiss. Then bread and a cup of water and mixed wine are brought to the president of the brothers.",
+      "context": "Alongside chapter 67, Justin details the exact liturgical order: common prayers, kiss of peace, bread and mixed cup, long thanksgiving, the people's 'Amen,' and deacons distributing communion.",
+      "source": {
+        "book": "justin-first-apology",
+        "section": "65"
+      }
+    },
+    {
+      "id": "dionysius-corinth-eusebius-4-23",
+      "author": "Dionysius of Corinth (quoted by Eusebius)",
+      "dates": "fl. c. 170",
+      "year": 170,
+      "work": "Letter to Soter of Rome (in Eusebius, Church History)",
+      "locus": "4.23.11",
+      "answer": "pattern",
+      "voice": "quoted",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "τὴν σήμερον οὖν κυριακὴν ἁγίαν ἡμέραν διηγάγομεν, ἐν ᾗ ἀνέγνωμεν ὑμῶν τὴν ἐπιστολὴν, ἣν ἕξομεν ἀεί ποτε ἀναγινώσκοντες νουθετετῖσθαι, ὡς καὶ τὴν προτέραν ἡμῖν διὰ Κλήμεντος γραφεῖσαν.",
+      "english": "Today we kept the Lord's holy day, on which we read aloud your letter; and we shall always keep reading it for our admonition, just as we also do with the earlier letter written to us through Clement.",
+      "context": "Dionysius shows that second-century Sunday assemblies read letters from sister churches aloud right alongside Scripture.",
+      "source": {
+        "book": "eusebius-church-history",
+        "section": "4.23"
+      }
+    },
+    {
+      "id": "tertullian-crown-3-sunday",
+      "author": "Tertullian",
+      "dates": "c. 155–c. 220",
+      "year": 211,
+      "work": "On the Crown",
+      "locus": "3",
+      "answer": "pattern",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "Die dominico ieiunium nefas ducimus vel de geniculis adorare Eadem immunitate a die Paschae in Pentecosten usque gaudemus.",
+      "english": "On the Lord's Day we count it wrong to fast or to worship on our knees; and we enjoy the same joyful freedom from Easter Day all the way to Pentecost.",
+      "context": "In early third-century Carthage, standing rather than kneeling on Sunday expressed resurrection joy.",
+      "source": {
+        "book": "tertullian-on-the-crown",
+        "section": "3"
+      }
     }
   ],
   "gaps": [

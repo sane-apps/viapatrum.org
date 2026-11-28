@@ -10,7 +10,16 @@
     "council of nicaea",
     "da vinci code",
     "who chose the bible",
-    "325"
+    "325",
+    "scripture",
+    "fifty bibles",
+    "synodicon vetus",
+    "banned books",
+    "suppressed gospels",
+    "constantine canon",
+    "dan brown",
+    "bart ehrman",
+    "council of nicaea bible"
   ],
   "answers": [
     {
@@ -139,6 +148,82 @@
         "edition": "Migne PL 29.37–39, as given at tertullian.org"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "melito-in-eusebius-he-4-26",
+      "author": "Melito of Sardis (quoted by Eusebius)",
+      "dates": "fl. c. 170",
+      "year": 170,
+      "work": "Letter to Onesimus (in Eusebius, Church History)",
+      "locus": "4.26.13",
+      "answer": "no-list",
+      "voice": "quoted",
+      "strength": "indirect",
+      "lang": "grc",
+      "original": "τῶν ὁμολογουμένων τῆς παλαιᾶς διαθήκης γραφῶν ποιεῖται κατάλογον... Μελίτων Ὀνησίμῳ τῷ ἀδελφῷ χαίρειν ἐπειδὴ πολλάκις ἠξίωσας σπουδῇ τῇ πρὸς τὸν λόγον χρώμενος γενέσθαι ἐκλογάς σοι ἔκ τε τοῦ νόμου καὶ τῶν προφητῶν περὶ τοῦ σωτῆρος καὶ πάσης τῆς πίστεως",
+      "english": "He gives a catalogue of the acknowledged Scriptures of the Old Testament... Melito to his brother Onesimus, greeting: since you have often asked, in your zeal for the word, to have extracts made for you from the Law and the Prophets concerning the Savior and our whole faith.",
+      "context": "A century and a half before Nicaea, Melito traveled to Palestine to verify the exact list of Old Testament books.",
+      "source": {
+        "book": "eusebius-church-history",
+        "section": "4.26"
+      }
+    },
+    {
+      "id": "origen-in-eusebius-he-6-25",
+      "author": "Origen of Alexandria (quoted by Eusebius)",
+      "dates": "c. 185–c. 253",
+      "year": 240,
+      "work": "Commentary on Psalm 1 (in Eusebius, Church History)",
+      "locus": "6.25.1",
+      "answer": "no-list",
+      "voice": "quoted",
+      "strength": "indirect",
+      "lang": "grc",
+      "original": "οὐκ ἀγνοητέον δ’ εἶναι τὰς διαθήκους βίβλους, ὡς Ἑβραῖοι παραδιδόασιν, δύο καὶ εἴκοσι, ὅσος ἀριθμὸς τῶν παρ’ αὐτοῖς στοιχείων ἐστίν.",
+      "english": "It should be known that the books of the covenant, as the Hebrews hand them down, are twenty-two, which is the number of letters in their alphabet.",
+      "context": "Eighty-five years before Nicaea, Origen already sets out the received Old Testament list and the four undisputed Gospels.",
+      "source": {
+        "book": "eusebius-church-history",
+        "section": "6.25"
+      }
+    },
+    {
+      "id": "amphilochius-iambi-seleucum",
+      "author": "Amphilochius of Iconium",
+      "dates": "c. 340–c. 395",
+      "year": 380,
+      "work": "Iambics for Seleucus",
+      "locus": "251–268",
+      "answer": "no-list",
+      "voice": "own",
+      "strength": "indirect",
+      "lang": "grc",
+      "original": "χάριν σοι τῶν θεοπνεύστων ἐρῶ βίβλων ἑκάστην· ὡς δ' ἂν εὐκρινῶς μάθῃς, τὰς τῆς παλαιᾶς πρῶτα διαθήκης ἐρῶ. ἡ πεντάτευχος τὴν κτίσιν, εἶτ' ἔξοδον, λευιτικὸν δὲ τὴν μέσην βίβλον ἔχει, μεθ' ἣν ἀριθμούς, εἶτα δευτερονόμιον.",
+      "english": "For your sake I will name each of the God-breathed books; and so that you may learn clearly, I will first name those of the Old Testament. The Pentateuch has Creation, then Exodus, Leviticus as the middle book, after that Numbers, and then Deuteronomy.",
+      "context": "Fifty-five years after Nicaea, an orthodox Nicene bishop writes his own verse canon list and notes continuing disagreement over Revelation without ever citing Nicaea.",
+      "source": {
+        "book": "amphilochius-iambi-seleucum",
+        "section": "u01-rem-close"
+      }
+    },
+    {
+      "id": "augustine-christian-doctrine-2-13",
+      "author": "Augustine of Hippo",
+      "dates": "354–430",
+      "year": 397,
+      "work": "On Christian Doctrine",
+      "locus": "2.8.13",
+      "answer": "no-list",
+      "voice": "own",
+      "strength": "indirect",
+      "lang": "la",
+      "original": "Totus autem canon Scripturarum, in quo istam considerationem versandam dicimus, his libris continetur: Quinque Moyseos, id est Genesi, Exodo, Levitico, Numeris, Deuteronomio, et uno libro Iesu Nave, uno Iudicum, uno libello qui appellatur Ruth",
+      "english": "Now the whole canon of Scripture, on which we say this study must be centered, is contained in these books: five of Moses, that is Genesis, Exodus, Leviticus, Numbers, Deuteronomy; one book of Joshua, one of Judges, one small book called Ruth.",
+      "context": "Augustine explains how churches weigh disputed books by regional reception and apostolic churches, never by any decree of Nicaea or Constantine.",
+      "source": {
+        "book": "augustine-on-christian-doctrine",
+        "section": "2.13"
+      }
     }
   ],
   "gaps": [

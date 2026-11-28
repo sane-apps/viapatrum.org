@@ -15,7 +15,23 @@
     "purgatorial fire",
     "infernalism",
     "eternal conscious torment",
-    "universalism"
+    "universalism",
+    "aionios",
+    "tartarus",
+    "hades",
+    "lake of fire",
+    "second death",
+    "terminal punishment",
+    "conditionalism",
+    "immortality of the soul",
+    "natural immortality",
+    "damnation",
+    "everlasting punishment",
+    "matthew 25:46",
+    "apokatastasis",
+    "purgatory",
+    "arnobius",
+    "traditionalism"
   ],
   "answers": [
     {
@@ -276,18 +292,28 @@
         "edition": "Denzinger, Enchiridion Symbolorum, 11th ed. (1911), no. 40"
       },
       "translation": "dossier"
-    }
-  ],
-  "gaps": [
+    },
     {
+      "id": "arnobius-nations-2-14",
       "author": "Arnobius of Sicca",
-      "work": "Against the Nations 2.14",
+      "dates": "fl. c. 300",
       "year": 300,
-      "why": "The clearest early statement that wicked souls are destroyed.",
-      "action": "intake",
-      "source_hint": "Reifferscheid, CSEL 4 (1875)"
+      "work": "Against the Nations",
+      "locus": "2.14",
+      "answer": "destroyed",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "audetis ridere nos, cum gehennas dicimus et inextinguibiles quosdam ignes, in quos animas deici ab earum hostibus inimicisque cognouimus?... quis autem hominum non uidet, quod sit immortale, quod simplex, nullum posse dolorem admittere, quod autem sentiat dolorem, immortalitatem habere non posse?",
+      "english": "Do you dare laugh at us when we speak of Gehenna and certain unquenchable fires into which we have learned souls are cast by their enemies? Yet who does not see that what is immortal and simple cannot admit pain, while whatever feels pain cannot possess immortality?",
+      "context": "Arnobius argues that the human soul is not naturally immortal, so the wicked ultimately perish in the fire rather than living forever in torment.",
+      "source": {
+        "book": "arnobius-against-the-nations",
+        "section": "2.14"
+      }
     }
   ],
+  "gaps": [],
   "related": {
     "topics": [
       "heaven-hell-intermediate",

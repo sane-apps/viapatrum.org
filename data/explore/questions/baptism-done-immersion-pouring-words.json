@@ -13,7 +13,17 @@
     "trinitarian formula",
     "matthew 28:19",
     "in the name of jesus",
-    "mode of baptism"
+    "mode of baptism",
+    "trine immersion",
+    "aspersion",
+    "single immersion",
+    "oneness baptism",
+    "jesus only baptism",
+    "clinical baptism",
+    "clinic baptism",
+    "baptizo",
+    "living water",
+    "renunciation of satan"
   ],
   "answers": [
     {
@@ -151,6 +161,83 @@
         "section": "69.12"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "justin-1apol-61-mode",
+      "author": "Justin Martyr",
+      "dates": "c. 100–c. 165",
+      "year": 155,
+      "work": "First Apology",
+      "locus": "61.3",
+      "answer": "immersion",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Ἔπειτα ἄγονται ὑφ᾿ ἡμῶν, ἔνθα ὕδωρ ἐστί, καὶ τρόπον ἀναγεννήσεως, ὃν καὶ ἡμεῖς αὐτοὶ ἀνεγεννήθημεν, ἀναγεννῶνται· ἐπ᾿ ὀνόματος γὰρ τοῦ πατρὸς τῶν ὅλων καὶ δεσπότου θεοῦ καὶ τοῦ σωτῆρος ἡμῶν Ἰησοῦ Χριστοῦ καὶ πνεύματος ἁγίου τὸ ἐν τῷ ὕδατι τότε λουτρὸν ποιοῦνται.",
+      "english": "Then they are brought by us to where there is water, and are reborn in the same way of rebirth by which we ourselves were reborn; for in the name of God the Father and Lord of all, and of our Savior Jesus Christ, and of the Holy Spirit, they then receive the washing in water.",
+      "context": "Justin gives the earliest surviving second-century account of Christian baptism at Rome, naming the threefold formula over the water.",
+      "source": {
+        "book": "justin-first-apology",
+        "section": "61"
+      }
+    },
+    {
+      "id": "tertullian-on-baptism-2",
+      "author": "Tertullian",
+      "dates": "c. 155–c. 220",
+      "year": 200,
+      "work": "On Baptism",
+      "locus": "2",
+      "answer": "immersion",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "sine pompa, sine apparatu nouo aliquo, denique sine sumptu homo in aquam demissus et inter pauca uerba tinctus non multo uel nihilo mundior resurgit",
+      "english": "Without pomp, without any strange equipment, and indeed without expense, a person is lowered into water, dipped with a few spoken words, and rises up scarcely or not at all cleaner in body.",
+      "context": "Tertullian contrasts the bare simplicity of Christian dipping in water with the costly spectacle of pagan mystery rites.",
+      "source": {
+        "book": "tertullian-on-baptism",
+        "section": "2"
+      }
+    },
+    {
+      "id": "tertullian-against-praxeas-26-baptism",
+      "author": "Tertullian",
+      "dates": "c. 155–c. 220",
+      "year": 213,
+      "work": "Against Praxeas",
+      "locus": "26.9",
+      "answer": "immersion",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "in patrem et filium et spiritum sanctum, non in unum. nam nec semel, sed ter, ad singula nomina in personas singulas tinguimur.",
+      "english": "He commanded them to baptize into the Father and the Son and the Holy Spirit, not into one only. For we are dipped not once, but three times, at each name into each distinct person.",
+      "context": "Tertullian cites the universal practice of triple immersion as proof against modalists who collapsed Father, Son, and Spirit into one person.",
+      "source": {
+        "book": "tertullian-against-praxeas",
+        "section": "26"
+      }
+    },
+    {
+      "id": "basil-homilia-baptisma-2",
+      "author": "Basil of Caesarea",
+      "dates": "c. 330–379",
+      "year": 375,
+      "work": "Exhortation to Holy Baptism",
+      "locus": "2",
+      "answer": "immersion",
+      "voice": "own",
+      "strength": "indirect",
+      "lang": "grc",
+      "original": "Προσκυνεῖς τὸν ὑπὲρ σοῦ ἀποθανόντα; Οὐκοῦν κατάδεξαι αὐτῷ συνταφῆναι διὰ τοῦ βαπτίσματος. Ἐὰν μὴ σύμφυτος γένῃ τῷ ὁμοιώματι τοῦ θανάτου αὐτοῦ, πῶς κοινωνὸς γενήσῃ τῆς ἀναστάσεως;",
+      "english": "Do you worship the one who died for you? Then consent to be buried with him through baptism. If you are not united with him in the likeness of his death, how will you share in his resurrection?",
+      "context": "Basil urges delayed catechumens to enter the water, tying immersion directly to Paul's burial-and-resurrection image in Romans 6.",
+      "source": {
+        "book": "basil-homilia-ad-baptisma",
+        "section": "2"
+      }
     }
   ],
   "gaps": [

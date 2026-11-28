@@ -11,7 +11,24 @@
     "patripassianism",
     "open theism",
     "god changes",
-    "theopaschite"
+    "theopaschite",
+    "apatheia",
+    "divine impassibility",
+    "divine immutability",
+    "divine simplicity",
+    "classical theism",
+    "process theology",
+    "passibilism",
+    "theopaschism",
+    "omniscience",
+    "foreknowledge",
+    "aseity",
+    "actus purus",
+    "anthropopathism",
+    "modalism",
+    "noetus",
+    "praxeas",
+    "god repents"
   ],
   "answers": [
     {
@@ -156,6 +173,63 @@
         "edition": "Denzinger, Enchiridion symbolorum, 11th ed. (1911), no. 124 (Latin version)"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "origen-contra-celsum-4-14",
+      "author": "Origen of Alexandria",
+      "dates": "c. 185–c. 253",
+      "year": 248,
+      "work": "Against Celsus",
+      "locus": "4.14",
+      "answer": "impassible",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "ὁ Ἰουδαίων καὶ Χριστιανῶν λόγος, ὁ τὸ ἄτρεπτον καὶ ἀναλλοίωτον τοῦ θεοῦ τηρῶν... λέγων ἐν ταῖς πρὸς τὸ θεῖον εὐχαῖς· „σὺ δὲ ὁ αὐτὸς εἶ.“ πεπίστευται δὲ καὶ ὁ θεὸς εἰρηκέναι τὸ „οὐκ ἠλλοίωμαι.“",
+      "english": "The teaching of Jews and Christians preserves the unchangeable and unalterable nature of God, saying in prayers to God, 'You are the same,' and believing that God himself has said, 'I do not change.'",
+      "context": "Answering Celsus's charge that the Incarnation implies divine change, Origen anchors immutability in Psalm 102 and Malachi 3:6.",
+      "source": {
+        "book": "origen-contra-celsum",
+        "section": "21"
+      }
+    },
+    {
+      "id": "athanasius-letter-adelphius-2",
+      "author": "Athanasius of Alexandria",
+      "dates": "c. 296–373",
+      "year": 370,
+      "work": "Letter to Adelphius",
+      "locus": "2–3",
+      "answer": "flesh",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "τὸν Κύριον τῆς κτίσεως σαρκωθέντα τὸν τοῦ Θεοῦ Λόγον προσκυνοῦμεν. Εἰ γὰρ καὶ ἡ σὰρξ αὐτὴ καθ' ἑαυτὴν μέρος ἐστὶ τῶν κτισμάτων, ἀλλὰ Θεοῦ γέγονε σῶμα.",
+      "english": "We worship the Lord of creation, the Word of God made flesh. For even though the flesh taken by itself is part of created things, it has become the body of God.",
+      "context": "Athanasius holds divine transcendence and real incarnate suffering together: the body belongs truly to the Word without turning his divine nature into a creature.",
+      "source": {
+        "book": "athanasius-epistula-adelphium",
+        "section": "2"
+      }
+    },
+    {
+      "id": "gregory-nazianzus-oration-29-2",
+      "author": "Gregory of Nazianzus",
+      "dates": "c. 329–390",
+      "year": 380,
+      "work": "Third Theological Oration (Oration 29)",
+      "locus": "29.2",
+      "answer": "impassible",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "καὶ τοῦτό ἐστιν ἡμῖν ὁ πατήρ, καὶ ὁ υἱός, καὶ τὸ ἅγιον πνεῦμα· ὁ μὲν γεννήτωρ καὶ προβολεύς, λέγω δὲ ἀπαθῶς, καὶ ἀχρόνως, καὶ ἀσωμάτως",
+      "english": "And this is for us the Father, the Son, and the Holy Spirit: the Father is begetter and emitter, yet I mean without passion, without time, and without body.",
+      "context": "Gregory insists that divine begetting involves none of the change, passion, or division of physical birth.",
+      "source": {
+        "book": "gregory-nazianzus-oration-29",
+        "section": "2"
+      }
     }
   ],
   "gaps": [

@@ -15,7 +15,23 @@
     "prima scriptura",
     "sacred tradition",
     "oral tradition",
-    "regula fidei"
+    "regula fidei",
+    "tota scriptura",
+    "solo scriptura",
+    "nuda scriptura",
+    "sufficiency of scripture",
+    "material sufficiency",
+    "formal sufficiency",
+    "perspicuity",
+    "clarity of scripture",
+    "vincentian canon",
+    "quod ubique",
+    "partim-partim",
+    "two-source theory",
+    "deposit of faith",
+    "paradosis",
+    "apostolic tradition",
+    "dei verbum"
   ],
   "answers": [
     {
@@ -374,7 +390,8 @@
     "topics": [
       "apostolic-tradition",
       "canon-rule-of-truth"
-    ]
+    ],
+    "timeline": "scripture-authority"
   },
   "method": "Every early quote was read in its Greek or Latin and translated for this page by Claude (Opus 5.5) on 13 October 2026. Each line names the printed edition it was read from.",
   "reviewed": {

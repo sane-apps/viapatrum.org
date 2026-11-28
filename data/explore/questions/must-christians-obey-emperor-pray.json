@@ -11,7 +11,19 @@
     "pray for the emperor",
     "emperor worship",
     "civil disobedience",
-    "church and state"
+    "church and state",
+    "submission to government",
+    "1 peter 2:13",
+    "1 timothy 2:2",
+    "taxes",
+    "tyranny",
+    "resistance",
+    "acts 5:29",
+    "symphonia",
+    "two swords",
+    "caesaropapism",
+    "church-state relations",
+    "gelasius"
   ],
   "answers": [
     {
@@ -192,18 +204,29 @@
         "section": "10"
       },
       "translation": "dossier"
-    }
-  ],
-  "gaps": [
+    },
     {
+      "id": "scillitan-martyrs-9",
       "author": "Acts of the Scillitan Martyrs",
-      "work": "Acts",
+      "dates": "180",
       "year": 180,
-      "why": "\"I do not recognize the empire of this world.\" The oldest Latin Christian text.",
-      "action": "intake",
-      "source_hint": "Robinson, Texts and Studies 1.2 (1891)"
+      "work": "Acts of the Scillitan Martyrs",
+      "locus": "9",
+      "answer": "no-worship",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "weight": "key",
+      "original": "Donata dixit: Honorem Caesari quasi Caesari, timorem autem deo. Vestia dixit: Christiana sum.",
+      "english": "Donata said: 'Honor to Caesar as Caesar, but fear to God.' Vestia said: 'I am a Christian.'",
+      "context": "In the earliest dated Latin Christian document, North African martyrs draw the exact boundary under trial: civic honor to the emperor, worship to God alone.",
+      "source": {
+        "book": "scillitan-martyrs",
+        "section": "9"
+      }
     }
   ],
+  "gaps": [],
   "related": {
     "topics": [
       "church-and-state"

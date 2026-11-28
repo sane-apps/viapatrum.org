@@ -11,7 +11,19 @@
     "platonism",
     "spoiling the egyptians",
     "logos",
-    "christian philosophy"
+    "christian philosophy",
+    "logos spermatikos",
+    "seminal word",
+    "natural theology",
+    "stoicism",
+    "aristotle",
+    "neoplatonism",
+    "fideism",
+    "ancilla theologiae",
+    "plunder the egyptians",
+    "fides quaerens intellectum",
+    "socrates",
+    "heraclitus"
   ],
   "answers": [
     {
@@ -149,6 +161,25 @@
         "section": "2.60"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "tatian-oration-greeks-1",
+      "author": "Tatian",
+      "dates": "c. 120–c. 180",
+      "year": 165,
+      "work": "Oration to the Greeks",
+      "locus": "1",
+      "answer": "enemy",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Μὴ πάνυ φιλέχθρως διατίθεσθε πρὸς τοὺς βαρβάρους, ὦ ἄνδρες Ἕλληνες, μηδὲ φθονήσητε τοῖς τούτων δόγμασι. Ποῖον γὰρ ἐπιτήδευμα παρ᾿ ὑμῖν τὴν σύστασιν οὐκ ἀπὸ βαρβάρων ἐκτήσατο; ... Ὅθεν παύσασθε τὰς μιμήσεις εὑρέσεις ἀποκαλοῦντες.",
+      "english": "Do not be so hostile toward the barbarians, men of Greece, nor begrudge them their teachings. For what institution among you did not originate from non-Greeks? Stop calling your imitations inventions.",
+      "context": "Justin Martyr's Syrian pupil takes the sharpest anti-Hellenic line among second-century apologists, attacking Greek philosophical pride directly.",
+      "source": {
+        "book": "tatian-address-greeks",
+        "section": "1"
+      }
     }
   ],
   "gaps": [
@@ -159,14 +190,6 @@
       "why": "How to read the pagan classics with profit.",
       "action": "intake",
       "source_hint": "Migne PG 31"
-    },
-    {
-      "author": "Tatian",
-      "work": "Oration to the Greeks",
-      "year": 165,
-      "why": "The most hostile early view of Greek culture.",
-      "action": "intake",
-      "source_hint": "Schwartz, TU 4.1 (1888)"
     }
   ],
   "related": {

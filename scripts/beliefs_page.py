@@ -656,8 +656,10 @@ QUESTIONS_DIR = Path(__file__).resolve().parents[1] / "data" / "explore" / "ques
 
 def timeline_questions(qdir: Path = QUESTIONS_DIR) -> dict[str, str]:
     """Belief id -> the 100-question Timeline page that quotes the early
-    witnesses (its dossier's related.timeline names the belief)."""
-    out: dict[str, str] = {}
+    witnesses (its dossier's related.timeline names the belief). Ordered by
+    question number so direct doctrinal questions (e.g. Q16 Filioque) take
+    precedence over later historical-survey questions (e.g. Q62 Schism)."""
+    rows: list[tuple[int, str, str]] = []
     for f in sorted(qdir.glob("*.json")):
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
@@ -665,7 +667,10 @@ def timeline_questions(qdir: Path = QUESTIONS_DIR) -> dict[str, str]:
             continue
         t = (d.get("related") or {}).get("timeline")
         if t and d.get("id"):
-            out.setdefault(t, d["id"])
+            rows.append((int(d.get("number") or 999), t, d["id"]))
+    out: dict[str, str] = {}
+    for _, t, qid in sorted(rows):
+        out.setdefault(t, qid)
     return out
 
 

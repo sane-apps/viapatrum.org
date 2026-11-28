@@ -13,7 +13,17 @@
     "signs and wonders",
     "early Church miracles",
     "continuationism",
-    "post-apostolic miracles"
+    "post-apostolic miracles",
+    "miraculous gifts",
+    "faith healing",
+    "relics miracles",
+    "hagiography",
+    "wonderworker",
+    "thaumaturgus",
+    "warfield",
+    "augustine miracles",
+    "cessation of miracles",
+    "divine healing"
   ],
   "answers": [
     {
@@ -150,6 +160,26 @@
         "section": "16.121"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "athanasius-life-antony-36-healings",
+      "author": "Athanasius of Alexandria",
+      "dates": "c. 296–373",
+      "year": 360,
+      "work": "Life of Antony",
+      "locus": "84 (sec. 36)",
+      "answer": "continue",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "weight": "key",
+      "original": "Οὐ προστάττων γοῦν ἐθεράπευεν ὁ Ἀντώνιος, ἀλλ' εὐχόμενος καὶ τὸν Χριστὸν ὀνομάζων· ὡς πᾶσι φανερὸν γενέσθαι, ὅτι οὐκ ἦν αὐτὸς ὁ ποιῶν, ἀλλ' ὁ Κύριος, δι' Ἀντωνίου φιλανθρωπευόμενος",
+      "english": "Antony did not heal by giving commands, but by praying and calling upon the name of Christ, so that it was clear to everyone that he was not the one working the cure, but the Lord showing mercy through Antony.",
+      "context": "Athanasius's biography of Antony spread reports of ongoing healings and exorcisms across both East and West, directly influencing Augustine.",
+      "source": {
+        "book": "athanasius-vita-antonii",
+        "section": "36"
+      }
     }
   ],
   "gaps": [
@@ -160,14 +190,6 @@
       "why": "His change of mind on present miracles.",
       "action": "intake",
       "source_hint": "Dombart (Teubner); Migne PL 32"
-    },
-    {
-      "author": "Athanasius",
-      "work": "Life of Antony",
-      "year": 360,
-      "why": "Healings and exorcisms of the first monk.",
-      "action": "intake",
-      "source_hint": "Migne PG 26"
     }
   ],
   "related": {

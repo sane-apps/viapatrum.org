@@ -20,12 +20,22 @@
       loading = fetch('/data/timeline-search.json').then(function (r) { return r.json(); }).then(function (j) { S = j; return j; });
       return loading;
     }
-    function score(text, words) { var t = norm(text), s = 0; words.forEach(function (w) { if (t.indexOf(w) >= 0) s += w.length > 3 ? 2 : 1; }); return s; }
+    function score(text, words) {
+      var t = norm(text), s = 0;
+      words.forEach(function (w) {
+        if (t.indexOf(w) >= 0) s += w.length > 3 ? 2 : (new RegExp('(?:^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|[^a-z0-9])').test(t) ? 2 : 1);
+      });
+      return s;
+    }
     function results(term) {
-      var words = norm(term).split(/[^a-z0-9Ͱ-Ͽ]+/).filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; });
-      // Everyday words readers type, mapped to the words the questions use.
-      var SYN = { babies: 'infant', baby: 'infant', kids: 'infant', children: 'infant', newborns: 'infant', communion: 'eucharist', mass: 'eucharist', bible: 'scripture', pope: 'rome', virgin: 'mary', calvinist: 'calvinism', arminian: 'arminianism', catholic: 'tradition', protestant: 'sola', cross: 'atonement', tongues: 'glossolalia' };
-      words = words.map(function (w) { return SYN[w] || w; });
+      var rawWords = norm(term).split(/[^a-z0-9Ͱ-Ͽ]+/).filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; });
+      // Everyday words readers type, expanded alongside the words the questions use (never dropping the original word).
+      var SYN = { babies: 'infant', baby: 'infant', kids: 'infant', children: 'infant', newborns: 'infant', communion: 'eucharist', mass: 'eucharist', bible: 'scripture', pope: 'rome', virgin: 'mary', calvinist: 'calvinism', arminian: 'arminianism', catholic: 'tradition', protestant: 'sola', cross: 'atonement', tongues: 'glossolalia', trinity: 'trinitarian', rapture: 'eschatology', hell: 'eternal', icons: 'images', easter: 'pascha', christmas: 'nativity', predestination: 'election' };
+      var words = [];
+      rawWords.forEach(function (w) {
+        if (words.indexOf(w) < 0) words.push(w);
+        if (SYN[w] && words.indexOf(SYN[w]) < 0) words.push(SYN[w]);
+      });
       if (!words.length) return '';
       var arts = (S.articles || []).map(function (a) { return { a: a, s: score(a.q + ' ' + a.s + ' ' + a.k, words) }; })
         .filter(function (x) { return x.s > 1; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);

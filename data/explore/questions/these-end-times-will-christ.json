@@ -16,7 +16,21 @@
     "rapture",
     "dispensationalism",
     "pretribulation rapture",
-    "great tribulation"
+    "great tribulation",
+    "eschatology",
+    "preterism",
+    "partial preterism",
+    "full preterism",
+    "futurism",
+    "historicism",
+    "olivet discourse",
+    "matthew 24",
+    "imminence",
+    "left behind",
+    "maranatha",
+    "1 thessalonians 4:17",
+    "cosmic week",
+    "john nelson darby"
   ],
   "answers": [
     {
@@ -160,6 +174,63 @@
         "edition": "The Latin Library text (Dombart)"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "barnabas-15-cosmic-week",
+      "author": "Epistle of Barnabas",
+      "dates": "fl. c. 130",
+      "year": 130,
+      "work": "Epistle of Barnabas",
+      "locus": "15.4",
+      "answer": "near",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "τοῦτο λέγει, ὅτι ἐν ἑξακισχιλίοις ἔτεσιν συντελέσει κύριος τὰ σύμπαντα: ἡ γὰρ ἡμέρα παῤ αὐτῷ σημαίνει χίλια ἔτη.",
+      "english": "This means that in six thousand years the Lord will bring all things to an end; for a day with him signifies a thousand years.",
+      "context": "Barnabas introduces the 'cosmic week' pattern (six days of creation equal 6,000 years of history) that later writers like Hippolytus and Lactantius used to estimate the end.",
+      "source": {
+        "book": "barnabas-epistle",
+        "section": "15"
+      }
+    },
+    {
+      "id": "tertullian-resurrection-22-day",
+      "author": "Tertullian",
+      "dates": "c. 155–c. 220",
+      "year": 210,
+      "work": "On the Resurrection of the Flesh",
+      "locus": "22",
+      "answer": "unknown",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "ad diem domini magnum, diem irae et retributionis, diem ultimum et occultum nec ulli praeter patri notum, et tamen signis atque portentis et concussionibus elementorum et conflictationibus nationum praenotatum.",
+      "english": "We long for the great day of the Lord, the day of wrath and recompense, the final and hidden day known to none except the Father, yet marked out beforehand by signs and portents, by shakings of the elements and conflicts of nations.",
+      "context": "Tertullian holds Jesus's warning (only the Father knows the day) together with watchful expectation of the end-time signs.",
+      "source": {
+        "book": "tertullian-on-the-resurrection-of-the-flesh",
+        "section": "22"
+      }
+    },
+    {
+      "id": "cyprian-mortality-25",
+      "author": "Cyprian of Carthage",
+      "dates": "c. 210–258",
+      "year": 252,
+      "work": "On Mortality",
+      "locus": "25",
+      "answer": "near",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "mundus ecce nutat et labitur et ruinam sui non iam senectute rerum sed fine testatur",
+      "english": "Look, the world is tottering and slipping, and testifies to its own ruin not merely by the old age of things, but by their very end.",
+      "context": "Writing during the devastating plague of AD 252, Cyprian comforts terrified Christians with the sense that the present age is collapsing toward Christ's return.",
+      "source": {
+        "book": "cyprian-on-mortality",
+        "section": "25"
+      }
     }
   ],
   "gaps": [

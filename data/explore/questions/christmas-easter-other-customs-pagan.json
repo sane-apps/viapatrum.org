@@ -13,7 +13,23 @@
     "passover",
     "ishtar",
     "saturnalia",
-    "council of nicaea easter"
+    "council of nicaea easter",
+    "december 25",
+    "epiphany",
+    "january 6",
+    "calculation theory",
+    "eostre",
+    "ostara",
+    "pascha",
+    "paschal controversy",
+    "14 nisan",
+    "march 25",
+    "annunciation",
+    "winter solstice",
+    "yule",
+    "dies natalis solis invicti",
+    "christmas tree",
+    "easter bunny"
   ],
   "answers": [
     {
@@ -129,6 +145,106 @@
         "edition": "The Latin Library text"
       },
       "translation": "dossier"
+    },
+    {
+      "id": "clement-stromata-1-21-nativity",
+      "author": "Clement of Alexandria",
+      "dates": "c. 150–c. 215",
+      "year": 200,
+      "work": "Stromata (Miscellanies)",
+      "locus": "1.21.145–146",
+      "answer": "christian",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "τῇ γενέσει τοῦ σωτῆρος ἡμῶν οὐ μόνον τὸ ἔτος, ἀλλὰ καὶ τὴν ἡμέραν προστιθέντες, ἥν φασιν ἔτους κή Αὐγούστου ἐν πέμπτῃ Παχὼν καὶ εἰκάδι. Οἱ δὲ ἀπὸ Βασιλείδου καὶ τοῦ βαπτίσματος αὐτοῦ τὴν ἡμέραν Ἑορτάζουσι",
+      "english": "Some have determined not only the year of our Savior's birth, but even the day, which they say was the twenty-fifth of Pachon in the twenty-eighth year of Augustus; and the followers of Basilides also celebrate the day of his baptism.",
+      "context": "Around AD 200, Christians in Egypt were already calculating Jesus's birth date from Roman regnal chronology long before Constantine or Aurelian's 274 Sol Invictus festival.",
+      "source": {
+        "book": "clement-alexandria-stromata",
+        "section": "1.21"
+      }
+    },
+    {
+      "id": "tertullian-idolatry-14-saturnalia",
+      "author": "Tertullian",
+      "dates": "c. 155–c. 220",
+      "year": 200,
+      "work": "On Idolatry",
+      "locus": "14",
+      "answer": "christian",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "la",
+      "original": "nimirum Saturnalia et Kalendas Ianuarias celebrans hominibus placebat? an modestia et patientia ? an grauitate, an humanitate, an integritate?",
+      "english": "Did Paul really please everyone by celebrating the Saturnalia and the Kalends of January? Or by modesty, patience, dignity, kindness, and integrity?",
+      "context": "Tertullian ridicules the idea of Christians adopting pagan winter feasts like Saturnalia, showing strong early boundary-keeping against pagan holidays.",
+      "source": {
+        "book": "tertullian-on-idolatry",
+        "section": "14"
+      }
+    },
+    {
+      "id": "constantine-eusebius-vc-3-18",
+      "author": "Constantine (letter in Eusebius, Life of Constantine)",
+      "dates": "c. 272–337",
+      "year": 325,
+      "work": "Life of Constantine",
+      "locus": "3.18",
+      "answer": "date",
+      "voice": "quoted",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Ἔνθα καὶ περὶ τῆς τοῦ πάχα ἁγιωτάτης ἡμέρας γενομένης ζητήσεως, ἔδοξε κοινῇ γνώμῃ καλῶς ἔχειν ἐπὶ μιᾶς ἡμέρας πάντας τοὺς ἁπανταχοῦ ἐπιτελεπῖν.",
+      "english": "When the question concerning the most holy day of Easter was raised, it was agreed by common judgment that it is right for all everywhere to celebrate it on one single day.",
+      "context": "Constantine's post-Nicaea letter explains the council's goal: unifying Easter on one Sunday across the churches rather than tying it to the Jewish calendar.",
+      "source": {
+        "book": "eusebius-life-constantine",
+        "section": "3.18"
+      }
+    },
+    {
+      "id": "gregory-nazianzus-oration-38-1",
+      "author": "Gregory of Nazianzus",
+      "dates": "c. 329–390",
+      "year": 380,
+      "work": "Oration 38 (On the Theophany, or Birthday of Christ)",
+      "locus": "38.1",
+      "answer": "christian",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "original": "Εἰς τὰ Θεοφάνια, εἴτουν Γενέθλια τοῦ Σωτῆρος. Αʹ. Χριστὸς γεννᾶται, δοξάσατε· Χριστὸς ἐξ οὐρανῶν, ἀπαντήσατε· Χριστὸς ἐπὶ γῆς, ὑψώθητε.",
+      "english": "On the Theophany, or Birthday of the Savior: Christ is born, glorify him! Christ comes from heaven, go out to meet him! Christ is on earth, be lifted up!",
+      "context": "In Constantinople in 380, Gregory preaches the classic Christmas homily celebrating the Incarnation on December 25.",
+      "source": {
+        "book": "gregory-nazianzus-oration-38",
+        "section": "1"
+      }
+    },
+    {
+      "id": "chrysostom-nativity-homily-1-2",
+      "author": "John Chrysostom",
+      "dates": "c. 349–407",
+      "year": 386,
+      "work": "Homily on the Nativity of Christ",
+      "locus": "1–2",
+      "answer": "christian",
+      "voice": "own",
+      "strength": "explicit",
+      "lang": "grc",
+      "weight": "key",
+      "original": "Καίτοι γε οὔπω δέκατόν ἐστιν ἔτος, ἐξ οὗ δήλη καὶ γνώριμος ἡμῖν αὕτη ἡ ἡμέρα γεγένηται... Τὴν ἀπὸ τῆς ἀπογραφῆς τῆς ἐν τοῖς Εὐαγγελίοις κειμένης. Ἐγένετο γὰρ, φησὶν ὁ εὐαγγελιστὴς, ἐν ταῖς ἡμέραις ἐκείναις, ἐξῆλθε δόγμα παρὰ Καίσαρος Αὐγούστου",
+      "english": "It is not yet ten years since this day first became clear and known to us in Antioch... My second proof is from the census recorded in the Gospels: 'In those days a decree went out from Caesar Augustus.'",
+      "context": "Preaching on December 25, 386, Chrysostom notes that Antioch received the date from Rome less than a decade earlier and defends it from Luke's census and Zechariah's temple course, never from a pagan festival.",
+      "source": {
+        "book": "chrysostom-in-diem-natalem",
+        "section": "1",
+        "also": {
+          "book": "chrysostom-in-diem-natalem",
+          "section": "2"
+        }
+      }
     }
   ],
   "gaps": [
