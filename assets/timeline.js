@@ -78,8 +78,94 @@
   function wireQuestion() {
     var el = document.getElementById('tl-data'); if (!el) return;
     var D = JSON.parse(el.textContent), RAIL = null, filter = null;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var byId = {}; D.quotes.forEach(function (q) { byId[q.id] = q; });
     var cards = Array.prototype.slice.call(document.querySelectorAll('.tl .card'));
+    var playing = false, playTimer = 0, activeId = null;
+    var tourBtn = null, tourNow = null, tourFill = null;
+
+    function visibleCards() {
+      return cards.filter(function (c) { return !c.classList.contains('hide'); });
+    }
+    function updateTourUI(id) {
+      if (!tourNow && !tourFill) return;
+      var vis = visibleCards();
+      var idx = vis.findIndex(function (c) { return c.id === 'w-' + id; });
+      if (idx < 0) idx = 0;
+      var curCard = vis[idx], q = curCard ? byId[curCard.id.slice(2)] : null;
+      if (tourNow && q) {
+        tourNow.innerHTML = '<span class="t-yr">' + esc(q.d) + '</span> · ' + esc(q.who) + ' <span class="t-pos">(' + (idx + 1) + ' of ' + vis.length + ')</span>';
+      }
+      if (tourFill) {
+        var pct = vis.length > 1 ? ((idx + 1) / vis.length) * 100 : (vis.length ? 100 : 0);
+        tourFill.style.width = pct.toFixed(1) + '%';
+      }
+    }
+    function stopPlay() {
+      if (!playing) return;
+      playing = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = 0; }
+      if (tourBtn) {
+        tourBtn.setAttribute('aria-pressed', 'false');
+        tourBtn.textContent = '▶ Play through time';
+      }
+    }
+    function scheduleNext() {
+      if (!playing) return;
+      playTimer = setTimeout(function () {
+        if (!playing) return;
+        var vis = visibleCards();
+        if (!vis.length) { stopPlay(); return; }
+        var idx = vis.findIndex(function (c) { return c.id === 'w-' + activeId; });
+        var next = idx + 1;
+        if (next >= vis.length) { stopPlay(); return; }
+        jump(vis[next].id.slice(2), true);
+        scheduleNext();
+      }, 2800);
+    }
+    function startPlay() {
+      var vis = visibleCards();
+      if (!vis.length) return;
+      playing = true;
+      if (tourBtn) {
+        tourBtn.setAttribute('aria-pressed', 'true');
+        tourBtn.textContent = '❚❚ Pause tour';
+      }
+      var idx = vis.findIndex(function (c) { return c.id === 'w-' + activeId; });
+      var startIdx = (idx >= 0 && idx < vis.length - 1) ? idx : 0;
+      jump(vis[startIdx].id.slice(2), true);
+      scheduleNext();
+    }
+
+    var hint = document.querySelector('.tl .kbdhint');
+    if (hint && cards.length > 1) {
+      var bar = document.createElement('div');
+      bar.className = 'tour-bar';
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', 'Play timeline through time');
+      bar.innerHTML =
+        '<button type="button" class="tour-play" aria-pressed="false">▶ Play through time</button>' +
+        '<button type="button" class="tour-step" data-tour-step="-1" aria-label="Previous witness">←</button>' +
+        '<button type="button" class="tour-step" data-tour-step="1" aria-label="Next witness">→</button>' +
+        '<span class="tour-now" aria-live="polite"></span>' +
+        '<span class="tour-prog" aria-hidden="true"><i></i></span>';
+      hint.insertAdjacentElement('beforebegin', bar);
+      tourBtn = bar.querySelector('.tour-play');
+      tourNow = bar.querySelector('.tour-now');
+      tourFill = bar.querySelector('.tour-prog > i');
+      tourBtn.addEventListener('click', function () { if (playing) stopPlay(); else startPlay(); });
+      bar.querySelectorAll('[data-tour-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopPlay();
+          var vis = visibleCards(); if (!vis.length) return;
+          var idx = vis.findIndex(function (c) { return c.id === 'w-' + activeId; });
+          var dir = +btn.getAttribute('data-tour-step');
+          var next = idx < 0 ? 0 : Math.max(0, Math.min(vis.length - 1, idx + dir));
+          jump(vis[next].id.slice(2), true);
+        });
+      });
+    }
+
     function drawRail() {
       var box = document.getElementById('railbox'); if (!box || !box.offsetParent) return;
       var W = Math.max(180, box.clientWidth), H = Math.max(320, box.parentNode.clientHeight - 28), top = 26, bot = 14;
@@ -103,15 +189,26 @@
       parts.push('<rect class="view" id="rview" x="' + (left - 2) + '" y="0" width="' + (W - left + 2) + '" height="0" rx="4"/>');
       box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Chart of every witness by year and answer">' + parts.join('') + '</svg>';
       if (filter) applyFilter();
+      if (activeId) setActive(activeId);
     }
     function setActive(id) {
+      activeId = id;
       document.querySelectorAll('.tl .g-dot.on, .tl .rdot.on, .tl .card.on').forEach(function (e) { e.classList.remove('on'); });
       document.querySelectorAll('.tl [data-jump="' + id + '"]').forEach(function (e) { if (e.classList.contains('g-dot') || e.classList.contains('rdot')) e.classList.add('on'); });
       var c = document.getElementById('w-' + id); if (c) c.classList.add('on');
+      updateTourUI(id);
     }
-    function jump(id) { var c = document.getElementById('w-' + id); if (c) { if (c.classList.contains('hide')) { filter = null; applyFilter(); } c.scrollIntoView({ block: 'start' }); setActive(id); history.replaceState(null, '', '#w-' + id); } }
+    function jump(id, smooth) {
+      var c = document.getElementById('w-' + id);
+      if (c) {
+        if (c.classList.contains('hide')) { filter = null; applyFilter(); }
+        c.scrollIntoView({ block: 'start', behavior: (smooth && !reduceMotion) ? 'smooth' : 'auto' });
+        setActive(id);
+        history.replaceState(null, '', '#w-' + id);
+      }
+    }
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id.slice(2)); }); }, { rootMargin: '-40% 0px -55% 0px' });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !playing) setActive(e.target.id.slice(2)); }); }, { rootMargin: '-40% 0px -55% 0px' });
       cards.forEach(function (c) { io.observe(c); });
     }
     function viewBand() {
@@ -123,30 +220,49 @@
       if (rv && RAIL) { var t = RAIL.Y(y0) - 9, bo = RAIL.Y(y1) + 9; rv.setAttribute('y', t); rv.setAttribute('height', Math.max(18, bo - t)); }
     }
     function applyFilter() {
+      stopPlay();
       document.querySelectorAll('.tl .ans').forEach(function (b) { var on = b.getAttribute('data-ans') === filter; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('dim', !!filter && !on); });
-      cards.forEach(function (c) { c.classList.toggle('hide', !!filter && c.getAttribute('data-a') !== filter); });
+      var visN = 0;
+      cards.forEach(function (c) {
+        var hide = !!filter && c.getAttribute('data-a') !== filter;
+        c.classList.toggle('hide', hide);
+        c.classList.remove('tl-reveal');
+        if (!hide && !reduceMotion) {
+          c.style.animationDelay = Math.min(visN * 28, 220) + 'ms';
+          void c.offsetWidth;
+          c.classList.add('tl-reveal');
+          visN++;
+        }
+      });
       var fi = filter ? D.answers.indexOf(filter) : -1;
       document.querySelectorAll('.tl .g-dot, .tl .rdot').forEach(function (dot) { var q = byId[dot.getAttribute('data-jump')]; dot.classList.toggle('hide', fi >= 0 && q && q.a !== fi); });
+      var vis = visibleCards();
+      if (vis.length) updateTourUI(vis[0].id.slice(2));
       viewBand();
     }
     var raf = 0;
     window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; viewBand(); }); }, { passive: true });
+    window.addEventListener('wheel', stopPlay, { passive: true });
+    window.addEventListener('touchstart', stopPlay, { passive: true });
     window.addEventListener('resize', function () { drawRail(); viewBand(); });
     document.addEventListener('click', function (e) {
-      var j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); jump(j.getAttribute('data-jump')); return; }
+      var j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); stopPlay(); jump(j.getAttribute('data-jump'), true); return; }
       var o = e.target.closest('[data-orig]');
       if (o) { var box = document.getElementById('o-' + o.getAttribute('data-orig')), open = box.hidden; box.hidden = !open; o.setAttribute('aria-expanded', String(open)); o.textContent = (open ? 'Hide' : 'Show') + o.textContent.slice(4); return; }
       var a = e.target.closest('[data-ans]'); if (a) { var id = a.getAttribute('data-ans'); filter = filter === id ? null : id; applyFilter(); }
     });
     document.addEventListener('keydown', function (e) {
-      if (e.target.matches && e.target.matches('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.matches && e.target.matches('input,textarea,button,a') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape' && playing) { stopPlay(); return; }
       if (e.key !== 'j' && e.key !== 'k') return;
-      var vis = cards.filter(function (c) { return !c.classList.contains('hide'); }); if (!vis.length) return;
+      stopPlay();
+      var vis = visibleCards(); if (!vis.length) return;
       var cur = document.querySelector('.tl .card.on'), i = vis.indexOf(cur);
-      jump(vis[Math.max(0, Math.min(vis.length - 1, i + (e.key === 'j' ? 1 : -1)))].id.slice(2)); e.preventDefault();
+      jump(vis[Math.max(0, Math.min(vis.length - 1, i + (e.key === 'j' ? 1 : -1)))].id.slice(2), true); e.preventDefault();
     });
     drawRail(); viewBand();
-    var h = location.hash.slice(1); if (h.indexOf('w-') === 0) setTimeout(function () { jump(h.slice(2)); }, 60);
+    if (cards.length) setActive(cards[0].id.slice(2));
+    var h = location.hash.slice(1); if (h.indexOf('w-') === 0) setTimeout(function () { jump(h.slice(2), false); }, 60);
   }
 
   /* The chart strip sticks just under the site header when that header stays on screen. */

@@ -169,3 +169,61 @@
   margin-top: 0.12rem; white-space: nowrap;
 }
 .tl .t-count { font: 500 0.84rem var(--ui); color: var(--ink-soft); }
+
+/* Interactive timeline tour & tactile motion (28 Nov 2026). */
+.tl .tour-bar {
+  position: sticky; top: calc(var(--tl-top, 0px) + 92px); z-index: 19;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem;
+  margin: .35rem 0 .85rem; padding: .55rem .8rem;
+  background: var(--leaf); border: 1px solid var(--rule); border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+}
+.tl .card { scroll-margin-top: calc(var(--tl-top, 0px) + 178px); }
+.tl .tour-play {
+  display: inline-flex; align-items: center; gap: .42rem;
+  font: 700 .86rem var(--ui); padding: .38rem .85rem; border-radius: 999px;
+  border: 1.5px solid var(--lapis); background: var(--lapis); color: #ffffff;
+  cursor: pointer; transition: opacity .15s ease, background-color .15s ease;
+}
+.tl .tour-play:hover { opacity: .9; }
+.tl .tour-play[aria-pressed="true"] { background: var(--rubric); border-color: var(--rubric); }
+.tl .tour-step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 999px;
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  font: 700 .86rem var(--ui); cursor: pointer; transition: border-color .15s ease, background-color .15s ease;
+}
+.tl .tour-step:hover { border-color: var(--lapis); background: var(--paper-2); }
+.tl .tour-now {
+  font: 600 .86rem/1.35 var(--ui); color: var(--ink);
+  display: inline-flex; align-items: center; gap: .4rem; min-width: 0;
+}
+.tl .tour-now .t-yr { color: var(--gold); font-variant-numeric: tabular-nums; }
+.tl .tour-now .t-pos { color: var(--ink-faint); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tl .tour-prog {
+  flex: 1 1 100%; height: 3px; border-radius: 999px;
+  background: color-mix(in srgb, var(--rule) 70%, transparent); overflow: hidden;
+}
+.tl .tour-prog > i {
+  display: block; height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--lapis));
+  transition: width .35s cubic-bezier(.22, 1, .36, 1);
+}
+.tl .card.on {
+  background: color-mix(in srgb, var(--c) 5%, transparent);
+  border-radius: 10px;
+  padding-inline: .45rem;
+}
+.tl .card.tl-reveal { animation: tlCardIn .32s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes tlCardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.tl .rail .rdot { transition: opacity .22s ease, stroke-width .2s ease; }
+.tl .rail .rdot.hide { opacity: .12; }
+.tl .rail .rdot.on { stroke: var(--ink); stroke-width: 2.6; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ink) 35%, transparent)); }
+.tl .group li > a .spark i { transition: opacity .18s ease, top .18s ease; opacity: .78; }
+.tl .group li > a:hover .spark i, .tl .group li > a:focus-visible .spark i { opacity: 1; top: 2px; }
+.tl .results:not([hidden]) { animation: tlDropIn .18s ease-out both; }
+@keyframes tlDropIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 560px) {
+  .tl .tour-bar { padding: .5rem .65rem; gap: .45rem .55rem; }
+  .tl .tour-now { font-size: .82rem; flex: 1 1 100%; }
+}
