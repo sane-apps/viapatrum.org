@@ -1121,6 +1121,322 @@
     return h.charAt(0) === "/" && h.charAt(1) !== "/" ? h : "/works/";
   }
 
+  // Zero-login reading progress, bookmarks, and JSON backup/restore (local-only, never sent to a server).
+  (() => {
+    const KEY = "vp-reading-v1";
+    const MAX_BOOKMARKS = 200;
+    const MAX_IMPORT_BYTES = 256 * 1024;
+    const SAFE_PREFIX = /^\/(?:works|scripture|explore|e|paradise-lost|topics|history)\//;
+
+    const cleanStr = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+    const safeHref = (v) => {
+      const s = cleanStr(v, 300);
+      if (!SAFE_PREFIX.test(s) || /^\/{2,}|[\s"'<>]/.test(s)) return null;
+      return s;
+    };
+    const cleanEntry = (e) => {
+      if (!e || typeof e !== "object") return null;
+      const href = safeHref(e.href);
+      const work = safeHref(e.work) || (href ? href.split("#")[0] : null);
+      if (!href || !work) return null;
+      const title = cleanStr(e.title, 180) || work;
+      const sec = cleanStr(e.sec, 32);
+      const at = Number.isFinite(Number(e.at)) && Number(e.at) > 0 ? Math.floor(Number(e.at)) : Date.now();
+      return { href, work, title, sec, at };
+    };
+    const sanitize = (raw) => {
+      if (!raw || typeof raw !== "object") return { v: 1, last: null, bookmarks: [] };
+      const last = cleanEntry(raw.last);
+      const seen = new Set();
+      const bookmarks = [];
+      for (const item of Array.isArray(raw.bookmarks) ? raw.bookmarks : []) {
+        const c = cleanEntry(item);
+        if (!c || seen.has(c.work)) continue;
+        seen.add(c.work);
+        bookmarks.push(c);
+        if (bookmarks.length >= MAX_BOOKMARKS) break;
+      }
+      return { v: 1, last, bookmarks };
+    };
+    const loadState = () => {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return { v: 1, last: null, bookmarks: [] };
+        return sanitize(JSON.parse(raw));
+      } catch {
+        return { v: 1, last: null, bookmarks: [] };
+      }
+    };
+    const saveState = (st) => {
+      const clean = sanitize(st);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(clean));
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const clearState = () => {
+      try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+    };
+
+    // 1. Work reader page: auto-save current work + section and wire Bookmark button.
+    const mast = document.querySelector(".reader-mast");
+    const workPath = location.pathname;
+    if (mast && SAFE_PREFIX.test(workPath)) {
+      const title = cleanStr(mast.querySelector("h1")?.textContent || document.title, 180);
+      const secs = [...document.querySelectorAll("section.reader-sec")].map((el, idx) => {
+        const range = cleanStr(el.querySelector(".range")?.textContent || "", 32);
+        const anchor = el.id || el.querySelector("[id]")?.id || "";
+        return { el, range: range || (idx === 0 ? "" : `§${idx + 1}`), anchor };
+      });
+      let currentSec = "";
+      let currentAnchor = location.hash ? location.hash.slice(1) : "";
+      const makeEntry = () => ({
+        href: currentAnchor ? `${workPath}#${encodeURIComponent(currentAnchor).replace(/%3A/g, ":")}` : workPath,
+        work: workPath,
+        title,
+        sec: currentSec,
+        at: Date.now(),
+      });
+      const persistLast = () => {
+        const st = loadState();
+        st.last = makeEntry();
+        saveState(st);
+      };
+      persistLast();
+
+      let scrollTimer = 0;
+      const updateSection = () => {
+        scrollTimer = 0;
+        if (!secs.length) return;
+        const cut = 140;
+        let hit = secs[0];
+        for (const s of secs) {
+          if (s.el.getBoundingClientRect().top <= cut) hit = s;
+          else break;
+        }
+        if (hit && (hit.range !== currentSec || hit.anchor !== currentAnchor)) {
+          currentSec = hit.range;
+          currentAnchor = hit.anchor;
+          persistLast();
+        }
+      };
+      window.addEventListener("scroll", () => {
+        if (!scrollTimer) scrollTimer = setTimeout(updateSection, 250);
+      }, { passive: true });
+      window.addEventListener("hashchange", () => {
+        currentAnchor = location.hash ? location.hash.slice(1) : "";
+        persistLast();
+      });
+
+      const formats = mast.querySelector(".work-formats");
+      if (formats && !formats.querySelector(".fmt-save")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fmt-pill fmt-save";
+        const paintBtn = () => {
+          const st = loadState();
+          const saved = st.bookmarks.some((b) => b.work === workPath);
+          btn.setAttribute("aria-pressed", saved ? "true" : "false");
+          btn.textContent = saved ? "★ Bookmarked" : "☆ Bookmark";
+        };
+        btn.addEventListener("click", () => {
+          const st = loadState();
+          const idx = st.bookmarks.findIndex((b) => b.work === workPath);
+          if (idx >= 0) st.bookmarks.splice(idx, 1);
+          else st.bookmarks.unshift(makeEntry());
+          saveState(st);
+          paintBtn();
+        });
+        paintBtn();
+        formats.appendChild(btn);
+      }
+    }
+
+    // 2. Home and /works/: show compact Continue Reading + Bookmarks + Backup bar when non-empty.
+    const homeRoot = document.querySelector(".vp-home");
+    const worksAnchor = document.querySelector(".vp-today") || document.querySelector(".works-browse");
+    const mountParent = homeRoot ? homeRoot : worksAnchor?.parentElement;
+    if (mountParent && (homeRoot || location.pathname === "/works/" || location.pathname === "/works")) {
+      const bar = document.createElement("section");
+      bar.className = "vp-reading-bar";
+      bar.setAttribute("aria-label", "Your saved reading");
+      bar.hidden = true;
+      if (worksAnchor && worksAnchor.parentElement === mountParent) {
+        mountParent.insertBefore(bar, worksAnchor);
+      } else {
+        mountParent.prepend(bar);
+      }
+
+      const renderBar = (statusMsg) => {
+        const st = loadState();
+        const hasAny = Boolean(st.last || st.bookmarks.length);
+        if (!hasAny && !statusMsg) {
+          bar.hidden = true;
+          bar.replaceChildren();
+          return;
+        }
+        bar.hidden = false;
+        bar.replaceChildren();
+
+        const row = document.createElement("div");
+        row.className = "vp-rb-row";
+
+        if (st.last) {
+          const cont = document.createElement("div");
+          cont.className = "vp-rb-cont";
+          const lbl = document.createElement("span");
+          lbl.className = "vp-rb-label";
+          lbl.textContent = "Continue reading";
+          const a = document.createElement("a");
+          a.className = "vp-rb-link";
+          a.href = st.last.href;
+          a.textContent = st.last.sec ? `${st.last.title} (${st.last.sec}) \u2192` : `${st.last.title} \u2192`;
+          cont.append(lbl, a);
+          row.append(cont);
+        }
+
+        const tools = document.createElement("div");
+        tools.className = "vp-rb-tools";
+
+        if (st.bookmarks.length) {
+          const bmDet = document.createElement("details");
+          bmDet.className = "vp-rb-menu";
+          const bmSum = document.createElement("summary");
+          bmSum.textContent = `Bookmarks (${st.bookmarks.length})`;
+          const ul = document.createElement("ul");
+          ul.className = "vp-rb-list";
+          st.bookmarks.forEach((b) => {
+            const li = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = b.href;
+            link.textContent = b.sec ? `${b.title} (${b.sec})` : b.title;
+            const rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "vp-rb-rm";
+            rm.textContent = "Remove";
+            rm.setAttribute("aria-label", `Remove bookmark ${b.title}`);
+            rm.addEventListener("click", () => {
+              const cur = loadState();
+              cur.bookmarks = cur.bookmarks.filter((x) => x.work !== b.work);
+              saveState(cur);
+              renderBar("Bookmark removed.");
+            });
+            li.append(link, rm);
+            ul.append(li);
+          });
+          bmDet.append(bmSum, ul);
+          tools.append(bmDet);
+        }
+
+        const bkDet = document.createElement("details");
+        bkDet.className = "vp-rb-menu";
+        const bkSum = document.createElement("summary");
+        bkSum.textContent = "Backup";
+        const bkPanel = document.createElement("div");
+        bkPanel.className = "vp-rb-panel";
+
+        const note = document.createElement("p");
+        note.className = "vp-rb-note";
+        note.textContent = "Saved only in this browser, with no account. Export a file to move or keep a copy.";
+
+        const actions = document.createElement("div");
+        actions.className = "vp-rb-actions";
+
+        const expBtn = document.createElement("button");
+        expBtn.type = "button";
+        expBtn.className = "vp-rb-btn";
+        expBtn.textContent = "Export backup (.json)";
+        expBtn.addEventListener("click", () => {
+          const payload = JSON.stringify(loadState(), null, 2);
+          const blob = new Blob([payload], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const dl = document.createElement("a");
+          dl.href = url;
+          dl.download = "viapatrum-reading-backup.json";
+          document.body.appendChild(dl);
+          dl.click();
+          dl.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          renderBar("Backup exported.");
+        });
+
+        const impLabel = document.createElement("label");
+        impLabel.className = "vp-rb-btn";
+        impLabel.textContent = "Restore backup";
+        const impInput = document.createElement("input");
+        impInput.type = "file";
+        impInput.accept = ".json,application/json";
+        impInput.className = "vh";
+        impInput.setAttribute("aria-label", "Restore reading backup JSON file");
+        impInput.addEventListener("change", () => {
+          const file = impInput.files && impInput.files[0];
+          impInput.value = "";
+          if (!file) return;
+          if (!/\.json$/i.test(file.name) && file.type !== "application/json") {
+            renderBar("Please choose a Via Patrum .json backup file.");
+            return;
+          }
+          if (file.size > MAX_IMPORT_BYTES) {
+            renderBar("Backup file is too large (max 256 KB).");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ""));
+              if (!parsed || typeof parsed !== "object" || parsed.v !== 1 || (!parsed.last && !Array.isArray(parsed.bookmarks))) {
+                renderBar("That file is not a valid Via Patrum reading backup.");
+                return;
+              }
+              const restored = sanitize(parsed);
+              if (!restored.last && !restored.bookmarks.length) {
+                renderBar("That backup file contained no valid Via Patrum links.");
+                return;
+              }
+              saveState(restored);
+              renderBar(`Restored progress and ${restored.bookmarks.length} bookmark${restored.bookmarks.length === 1 ? "" : "s"}.`);
+            } catch {
+              renderBar("Could not read that backup file.");
+            }
+          };
+          reader.onerror = () => renderBar("Could not read that backup file.");
+          reader.readAsText(file);
+        });
+        impLabel.append(impInput);
+
+        const clrBtn = document.createElement("button");
+        clrBtn.type = "button";
+        clrBtn.className = "vp-rb-btn vp-rb-danger";
+        clrBtn.textContent = "Clear all";
+        clrBtn.addEventListener("click", () => {
+          clearState();
+          renderBar("Saved reading progress cleared.");
+        });
+
+        actions.append(expBtn, impLabel, clrBtn);
+        bkPanel.append(note, actions);
+        bkDet.append(bkSum, bkPanel);
+        tools.append(bkDet);
+
+        row.append(tools);
+        bar.append(row);
+
+        if (statusMsg) {
+          const stEl = document.createElement("p");
+          stEl.className = "vp-rb-status";
+          stEl.setAttribute("role", "status");
+          stEl.setAttribute("aria-live", "polite");
+          stEl.textContent = statusMsg;
+          bar.append(stEl);
+        }
+      };
+
+      renderBar("");
+    }
+  })();
+
   function escapeHtml(s) {
     return String(s)
       .replace(/&/g, "&amp;")
