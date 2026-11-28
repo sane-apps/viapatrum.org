@@ -721,7 +721,7 @@ def build_work(dist: Path, slug: str, out: Path, colicon: bytes, first_pub: dict
         "ShortDescription": short_desc(about),
         "Description": description(sections),
         "Comment": (f"Modern English reading of the {short_ed or 'original'} text. {status}".strip()
-                    if english_source else f"Fresh English translation{lang_part}. {status}".strip())
+                    if english_source else f"Modern English translation{lang_part}. {status}".strip())
                    + (f" Edition of {edition_text(site_edition[0])}." if site_edition[0] else ""),
         "License": "CC BY 4.0",
         "SourceURL": f"{SITE}/works/{slug}/",

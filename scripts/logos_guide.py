@@ -138,7 +138,7 @@ The English is the same as on the site. Scripture references are linked, so
 a click opens the passage in your Bible in Logos. Each passage is a Headword
 article, so it can be found by its title.
 
-The fresh English translation is copyright 2026 SaneApps (CC BY 4.0). The
+The modern English translation is copyright 2026 SaneApps (CC BY 4.0). The
 source text is public domain.
 """
 

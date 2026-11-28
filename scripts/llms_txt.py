@@ -27,7 +27,7 @@ KEY_WORKS = (
     "clement-alexandria-rich-man",
 )
 
-_STALE = re.compile(r"\bpaid\b|library pass|\bunlock\b|\bnew English\b|\bmodern English\b", re.I)
+_STALE = re.compile(r"\bpaid\b|library pass|\bunlock\b|\bnew English\b|\bfresh English\b", re.I)
 
 
 @dataclass
@@ -50,7 +50,7 @@ def _plural(n: int, one: str, many: str | None = None) -> str:
 
 def _intro(lib: Library) -> str:
     bits = [
-        'Via Patrum ("the way of the Fathers") is a free library of the Church Fathers in fresh English '
+        'Via Patrum ("the way of the Fathers") is a free library of the Church Fathers in modern English '
         "translations: how they spoke, acted, argued, lived and died, in their own words. "
         f"It holds {_plural(len(lib.works), 'work')} by {_plural(lib.writers, 'writer')}, from the Apostolic "
         "Fathers (Clement of Rome, Ignatius of Antioch, Polycarp) onward, with some later writers"

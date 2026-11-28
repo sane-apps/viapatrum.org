@@ -89,7 +89,7 @@ ENCODE_VERSION = "m4b-v2 fade aac_at cbr %s sr%d I%.0f lim%.3f gap%.1f" % (
     BITRATE, SR, TARGET_LUFS, LIMIT, GAP_S)
 YEAR = "2026"
 # Same voice as the Listen page (build_site.py, /listen/ lede).
-NARRATION_NOTE = "The narration is a computer voice reading our fresh English translation."
+NARRATION_NOTE = "The narration is a computer voice reading our modern English translation."
 # inputs_hash() keeps hashing the note every built file was keyed with, so a
 # wording change never re-encodes the shelf (2026-10-23 review: one edit would
 # have rebuilt every audiobook). Built files get a new note with --retag.

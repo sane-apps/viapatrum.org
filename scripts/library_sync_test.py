@@ -166,7 +166,7 @@ class NoPass(unittest.TestCase):
 
 
 class Voice(unittest.TestCase):
-    """Text inside the files uses the owner's voice: fresh English, never new English."""
+    """Text inside the files uses the owner's voice: modern English, never new English."""
 
     def test_readme_and_narration_note(self):
         import logos_guide as lg
@@ -174,9 +174,9 @@ class Voice(unittest.TestCase):
         for text in (lg.readme_text(), ba.NARRATION_NOTE, (HERE / "library_sync.py").read_text(encoding="utf-8")):
             self.assertNotIn("New English translation", text)
             self.assertNotIn("new English translation", text)
-        self.assertIn("fresh English", lg.readme_text())
-        self.assertIn("fresh English", ba.NARRATION_NOTE)
-        self.assertIn("A fresh English translation from Via Patrum.", (HERE / "library_sync.py").read_text(encoding="utf-8"))
+        self.assertIn("modern English", lg.readme_text())
+        self.assertIn("modern English", ba.NARRATION_NOTE)
+        self.assertIn("A modern English translation from Via Patrum.", (HERE / "library_sync.py").read_text(encoding="utf-8"))
 
     def test_note_change_does_not_reencode_the_shelf(self):
         """inputs_hash keeps the note every built file was keyed with, so a new
@@ -982,7 +982,7 @@ class Copy(unittest.TestCase):
         self.assertNotIn("data-state", html)
         self.assertNotIn("dl-buy", html)
         self.assertNotIn("new, translated", html)
-        self.assertIn("fresh English translations", html)
+        self.assertIn("modern English translations", html)
         self.assertEqual(html.count('<symbol id="dl-dn"'), 1)
         self.assertEqual(html.count('<use href="#dl-dn"/>'), html.count('class="dl-f"'))
         self.assertIn("All 1 Word books for Logos", html)

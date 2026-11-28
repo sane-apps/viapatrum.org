@@ -296,7 +296,7 @@ def word_build_one(job: dict) -> dict:
         desc = f"{author}{' (' + book['author_dates'] + ')' if book['author_dates'] else ''}, {title}."
         if book["intro"]:
             desc += " " + book["intro"][0]
-        desc += (" A fresh English translation from Via Patrum. Bible references are linked and open in Logos."
+        desc += (" A modern English translation from Via Patrum. Bible references are linked and open in Logos."
                  f" The same English is free to read at {book['url']}")
         if book.get("edition_lines"):
             ed = book["edition_lines"]

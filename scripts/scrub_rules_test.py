@@ -218,14 +218,14 @@ class WrittenDateTest(unittest.TestCase):
 
 
 class OwnerVoiceTest(unittest.TestCase):
-    """2026-10-23 copy review: "fresh English", plain trust note, a way to
+    """2026-11-28 copy review: "modern English" everywhere, plain trust note, a way to
     report a mistake, and Wesley's English sermons not called translations."""
 
     def test_new_english_reads_fresh(self):
         self.assertEqual(build_site.public_note("New English from the Greek base text; no published English used as wording."),
-                         "Fresh English from the Greek base text; no published English used as wording.")
+                         "Modern English from the Greek base text; no published English used as wording.")
         self.assertEqual(build_site.public_blurb("Codices 1-17 in new English from Bekker 1824 Greek."),
-                         "Codices 1-17 in fresh English from Bekker 1824 Greek.")
+                         "Codices 1-17 in modern English from Bekker 1824 Greek.")
         self.assertIn("New Testament", build_site.public_note("Quotes the New Testament."))
 
     def test_trust_note_is_active_and_ebooks_still_find_it(self):
@@ -251,10 +251,10 @@ class OwnerVoiceTest(unittest.TestCase):
                "You are helping finish texts in new English for https://fathers.saneapps.com.\n"
                "python3 scripts/claims.py start --agent YourName\n")
         pub = build_site.public_start_here(doc)
-        self.assertIn("a free library in fresh English.", pub)
-        self.assertIn("then fresh English (Pass B). The details are in `docs/SOP.md`.", pub)
+        self.assertIn("a free library in modern English.", pub)
+        self.assertIn("then modern English (Pass B). The details are in `docs/SOP.md`.", pub)
         self.assertIn("A maintainer reviews", pub)
-        for leak in ("Maintainer slices", "claims.py", "fathers.saneapps.com", "modern English", "new English"):
+        for leak in ("Maintainer slices", "claims.py", "fathers.saneapps.com", "fresh English", "new English"):
             self.assertNotIn(leak, pub)
         # Anything still off-voice above the rule: print nothing, link only.
         self.assertEqual(build_site.public_start_here("# Start here\n\nRun claims.py first.\n"), "")
@@ -303,7 +303,7 @@ class LlmsTxtTest(unittest.TestCase):
         self.assertIn("2 works by 2 writers", short)
         self.assertIn("## All works (2)", full)
         self.assertIn("(https://viapatrum.org/works/polycarp-philippians/)", full)
-        self.assertIn("fresh English translations", short)
+        self.assertIn("modern English translations", short)
         self.assertIn("spoke, acted, argued, lived and died", short)
         for text in (short, full):
             self.assertEqual(llms_txt.check(text, {"didache", "polycarp-philippians"}, lib.origin), [])

@@ -315,7 +315,7 @@ YOUTUBE_BADGE = vp_badge(YOUTUBE_URL, ICON_YOUTUBE, "Watch on", "YouTube", cls="
                          label="Via Patrum on YouTube", external=True)
 LISTEN_BADGE = vp_badge("/listen/", ICON_LISTEN, "Read aloud", "Listen")
 GAMES_BADGE = vp_badge("/games/", ICON_GAMES, "Play", "Games")
-SITE_TAG = "The way of the Church Fathers, in their own words. Fresh English translations, free to read and hear."
+SITE_TAG = "The way of the Church Fathers, in their own words. Modern English translations, free to read and hear."
 BASE = ""
 
 # Work ↔ topic cross-refs (topic ids from ante-nicene-topics/topics.yml).
@@ -3147,7 +3147,7 @@ ORIGINAL_ENGLISH_TITLE = (
 )
 ORIGINAL_ENGLISH_GLOSS = "No previous English translation."
 ORIGINAL_ENGLISH_INTRO = (
-    "These are first English translations: fresh English of works that had no "
+    "These are first English translations: modern English of works that had no "
     "previous English translation."
 )
 # Hard deny-list: prior complete English exists. Meta cannot override.
@@ -3295,13 +3295,13 @@ def _strip_densify_head(m: "re.Match") -> str:
     return (nxt[0].upper() + nxt[1:]) if nxt else ""
 
 
-# Owner voice (2026-10-23): the library's English is "fresh", never "new".
+# Owner voice (2026-11-28): the library's English is "modern English", never "new" or "fresh".
 # Source notes still say "New English from the Greek base text" (38 works).
-_NEW_ENGLISH = re.compile(r"\b([Nn])ew English\b")
+_NEW_ENGLISH = re.compile(r"\b([NnFf])(?:ew|resh) English\b")
 
 
 def _fresh_english(m: "re.Match") -> str:
-    return ("F" if m.group(1) == "N" else "f") + "resh English"
+    return ("M" if m.group(1) in ("N", "F") else "m") + "odern English"
 
 
 _BLURB_SCAFFOLD_RES = [
@@ -3316,11 +3316,11 @@ _BLURB_SCAFFOLD_RES = [
     (re.compile(r"\s*Cap\.\s*\d+\s+[A-Z][A-Za-z]*\s+PHYS\b.*$"), ""),
     (re.compile(r"\s*Liber\s+[IVX]+\s+(?:NOT FOUND|FOUND|CLOSED|CLOSEOUT|next\b).*$"), ""),
     (re.compile(r"\s*\bFINIS\b\.?.*$"), ""),
-    # Leftover provenance chatter (the whole site is fresh English; "private
+    # Leftover provenance chatter (the whole site is modern English; "private
     # study" is a license leftover, not reader information).
     (re.compile(r"\bNew English for private study\.?\s*"), ""),
     (re.compile(r"\bNew English from locked Greek\.?\s*"), ""),
-    # Owner voice (2026-10-23): "fresh English", never "new English".
+    # Owner voice (2026-10-23): "modern English", never "new English".
     (_NEW_ENGLISH, _fresh_english),
     (re.compile(r";\s*[^;.]*?(?:\bANF\b|PD English)\s+exists\.?"), ""),
     # Edition cues collapse to plain language.
@@ -4505,7 +4505,7 @@ def load_origen_works() -> list[dict]:
             text_history={
                 "method": (
                     "English follows Paul Koetschau, Origenes Werke II (GCS, 1899). "
-                    "Where orat_* OET tip slices are present, those sections use that fresh English "
+                    "Where orat_* OET tip slices are present, those sections use that modern English "
                     "from the Greek (Pass A≠B). Archive OCR of GCS was checked elsewhere."
                 ),
                 "witnesses": [
@@ -6846,7 +6846,7 @@ def report_mistake_href(title: str, where: str = "", url: str = "") -> str:
 _MAINTAINER_SPLIT = re.compile(r"\n-{3,}\s*\n+\s*## Maintainer\b|\n## Maintainer\b")
 # Words that must never reach the Help us page from the contributor guide.
 _START_HERE_LEAKS = re.compile(
-    r"\b(?:[Nn]ew|[Mm]odern) English\b|fathers\.saneapps\.com|Maintainer|claims\.py|SESSION_HANDOFF|"
+    r"\b(?:[Nn]ew|[Ff]resh) English\b|fathers\.saneapps\.com|Maintainer|claims\.py|SESSION_HANDOFF|"
     r"ai_promote|assert_tip_ready|\btip ship\b")
 
 
@@ -6857,8 +6857,8 @@ def public_start_here(text: str) -> str:
     is left still holds a maintainer or off-voice word, so the page shows
     only the GitHub link instead of printing it."""
     public = _MAINTAINER_SPLIT.split(text or "", maxsplit=1)[0].rstrip().rstrip("-").rstrip()
-    # Owner voice (2026-10-23): "fresh English", never "modern" or "new".
-    public = re.sub(r"\b(?:faithful,\s*)?(?:readable\s+)?modern English\b", "fresh English", public)
+    # Owner voice (2026-11-28): "modern English" everywhere, never "fresh" or "new".
+    public = re.sub(r"\b(?:faithful,\s*)?(?:readable\s+)?modern English\b", "modern English", public)
     public = _NEW_ENGLISH.sub(_fresh_english, public)
     public = public.replace("https://fathers.saneapps.com", "https://viapatrum.org")
     public = public.replace("fathers.saneapps.com", "viapatrum.org")
@@ -7326,7 +7326,7 @@ def layout(
   <div class="footer-inner">
     <div>
       <p class="footer-mark">Via <span>Patrum</span></p>
-      <p>The way of the Church Fathers, in their own words, in fresh English translations. Free for the whole world.</p>
+      <p>The way of the Church Fathers, in their own words, in modern English translations. Free for the whole world.</p>
     </div>
     <nav aria-label="Read">
       <h2>Read</h2>
@@ -7343,7 +7343,7 @@ def layout(
       {APP_BADGE}
     </nav>
   </div>
-  <p class="footer-fine">Fresh English translations, made with AI help. Each work page says whether it has been checked against its source. A study library, not a critical edition.</p>
+  <p class="footer-fine">Modern English translations, made with AI help. Each work page says whether it has been checked against its source. A study library, not a critical edition.</p>
 </footer>
 <script src="/assets/site.js?v={ASSET_VER}" defer></script>
 <script src="/assets/human-check.js?v={ASSET_VER}" defer></script>
@@ -8930,7 +8930,7 @@ def person_page_meta(slug: str, name: str, *, works: int, passages: int) -> tupl
         bits.append(f"{works} work{'s' if works != 1 else ''} to read")
     if passages:
         bits.append(f"{passages} passage{'s' if passages != 1 else ''} by question")
-    desc = f"{shown}{', ' + dates if dates else ''}: {' and '.join(bits) or 'writings'} in fresh English, free. {bio}"
+    desc = f"{shown}{', ' + dates if dates else ''}: {' and '.join(bits) or 'writings'} in modern English, free. {bio}"
     # These rows are works (Didache, the Passion, the chronicle), not writers.
     kind = author_schema_type(slug, name)
     person = {"@type": kind, "name": shown, "url": f"{SITE_ORIGIN}/authors/{slug}/"}
@@ -9741,7 +9741,7 @@ def build() -> None:
     (DIST / "site.webmanifest").write_text(json.dumps({
         "name": "Via Patrum",
         "short_name": "Via Patrum",
-        "description": "The way of the Church Fathers, in their own words, in fresh English translations.",
+        "description": "The way of the Church Fathers, in their own words, in modern English translations.",
         "start_url": "/",
         "display": "standalone",
         "background_color": "#f8f6f0",
@@ -10252,7 +10252,7 @@ def build() -> None:
 <div class="vp-home">
 <section class="vp-hero">
   <h1>The Way of the Fathers</h1>
-  <p class="vp-sub"><span>{len(works)} early Christian works</span><span class="vp-dot" aria-hidden="true">·</span><span>Modern English &amp; audio</span><span class="vp-dot vp-dot-2" aria-hidden="true">·</span><span class="vp-sub-end">Free forever</span></p>
+  <p class="vp-verse">Stand by the roads, and look, and ask for the ancient paths, where the good way is; and walk in it. <cite class="vp-verse-ref">Jeremiah 6:16</cite></p>
   <form class="vp-ask" action="/ask/" method="get" role="search">
     <input id="home-q" name="q" type="search" maxlength="300" aria-label="Ask what the Fathers said" placeholder="{escape(hint_first)}" data-hints="{escape(json.dumps(hints, ensure_ascii=False))}" autocomplete="off">
     <button type="submit">Ask</button>
@@ -10263,7 +10263,6 @@ def build() -> None:
     <li>{APP_BADGE}</li>
     <li>{GAMES_BADGE}</li>
   </ul>
-  <p class="vp-verse">Stand by the roads, and look, and ask for the ancient paths, where the good way is; and walk in it. <cite class="vp-verse-ref">Jeremiah 6:16</cite></p>
 </section>
 
 <section class="vp-today" aria-label="Start reading">
@@ -10276,7 +10275,7 @@ def build() -> None:
 
 <section class="vp-mission">
   <h2>Via Patrum, the way of the Fathers</h2>
-  <p>Two thousand years of Christian writing, most of it untranslated, out of print, or behind paywalls. We are putting all of it, every Father and every work, into fresh English translations and audio, so anyone can learn how the Fathers spoke, acted, argued, lived and died. Reading and listening here stay free for the whole world, forever.</p>
+  <p>Two thousand years of Christian writing, most of it untranslated, out of print, or behind paywalls. We are putting all of it, every Father and every work, into modern English translations and audio, so anyone can learn how the Fathers spoke, acted, argued, lived and died. Reading and listening here stay free for the whole world, forever.</p>
 </section>
 </div>
 """
@@ -10304,7 +10303,7 @@ def build() -> None:
                     },
                 },
             ],
-            description=f"The way of the Church Fathers: how they spoke, acted, argued, lived and died, in their own words. {len(works)} works in fresh English translations, and more each week. Free to read and hear.",
+            description=f"The way of the Church Fathers: how they spoke, acted, argued, lived and died, in their own words. {len(works)} works in modern English translations, and more each week. Free to read and hear.",
         ),
     )
 
@@ -10686,7 +10685,7 @@ def build() -> None:
             e_dates = author_dates_display(x.get("author") or "") or format_bc_ad(x.get("period") or "")
             e_older = (
                 '<p class="meta older-source">English from the <em>Ante-Nicene Fathers</em> '
-                "(1885–1896), public domain. Our fresh English translation from the original is on the way.</p>"
+                "(1885–1896), public domain. Our modern English translation from the original is on the way.</p>"
                 if excerpt_is_anf(x)
                 else ""
             )
@@ -11070,7 +11069,7 @@ def build() -> None:
 <p class="intro fine" id="original-english">
   <span id="no-prior-english" class="anchor-alias" aria-hidden="true"></span>
   <span id="no-earlier-english" class="anchor-alias" aria-hidden="true"></span>
-  Translation sources and notes are in <strong>About this text</strong> on each work. A fresh English translation here does not by itself mean the work has never appeared in English.
+  Translation sources and notes are in <strong>About this text</strong> on each work. A modern English translation here does not by itself mean the work has never appeared in English.
 </p>
 </div>""",
             crumb=[("Home", "/"), ("Works", "")],
@@ -11135,7 +11134,7 @@ def build() -> None:
                 f'<p class="banner first-english">'
                 f"<strong>{escape(ORIGINAL_ENGLISH_LABEL)}.</strong> {escape(detail)}</p>"
             )
-        intro_text = public_blurb(w.get("blurb") or "") or "Fresh English, free to read. Open any section below."
+        intro_text = public_blurb(w.get("blurb") or "") or "Modern English, free to read. Open any section below."
         blurb = f"<p class='intro'>{escape(intro_text)}</p>"
         has_greek = any(s.get("greek") for s in w["sections"])
         has_latin = any(s.get("latin") for s in w["sections"])
@@ -11190,7 +11189,7 @@ def build() -> None:
         work_ld = {k: v for k, v in work_ld.items() if v is not None}
         work_desc = (
             public_blurb(w.get("blurb") or "")
-            or f"Read {title_by(pub_title, w_author, canonical_author_slug(w.get('author_slug'), w.get('author')))} in fresh English, free, with the {('Greek' if w_lang == 'grc' else 'Latin') if w_lang else 'original'} one tap away."
+            or f"Read {title_by(pub_title, w_author, canonical_author_slug(w.get('author_slug'), w.get('author')))} in modern English, free, with the {('Greek' if w_lang == 'grc' else 'Latin') if w_lang else 'original'} one tap away."
         )
         edition_short, edition_ids = split_edition_for_reader(w.get("edition") or "")
         edition_short = scrub_worksheet_note(edition_short)
@@ -11865,7 +11864,7 @@ def build() -> None:
                 crumb=[("Home", "/"), ("Scripture", "/scripture/"), (book_name(book), "")],
                 active="scripture",
                 description=(
-                    f"What the early Church Fathers said about {book_name(book)}: {plural(b['refs'], 'passage')} by {plural(len(b['writers']), 'writer')}, chapter by chapter, in fresh English."
+                    f"What the early Church Fathers said about {book_name(book)}: {plural(b['refs'], 'passage')} by {plural(len(b['writers']), 'writer')}, chapter by chapter, in modern English."
                     if b["refs"] else f"Read {book_name(book)} with the early Church Fathers beside it."
                 ),
                 og_image="scripture",
@@ -12008,7 +12007,7 @@ def build() -> None:
                     active="scripture",
                     scripts=["/assets/bx-listen.js"] if listen_bar else None,
                     description=(
-                        f"{ref_name(book)} {c} with the early Church Fathers beside it: {plural(len(rows), 'passage')} by {plural(len(writers), 'writer')}, verse by verse, in fresh English."
+                        f"{ref_name(book)} {c} with the early Church Fathers beside it: {plural(len(rows), 'passage')} by {plural(len(writers), 'writer')}, verse by verse, in modern English."
                         if rows else f"Read {ref_name(book)} {c} in the Berean Standard Bible, with the early Church Fathers beside it."
                     ),
                     og_image="scripture",
@@ -12057,7 +12056,7 @@ def build() -> None:
 <p class="intro fine">References are found in the English of each passage. Many Fathers number the Psalms the old Greek way (their Psalm 21 is our Psalm 22); a Psalm reference is filed under our numbering when its words clearly match that psalm. Citations of Tobit, Judith, Wisdom, Sirach, Baruch and 1 and 2 Maccabees, books the early Church also read, are not indexed here yet.</p>""",
             crumb=[("Home", "/"), ("Scripture", "")],
             active="scripture",
-            description=f"The Bible as the early Church Fathers read it: {sc_total:,} references to {len(sc_books)} of the 66 books, chapter by chapter, with each passage in fresh English.",
+            description=f"The Bible as the early Church Fathers read it: {sc_total:,} references to {len(sc_books)} of the 66 books, chapter by chapter, with each passage in modern English.",
             og_image="scripture",
         ),
     )
@@ -12105,7 +12104,7 @@ def build() -> None:
     write(
         DIST / "listen" / "index.html",
         layout(
-            "Listen and watch the Church Fathers, read aloud in fresh English",
+            "Listen and watch the Church Fathers, read aloud in modern English",
             f"""<p class="eyebrow">Listen</p>
 <h1>Hear the Fathers read aloud</h1>
 <p class="lede">{n_listen} works have read-along audio: press Play on any passage and the text follows the voice. {n_yt_total} full video readings are also linked directly to <a href="{escape(YOUTUBE_URL)}" target="_blank" rel="noopener">YouTube</a>.{f' To keep them, {LIBRARY.audio_count()} of these are free audiobooks on the <a href="/downloads/">downloads page</a>.' if LIBRARY and LIBRARY.audio_count() else ''}</p>
@@ -12113,7 +12112,7 @@ def build() -> None:
 <div class="ls-groups">{''.join(listen_groups)}{extra_yt_groups}</div>""",
             crumb=[("Home", "/"), ("Listen", "")],
             active="listen",
-            description=f"{n_listen} works with read-along audio and {n_yt_total} YouTube video readings in fresh English translations.",
+            description=f"{n_listen} works with read-along audio and {n_yt_total} YouTube video readings in modern English translations.",
             og_image="listen",
         ),
     )
@@ -12554,7 +12553,7 @@ def build() -> None:
             "About",
             f"""<p class="eyebrow">About</p>
             <h1>About Via Patrum</h1>
-            <p class="lede">Via Patrum means “the way of the Fathers”: how the Church Fathers spoke, acted, argued, lived and died. It is a free library of their writing in fresh English translations from the Greek and Latin, for anyone who wants to read the early Church in its own words.</p>
+            <p class="lede">Via Patrum means “the way of the Fathers”: how the Church Fathers spoke, acted, argued, lived and died. It is a free library of their writing in modern English translations from the Greek and Latin, for anyone who wants to read the early Church in its own words.</p>
             <figure class="about-endorsement">
               <blockquote><p>I am a fan.</p></blockquote>
               <figcaption>Larry Sanger, co-founder of Wikipedia</figcaption>
@@ -12567,7 +12566,7 @@ def build() -> None:
             <p>The same English is also in Word files for Logos Bible Software. Each book has a cover and a description. Download every part from the <a href="/logos/">Personal Books</a> page, then add the file in Logos yourself.</p>''' if logos_pack_manifest() and not logos_retired() else ''}
             <p id="explore-progress">So far: {len(works)} works live · {corpus_translated_sections:,} of {corpus_total_sections:,} sections translated · {len(held_works)} held for review before they go up.</p>
             <h2>How the English is made</h2>
-            <p>The English is a fresh translation from the Greek and Latin, made with AI help and checked against the source. Each work names the printed edition it follows and lists any other prints it was checked against, under <strong>About this text</strong>. It is a study library, not a critical edition. Some passages under Topics still use the public-domain <em>Ante-Nicene Fathers</em> English from the 1880s; those pages say so, and our fresh English translations replace them as they are finished.</p>
+            <p>The English is a modern English translation from the Greek and Latin, made with AI help and checked against the source. Each work names the printed edition it follows and lists any other prints it was checked against, under <strong>About this text</strong>. It is a study library, not a critical edition. Some passages under Topics still use the public-domain <em>Ante-Nicene Fathers</em> English from the 1880s; those pages say so, and our modern English translations replace them as they are finished.</p>
             <p>The full method, for scholars, is on <a href="/methodology/">How we translate</a>.</p>
             <h2>Reading the Timeline marks</h2>
             <p>The marks that say a writer teaches or rejects a point are our reading of the passage, for study. They are not a ranking of who was right. Start with <a href="/topics/free-will/#over-time">free will over time</a>.</p>
@@ -12575,7 +12574,7 @@ def build() -> None:
             <p>To report a mistake or to help, see <a href="/contribute/">Help us</a>. If the library helps you, you can <a href="{SPONSORS}">support it on GitHub Sponsors</a>.</p>""",
             crumb=[("Home", "/"), ("About", "")],
             active="about",
-            description="Via Patrum is a free library of the Church Fathers in fresh English translations: how they spoke, acted, argued, lived and died. Topics, Fathers, whole works, and how they line up over time.",
+            description="Via Patrum is a free library of the Church Fathers in modern English translations: how they spoke, acted, argued, lived and died. Topics, Fathers, whole works, and how they line up over time.",
         ),
     )
 
