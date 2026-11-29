@@ -3457,9 +3457,10 @@ details.fmt-watch-menu > summary {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+/* No scale transforms in this file (ui.test.mjs, link hover system): dots rise into place. */
 @keyframes vpDotPop {
-  from { opacity: 0; transform: scale(0.25); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes vpTrackSweep {
   from { transform: scaleX(0); }
@@ -3476,8 +3477,7 @@ details.fmt-watch-menu > summary {
 }
 #over-time .tl-pt .dot { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease; }
 #over-time .tl-pt:hover .dot, #over-time .tl-pt:focus-visible .dot {
-  transform: scale(1.38);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 38%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 #over-time.has-focus .tl-row:not(.is-active) { opacity: 0.42; }
 #over-time .vp-tl-tip {
