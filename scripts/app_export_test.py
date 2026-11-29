@@ -200,6 +200,39 @@ class KeepReadingTest(unittest.TestCase):
         self.assertNotIn("work", r)
         self.assertNotIn("section", r)
 
+class BookOrderTest(unittest.TestCase):
+    """The app puts one writer's quotes in book order (More from this writer,
+    29 Nov 2026). Citations name one book several ways, so each quote carries
+    one name for its book and its place in it."""
+
+    def row(self, **fields) -> dict:
+        x = {"id": "q", "author": "Barnabas", "paras": ["This is the way of light."], **fields}
+        return topic_json([x])["excerpts"][0]
+
+    def test_book_and_place(self) -> None:
+        r = self.row(work="Epistle of Barnabas", locus="19.1-2")
+        self.assertEqual((r["book"], r["at"]), ("barnabas", "19.1-2"))
+
+    def test_one_name_however_the_book_is_spelled(self) -> None:
+        keys = {app_export.book_key(FAKE_B, t) for t in
+                ("Epistle to the Smyrnaeans", "Letter to the Smyrnaeans", "Smyrnaeans", "The Smyrnaeans")}
+        self.assertEqual(keys, {"smyrnaeans"})
+
+    def test_a_generic_title_keeps_its_word(self) -> None:
+        self.assertEqual(app_export.book_key(FAKE_B, "Shepherd"), "shepherd")
+        self.assertEqual(app_export.book_key(FAKE_B, "Epistle 63"), "63")
+
+    def test_no_work_no_fields(self) -> None:
+        r = self.row()
+        self.assertNotIn("book", r)
+        self.assertNotIn("at", r)
+
+    def test_book_without_place(self) -> None:
+        r = self.row(work="Fragments")
+        self.assertEqual(r["book"], "fragments")
+        self.assertNotIn("at", r)
+
+
 
 if __name__ == "__main__":
     unittest.main()

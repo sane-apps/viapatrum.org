@@ -84,6 +84,21 @@ class ExcerptDuplicateTest(unittest.TestCase):
             "auto_nov_one_chapter_31": "novatian_trin_31_monarchy"})
 
 
+class OneBookOneNameTest(unittest.TestCase):
+    """The Epistle of Barnabas was cited three ways; on a quote page the reader
+    saw "Barnabas, Barnabas 11" (29 Nov 2026)."""
+
+    def test_barnabas_citations_name_the_epistle(self):
+        for raw, want in (("Barnabas 11", "Epistle of Barnabas 11"),
+                          ("Barnabas — Epistle 18.1-2", "Epistle of Barnabas 18.1-2"),
+                          ("Barnabas — 19.1-2", "Epistle of Barnabas 19.1-2"),
+                          ("Barnabas (Epistle) — Epistle of Barnabas 10", "Epistle of Barnabas 10")):
+            self.assertEqual(build_site.public_citation(raw, "Epistle of Barnabas"), want)
+
+    def test_another_writers_epistle_is_untouched(self):
+        self.assertEqual(build_site.public_citation("Epistle 63", "Epistle 63"), "Epistle 63")
+
+
 class BookInLocusTest(unittest.TestCase):
     def test_stromata_book_file_names_its_book(self) -> None:
         x = {"locus": "14", "citation": "Clement of Alexandria — Stromata 14",

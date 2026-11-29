@@ -1534,6 +1534,10 @@ def public_citation(cit: str, work: str = "") -> str:
     c = re.sub(r"\s+([,.;:])", r"\1", c).strip(" ,;—-")
     c = re.sub(r"\s{2,}", " ", c)
     c = re.sub(r"(?<!\bff)\.+$", "", c).rstrip(" ,;")   # "On First Principles Preface."
+    # One book cited three ways ("Barnabas 11", "Epistle 5", "Epistle of Barnabas 10"):
+    # the reader saw "Barnabas, Barnabas 11" (29 Nov 2026).
+    if work == "Epistle of Barnabas":
+        c = re.sub(r"^(?:Epistle|Barnabas)(?=\s+\d)", "Epistle of Barnabas", c)
     # A bare place ("5.1") needs its work name back.
     if re.fullmatch(r"[\d.:\-–]+", c) and work:
         c = f"{public_citation(work)} {c}"

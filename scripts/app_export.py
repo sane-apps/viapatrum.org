@@ -65,6 +65,21 @@ def section_rows(b: ModuleType, w: dict, wrong_cites: dict) -> list[dict]:
     return sections
 
 
+_BOOK_STOP = {"the", "of", "a", "an", "on", "to", "in", "and", "s"}
+# "Epistle to the Smyrnaeans", "Letter to the Smyrnaeans" and "Smyrnaeans" are one book.
+_BOOK_GENERIC = {"epistle", "letter", "treatise", "shepherd", "hermas"}
+
+
+def book_key(b, work: str) -> str:
+    """One lower-case name for a book however the excerpt list spells it:
+    "Paedagogus", "Instructor" and "The Instructor" are all "instructor"
+    (the site's public title, small and generic words dropped). Used only to
+    order a writer's quotes, never shown."""
+    title = b.public_citation(work, "") if work else ""
+    words = [w for w in re.findall(r"[a-z0-9]+", title.lower()) if w not in _BOOK_STOP]
+    return " ".join([w for w in words if w not in _BOOK_GENERIC] or words)
+
+
 def write(dist: Path, root: Path, b: ModuleType, *, works: list[dict], by_topic: dict,
           topic_meta: dict, tax: dict, sc_entries: dict, wrong_cites: dict) -> dict:
     out = dist / "app" / f"v{VERSION}"
@@ -160,6 +175,15 @@ def write(dist: Path, root: Path, b: ModuleType, *, works: list[dict], by_topic:
                     row["work"] = x["_reader_slug"]
                     if x.get("_reader_section") and x["_reader_section"] in exported_sections[x["_reader_slug"]]:
                         row["section"] = x["_reader_section"]
+                # More from this writer (app, 29 Nov 2026): one name per book and the place in
+                # it, so the app can put a writer's quotes in book order even where the
+                # citations name one book several ways. Older apps ignore both.
+                book = book_key(b, x.get("work") or "")
+                if book:
+                    row["book"] = book
+                    at = str(x.get("locus") or "").strip()
+                    if at:
+                        row["at"] = at
                 excerpts.append(row)
             if not excerpts:
                 continue

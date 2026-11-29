@@ -38,6 +38,10 @@ Static files under `dist/app/v1/`, served by the same Pages project:
   plus `work` (a published book slug in this export) and `section` (that
   book's section id) when the site matched the quote to its book. The app
   shows "Keep reading" into the reader there; older apps ignore both.
+  Also `book` (one lower-case name for the quote's book, however the
+  citation spells it) and `at` (its place in that book, the excerpt's
+  locus): the app uses them only to put one writer's quotes in book order
+  ("More from this writer", 29 Nov 2026). Never shown; older apps ignore both.
 - `scripture-index.json` — the `sc_entries` rows keyed `Book Chapter`.
 
 The app downloads `catalog.json` on launch, fetches works on demand, and keeps
