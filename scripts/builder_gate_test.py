@@ -282,6 +282,36 @@ class CleanupPassTest(unittest.TestCase):
         hit = build_site.excerpt_reader_sections([x], [work]).get("u")
         self.assertEqual(hit[1]["section"], "4")
 
+    def test_first_clement_quotes_find_the_book(self):
+        text = "let us fix our eyes on the blood of Christ and understand how precious it is to his Father"
+        work = {"slug": "clement-rome-corinthians", "title": "First Clement: The Letter to the Corinthians",
+                "author": "Clement of Rome", "author_slug": "clement-of-rome",
+                "sections": [{"section": "7", "english": [text]}]}
+        x = {"id": "k", "author": "Clement of Rome", "work": "1 Clement", "locus": "7", "english": [text]}
+        hit = build_site.excerpt_reader_sections([x], [work]).get("k")
+        self.assertEqual((hit[0]["slug"], hit[1]["section"]), ("clement-rome-corinthians", "7"))
+
+    def test_shepherd_quotes_open_the_book_without_a_chapter(self):
+        work = {"slug": "hermas-shepherd", "title": "The Shepherd of Hermas", "author": "Hermas",
+                "author_slug": "hermas", "sections": [{"section": "6", "english": ["Some other part of the book entirely."]}]}
+        x = {"id": "h", "author": "Hermas", "work": "Shepherd — Mandates", "locus": "Mandate 6",
+             "english": ["Hear now about faith. There are two angels with a person."]}
+        build_site.EXCERPT_WORK_ONLY.pop("h", None)
+        self.assertNotIn("h", build_site.excerpt_reader_sections([x], [work]))
+        self.assertEqual(build_site.EXCERPT_WORK_ONLY["h"]["slug"], "hermas-shepherd")
+
+    def test_barnabas_book_joins_the_writer_its_quotes_use(self):
+        self.assertEqual(build_site.canonical_author_slug(None, "Anonymous (Epistle of Barnabas)"), "barnabas")
+        text = "this then is the way of light if anyone wants to travel the way to the appointed place"
+        work = {"slug": "barnabas-epistle", "title": "The Epistle of Barnabas",
+                "author": "Anonymous (Epistle of Barnabas)", "author_slug": "anonymous-epistle-of-barnabas",
+                "sections": [{"section": "19", "english": [text]}]}
+        x = {"id": "b", "author": "Barnabas", "work": "Epistle of Barnabas", "locus": "19.1-2", "english": [text]}
+        build_site.EXCERPT_WORK_ONLY.pop("b", None)
+        hit = build_site.excerpt_reader_sections([x], [work]).get("b")
+        # "19.1-2" is a part of chapter 19, not a section key: the quote opens the book.
+        self.assertTrue(hit is not None or build_site.EXCERPT_WORK_ONLY.get("b", {}).get("slug") == "barnabas-epistle")
+
     def test_long_text_after_a_lacuna_mark_stays(self):
         tail = "text after a gap " * 20
         self.assertIn(tail.strip(), build_site.excerpt_paragraphs({"english": "before ****** " + tail})[0])

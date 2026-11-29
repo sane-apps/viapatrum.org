@@ -1331,6 +1331,11 @@ AUTHOR_SLUG_ALIASES = {
     # Didache rows in the app Timeline, and the work fell out of the Apostolic
     # band on /works/ (APOSTOLIC_AUTHORS lists "didache"). 2026-10-17 scrub.
     "anonymous-didache": "didache",
+    # The Epistle of Barnabas names its author "Anonymous (Epistle of Barnabas)".
+    # Its quotes sit under /authors/barnabas/, so the book would have opened a
+    # second writer and no quote would have linked to it (29 Nov 2026, before
+    # the book's first publish).
+    "anonymous-epistle-of-barnabas": "barnabas",
 }
 
 
@@ -1362,6 +1367,7 @@ AUTHOR_DISPLAY = {
     "Anonymous (Epistle to Diognetus)": "Letter to Diognetus",
     "Alexander Monachus": "Alexander the Monk",
     "Barnabas (Epistle)": "Barnabas",
+    "Anonymous (Epistle of Barnabas)": "Barnabas",
     "Didache": "The Didache",
     # The certified book's own name: the title read "The Didache (Anonymous (Didache))".
     "Anonymous (Didache)": "The Didache",
@@ -7614,6 +7620,17 @@ EXCERPT_SPLIT_WORKS = {
 EXCERPT_WORK_ALIASES = {
     ("cyprian", "unity church"): "cyprian-on-the-unity-of-the-church",
     ("cyprian", "treatises unity church"): "cyprian-on-the-unity-of-the-church",
+    # 29 Nov 2026: books in the library whose quotes named them another way,
+    # so the quote led nowhere (owner: "no way to continue reading").
+    ("cyprian", "treatises lord s prayer"): "cyprian-on-the-lords-prayer",
+    ("clement-of-rome", "clement"): "clement-rome-corinthians",  # "1 Clement"
+    ("didache", "teaching twelve apostles"): "didache",
+    # The Shepherd is one book; its quotes name the part (Visions, Mandates,
+    # Similitudes). The part numbers are not the book's section numbers, so
+    # these open the book, not a chapter.
+    ("hermas", "shepherd visions"): "hermas-shepherd",
+    ("hermas", "shepherd mandates"): "hermas-shepherd",
+    ("hermas", "shepherd similitudes"): "hermas-shepherd",
 }
 
 
