@@ -491,13 +491,16 @@ AUDIO_ZIPS = (
     ("didymus-other", "Didymus the Blind, other works", ""),
     ("cyril-alexandria", "Cyril of Alexandria", ""),
     ("after-chalcedon", "After Chalcedon", ""),
-    ("later-writers", "Later writers who read the Fathers", "John Wesley is in his own zip."),
+    ("later-writers", "Later writers who read the Fathers", "John Wesley and Louis Le Blanc de Beaulieu are in their own zips."),
     # 2026-11-17: Later writers reached 2.30 GB and blocked assemble; Wesley (784 MB) gets his own.
     # Added last so the earlier zips keep their numbered file names.
     ("john-wesley", "John Wesley", ""),
     # 2026-12-02: Nicaea to Chalcedon reached 2.21 GB and blocked assemble; split cleanly at year 400 (0.99 GB / 0.99 GB).
     # Added last so all earlier zips keep their numbered file names.
     ("nicaea-to-chalcedon-late", "400 AD to Chalcedon", "Didymus the Blind and Cyril of Alexandria are in their own zips."),
+    # 2026-12-02: Later writers reached 2.27 GB and blocked assemble; Le Blanc (753 MB) gets his own (1.52 GB / 0.75 GB).
+    # Added last so all earlier zips keep their numbered file names.
+    ("louis-le-blanc", "Louis Le Blanc de Beaulieu", ""),
 )
 ZIP_MAX = 2 * 1024 ** 3
 FREE_MIN = 15 * 1000 ** 3  # never zip below this much free disk (2026-10-06 disk-full crash)
@@ -511,6 +514,8 @@ def audio_zip_of(w: dict) -> str:
         return "cyril-alexandria"
     if (w.get("author") or "").strip().lower() == "john wesley":
         return "john-wesley"
+    if (w.get("author") or "").strip().lower() == "louis le blanc de beaulieu":
+        return "louis-le-blanc"
     y = w.get("year")
     y = 9999 if y is None else int(y)
     # 2026-10-23: one After Chalcedon zip reached 2.19 GB; the site's own era
