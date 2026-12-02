@@ -1,5 +1,5 @@
 {
- "note": "Quotes copied word for word from /workspace/viapatrum/christ-died-for-all-history-DRAFT-2026-10-27.md. Only those the draft marks VERIFIED (exact match or scan). Hidden (needs verification): draft quotes 14, 15, 16, 17, 23, 24, 25, 26, 27",
+ "note": "Quotes copied word for word from /workspace/viapatrum/christ-died-for-all-history-DRAFT-2026-10-27.md. Only those the draft marks VERIFIED (exact match or scan). Hidden (needs verification): draft quotes 14, 15, 16, 17, 23, 24, 25, 26, 27 Added 2026-12-02 by owner decision (option B): q55 to q59 (Cameron, Amyraut, and the Formula Consensus Helvetica, canons 13 and 16), verified in the follow-up pass of 2026-12-01 and published with their qualifications. Daillé's own passage and Beza's Montbéliard wording remain unquoted.",
  "quotes": [
   {
    "id": "q1",
@@ -540,6 +540,66 @@
    "url": "https://ccel.org/ccel/owen/deathofdeath",
    "check": "exact",
    "draft_tag": "VERIFIED (exact match to the public-domain text)"
+  },
+  {
+   "id": "q55",
+   "text": "In this way Christ died for all, but that death makes blessed only those who embrace it with true faith.",
+   "author": "John Cameron",
+   "author_slug": "",
+   "work": "Letter to Louis Cappel",
+   "loc": "15 December 1611",
+   "edition": "Opera (Geneva, 1659), col. 531b. New translation from the Latin",
+   "url": "https://www.academia.edu/35741021/_John_Cameron_ca_1579_1625_and_the_French_Universalist_Tradition_In_Martin_I_Klauber_ed_The_Theology_of_the_French_Reformed_Church_From_Henri_IV_to_the_Revocation_of_the_Edict_of_Nantes_Grand_Rapids_Reformation_Heritage_Books_2014_169_96",
+   "check": "exact",
+   "draft_tag": "VERIFIED (Latin checked in Gootjes's transcription of the Opera; new translation, follow-up pass 2026-12-01)"
+  },
+  {
+   "id": "q56",
+   "text": "they teach that Christ died for all sufficiently, for the faithful only efficaciously: which I also did not dissemble",
+   "author": "John Cameron",
+   "author_slug": "",
+   "work": "Letter to Louis Cappel",
+   "loc": "16 May 1612",
+   "edition": "Opera (Geneva, 1659), col. 533b. New translation from the Latin",
+   "url": "https://www.academia.edu/35741021/_John_Cameron_ca_1579_1625_and_the_French_Universalist_Tradition_In_Martin_I_Klauber_ed_The_Theology_of_the_French_Reformed_Church_From_Henri_IV_to_the_Revocation_of_the_Edict_of_Nantes_Grand_Rapids_Reformation_Heritage_Books_2014_169_96",
+   "check": "exact",
+   "draft_tag": "VERIFIED (Latin checked in Gootjes's transcription of the Opera; new translation, follow-up pass 2026-12-01)"
+  },
+  {
+   "id": "q57",
+   "text": "God wills the salvation of all men [...] provided that they believe. If they do not believe, he does not will it; this will to make the grace of salvation universal and common to all human beings is so conditional that, without the fulfilment of the condition, it is entirely without effect.",
+   "author": "Moïse Amyraut",
+   "author_slug": "",
+   "work": "Brief traitté de la prédestination",
+   "loc": "pp. 89-90",
+   "edition": "Saumur, 1634. New translation from the French",
+   "url": "https://shs.cairn.info/article/DSS_214_0271/pdf?lang=fr",
+   "check": "exact",
+   "draft_tag": "VERIFIED (French checked against two scholarly transcriptions of the 1634 edition; new translation, follow-up pass 2026-12-01)"
+  },
+  {
+   "id": "q58",
+   "text": "... He encountered dreadful death instead of the elect alone, restored only these into the bosom of the Father's grace, and these only he reconciled to God, the offended Father, and delivered from the curse of the law.",
+   "author": "Formula Consensus Helvetica (1675)",
+   "author_slug": "",
+   "work": "Formula Consensus Helvetica",
+   "loc": "Canon 13",
+   "edition": "A. A. Hodge's translation in Outlines of Theology; Latin in Schaff, Creeds of Christendom, vol. 1",
+   "url": "https://www.truecovenanter.com/theology/formula_consensus_helvitica_1675.html",
+   "check": "exact",
+   "draft_tag": "VERIFIED (exact match to Hodge's public-domain translation; Latin checked in Schaff)"
+  },
+  {
+   "id": "q59",
+   "text": "... surely we can not approve the contrary doctrine of those who affirm that of His own intention, by His own counsel and that of the Father who sent Him, Christ died for all and each upon the impossible condition, provided they believe ...",
+   "author": "Formula Consensus Helvetica (1675)",
+   "author_slug": "",
+   "work": "Formula Consensus Helvetica",
+   "loc": "Canon 16",
+   "edition": "A. A. Hodge's translation in Outlines of Theology; Latin in Schaff, Creeds of Christendom, vol. 1",
+   "url": "https://www.truecovenanter.com/theology/formula_consensus_helvitica_1675.html",
+   "check": "exact",
+   "draft_tag": "VERIFIED (exact match to Hodge's public-domain translation; Latin checked in Schaff)"
   }
  ]
 }
