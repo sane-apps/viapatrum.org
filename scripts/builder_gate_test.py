@@ -134,6 +134,14 @@ class WriterNavTest(unittest.TestCase):
         self.assertIn('<span class="pn prev"></span>', self.nav(self.xs[0]))
         self.assertIn('<span class="pn next"></span>', self.nav(self.xs[2]))
 
+    def test_the_writers_page_lists_them_in_the_order_given(self) -> None:
+        html = build_site.in_book_order_html(self.xs)
+        self.assertIn('id="in-book-order"', html)
+        self.assertIn("3 passages", html)
+        self.assertLess(html.index("/e/lact_15/"), html.index("/e/lact_17/"))
+        self.assertEqual(build_site.in_book_order_html(self.xs[:1]), "")
+        self.assertEqual(build_site.in_book_order_html(None), "")
+
     def test_a_writers_only_quote_gets_no_row(self) -> None:
         one = {"id": "solo", "author": "Papias", "citation": "Fragments"}
         self.assertEqual(build_site.writer_nav_html(one, "Papias", {"papias": [one]}, {"solo": ("papias", 0)}), "")

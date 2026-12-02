@@ -7920,6 +7920,18 @@ def writer_nav_html(x: dict, shown: str, passages: dict[str, list[dict]], pos: d
     )
 
 
+def in_book_order_html(xs: list[dict] | None) -> str:
+    """On a writer's page: all of the writer's quotes in book order, closed until
+    opened. It is where "52 of 225 by Lactantius" on a quote page leads, so every
+    writer page that row links to must carry it (both kinds of writer page)."""
+    if not xs or len(xs) < 2:
+        return ""
+    lis = "".join(f'<li><a href="/e/{escape(x["id"])}/">{escape(excerpt_cite(x))}</a></li>' for x in xs)
+    return ('<details class="fa-q" id="in-book-order"><summary><span class="t">All passages, in book order</span>'
+            f'<span class="c">{len(xs)} passages</span></summary>'
+            f"<ul class='card-list'>{lis}</ul></details>")
+
+
 def topic_card_html(x: dict, keywords: list[str] | None = None, stance: str = "") -> str:
     """One answering passage: citation, a short quote, Greek when we have it."""
     author = x.get("author") or "Unknown"
@@ -12240,16 +12252,7 @@ def build() -> None:
                 f"<ul class='card-list'>{lis}</ul>"
                 f'<p class="fa-q-more"><a href="/topics/{escape(tkey)}/">Everyone on {escape(ttitle)} →</a></p></details>'
             )
-        # All of the writer's quotes in book order: where "57 of 225 by Lactantius" leads.
-        _in_order = writer_passages.get(slug) or []
-        if len(_in_order) > 1:
-            _lis = "".join(
-                f'<li><a href="/e/{escape(_x["id"])}/">{escape(excerpt_cite(_x))}</a></li>' for _x in _in_order)
-            ot_blocks.insert(0, (
-                '<details class="fa-q" id="in-book-order"><summary><span class="t">All passages, in book order</span>'
-                f'<span class="c">{len(_in_order)} passages</span></summary>'
-                f"<ul class='card-list'>{_lis}</ul></details>"))
-        ot_lis = "".join(ot_blocks)
+        ot_lis = in_book_order_html(writer_passages.get(slug)) + "".join(ot_blocks)
         topic_set = []
         for w in ww:
             for tid in w.get("related_topics") or []:
@@ -12371,7 +12374,7 @@ def build() -> None:
             layout(
                 p_title,
                 f"""<div class="fa-page">{head}
-                <div class="fa-shelf"><h2><span>Passages by question</span><span>{n}</span></h2><div class="fa-qs">{''.join(blocks)}</div>
+                <div class="fa-shelf"><h2><span>Passages by question</span><span>{n}</span></h2><div class="fa-qs">{in_book_order_html(writer_passages.get(sl))}{''.join(blocks)}</div>
                 <p class="intro fine">{"The whole text is" if sl in TEXT_AUTHOR_SLUGS else "Whole works by " + escape(author_in_sentence(author, sl)) + " are"} on the way.</p>{see_also}</div></div>""",
                 crumb=[("Home", "/"), ("Fathers", "/authors/"), (display_author(author), "")],
                 active="authors",
