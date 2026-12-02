@@ -80,6 +80,59 @@ def book_key(b, work: str) -> str:
     return " ".join([w for w in words if w not in _BOOK_GENERIC] or words)
 
 
+def book_at(b, x: dict) -> tuple[str, str]:
+    """(one name for the quote's book, its place in the book); "" where the
+    excerpt list gives none."""
+    book = book_key(b, x.get("work") or "")
+    return book, (str(x.get("locus") or "").strip() if book else "")
+
+
+def cite_key(cite: str) -> tuple[str, list[int]]:
+    """A citation as (book, numbers): "Epistle of Barnabas 19.1-2" is
+    ("epistle of barnabas", [19, 1, 2]). A leading number belongs to the name
+    ("1 Clement 13"); a note in brackets is left out. The app reads a citation
+    the same way (ViaPatrum/Data/Passages.swift, key(_ cite:))."""
+    s = cite.split("(", 1)[0]
+    name = ""
+    lead = re.match(r"\d+ (?=[^\W\d_])", s)
+    if lead:
+        name, s = s[:lead.end()], s[lead.end():]
+    first = re.search(r"\d", s)
+    words = s[:first.start()] if first else s
+    numbers = [int(n) for n in re.findall(r"\d+", s[len(words):])]
+    return re.sub(r"^[\W_]+|[\W_]+$", "", (name + words).lower()), numbers
+
+
+def passage_sort_key(book: str, at: str, cite: str, pid: str) -> tuple:
+    """Where a quote stands among its writer's quotes: book, place in the
+    book, citation, id. The app sorts by the same four (Passages.byAuthor), so
+    "57 of 225" is the same quote on the phone and on the website."""
+    name, numbers = cite_key(cite)
+    if book:
+        place = [int(n) for n in re.findall(r"\d+", at or "")]
+        return (book, place or numbers, cite, pid)
+    return (name, numbers, cite, pid)
+
+
+def writer_order(b, rows: list[dict]) -> dict[str, list[dict]]:
+    """Writer slug -> that writer's quotes in book order, each quote once.
+    `rows` are the excerpts the app gets: no repeated copies, none without
+    text (the same two tests write() applies)."""
+    seen: set[str] = set()
+    out: dict[str, list[tuple]] = {}
+    for x in rows:
+        if x.get("_repeat") or x["id"] in seen:
+            continue
+        if not any(_paragraph(b, raw, None) for raw in b.excerpt_paragraphs(x)):
+            continue
+        seen.add(x["id"])
+        book, at = book_at(b, x)
+        cite = b.public_citation(x.get("citation") or x["id"], x.get("work") or "")
+        out.setdefault(b.author_hub_slug(x.get("author") or ""), []).append(
+            (passage_sort_key(book, at, cite, x["id"]), x))
+    return {slug: [x for _k, x in sorted(pairs, key=lambda p: p[0])] for slug, pairs in out.items()}
+
+
 def write(dist: Path, root: Path, b: ModuleType, *, works: list[dict], by_topic: dict,
           topic_meta: dict, tax: dict, sc_entries: dict, wrong_cites: dict) -> dict:
     out = dist / "app" / f"v{VERSION}"
@@ -178,10 +231,9 @@ def write(dist: Path, root: Path, b: ModuleType, *, works: list[dict], by_topic:
                 # More from this writer (app, 29 Nov 2026): one name per book and the place in
                 # it, so the app can put a writer's quotes in book order even where the
                 # citations name one book several ways. Older apps ignore both.
-                book = book_key(b, x.get("work") or "")
+                book, at = book_at(b, x)
                 if book:
                     row["book"] = book
-                    at = str(x.get("locus") or "").strip()
                     if at:
                         row["at"] = at
                 excerpts.append(row)

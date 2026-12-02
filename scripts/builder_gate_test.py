@@ -99,6 +99,47 @@ class OneBookOneNameTest(unittest.TestCase):
         self.assertEqual(build_site.public_citation("Epistle 63", "Epistle 63"), "Epistle 63")
 
 
+class WriterNavTest(unittest.TestCase):
+    """A quote page must let the reader go on with the same writer, not only to the
+    next writer on the topic (owner 29 Nov and 2 Dec 2026: "same nav everywhere")."""
+
+    def setUp(self) -> None:
+        self.xs = [{"id": f"lact_{n}", "author": "Lactantius", "citation": f"Divine Institutes 2.{n}",
+                    "work": "Divine Institutes"} for n in (15, 16, 17)]
+        self.passages = {"lactantius": self.xs}
+        self.pos = {x["id"]: ("lactantius", n) for n, x in enumerate(self.xs)}
+
+    def nav(self, x: dict) -> str:
+        return build_site.writer_nav_html(x, "Lactantius", self.passages, self.pos)
+
+    def test_middle_quote_steps_both_ways_and_counts(self) -> None:
+        html = self.nav(self.xs[1])
+        self.assertIn('class="pn prev" href="/e/lact_15/"', html)
+        self.assertIn('class="pn next" href="/e/lact_17/"', html)
+        self.assertIn('href="/authors/lactantius/#in-book-order">2 of 3 by Lactantius</a>', html)
+        self.assertIn("More from Lactantius, in book order.", html)
+
+    def test_a_book_not_published_says_so(self) -> None:
+        self.assertIn("The whole book is not in the library yet.", self.nav(self.xs[1]))
+
+    def test_a_published_book_is_offered_at_this_place(self) -> None:
+        x = {**self.xs[1], "_reader_href": "/works/lactantius-divine-institutes/#s-2-16",
+             "_reader_title": "Divine Institutes"}
+        html = self.nav(x)
+        self.assertIn('<a href="/works/lactantius-divine-institutes/#s-2-16">read on in the whole book, '
+                      "<em>Divine Institutes</em></a>", html)
+        self.assertNotIn("not in the library", html)
+
+    def test_first_and_last_have_one_way_only(self) -> None:
+        self.assertIn('<span class="pn prev"></span>', self.nav(self.xs[0]))
+        self.assertIn('<span class="pn next"></span>', self.nav(self.xs[2]))
+
+    def test_a_writers_only_quote_gets_no_row(self) -> None:
+        one = {"id": "solo", "author": "Papias", "citation": "Fragments"}
+        self.assertEqual(build_site.writer_nav_html(one, "Papias", {"papias": [one]}, {"solo": ("papias", 0)}), "")
+        self.assertEqual(build_site.writer_nav_html({"id": "copy"}, "Papias", {}, {}), "")
+
+
 class BookInLocusTest(unittest.TestCase):
     def test_stromata_book_file_names_its_book(self) -> None:
         x = {"locus": "14", "citation": "Clement of Alexandria — Stromata 14",

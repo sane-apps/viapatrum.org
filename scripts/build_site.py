@@ -7887,6 +7887,39 @@ def century_strip_html(rows: list[dict]) -> str:
     )
 
 
+def writer_nav_html(x: dict, shown: str, passages: dict[str, list[dict]], pos: dict[str, tuple[str, int]]) -> str:
+    """Under a quote: go on with the same writer. One line that says so (and,
+    when the whole book is published, a link into it at this place; when it is
+    not, that it is not), then Previous / "57 of 225 by Lactantius" / Next
+    through the writer's quotes in book order. "" for a writer's only quote."""
+    at = pos.get(x["id"])
+    if not at or len(passages[at[0]]) < 2:
+        return ""
+    slug, n = at
+    xs = passages[slug]
+
+    def step(y: dict | None, side: str) -> str:
+        if y is None:
+            return f'<span class="pn {side}"></span>'
+        label = "← Previous" if side == "prev" else "Next →"
+        return (f'<a class="pn {side}" href="/e/{escape(y["id"])}/">{label}'
+                f'<span class="vh">: {escape(shown)}, {escape(excerpt_cite(y))}</span></a>')
+
+    if x.get("_reader_href"):
+        book = (f' Or <a href="{escape(x["_reader_href"])}">read on in the whole book, '
+                f'<em>{escape(x.get("_reader_title") or "")}</em></a>.')
+    else:
+        book = " The whole book is not in the library yet."
+    return (
+        f'<p class="meta w-more">More from {escape(shown)}, in book order.{book}</p>'
+        f'<nav class="section-nav e-nav w-nav" aria-label="More from {escape(shown)}">'
+        + step(xs[n - 1] if n else None, "prev")
+        + f'<a class="pn toc" href="/authors/{escape(slug)}/#in-book-order">{n + 1} of {len(xs)} by {escape(shown)}</a>'
+        + step(xs[n + 1] if n + 1 < len(xs) else None, "next")
+        + "</nav>"
+    )
+
+
 def topic_card_html(x: dict, keywords: list[str] | None = None, stance: str = "") -> str:
     """One answering passage: citation, a short quote, Greek when we have it."""
     author = x.get("author") or "Unknown"
@@ -10627,6 +10660,14 @@ def build() -> None:
         NONCANONICAL_ROUTES.add(f"/e/{_i}/")
 
     # --- Topic pages + excerpt pages ---
+    # More from this writer (owner 2 Dec 2026: "same nav everywhere"): each writer's quotes
+    # in book order, by the rule the app uses (app_export.writer_order), so a reader can
+    # go on with one writer from any quote page, on the phone and here alike.
+    import app_export
+    writer_passages = app_export.writer_order(
+        sys.modules[__name__], [x for _rows in by_topic.values() for x in _rows])
+    writer_pos = {x["id"]: (_slug, _n) for _slug, _xs in writer_passages.items() for _n, x in enumerate(_xs)}
+
     for tid, rows in by_topic.items():
         # Every id is in topics.yml: unknown ids stop the build above.
         meta = topic_meta[tid]
@@ -10696,6 +10737,7 @@ def build() -> None:
                 )
             e_cite = excerpt_cite(x)
             e_author = display_author(x.get("author") or "")
+            w_nav = writer_nav_html(x, e_author, writer_passages, writer_pos)
             # A text as author whose cite already names it: "Epistle to
             # Diognetus 7", not "Letter to Diognetus, Epistle to Diognetus 7".
             e_text_named = (
@@ -10738,6 +10780,7 @@ def build() -> None:
   <div class="body">{paras}</div>
   {src_block}
   {e_nav}
+  {w_nav}
   {report_mistake_html(f"{e_author}, {e_cite}", url=f"{SITE_ORIGIN}/e/{x['id']}/", label="Report a mistake in this passage", cls="meta")}
   {cross}
 </article>
@@ -12197,6 +12240,15 @@ def build() -> None:
                 f"<ul class='card-list'>{lis}</ul>"
                 f'<p class="fa-q-more"><a href="/topics/{escape(tkey)}/">Everyone on {escape(ttitle)} →</a></p></details>'
             )
+        # All of the writer's quotes in book order: where "57 of 225 by Lactantius" leads.
+        _in_order = writer_passages.get(slug) or []
+        if len(_in_order) > 1:
+            _lis = "".join(
+                f'<li><a href="/e/{escape(_x["id"])}/">{escape(excerpt_cite(_x))}</a></li>' for _x in _in_order)
+            ot_blocks.insert(0, (
+                '<details class="fa-q" id="in-book-order"><summary><span class="t">All passages, in book order</span>'
+                f'<span class="c">{len(_in_order)} passages</span></summary>'
+                f"<ul class='card-list'>{_lis}</ul></details>"))
         ot_lis = "".join(ot_blocks)
         topic_set = []
         for w in ww:
@@ -12410,11 +12462,14 @@ def build() -> None:
     )
 
     # Via Patrum app: same published works, excerpts and Scripture index (docs/APP_DATA.md).
-    import app_export
     # Paradise Lost is built by paradise_lost_page, outside `works`; the app must still get it (25 Nov 2026).
     pl_app = paradise_lost_page.app_work()
+    # A topic in the app runs in the topic page's own order (quoted passages first), so
+    # "11 of 36" names the same quote in both (2 Dec 2026: the app showed it as 36 of 36).
+    by_topic_app = {_tid: [_x for _part in split_topic_rows(_tid, _rows) for _x in _part]
+                    for _tid, _rows in by_topic.items()}
     print("app export:", app_export.write(
-        DIST, ROOT, sys.modules[__name__], works=[*works, *([pl_app] if pl_app else [])], by_topic=by_topic,
+        DIST, ROOT, sys.modules[__name__], works=[*works, *([pl_app] if pl_app else [])], by_topic=by_topic_app,
         topic_meta=topic_meta,
         tax=tax, sc_entries=sc_entries, wrong_cites=wrong_cites))
     # Every day's passage must open in the app: its id is in the topic the app downloads (25 Nov 2026:

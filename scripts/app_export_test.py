@@ -233,6 +233,56 @@ class BookOrderTest(unittest.TestCase):
         self.assertNotIn("at", r)
 
 
+class WriterOrderTest(unittest.TestCase):
+    """One writer's quotes in book order, for "More from this writer" on the
+    website's quote pages (2 Dec 2026). Same cases as the app's own tests
+    (ViaPatrum Tests/PassagesTests.swift): the two must not drift apart."""
+
+    def x(self, pid: str, cite: str, work: str = "", locus: str = "", author: str = "Barnabas", **more) -> dict:
+        return {"id": pid, "author": author, "citation": cite, "work": work, "locus": locus,
+                "paras": ["Text."], **more}
+
+    def test_citation_splits_into_book_and_numbers(self) -> None:
+        for cite, want in (("Epistle of Barnabas 19.1-2", ("epistle of barnabas", [19, 1, 2])),
+                           ("Against Marcion 4.12", ("against marcion", [4, 12])),
+                           ("Shepherd, Mandate 6", ("shepherd, mandate", [6])),
+                           ("1 Clement 13", ("1 clement", [13])),
+                           ("Church History 5.14 (Montanus / prophetesses)", ("church history", [5, 14])),
+                           ("Letter to Cyprian (Ep. 74/75)", ("letter to cyprian", [])),
+                           ("Fragments", ("fragments", []))):
+            self.assertEqual(app_export.cite_key(cite), want, cite)
+
+    def test_one_book_in_chapter_order_however_it_is_cited(self) -> None:
+        rows = [self.x("b11", "Barnabas 11", "Epistle of Barnabas", "11"),
+                self.x("b19", "Epistle of Barnabas 19.1-2", "Epistle of Barnabas", "19.1-2"),
+                self.x("b10", "Epistle of Barnabas 10", "Epistle of Barnabas", "10"),
+                self.x("b5", "Epistle 5", "Epistle of Barnabas", "5")]
+        self.assertEqual([x["id"] for x in app_export.writer_order(FAKE_B, rows)["barnabas"]],
+                         ["b5", "b10", "b11", "b19"])
+
+    def test_chapter_two_comes_before_chapter_nineteen_without_a_book_name(self) -> None:
+        rows = [self.x("b19a", "Epistle of Barnabas 19.1-2"), self.x("d1", "Teaching 1.1-2", author="Didache"),
+                self.x("b2", "Epistle of Barnabas 2.6"), self.x("b19b", "Epistle of Barnabas 19.3-5"),
+                self.x("b11", "Epistle of Barnabas 11.1")]
+        by = app_export.writer_order(FAKE_B, rows)
+        self.assertEqual([x["id"] for x in by["barnabas"]], ["b2", "b11", "b19a", "b19b"])
+        self.assertEqual([x["id"] for x in by["didache"]], ["d1"])
+
+    def test_a_book_name_without_a_place_uses_the_citations_numbers(self) -> None:
+        self.assertEqual(app_export.passage_sort_key("against celsus", "", "Against Celsus 7.10", "x")[:2],
+                         ("against celsus", [7, 10]))
+
+    def test_each_quote_once_and_only_what_the_app_gets(self) -> None:
+        rows = [self.x("q", "On Prayer 2", author="Origen"), self.x("q", "On Prayer 2", author="Origen"),
+                self.x("copy", "On Prayer 3", author="Origen", _repeat=True),
+                {"id": "empty", "author": "Origen", "citation": "On Prayer 4", "paras": []}]
+        self.assertEqual([x["id"] for x in app_export.writer_order(FAKE_B, rows)["origen"]], ["q"])
+
+    def test_the_app_file_and_the_order_use_the_same_book_and_place(self) -> None:
+        x = self.x("q", "Barnabas 19", "Epistle of Barnabas", "19.1-2")
+        row = topic_json([x])["excerpts"][0]
+        self.assertEqual((row["book"], row["at"]), app_export.book_at(FAKE_B, x))
+
 
 if __name__ == "__main__":
     unittest.main()

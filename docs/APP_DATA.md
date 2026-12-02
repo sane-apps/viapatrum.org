@@ -42,6 +42,10 @@ Static files under `dist/app/v1/`, served by the same Pages project:
   citation spells it) and `at` (its place in that book, the excerpt's
   locus): the app uses them only to put one writer's quotes in book order
   ("More from this writer", 29 Nov 2026). Never shown; older apps ignore both.
+  The website's quote pages show the same order (`app_export.writer_order`,
+  2 Dec 2026): "52 of 225 by Lactantius" is the same quote in both. Excerpts
+  come in the topic page's own order (quoted passages first), so "11 of 36"
+  also names the same quote in both.
 - `scripture-index.json` — the `sc_entries` rows keyed `Book Chapter`.
 
 The app downloads `catalog.json` on launch, fetches works on demand, and keeps
