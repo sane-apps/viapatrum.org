@@ -116,7 +116,7 @@ class WriterNavTest(unittest.TestCase):
         html = self.nav(self.xs[1])
         self.assertIn('class="pn prev" href="/e/lact_15/"', html)
         self.assertIn('class="pn next" href="/e/lact_17/"', html)
-        self.assertIn('href="/authors/lactantius/#in-book-order">2 of 3 by this writer</a>', html)
+        self.assertIn('href="/authors/lactantius/#in-book-order">2 of 3 passages</a>', html)
         self.assertIn("More from Lactantius, in book order.", html)
 
     def test_a_book_not_published_says_so(self) -> None:
@@ -141,10 +141,6 @@ class WriterNavTest(unittest.TestCase):
         self.assertLess(html.index("/e/lact_15/"), html.index("/e/lact_17/"))
         self.assertEqual(build_site.in_book_order_html(self.xs[:1]), "")
         self.assertEqual(build_site.in_book_order_html(None), "")
-
-    def test_a_text_listed_as_its_own_writer_is_not_called_a_writer(self) -> None:
-        html = build_site.writer_nav_html(self.xs[1], "Didache", self.passages, self.pos)
-        self.assertIn("2 of 3 from this text</a>", html)
 
     def test_a_writers_only_quote_gets_no_row(self) -> None:
         one = {"id": "solo", "author": "Papias", "citation": "Fragments"}
