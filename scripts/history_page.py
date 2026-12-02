@@ -8,6 +8,14 @@ Rules kept here:
   public-domain text, or matched to a scanned page). The nine quotations the
   draft marks as needing verification are not in data/history/*.json at all.
   Where a whole topic depends on them, the page says "Under review" instead.
+* On 2026-12-02 the owner chose to publish the Saumur and Formula Consensus
+  quotations (Cameron, Amyraut, canons 13 and 16) with their qualifications,
+  on the strength of the follow-up verification pass of 2026-12-01:
+  Cameron's own sufficient/efficient gloss, the Synod of Alençon's ban on
+  "equally", and the Formula's "impossible condition" all print with the
+  quotations. Daillé's own passage and Beza's Montbéliard wording remain
+  unquoted, and the claim that Beza's 1558 Confession uses Lombard's
+  formula stays out: the Confession was read in full and it is not there.
 * The words are copied from the draft and never edited. The quotations are from
   public-domain English texts. None is copied from @RefRetrieval.
 * No em dashes and no en dashes anywhere on the page (owner rule 2026-10-27).
@@ -67,9 +75,11 @@ TIMELINE = [
     ("1592", "The Saxon Visitation Articles (Lutheran)", "#lutherans"),
     ("1610", "The Remonstrance, the five points of Arminius's followers", "#dort"),
     ("1618 to 1619", "The Synod of Dort answers them", "#dort"),
+    ("1634", "Amyraut's Brief traité at Saumur, in France", "#saumur"),
     ("1643 to 1649", "The Westminster Assembly; the Confession is completed in 1646", "#westminster"),
     ("1647", "John Owen publishes The Death of Death in the Death of Christ", "#owen"),
     ("1650", "John Davenant's Two Dissertations are printed at Cambridge", "#dort"),
+    ("1675", "The Formula Consensus Helvetica in Switzerland", "#formula"),
 ]
 
 # Short plain notes where a topic waits on checking. They name no position.
@@ -82,9 +92,8 @@ REVIEW = {
     "luther": ("Martin Luther, Philip Melanchthon, Heinrich Bullinger, Martin Bucer and Girolamo Zanchi: we are "
                "checking their own words and the translations before we quote or summarise them."),
     "reformed": ("Theodore Beza (Calvin's successor in Geneva): we are checking his own words before we say what he taught."),
-    "saumur": ("John Cameron, Moïse Amyraut and Jean Daillé at Saumur in France: we are checking the original texts "
-               "and the church synods that dealt with them. We do not quote or summarise them yet."),
-    "helvetic": ("The Formula Consensus Helvetica (Switzerland, 1675): we are checking it against the Latin."),
+    "daille": ("Jean Daillé's own words, in his Apologia (1655) for the synods that dealt with Saumur, are still "
+               "being checked against the Latin. We do not quote him yet."),
     "dominant": ("Why the strict view became the main one in many churches: the reasons historians give are still being checked."),
 }
 
@@ -298,8 +307,16 @@ def build_body(qs: dict[str, dict], dist: Path) -> str:
   <p>Davenant did not deny that Christ had a special purpose for the elect. His point was that this is <em>in addition to</em> the universal remedy, not in place of it. The library holds the opening chapters of his later <em>Two Dissertations</em> in modern English. Read {davenant_work}.</p>
   <p><strong>The point to be fair about.</strong> Whether the Canons allow Davenant&#8217;s view is itself disputed. Davenant said they did. Others said they did not. This page leaves the Canons&#8217; intent open. It reports that Dort kept unconditional election, and also taught that Christ&#8217;s death is enough for the whole world.</p>
 
-  <h3>Saumur in France</h3>
-  {review("saumur")}
+  <h3 id="saumur">Saumur in France</h3>
+  <p>In France the question was taken up at the academy of Saumur. John Cameron (about 1579 to 1625), a Scotsman who taught there, wrote to Louis Cappel on 15 December 1611. He used a picture first: the sun shines on all, but it does not shine on a man who is asleep or who shuts his own eyes, and the fault is not the sun&#8217;s. Then he said of Christ:</p>
+  {Q("q55", note="Latin: “Ita Christus pro omnibus mortuus est, sed eo demum illa mors facit beatos qui vera fide eam complectuntur.”")}
+  <p>Cameron&#8217;s student Moïse Amyraut (1596 to 1664) set the teaching out in his <em>Brief traité de la prédestination</em> (1634). God, he wrote, wills the salvation of all men on one condition:</p>
+  {Q("q57", note="French: “Dieu veut le salut de tous les hommes [...] pourveu qu'ils croyent. S'ils ne croyent point, il ne le veut pas ; cette volonté de rendre la grâce du salut universelle et commune à tous les humains, étant tellement conditionnelle, que, sans l'accomplissement de la condition, elle est entierement inefficacieuse.”")}
+  <p>Two qualifications belong with these quotations, and fairness requires both. The first is Cameron&#8217;s own. When Cappel objected to the sentence, Cameron answered on 16 May 1612 that he had never hidden the old distinction of the schools:</p>
+  {Q("q56", note="Latin: “docent enim Christum pro omnibus sufficienter, pro fidelibus duntaxat efficaciter esse mortuum: quod nec ego dissimulavi.”")}
+  <p>The second is the French churches&#8217; own. The national Synod of Alençon (1637) examined Amyraut and his colleague Testard and acquitted them, and the Synod of Charenton (1645) did not condemn them. But Alençon would not allow their way of putting it: Christ was not to be said to have died &#8220;equally&#8221; for all, the language of a conditional decree was banned, and silence was imposed on the dispute. Jean Daillé defended both synods, and the Saumur teachers with them, in his <em>Apologia</em> of 1655.</p>
+  {review("daille")}
+  <p>The Saumur teachers kept unconditional election, as Davenant did. Their question was Davenant&#8217;s question: whether the universal remedy stands alongside God&#8217;s special purpose for the elect, or is taken up into it.</p>
 
   <h3 id="westminster">The Westminster Assembly</h3>
   <p>At the Westminster Assembly (1643 to 1649), English and Scottish ministers drew up the Confession of Faith. It says:</p>
@@ -319,8 +336,12 @@ def build_body(qs: dict[str, dict], dist: Path) -> str:
   {Q("q54")}
   <p>Owen is fair about what he denies. He says the blood of Christ was worth enough, but was not <em>a ransom</em> for those who are lost, since a ransom means a price paid for particular people. This is a main point of difference with Davenant, who held that the price was paid for all on the condition of faith.</p>
 
-  <h3>Later Reformed statements</h3>
-  {review("helvetic")}
+  <h3 id="formula">Later Reformed statements</h3>
+  <p>The strict view was also written into a confession. In 1675 the Reformed churches of Switzerland adopted the Formula Consensus Helvetica. Its canons 13 to 16 answer the Saumur teaching directly. Canon 13 says that Christ, by the Father&#8217;s counsel and his own intention:</p>
+  {Q("q58")}
+  <p>Canon 14 adds that, for those in whose stead he died, Christ also merited the means of salvation, above all the regenerating Spirit and the heavenly gift of faith, and actually confers them. Canon 15 counts the obedience of Christ&#8217;s whole life, and not his sufferings only, in the satisfaction, and says that redemption is named from his death because it was completed there. Canon 16 then refuses the Saumur way of putting it:</p>
+  {Q("q59")}
+  <p>Fairness requires two notes here as well. The Formula does not deny that Christ&#8217;s death is sufficient in itself; its quarrel is with intention and application, with the claim that Christ died for all and each on condition of faith. And the Formula was a Swiss settlement: it was never the confession of the whole Reformed world.</p>
   {review("dominant")}
 </section>
 

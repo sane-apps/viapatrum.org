@@ -74,9 +74,9 @@ class HistoryPage(unittest.TestCase):
 
     def test_review_notes_name_the_unverified_topics(self):
         for who in ("Prosper", "Gottschalk", "Lombard", "Luther", "Melanchthon", "Bullinger", "Bucer", "Zanchi", "Beza",
-                    "Cameron", "Amyraut", "Formula Consensus Helvetica"):
+                    "Daillé"):
             self.assertRegex(self.html, rf'class="hp-review">.*{who}', who)
-        self.assertGreaterEqual(self.html.count('class="hp-review"'), 7)
+        self.assertGreaterEqual(self.html.count('class="hp-review"'), 6)
 
     def test_no_position_is_claimed_for_the_unverified_writers(self):
         notes = " ".join(re.findall(r'<aside class="hp-review">(.*?)</aside>', self.html, re.S)).lower()
