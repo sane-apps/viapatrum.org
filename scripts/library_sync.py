@@ -486,7 +486,7 @@ def bundle(name: str, files: list[tuple[Path, str]]) -> Path | None:
 # ZIP_MAX so older unzip tools cope.
 AUDIO_ZIPS = (
     ("before-nicaea", "Before Nicaea", ""),
-    ("nicaea-to-chalcedon", "Nicaea to Chalcedon", "Didymus the Blind and Cyril of Alexandria are in their own zips."),
+    ("nicaea-to-chalcedon", "Nicaea to 400 AD", "Didymus the Blind and Cyril of Alexandria are in their own zips."),
     ("didymus-psalms", "Didymus the Blind on the Psalms", ""),
     ("didymus-other", "Didymus the Blind, other works", ""),
     ("cyril-alexandria", "Cyril of Alexandria", ""),
@@ -495,6 +495,9 @@ AUDIO_ZIPS = (
     # 2026-11-17: Later writers reached 2.30 GB and blocked assemble; Wesley (784 MB) gets his own.
     # Added last so the earlier zips keep their numbered file names.
     ("john-wesley", "John Wesley", ""),
+    # 2026-12-02: Nicaea to Chalcedon reached 2.21 GB and blocked assemble; split cleanly at year 400 (0.99 GB / 0.99 GB).
+    # Added last so all earlier zips keep their numbered file names.
+    ("nicaea-to-chalcedon-late", "400 AD to Chalcedon", "Didymus the Blind and Cyril of Alexandria are in their own zips."),
 )
 ZIP_MAX = 2 * 1024 ** 3
 FREE_MIN = 15 * 1000 ** 3  # never zip below this much free disk (2026-10-06 disk-full crash)
@@ -514,7 +517,7 @@ def audio_zip_of(w: dict) -> str:
     # break at 1500 (AUTHOR_ERAS) splits it.
     if y >= 1500:
         return "later-writers"
-    return "before-nicaea" if y < 325 else "nicaea-to-chalcedon" if y < 451 else "after-chalcedon"
+    return "before-nicaea" if y < 325 else "nicaea-to-chalcedon" if y < 400 else "nicaea-to-chalcedon-late" if y < 451 else "after-chalcedon"
 
 
 def retained_row(prev: dict, slug: str, kind: str, ledger: dict) -> dict | None:

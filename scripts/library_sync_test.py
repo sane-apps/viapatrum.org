@@ -37,7 +37,7 @@ class EraZips(unittest.TestCase):
         self.assertEqual(ls.audio_zip_of({"author": "Cyril of Alexandria", "slug": "cyril-x", "year": 444}), "cyril-alexandria")
         self.assertEqual(ls.audio_zip_of({"author": "Cyril of Jerusalem", "slug": "cyril-y", "year": 386}), "nicaea-to-chalcedon")
         self.assertEqual(ls.audio_zip_of({"author": "Didymus the Blind", "slug": "didymus-fragmenta-psalmos", "year": 390}), "didymus-psalms")
-        self.assertEqual(ls.audio_zip_of({"author": "Hesychius of Jerusalem", "slug": "h", "year": 450}), "nicaea-to-chalcedon")
+        self.assertEqual(ls.audio_zip_of({"author": "Hesychius of Jerusalem", "slug": "h", "year": 450}), "nicaea-to-chalcedon-late")
         # 2026-11-17: Later writers hit 2.30 GB; Wesley has his own zip, other later writers stay.
         self.assertEqual(ls.audio_zip_of({"author": "John Wesley", "slug": "w", "year": 1739}), "john-wesley")
         self.assertEqual(ls.audio_zip_of({"author": "John Davenant", "slug": "d", "year": 1641}), "later-writers")
