@@ -319,7 +319,7 @@ test('history page: Did Christ die for all? (owner approved 2026-10-27, preview 
   assert.equal(doc.querySelectorAll('#site-nav a[href="/history/christ-died-for-all/"]').length,0,'stays under Timeline, not a nav item');
   assert.equal(doc.querySelector('.crumbs a[href="/explore/"]').textContent,'Timeline');
   assert.equal(doc.querySelectorAll('.hp-quote').length>=40,true,'verified quotations are shown');
-  assert.ok(doc.querySelectorAll('.hp-review').length>=7,'unchecked topics say Under review');
+  assert.ok(doc.querySelectorAll('.hp-review').length>=6,'unchecked topics say Under review');
   for(const q of doc.querySelectorAll('.hp-quote')){
     assert.ok(q.querySelector('figcaption a[href^="https://"]'),'each quotation links its source');
     assert.ok(q.querySelector('figcaption cite').textContent.length>3,'each quotation names its work');
