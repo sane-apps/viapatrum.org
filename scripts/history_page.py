@@ -82,6 +82,193 @@ TIMELINE = [
     ("1675", "The Formula Consensus Helvetica in Switzerland", "#formula"),
 ]
 
+# Reusable visual timeline metadata (no em dashes or en dashes anywhere).
+TIMELINE_ERAS = [
+    ("early", "Early Church", "95 to 430", ("95", "200", "430")),
+    ("medieval", "Middle Ages", "1225 to 1274", ("1225", "1274")),
+    ("reformation", "Reformation", "1509 to 1592", ("1509", "1563", "1592")),
+    ("debate", "Reformed debate", "1610 to 1675", ("1610", "1634", "1675")),
+]
+
+TIMELINE_VIEWS = [
+    ("universal", "Christ died for all", "Universal reach or offer to every person", "var(--hp-univ)"),
+    ("sufficient", "Sufficient for all, efficient for elect", "Universal worth alongside particular saving purpose", "var(--hp-suff)"),
+    ("limited", "Strict limited atonement", "Christ died solely for the elect", "var(--hp-lim)"),
+]
+
+# Each point maps one TIMELINE milestone onto (era, view, kind, short_label, year_tag, summary).
+TIMELINE_POINTS = [
+    {"id": "clement-95", "era": "early", "view": "universal", "kind": "writer",
+     "short": "Clement of Rome", "yr": "c. 95", "when": "Late 1st century",
+     "title": "Clement of Rome writes to the church at Corinth", "href": "#quotes-before",
+     "summary": "Speaks of Christ's blood shed for our salvation, bringing the grace of repentance to the whole world."},
+    {"id": "justin-155", "era": "early", "view": "universal", "kind": "writer",
+     "short": "Justin Martyr", "yr": "2nd c.", "when": "2nd century",
+     "title": "Justin Martyr writes his Dialogue with Trypho", "href": "#quotes-before",
+     "summary": "Testifies that Christ endured suffering for the whole human race."},
+    {"id": "fathers-365", "era": "early", "view": "universal", "kind": "writer",
+     "short": "Athanasius, Ambrose, Chrysostom", "yr": "300s to 400s", "when": "300s and early 400s",
+     "title": "Athanasius, Ambrose and John Chrysostom write", "href": "#quotes-before",
+     "summary": "Major Eastern and Western Fathers speak plainly of Christ offering himself and dying for all."},
+    {"id": "augustine-395", "era": "early", "view": "sufficient", "kind": "writer",
+     "short": "Augustine of Hippo", "yr": "354 to 430", "when": "354 to 430",
+     "title": "Augustine of Hippo", "href": "#augustine",
+     "summary": "Uses universal language for Christ's ransom while teaching God's sovereign grace for those who are saved."},
+    {"id": "augustine-429", "era": "early", "view": "sufficient", "kind": "writer",
+     "short": "On Predestination", "yr": "428/429", "when": "428 or 429",
+     "title": "Augustine writes On the Predestination of the Saints", "href": "#augustine",
+     "summary": "Presses God's particular purpose for the elect in his late writings while keeping the call open to all."},
+    {"id": "aquinas-1268", "era": "medieval", "view": "sufficient", "kind": "writer",
+     "short": "Thomas Aquinas", "yr": "1225 to 1274", "when": "1225 to 1274",
+     "title": "Thomas Aquinas, author of the Summa Theologiae", "href": "#aquinas",
+     "summary": "Sets out the classic formula in the Summa: Christ's passion is sufficient for all, efficient for those joined to him."},
+    {"id": "calvin-1545", "era": "reformation", "view": "sufficient", "kind": "writer",
+     "short": "John Calvin", "yr": "1509 to 1564", "when": "1509 to 1564",
+     "title": "John Calvin", "href": "#calvin",
+     "summary": "Uses wide language in his commentaries while affirming particular election; historians still debate how he held both."},
+    {"id": "heidelberg-1563", "era": "reformation", "view": "universal", "kind": "creed",
+     "short": "Heidelberg Catechism", "yr": "1563", "when": "1563",
+     "title": "The Heidelberg Catechism", "href": "#heidelberg",
+     "summary": "Confesses in Question 37 that Christ sustained the wrath of God against the sin of the whole human race."},
+    {"id": "helvetic-1566", "era": "reformation", "view": "universal", "kind": "creed",
+     "short": "Second Helvetic", "yr": "1566", "when": "1566",
+     "title": "The Second Helvetic Confession", "href": "#helvetic",
+     "summary": "Confesses Christ as Saviour of the world and calls the church to preach forgiveness to all nations."},
+    {"id": "saxon-1592", "era": "reformation", "view": "universal", "kind": "creed",
+     "short": "Saxon Visitation", "yr": "1592", "when": "1592",
+     "title": "The Saxon Visitation Articles (Lutheran)", "href": "#lutherans",
+     "summary": "Lutheran articles affirm directly that Christ died for all people without exception."},
+    {"id": "remonstrance-1610", "era": "debate", "view": "universal", "kind": "creed",
+     "short": "The Remonstrance", "yr": "1610", "when": "1610",
+     "title": "The Remonstrance, the five points of Arminius's followers", "href": "#dort",
+     "summary": "Five articles teaching that Christ obtained reconciliation for every person, though believers alone enjoy forgiveness."},
+    {"id": "dort-1619", "era": "debate", "view": "sufficient", "kind": "creed",
+     "short": "Synod of Dort", "yr": "1618 to 1619", "when": "1618 to 1619",
+     "title": "The Synod of Dort answers them", "href": "#dort",
+     "summary": "Canons II.3 and II.8 affirm both a death of infinite worth enough for the whole world and saving purpose for the elect and those only."},
+    {"id": "saumur-1634", "era": "debate", "view": "sufficient", "kind": "writer",
+     "short": "Saumur (Amyraut)", "yr": "1634", "when": "1634",
+     "title": "Amyraut's Brief traité at Saumur, in France", "href": "#saumur",
+     "summary": "Teaches Christ died for all on condition of faith while keeping unconditional election; French synods acquitted him with strict wording limits."},
+    {"id": "westminster-1646", "era": "debate", "view": "limited", "kind": "creed",
+     "short": "Westminster", "yr": "1643 to 1649", "when": "1643 to 1649",
+     "title": "The Westminster Assembly; the Confession is completed in 1646", "href": "#westminster",
+     "summary": "The Confession states Christ purchased redemption for the elect, while floor minutes show delegates like Calamy still argued for wider reach."},
+    {"id": "owen-1647", "era": "debate", "view": "limited", "kind": "writer",
+     "short": "John Owen", "yr": "1647", "when": "1647",
+     "title": "John Owen publishes The Death of Death in the Death of Christ", "href": "#owen",
+     "summary": "Makes the classic sustained case that Christ died strictly and solely for the elect."},
+    {"id": "davenant-1650", "era": "debate", "view": "sufficient", "kind": "writer",
+     "short": "John Davenant", "yr": "1650", "when": "1650",
+     "title": "John Davenant's Two Dissertations are printed at Cambridge", "href": "#dort",
+     "summary": "English delegate at Dort argues that Christ's universal remedy stands alongside his special saving purpose for the elect."},
+    {"id": "formula-1675", "era": "debate", "view": "limited", "kind": "creed",
+     "short": "Formula Consensus", "yr": "1675", "when": "1675",
+     "title": "The Formula Consensus Helvetica in Switzerland", "href": "#formula",
+     "summary": "Swiss Reformed confession rejects Saumur's conditional universalism and defines Christ's death strictly for the elect."},
+]
+
+
+def render_visual_timeline(
+    eras: list[tuple[str, str, str, tuple[str, ...]]],
+    views: list[tuple[str, str, str, str]],
+    points: list[dict],
+) -> str:
+    """Render an interactive, reusable at-a-glance swimlane timeline for any /history/ page."""
+    view_map = {vk: (vlabel, vdesc, vcolor) for vk, vlabel, vdesc, vcolor in views}
+    counts = {vk: sum(1 for p in points if p["view"] == vk) for vk, _, _, _ in views}
+
+    pills = [
+        f'<button type="button" class="hp-vtl-pill" data-filter="all" aria-pressed="true">'
+        f'All views <span class="hp-ct">{len(points)}</span></button>'
+    ]
+    for vk, vlabel, _vdesc, vcolor in views:
+        pills.append(
+            f'<button type="button" class="hp-vtl-pill" data-filter="{escape(vk)}" aria-pressed="false" style="--c:{escape(vcolor)}">'
+            f'<span class="hp-sw" aria-hidden="true"></span>{escape(vlabel)} <span class="hp-ct">{counts[vk]}</span></button>'
+        )
+
+    era_headers = "".join(
+        f'<div class="hp-vtl-era-h"><strong>{escape(elabel)}</strong><span>{escape(espan)}</span></div>'
+        for _ek, elabel, espan, _ticks in eras
+    )
+
+    grid_rows = []
+    for vk, vlabel, vdesc, vcolor in views:
+        grid_rows.append(
+            f'<div class="hp-vtl-lane-label" data-lane="{escape(vk)}" style="--c:{escape(vcolor)}">'
+            f'<strong>{escape(vlabel)}</strong><small>{escape(vdesc)}</small></div>'
+        )
+        for ek, _elabel, _espan, _ticks in eras:
+            cell_pts = [(idx, p) for idx, p in enumerate(points) if p["view"] == vk and p["era"] == ek]
+            cls = "hp-vtl-cell" + (" is-empty" if not cell_pts else "")
+            btns = []
+            for idx, p in cell_pts:
+                shape = "hp-shape-creed" if p["kind"] == "creed" else "hp-shape-writer"
+                btns.append(
+                    f'<button type="button" class="hp-node" style="--c:{escape(vcolor)}" '
+                    f'data-id="{escape(p["id"])}" data-order="{idx}" data-view="{escape(vk)}" '
+                    f'data-view-label="{escape(vlabel)}" data-kind="{escape(p["kind"])}" '
+                    f'data-when="{escape(p["when"])}" data-title="{escape(p["title"])}" '
+                    f'data-summary="{escape(p["summary"])}" data-href="{escape(p["href"])}" '
+                    f'aria-pressed="false">'
+                    f'<span class="hp-shape {shape}" aria-hidden="true"></span>'
+                    f'<span>{escape(p["short"])}</span>'
+                    f'<span class="hp-node-yr">{escape(p["yr"])}</span></button>'
+                )
+            grid_rows.append(
+                f'<div class="{cls}" data-lane="{escape(vk)}" style="--c:{escape(vcolor)}">{"".join(btns)}</div>'
+            )
+
+    axis_cells = "".join(
+        '<div class="hp-vtl-axis-cell">' + "".join(f'<span>{escape(t)}</span>' for t in ticks) + "</div>"
+        for _ek, _elabel, _espan, ticks in eras
+    )
+
+    default_pt = next((p for p in points if p["id"] == "dort-1619"), points[0])
+    d_label, _d_desc, d_color = view_map[default_pt["view"]]
+    d_shape = "hp-shape-creed" if default_pt["kind"] == "creed" else "hp-shape-writer"
+    d_idx = points.index(default_pt) + 1
+
+    return f"""<div class="hp-vtl" data-hp-vtl>
+  <p class="hp-vtl-lead">Follow how the question moved across 1,600 years at a glance. Pick a view to filter the lanes, hover or tap any writer or confession to inspect it, or click twice to jump straight to the verified quotes.</p>
+  <div class="hp-vtl-bar">
+    <div class="hp-vtl-filters" role="group" aria-label="Filter timeline by view">{"".join(pills)}</div>
+    <div class="hp-vtl-key" aria-label="Marker shapes">
+      <span><i class="hp-shape hp-shape-writer" aria-hidden="true"></i> Writer</span>
+      <span><i class="hp-shape hp-shape-creed" aria-hidden="true"></i> Creed or synod</span>
+    </div>
+  </div>
+  <p class="hp-vtl-swipe">Swipe across the board to explore all four eras &rarr;</p>
+  <div class="hp-vtl-scroll" tabindex="0" aria-label="Doctrine through time from 95 AD to 1675">
+    <div class="hp-vtl-board">
+      <div class="hp-vtl-corner">Position / Era</div>{era_headers}
+      {"".join(grid_rows)}
+      <div class="hp-vtl-axis-label">Timeline (AD)</div>{axis_cells}
+    </div>
+  </div>
+  <div class="hp-vtl-card" style="--c:{escape(d_color)}" aria-live="polite">
+    <div class="hp-vtl-card-top">
+      <div class="hp-vtl-card-meta">
+        <span class="hp-vtl-card-when" data-card-when>{escape(default_pt["when"])}</span>
+        <span class="hp-vtl-badge"><i class="hp-shape {d_shape}" data-card-shape aria-hidden="true"></i><span data-card-badge>{escape(d_label)}</span></span>
+      </div>
+      <div class="hp-vtl-card-nav">
+        <button type="button" class="hp-vtl-step" data-step="prev" aria-label="Previous milestone">&lsaquo; Prev</button>
+        <span class="hp-vtl-pos" data-card-pos>{d_idx} of {len(points)}</span>
+        <button type="button" class="hp-vtl-step" data-step="next" aria-label="Next milestone">Next &rsaquo;</button>
+      </div>
+    </div>
+    <p class="hp-vtl-card-title" data-card-title>{escape(default_pt["title"])}</p>
+    <p class="hp-vtl-card-body" data-card-body>{escape(default_pt["summary"])}</p>
+    <div class="hp-vtl-card-foot">
+      <a class="hp-vtl-jump" data-card-jump href="{escape(default_pt["href"])}">Jump to the verified quotes &darr;</a>
+      <span class="hp-vtl-hint">Use left and right arrow keys to step through time</span>
+    </div>
+  </div>
+</div>"""
+
+
 # Short plain notes where a topic waits on checking. They name no position.
 REVIEW = {
     "early": ("Two early debates are still being checked against the original Latin: Prosper of Aquitaine "
@@ -145,6 +332,7 @@ def build_body(qs: dict[str, dict], dist: Path) -> str:
     timeline = "".join(
         f'<li><span class="hp-when">{escape(w)}</span><a class="hp-what" href="{href}">{escape(what)}</a></li>'
         for w, what, href in TIMELINE)
+    visual_timeline = render_visual_timeline(TIMELINE_ERAS, TIMELINE_VIEWS, TIMELINE_POINTS)
 
     davenant_work = link_if("/works/davenant-dissertationes-duae/", "/works/davenant-dissertationes-duae/",
                             "Davenant\u2019s Two Dissertations (1650)")
@@ -187,7 +375,11 @@ def build_body(qs: dict[str, dict], dist: Path) -> str:
 
 <section class="hp-section" id="timeline" aria-labelledby="timeline-h">
   <h2 id="timeline-h">Short timeline</h2>
-  <ol class="hp-timeline">{timeline}</ol>
+  {visual_timeline}
+  <div class="hp-chron-wrap"><details class="hp-chron">
+    <summary>Full date list (all {len(TIMELINE)} milestones in order)</summary>
+    <ol class="hp-timeline">{timeline}</ol>
+  </details></div>
 </section>
 
 <section class="hp-section" id="scripture" aria-labelledby="scripture-h">
@@ -377,6 +569,6 @@ def build(dist: Path, layout, write, data_path: Path = DATA) -> int:
     write(dist / "history" / SLUG / "index.html",
           layout(TITLE + " A history", body,
                  crumb=[("Home", "/"), ("Timeline", "/explore/"), (TITLE, "")],
-                 active="explore", styles=["/assets/history.css"], og_image=OG_CARD,
+                 active="explore", styles=["/assets/history.css"], scripts=["/assets/history.js"], og_image=OG_CARD,
                  description=DESCRIPTION))
     return len(qs)

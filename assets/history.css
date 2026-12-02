@@ -1,5 +1,23 @@
-/* Did Christ die for all? (/history/christ-died-for-all/). Loaded only on that page.
+/* Did Christ die for all? (/history/christ-died-for-all/) and reusable /history/ visual timelines.
    Mobile first: one column, then wider rules from 640px and 900px. */
+
+:root {
+  --hp-univ: #1d5d7a;
+  --hp-suff: #8a6110;
+  --hp-lim: #8f3328;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hp-univ: #73bede;
+    --hp-suff: #e0b85c;
+    --hp-lim: #e37466;
+  }
+}
+:root[data-theme="dark"] {
+  --hp-univ: #73bede;
+  --hp-suff: #e0b85c;
+  --hp-lim: #e37466;
+}
 
 .hp-head { max-width: 42rem; margin-bottom: 1.2rem; }
 .hp-head h1 { margin-bottom: 0.15rem; }
@@ -30,6 +48,373 @@
 .hp-section p, .hp-section li { max-width: 42rem; }
 .hp-summary { font-size: 1.05rem; }
 
+/* At-a-glance interactive visual timeline */
+.hp-vtl {
+  margin: 0.7rem 0 1.6rem;
+  max-width: 66rem;
+}
+.hp-vtl-lead {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  max-width: 48rem;
+}
+.hp-vtl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.hp-vtl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.hp-vtl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule);
+  background: var(--leaf);
+  color: var(--ink);
+  font: 600 0.84rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
+}
+.hp-vtl-pill:hover {
+  border-color: var(--c, var(--gold));
+  transform: translateY(-1px);
+}
+.hp-vtl-pill:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.hp-vtl-pill[aria-pressed="true"] {
+  border-color: var(--c, var(--gold));
+  background: color-mix(in srgb, var(--c, var(--gold)) 14%, var(--leaf));
+}
+.hp-vtl-pill .hp-sw {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, var(--gold));
+  flex: none;
+}
+.hp-vtl-pill .hp-ct {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.hp-vtl-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.hp-vtl-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.hp-shape {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--c, var(--gold));
+  flex: none;
+}
+.hp-shape-writer { border-radius: 50%; }
+.hp-shape-creed { border-radius: 2px; transform: rotate(45deg); width: 8px; height: 8px; }
+
+.hp-vtl-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--leaf);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.hp-vtl-board {
+  min-width: 860px;
+  display: grid;
+  grid-template-columns: 11.5rem 1.35fr 0.95fr 1.15fr 1.35fr;
+}
+.hp-vtl-corner,
+.hp-vtl-era-h {
+  padding: 0.65rem 0.75rem 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+.hp-vtl-corner {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  border-right: 1px solid var(--rule);
+  font: 700 0.7rem/1.3 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: flex-end;
+}
+.hp-vtl-era-h {
+  border-left: 1px dashed var(--rule);
+}
+.hp-vtl-era-h strong {
+  display: block;
+  font: 700 0.72rem/1.25 var(--font-body);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hp-vtl-era-h span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  margin-top: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hp-vtl-lane-label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  padding: 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  border-left: 4px solid var(--c);
+  background: color-mix(in srgb, var(--c) 7%, var(--leaf));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+.hp-vtl-lane-label strong {
+  font: 700 0.84rem/1.25 var(--font-body);
+  color: var(--ink);
+}
+.hp-vtl-lane-label small {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
+}
+
+.hp-vtl-cell {
+  position: relative;
+  padding: 0.65rem 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  border-left: 1px dashed var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 4.5rem;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+.hp-vtl-cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+  pointer-events: none;
+}
+.hp-vtl-cell.is-empty::before {
+  border-top-style: dotted;
+  opacity: 0.55;
+}
+.hp-vtl-lane-dim {
+  opacity: 0.2;
+}
+
+.hp-node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.3rem 0.56rem 0.3rem 0.48rem;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, var(--rule));
+  background: var(--leaf);
+  color: var(--ink);
+  font: 600 0.8rem/1.2 var(--font-body);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.hp-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, var(--leaf));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--c) 18%, transparent);
+}
+.hp-node:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.hp-node.is-active {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 17%, var(--leaf));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 24%, transparent);
+  transform: translateY(-1px);
+}
+.hp-node-yr {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hp-vtl-swipe {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+@media (min-width: 900px) {
+  .hp-vtl-swipe { display: none; }
+}
+
+/* Bottom axis ticks */
+.hp-vtl-axis-label,
+.hp-vtl-axis-cell {
+  padding: 0.42rem 0.65rem;
+  background: var(--paper-2);
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.hp-vtl-axis-label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  border-right: 1px solid var(--rule);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+.hp-vtl-axis-cell {
+  border-left: 1px dashed var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+/* Selected milestone spotlight card */
+.hp-vtl-card {
+  margin-top: 0.75rem;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--c, var(--gold));
+  border-radius: 10px;
+  background: var(--paper-2);
+  display: grid;
+  gap: 0.4rem;
+}
+.hp-vtl-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
+}
+.hp-vtl-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.hp-vtl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font: 700 0.73rem/1.3 var(--font-body);
+  background: color-mix(in srgb, var(--c, var(--gold)) 15%, var(--leaf));
+  border: 1px solid color-mix(in srgb, var(--c, var(--gold)) 42%, transparent);
+  color: var(--ink);
+}
+.hp-vtl-card-when {
+  font: 700 0.84rem/1.2 var(--font-body);
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.hp-vtl-card-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.hp-vtl-step {
+  padding: 0.2rem 0.52rem;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--leaf);
+  color: var(--ink);
+  font: 600 0.78rem/1.2 var(--font-body);
+  cursor: pointer;
+}
+.hp-vtl-step:hover { border-color: var(--gold); }
+.hp-vtl-step:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hp-vtl-pos {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  padding: 0 0.25rem;
+}
+.hp-vtl-card-title {
+  margin: 0;
+  font: 700 1.08rem/1.3 var(--font-display);
+  color: var(--ink);
+}
+.hp-vtl-card-body {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 54rem;
+}
+.hp-vtl-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+.hp-vtl-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font: 700 0.88rem/1.2 var(--font-body);
+  color: var(--gold-deep);
+}
+.hp-vtl-hint {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.hp-chron {
+  margin-top: 0.85rem;
+  max-width: 44rem;
+}
+.hp-chron summary {
+  cursor: pointer;
+  font: 600 0.9rem/1.4 var(--font-body);
+  color: var(--gold-deep);
+  padding: 0.25rem 0;
+}
 .hp-timeline { list-style: none; margin: 0.6rem 0 0; padding: 0; max-width: 44rem; }
 .hp-timeline li { display: grid; gap: 0.05rem; padding: 0.55rem 0 0.55rem 0.9rem; border-left: 3px solid var(--gold); margin-left: 0.2rem; }
 .hp-when { font: 600 0.92rem/1.35 var(--font-body); color: var(--gold); }

@@ -139,5 +139,21 @@ class HistoryPage(unittest.TestCase):
             self.assertIn(f'id="{href[1:]}"', self.html, href)
 
 
+    def test_visual_timeline_covers_all_milestones_and_valid_anchors(self):
+        self.assertEqual(self.kw["scripts"], ["/assets/history.js"])
+        self.assertIn('data-hp-vtl', self.html)
+        self.assertIn('class="hp-vtl-board"', self.html)
+        self.assertIn('class="hp-vtl-card"', self.html)
+        self.assertEqual(len(H.TIMELINE_POINTS), len(H.TIMELINE))
+        era_keys = {k for k, _, _, _ in H.TIMELINE_ERAS}
+        view_keys = {k for k, _, _, _ in H.TIMELINE_VIEWS}
+        for pt in H.TIMELINE_POINTS:
+            self.assertIn(pt["era"], era_keys, pt["id"])
+            self.assertIn(pt["view"], view_keys, pt["id"])
+            self.assertIn(pt["kind"], ("writer", "creed"), pt["id"])
+            self.assertIn(f'id="{pt["href"][1:]}"', self.html, pt["id"])
+            self.assertIn(f'data-id="{pt["id"]}"', self.html)
+
+
 if __name__ == "__main__":
     unittest.main()
