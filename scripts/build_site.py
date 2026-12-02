@@ -7890,7 +7890,7 @@ def century_strip_html(rows: list[dict]) -> str:
 def writer_nav_html(x: dict, shown: str, passages: dict[str, list[dict]], pos: dict[str, tuple[str, int]]) -> str:
     """Under a quote: go on with the same writer. One line that says so (and,
     when the whole book is published, a link into it at this place; when it is
-    not, that it is not), then Previous / "57 of 225 by Lactantius" / Next
+    not, that it is not), then Previous / "52 of 225 by this writer" / Next
     through the writer's quotes in book order. "" for a writer's only quote."""
     at = pos.get(x["id"])
     if not at or len(passages[at[0]]) < 2:
@@ -7910,11 +7910,14 @@ def writer_nav_html(x: dict, shown: str, passages: dict[str, list[dict]], pos: d
                 f'<em>{escape(x.get("_reader_title") or "")}</em></a>.')
     else:
         book = " The whole book is not in the library yet."
+    # The line above names the writer; a long name in the middle wrapped to three
+    # lines on a phone ("52 of 225 by Dionysius of Alexandria").
+    whose = "from this text" if shown.casefold() in TEXT_AUTHOR_NAMES else "by this writer"
     return (
         f'<p class="meta w-more">More from {escape(shown)}, in book order.{book}</p>'
         f'<nav class="section-nav e-nav w-nav" aria-label="More from {escape(shown)}">'
         + step(xs[n - 1] if n else None, "prev")
-        + f'<a class="pn toc" href="/authors/{escape(slug)}/#in-book-order">{n + 1} of {len(xs)} by {escape(shown)}</a>'
+        + f'<a class="pn toc" href="/authors/{escape(slug)}/#in-book-order">{n + 1} of {len(xs)} {whose}</a>'
         + step(xs[n + 1] if n + 1 < len(xs) else None, "next")
         + "</nav>"
     )
@@ -7922,7 +7925,7 @@ def writer_nav_html(x: dict, shown: str, passages: dict[str, list[dict]], pos: d
 
 def in_book_order_html(xs: list[dict] | None) -> str:
     """On a writer's page: all of the writer's quotes in book order, closed until
-    opened. It is where "52 of 225 by Lactantius" on a quote page leads, so every
+    opened. It is where "52 of 225 by this writer" on a quote page leads, so every
     writer page that row links to must carry it (both kinds of writer page)."""
     if not xs or len(xs) < 2:
         return ""
