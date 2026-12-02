@@ -75,5 +75,45 @@ class LiveGateTest(unittest.TestCase):
             self.assertTrue(all(r.get("ok") for r in receipt["checks"]))
 
 
+    def test_cloudflare_search_for_agents_meta_tags_are_stripped(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "scripts").mkdir()
+            (root / "outputs").mkdir()
+            shutil.copy(HERE / "check_links.py", root / "scripts" / "check_links.py")
+            spec = importlib.util.spec_from_file_location("check_links_copy2", root / "scripts" / "check_links.py")
+            cl = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(cl)
+            site = root / "site"
+            local_home = b"<html><head><title>Home</title></head><body>hi</body></html>"
+            local_works = b"<html><head><title>Works</title></head><body>ok</body></html>"
+            cf_meta = (
+                b'<meta name="agent:instructions" content="Use this search API.">'
+                b'<meta name="agent:endpoint" content="https://example.test/.well-known/search?q={query}">'
+                b'<meta name="agent:method" content="GET">'
+                b'<meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">'
+            )
+            for rel, data in {
+                "index.html": local_home,
+                "works/index.html": local_works,
+                "data/search/manifest.json": b"{}",
+            }.items():
+                (site / rel).parent.mkdir(parents=True, exist_ok=True)
+                (site / rel).write_bytes(data)
+            (site / "assets").mkdir()
+            quality = root / "quality.json"
+            quality.write_text(json.dumps({"held_works": []}))
+            served = {
+                "/": local_home.replace(b"<title>", cf_meta + b"<title>"),
+                "/works/": local_works.replace(b"<title>", cf_meta + b"<title>"),
+                "/data/search/manifest.json": b"{}",
+            }
+            cl.urlopen = lambda req, timeout=None: _Resp(served[req.full_url.removeprefix("https://example.test")])
+            cl.time.sleep = lambda s: None
+            cl.live_origin("https://example.test", site, quality)
+            receipt = json.loads((root / "outputs" / "catalogue-live.json").read_text())
+            self.assertTrue(all(r.get("ok") for r in receipt["checks"]))
+
+
 if __name__ == "__main__":
     unittest.main()

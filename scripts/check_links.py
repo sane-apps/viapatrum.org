@@ -125,8 +125,9 @@ def live_origin(origin, site, quality):
             headers = dict(exc.headers.items())
         except Exception as exc:
             return {"path": path, "error": str(exc)}
-        # Cloudflare Web Analytics injects its beacon into some HTML responses.
+        # Cloudflare Web Analytics and Search for Agents inject tags into HTML responses at the edge.
         body = re.sub(rb"<!-- Cloudflare Pages Analytics -->|<script[^>]*static\.cloudflareinsights\.com/beacon[^>]*></script>(<!-- Cloudflare Pages Analytics -->)?\n?", b"", body)
+        body = re.sub(rb'<meta name="agent:(?:instructions|endpoint|method|documentation)"[^>]*>', b"", body)
         row = {"path": path, "status": status, "sha256": hashlib.sha256(body).hexdigest(),
                "cache": headers.get("cf-cache-status"), "age": headers.get("age")}
         if path.startswith("/works/") and path.endswith("/") and path not in ("/works/",):
