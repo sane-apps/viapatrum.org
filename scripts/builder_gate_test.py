@@ -696,5 +696,17 @@ class BookFindTest(unittest.TestCase):
         self.assertNotIn("x.folded.indexOf(q)", js)
         self.assertNotIn("x.folded.includes(w)", js)
 
+    def test_a_reader_opened_at_a_passage_jumps_there_and_stays(self):
+        """Today's 'Keep reading this book' opens /works/x/#sN. The script jumps to the passage at once and again
+        when fonts and page have settled, unless the reader has scrolled (3 Dec 2026: the animated scroll could
+        stop past the passage; browser check outputs/pkg-book-find/land-fonts.cjs)."""
+        root = Path(build_site.__file__).resolve().parents[1]
+        js = (root / "assets" / "site.js").read_text(encoding="utf-8")
+        body = js[js.index("const landOnPassage"):js.index("landOnPassage();")]
+        for needle in ('el.closest(".reader-sec")', 'behavior: "instant"', "document.fonts.ready.then(land)",
+                       '"load", settled', "!touched"):
+            self.assertIn(needle, body)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

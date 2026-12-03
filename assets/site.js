@@ -33,6 +33,26 @@
   openFromHash();
   window.addEventListener("hashchange", openFromHash);
 
+  // A reader opened at a passage (/works/x/#s6.3, from Today's "Keep reading this book") must end up on that
+  // passage. The browser's long animated scroll aims at where the passage sat before the fonts arrived and can
+  // stop past it, hiding its first lines; so jump there at once, and again when the fonts and the page have
+  // settled, unless the reader has started to scroll or tap in the meantime.
+  const landOnPassage = () => {
+    let el = null;
+    try { el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { el = null; }
+    if (!el || !el.scrollIntoView || !el.closest(".reader-sec")) return;
+    const hash = location.hash;
+    let touched = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) =>
+      window.addEventListener(t, () => { touched = true; }, { once: true, passive: true, capture: true }));
+    const land = () => { if (!touched && location.hash === hash) el.scrollIntoView({ behavior: "instant", block: "start" }); };
+    land();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
+    const settled = () => { land(); setTimeout(land, 400); };
+    if (document.readyState === "complete") settled(); else window.addEventListener("load", settled, { once: true });
+  };
+  landOnPassage();
+
   // Home Ask field: the hint inside it turns through a few topics (owner 2026-10-18).
   // The field's name stays fixed (aria-label); the hint holds still while the field
   // has focus or text, while the tab is hidden, and always under reduced motion.
