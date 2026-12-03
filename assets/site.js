@@ -116,7 +116,11 @@
         set(".vp-daily-topic", r.t);
         dailyCard.querySelectorAll(".vp-daily-th").forEach((a) => a.setAttribute("href", r.th));
         const read = dailyCard.querySelector(".vp-daily-h");
-        if (read) read.setAttribute("href", r.h);
+        if (read) {
+          // Into the whole book at the passage when it is in the library (daily row "rh").
+          read.setAttribute("href", r.rh || r.h);
+          read.textContent = r.rh ? "Keep reading this book" : "Read the passage";
+        }
         // Today's Scripture: the verse the passage cites, or the topic's most-cited chapter.
         const sc = dailyCard.querySelector("[data-daily-sc]");
         if (sc) {

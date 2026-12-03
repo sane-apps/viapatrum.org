@@ -862,6 +862,26 @@ OPEN_QUOTES = ("“", "‘", '"')
 CLOSE_QUOTES = ("”", "’", '"')
 
 
+DAILY_BOOK_MIN = 30
+
+
+def daily_rows_in_library(rows: list[dict]) -> list[dict]:
+    """Today's passage always leads into its whole book at that passage (owner 2 Dec 2026: "click
+    and just continue reading right in that flow"): keep only rows with a reader link ("rh").
+    The rotation is short while few quoted books are published (57 rows on 2 Dec 2026) and
+    grows with the library. Under DAILY_BOOK_MIN such rows, keep every row so the day's
+    passage does not repeat within the month."""
+    book = [r for r in rows if r.get("rh")]
+    return book if len(book) >= DAILY_BOOK_MIN else rows
+
+
+def daily_read_button(r: dict) -> str:
+    """The home card's first button: into the book at the passage when it is in the library."""
+    if r.get("rh"):
+        return f'<a class="btn primary vp-daily-h" href="{escape(r["rh"])}">Keep reading this book</a>'
+    return f'<a class="btn primary vp-daily-h" href="{escape(r["h"])}">Read the passage</a>'
+
+
 def daily_quote_html(cls: str, text: str) -> str:
     """Quote marks round a home quote, unless the text opens or ends with its own.
     A BSB verse that starts mid-speech would show ““What; one that ends a speech
@@ -10214,7 +10234,14 @@ def build() -> None:
                 "h": f"/e/{_x['id']}/",
                 "t": _meta["title"],
                 "th": f"/topics/{_tid}/",
+                # The whole book at this passage, when the site matched the quote to a published section.
+                **({"rh": _x["_reader_href"]} if _x.get("_reader_section") and _x.get("_reader_href") else {}),
             })
+    _daily_all = len(daily)
+    daily = daily_rows_in_library(daily)
+    print(f"today's passage: {len(daily)} of {_daily_all} rows lead into their whole book"
+          if len(daily) < _daily_all or all(r.get("rh") for r in daily)
+          else f"today's passage: fewer than {DAILY_BOOK_MIN} rows lead into a book; keeping all {_daily_all}", flush=True)
     daily.sort(key=lambda r: (r["t"], r["a"], r["c"]))
     first_daily = daily[0] if daily else None
 
@@ -10227,7 +10254,7 @@ def build() -> None:
             f'<blockquote class="vp-quote"><p>{daily_quote_html("vp-daily-q", r["q"])}</p></blockquote>'
             f'<p class="vp-who"><strong class="vp-daily-a">{escape(r["a"])}</strong>'
             f' · <span class="vp-daily-d">{escape(r["d"])}</span> · <span class="vp-daily-c">{escape(r["c"])}</span></p>'
-            f'<div class="vp-actions"><a class="btn primary vp-daily-h" href="{escape(r["h"])}">Read the passage</a>'
+            f'<div class="vp-actions">{daily_read_button(r)}'
             f'<a class="btn vp-daily-th" href="{escape(r["th"])}">What other Fathers said</a></div>'
             # Today's Scripture (owner 2026-10-23): a way into the Scripture reader from the home page.
             f'<div class="vp-sc" data-daily-sc{"" if r.get("sr") else " hidden"}>'

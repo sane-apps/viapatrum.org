@@ -641,5 +641,31 @@ class LectioSketch12Test(unittest.TestCase):
         self.assertIn("Original English text", h_orig)
 
 
+
+class DailyBookTest(unittest.TestCase):
+    """Today's passage leads into its whole book at that passage (owner 2 Dec 2026)."""
+
+    def rows(self, with_book: int, without: int) -> list[dict]:
+        return ([{"h": f"/e/b{i}/", "rh": f"/works/w/#s{i}"} for i in range(with_book)]
+                + [{"h": f"/e/n{i}/"} for i in range(without)])
+
+    def test_only_rows_with_a_book_when_there_are_enough(self):
+        kept = build_site.daily_rows_in_library(self.rows(build_site.DAILY_BOOK_MIN, 200))
+        self.assertEqual(len(kept), build_site.DAILY_BOOK_MIN)
+        self.assertTrue(all(r.get("rh") for r in kept))
+
+    def test_every_row_stays_when_too_few_lead_into_a_book(self):
+        rows = self.rows(build_site.DAILY_BOOK_MIN - 1, 200)
+        self.assertEqual(build_site.daily_rows_in_library(rows), rows)
+
+    def test_the_first_button_opens_the_book_or_the_passage(self):
+        book = build_site.daily_read_button({"h": "/e/x/", "rh": "/works/w/#s3"})
+        self.assertIn('href="/works/w/#s3"', book)
+        self.assertIn(">Keep reading this book</a>", book)
+        self.assertIn("vp-daily-h", book)
+        plain = build_site.daily_read_button({"h": "/e/x/"})
+        self.assertIn('href="/e/x/"', plain)
+        self.assertIn(">Read the passage</a>", plain)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
