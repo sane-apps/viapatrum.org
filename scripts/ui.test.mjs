@@ -177,7 +177,11 @@ test('home: favicon, today passage, deduped daily pool, one focus row, each link
   assert.ok(!doc.querySelector('.vp-road, .vp-doors, .vp-chips, .vp-keep, .play-promo'),'old directory blocks gone');
   // Unified navigation (owner 2026-11-24): Home and inner pages share the exact same 6 links and header search.
   const norm=(h)=>h.replace(/^https:\/\/viapatrum\.org/,'').replace(/[?#].*$/,'');
-  const body=[...doc.querySelectorAll('main a[href]')].map(a=>norm(a.getAttribute('href'))).filter(h=>!h.startsWith('#'));
+  // Today's first button opens the book AT the passage (owner 2 Dec 2026): /works/<book>/#s2 is a different place
+  // from the same book's first page on the shelf, so a link into a section keeps its anchor here. Any other
+  // repeat, and two links to the same section, still fail.
+  const place=(h)=>/^\/works\/[^?#]+#s[\w.:-]+$/.test(h.replace(/^https:\/\/viapatrum\.org/,''))?h.replace(/^https:\/\/viapatrum\.org/,''):norm(h);
+  const body=[...doc.querySelectorAll('main a[href]')].map(a=>place(a.getAttribute('href'))).filter(h=>!h.startsWith('#'));
   const dup=body.filter((h,i)=>body.indexOf(h)!==i);
   assert.deepEqual(dup,[],'repeated links in the home body');
   const homeNav=[...doc.querySelectorAll('#site-nav a[href]')].map(a=>norm(a.getAttribute('href')));

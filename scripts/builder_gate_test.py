@@ -688,5 +688,13 @@ class BookFindTest(unittest.TestCase):
         for needle in (".book-find input", ".book-find-hits", ".book-find-here"):
             self.assertIn(needle, css)
 
+    def test_the_box_matches_only_where_a_word_starts(self):
+        """'arrow' finds 'arrows', never the middle of 'marrow' (2 Dec 2026; the app's BookSearch.wordStart)."""
+        root = Path(build_site.__file__).resolve().parents[1]
+        js = (root / "assets" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("wordStart(x.folded, q)", js)
+        self.assertNotIn("x.folded.indexOf(q)", js)
+        self.assertNotIn("x.folded.includes(w)", js)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

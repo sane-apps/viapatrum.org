@@ -1133,11 +1133,18 @@
           count.textContent = "";
           return;
         }
-        let hits = paras.map((x) => ({ x, at: x.folded.indexOf(q), len: q.length })).filter((h) => h.at >= 0);
+        // Only where a word starts: "arrow" finds "arrows", never the middle of "marrow" (the app does the same).
+        const inWord = /[\p{L}\p{N}]/u;
+        const wordStart = (hay, needle) => {
+          let at = hay.indexOf(needle);
+          while (at > 0 && inWord.test(hay[at - 1])) at = hay.indexOf(needle, at + 1);
+          return at;
+        };
+        let hits = paras.map((x) => ({ x, at: wordStart(x.folded, q), len: q.length })).filter((h) => h.at >= 0);
         const words = q.split(" ").filter((w) => w.length >= 2);
         if (!hits.length && words.length > 1) {
-          hits = paras.filter((x) => words.every((w) => x.folded.includes(w)))
-            .map((x) => ({ x, at: x.folded.indexOf(words[0]), len: words[0].length }));
+          hits = paras.filter((x) => words.every((w) => wordStart(x.folded, w) >= 0))
+            .map((x) => ({ x, at: wordStart(x.folded, words[0]), len: words[0].length }));
         }
         count.textContent = !hits.length ? "Nothing in this book matches."
           : `${hits.length > LIMIT ? "First " + LIMIT + " of " + hits.length : hits.length} ${hits.length === 1 ? "passage" : "passages"}, in reading order`;
