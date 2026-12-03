@@ -862,6 +862,18 @@ OPEN_QUOTES = ("“", "‘", '"')
 CLOSE_QUOTES = ("”", "’", '"')
 
 
+# Search inside one book, on its reader page (owner 2 Dec 2026: "search through that book with a click
+# or two"; the app has the same in its reader). site.js fills the list from the page's own text; with
+# scripts off the box stays hidden.
+BOOK_FIND_HTML = (
+    '<form class="book-find" role="search" data-book-find hidden>'
+    '<label for="book-find-q">Search this book</label>'
+    '<input id="book-find-q" type="search" placeholder="A word or a phrase" autocomplete="off" spellcheck="false">'
+    '<p class="book-find-count" role="status"></p>'
+    '<ol class="book-find-hits"></ol>'
+    "</form>"
+)
+
 DAILY_BOOK_MIN = 30
 
 
@@ -11563,9 +11575,11 @@ def build() -> None:
             return (
                 f"{mast if mast is not None else work_mast}{mast_extra}"
                 f"{'' if book_page else lede_html}"
-                f'<p class="reader-quick"><a href="#contents">Jump to contents</a></p>'
+                f'<p class="reader-quick"><a href="#contents">Jump to contents</a>'
+                f'<a href="#book-find-q" data-book-find-link hidden>Search this book</a></p>'
                 f'<div class="reader-layout">'
                 f'<aside class="reader-rail">'
+                f"{BOOK_FIND_HTML}"
                 f"{contents_html}"
                 f"{author_link}{rel_topics}{book_about if book_page else rail_about}"
                 f"{edition_block(w['slug'], LIBRARY.work_block(w['slug']))}"

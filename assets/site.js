@@ -1088,6 +1088,95 @@
   // Links from data are site paths only ("/works/..."), never another scheme
   // or host (the same rule as assets/ask.js).
 
+  // Work reader: search inside this book. Finds the paragraphs of this page that hold the words
+  // (case and accents ignored), lists them in reading order, and a click lands on the paragraph.
+  const bookFind = document.querySelector("[data-book-find]");
+  if (bookFind) {
+    const fold = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const paras = [];
+    document.querySelectorAll("section.reader-sec").forEach((sec) => {
+      const range = sec.querySelector(".range")?.textContent.trim() || "";
+      const title = sec.querySelector(".reader-title")?.textContent.trim() || "";
+      sec.querySelectorAll("p").forEach((p) => {
+        if (p.closest("details, .rdl-player") || p.matches(".reader-note, .src-note")) return;
+        let text = "";
+        p.childNodes.forEach((n) => {
+          if (!(n.nodeType === 1 && n.classList.contains("vnum"))) text += n.textContent;
+        });
+        text = text.replace(/\s+/g, " ").trim();
+        if (text) paras.push({ p, text, folded: fold(text), range, title });
+      });
+    });
+    if (paras.length) {
+      bookFind.hidden = false;
+      // Phones: the rail sits under the text, so a link at the top of the page leads to the box.
+      document.querySelectorAll("[data-book-find-link]").forEach((a) => {
+        a.hidden = false;
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          bookFind.scrollIntoView({ behavior: "instant", block: "start" });
+          bookFind.querySelector("input").focus({ preventScroll: true });
+        });
+      });
+      const input = bookFind.querySelector("input");
+      const count = bookFind.querySelector(".book-find-count");
+      const list = bookFind.querySelector(".book-find-hits");
+      const LIMIT = 60;
+      let marked = null;
+      // Cut about `n` letters at a word boundary, from the end (lead) or the start (tail) of `t`.
+      const lead = (t, n) => (t.length <= n ? t : "…" + t.slice(t.length - n).replace(/^\S*\s/, ""));
+      const tail = (t, n) => (t.length <= n ? t : t.slice(0, n).replace(/\s\S*$/, "") + "…");
+      const run = () => {
+        const q = fold(input.value.replace(/\s+/g, " ").trim());
+        list.textContent = "";
+        if (q.length < 2) {
+          count.textContent = "";
+          return;
+        }
+        let hits = paras.map((x) => ({ x, at: x.folded.indexOf(q), len: q.length })).filter((h) => h.at >= 0);
+        const words = q.split(" ").filter((w) => w.length >= 2);
+        if (!hits.length && words.length > 1) {
+          hits = paras.filter((x) => words.every((w) => x.folded.includes(w)))
+            .map((x) => ({ x, at: x.folded.indexOf(words[0]), len: words[0].length }));
+        }
+        count.textContent = !hits.length ? "Nothing in this book matches."
+          : `${hits.length > LIMIT ? "First " + LIMIT + " of " + hits.length : hits.length} ${hits.length === 1 ? "passage" : "passages"}, in reading order`;
+        hits.slice(0, LIMIT).forEach(({ x, at, len }) => {
+          // Folding drops accents only, so positions in the folded text match the text closely enough for a snippet.
+          const li = document.createElement("li");
+          const a = document.createElement("button");
+          a.type = "button";
+          const where = document.createElement("span");
+          where.className = "book-find-where";
+          where.textContent = [x.range, x.title].filter(Boolean).join(" · ");
+          const snip = document.createElement("span");
+          snip.className = "book-find-snip";
+          const hit = document.createElement("mark");
+          hit.textContent = x.text.slice(at, at + len);
+          snip.append(lead(x.text.slice(0, at), 40), hit, tail(x.text.slice(at + len), 80));
+          a.append(where, snip);
+          a.addEventListener("click", () => {
+            if (marked) marked.classList.remove("book-find-here");
+            marked = x.p;
+            x.p.classList.add("book-find-here");
+            x.p.scrollIntoView({ behavior: "instant", block: "center" });
+          });
+          li.append(a);
+          list.append(li);
+        });
+      };
+      let timer = 0;
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(run, 150);
+      });
+      bookFind.addEventListener("submit", (e) => {
+        e.preventDefault();
+        run();
+      });
+    }
+  }
+
   // Work reader: "Listen (read-along)" scrolls straight to the first audio player.
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-jump-audio]");

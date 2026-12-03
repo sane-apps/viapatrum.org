@@ -731,6 +731,58 @@ details summary { cursor: pointer; font-weight: 650; }
   font-size: 0.92rem;
   scroll-behavior: auto;
 }
+/* Search inside this book (reader rail; filled by site.js). */
+.book-find { margin: 0 0 0.75rem; }
+.book-find label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.3rem;
+}
+.book-find input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--leaf);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.65rem;
+}
+.book-find input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  outline-offset: 1px;
+}
+.book-find-count { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.book-find-count:empty { display: none; }
+.book-find-hits { list-style: none; margin: 0.35rem 0 0; padding: 0; max-height: 45vh; overflow: auto; }
+.book-find-hits li { border-top: 1px solid var(--rule); }
+.book-find-hits button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0.5rem 0.1rem;
+  cursor: pointer;
+}
+.book-find-hits button:hover,
+.book-find-hits button:focus-visible { background: color-mix(in srgb, var(--paper-2) 85%, var(--leaf)); }
+.book-find-where { display: block; font-size: 0.78rem; font-weight: 600; color: var(--rubric); }
+.book-find-snip { display: block; font-family: var(--font-read); font-size: 0.88rem; color: var(--ink-soft); }
+.book-find-snip mark { background: none; color: var(--ink); font-weight: 700; }
+.book-find-here {
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+  box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--gold) 16%, transparent);
+  border-radius: 0.2rem;
+}
+
 .reader-rail .related {
   margin: 0.75rem 0;
   padding: 0.7rem 0.8rem;
@@ -1535,7 +1587,8 @@ details.toc-group .toc {
 .reader-quick { display: none; }
 @media (max-width: 900px) {
   .reader-quick { display: block; margin: 0 0 1rem; }
-  .reader-quick a { display: inline-flex; align-items: center; min-height: 44px; }
+  .reader-quick a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1.25rem; }
+  .reader-quick a[hidden] { display: none; }
 }
 @media (max-width: 800px) {
   /* Compact phone header; keep it non-sticky so it cannot bury § heads. */

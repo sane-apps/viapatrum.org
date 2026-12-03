@@ -667,5 +667,26 @@ class DailyBookTest(unittest.TestCase):
         self.assertIn('href="/e/x/"', plain)
         self.assertIn(">Read the passage</a>", plain)
 
+
+class BookFindTest(unittest.TestCase):
+    """The reader page carries a search box for that book (owner 2 Dec 2026); site.js fills it."""
+
+    def test_the_box_is_a_labelled_search_form_hidden_until_the_script_runs(self):
+        h = build_site.BOOK_FIND_HTML
+        self.assertIn('role="search"', h)
+        self.assertIn("data-book-find hidden", h)
+        self.assertIn('<label for="book-find-q">Search this book</label>', h)
+        self.assertIn('id="book-find-q"', h)
+        self.assertIn('role="status"', h)
+
+    def test_the_script_and_styles_know_the_box(self):
+        root = Path(build_site.__file__).resolve().parents[1]
+        js = (root / "assets" / "site.js").read_text(encoding="utf-8")
+        css = (root / "assets" / "site.css").read_text(encoding="utf-8")
+        for needle in ("[data-book-find]", "section.reader-sec", "book-find-here", "[data-book-find-link]"):
+            self.assertIn(needle, js)
+        for needle in (".book-find input", ".book-find-hits", ".book-find-here"):
+            self.assertIn(needle, css)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
