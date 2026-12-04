@@ -311,8 +311,9 @@ ICON_GAMES = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true
               '<rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="#fff" stroke-width="2"/>'
               '<circle cx="8.5" cy="8.5" r="1.6" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#fff"/>'
               '<circle cx="15.5" cy="15.5" r="1.6" fill="#fff"/></svg>')
-YOUTUBE_BADGE = vp_badge(YOUTUBE_URL, ICON_YOUTUBE, "Watch on", "YouTube", cls="yt-badge",
-                         label="Via Patrum on YouTube", external=True)
+# No aria-label: a label that differs from the words on the button ("Watch on YouTube") fails voice control
+# (weekly site sweep, 29 Nov 2026: label-content-name-mismatch). The visible words are the name, as on the two badges below.
+YOUTUBE_BADGE = vp_badge(YOUTUBE_URL, ICON_YOUTUBE, "Watch on", "YouTube", cls="yt-badge", external=True)
 LISTEN_BADGE = vp_badge("/listen/", ICON_LISTEN, "Read aloud", "Listen")
 GAMES_BADGE = vp_badge("/games/", ICON_GAMES, "Play", "Games")
 SITE_TAG = "The way of the Church Fathers, in their own words. Modern English translations, free to read and hear."
