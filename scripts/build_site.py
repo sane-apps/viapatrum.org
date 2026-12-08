@@ -1369,6 +1369,9 @@ AUTHOR_SLUG_ALIASES = {
     # second writer and no quote would have linked to it (29 Nov 2026, before
     # the book's first publish).
     "anonymous-epistle-of-barnabas": "barnabas",
+    # PTA-intake Severian works spell him "Severian of Gabala"; join the
+    # existing Severianus of Gabala hub (20 works, dates fl. c. 400).
+    "severian-of-gabala": "severianus-of-gabala",
 }
 
 
@@ -9707,6 +9710,7 @@ SECOND_COPY_OF = {
 # check_catalogue fails on any other undated writer or "Unknown" era row.
 UNDATED_AUTHORS = {
     "georgius-peccator": "George the Sinner, hymn writer; no source dates him.",
+    "theodorus-pg86a": "Theodore (PG 86a catena fragments); undated in Migne.",
 }
 
 
