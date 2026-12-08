@@ -17,7 +17,16 @@
 set -u
 export PATH="/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 set -a; source "$HOME/.config/nv/env" >/dev/null 2>&1; set +a
-export KOKORO_ENGINE=torch KOKORO_DEVICE=cpu
+# 7 Dec 2026 (agy): Prefer Beelink SER8 sane-kokoro (:11436, 4x2 kokoro-onnx, 9.4x RT, 0.167 dB parity)
+# over the direct Gigabit cable so the 8 GB Mini never swaps; fall back to local torch/cpu only if Beelink is unreachable.
+if [ -z "${KOKORO_ENGINE:-}" ]; then
+  if curl -fsS --max-time 2 http://10.77.0.2:11436/health >/dev/null 2>&1 || curl -fsS --max-time 2 http://100.125.21.57:11436/health >/dev/null 2>&1; then
+    export KOKORO_ENGINE=sane-local
+    export SANE_LOCAL_KOKORO_WORKERS="${SANE_LOCAL_KOKORO_WORKERS:-4}"
+  else
+    export KOKORO_ENGINE=torch KOKORO_DEVICE=cpu
+  fi
+fi
 export AUDIO_REVOICE=0
 unset NARRATION_USD_PER_DAY DRAIN_NEW_WORKS_CLOUD CF_TTS_SPEAKER CF_TTS_QUOTE_VOICE CF_TTS_WORKERS SANE_CF_CALLER
 cd "$HOME/SaneApps/websites/viapatrum.org" || exit 1

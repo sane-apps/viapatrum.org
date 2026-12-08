@@ -279,6 +279,39 @@ def _load_engine():
     return _ENGINE
 
 
+_SANE_LOCAL_KOKORO_URL_CACHE: str | None = None
+
+
+def _sane_local_tts_wav(text: str, voice: str, speed: float, lang_code: str) -> bytes:
+    """Synthesize one 24 kHz mono WAV via Beelink sane-kokoro (:11436, 4x2 kokoro-onnx, 8.1x RT)."""
+    global _SANE_LOCAL_KOKORO_URL_CACHE
+    import urllib.request
+    env_url = (os.environ.get("SANE_LOCAL_KOKORO_URL") or "").strip().rstrip("/")
+    defaults = ("http://10.77.0.2:11436", "http://100.125.21.57:11436")
+    lang_map = {"b": "en-gb", "a": "en-us"}
+    lang = lang_map.get(lang_code, lang_code)
+    payload = json.dumps({"text": text, "voice": voice, "speed": float(speed), "lang": lang}).encode("utf-8")
+    urls = []
+    for u in (env_url, _SANE_LOCAL_KOKORO_URL_CACHE, *defaults):
+        if u and u not in urls:
+            urls.append(u)
+    last_err = None
+    for base in urls:
+        req = urllib.request.Request(
+            f"{base}/v1/tts",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                wav_bytes = r.read()
+            _SANE_LOCAL_KOKORO_URL_CACHE = base
+            return wav_bytes
+        except Exception as exc:
+            last_err = f"{base}: {type(exc).__name__}: {exc}"
+    raise RuntimeError(f"sane-local Kokoro TTS failed ({last_err})")
+
+
 def _load_engine_uncached():
     """One Kokoro voice. torch on CPU unless the environment says otherwise."""
     import os
@@ -289,6 +322,8 @@ def _load_engine_uncached():
     if engine == "mlx":
         from mlx_audio.tts import load as mlx_load
         return None, None, mlx_load("mlx-community/Kokoro-82M-bf16")
+    if engine == "sane-local":
+        return "sane-local", None, None
     from kokoro import KPipeline  # local venv only
     pipeline = KPipeline(lang_code=LANG, device=device)
     fallback = KPipeline(lang_code=LANG, device="cpu") if device != "cpu" else None
@@ -471,7 +506,9 @@ def _partial_root() -> Path:
 
 def _engine_settings(mlx) -> dict:
     """What, besides text and voice, shapes a spoken sentence on the local engine."""
-    if mlx is not None:
+    if os.environ.get("KOKORO_ENGINE") == "sane-local":
+        engine = {"engine": "sane-local", "model": "kokoro-v1.0.onnx"}
+    elif mlx is not None:
         engine = {"engine": "mlx", "model": "mlx-community/Kokoro-82M-bf16"}
     else:
         engine = {"engine": "torch", "model": "hexgrad/Kokoro-82M",
@@ -665,7 +702,33 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
         for i, parts in pieces.items():
             _join_wavs(parts, wavs[i])
     cache = None if cf_mode else PartialCache(work, eng_file.stem, voice, _engine_settings(mlx))
-    for n, i in enumerate([] if cf_mode else todo):
+    if not cf_mode and pipeline == "sane-local":
+        from concurrent.futures import ThreadPoolExecutor
+        pending = []
+        for i in todo:
+            say = speak_text(sentences[i])
+            hit = cache.get(say)
+            if hit is not None:
+                wavs[i] = hit
+                continue
+            final = cache.target(say)
+            wav = PartialCache.scratch(final) if final is not None else wavs[i]
+            pending.append((i, say, final, wav))
+        workers = max(1, int(os.environ.get("SANE_LOCAL_KOKORO_WORKERS", "4")))
+        def _synth_one(item):
+            i, say, final, wav = item
+            wav_bytes = _sane_local_tts_wav(say, voice, SPEED, LANG)
+            Path(wav).write_bytes(wav_bytes)
+            if final is not None:
+                cache.commit(wav, final, say)
+                return i, final
+            return i, wav
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for done_n, (i, out_wav) in enumerate(pool.map(_synth_one, pending), 1):
+                wavs[i] = out_wav
+                if done_n % 25 == 0:
+                    print("  %s sentence %d/%d (sane-local)" % (eng_file.stem, done_n, len(pending)), flush=True)
+    for n, i in enumerate([] if (cf_mode or pipeline == "sane-local") else todo):
         sentence = sentences[i]
         if n and n % 25 == 0:
             print("  %s sentence %d/%d" % (eng_file.stem, n, len(todo)), flush=True)

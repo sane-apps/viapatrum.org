@@ -38,6 +38,12 @@ def default_quality(root):
     return own if own.is_file() else Path(__file__).resolve().parents[1] / "outputs/catalogue-quality.json"
 
 
+def _parse_html(path: Path):
+    page = Page()
+    page.feed(path.read_text())
+    return path.resolve(), page
+
+
 def main():
     global ROOT
     parser = argparse.ArgumentParser(description=__doc__)
@@ -50,11 +56,16 @@ def main():
     if args.live:
         live_origin(args.live.rstrip("/"), ROOT, args.quality or default_quality(ROOT))
         return
+    html_files = list(ROOT.rglob('*.html'))
     pages = {}
-    for path in ROOT.rglob('*.html'):
-        page = Page()
-        page.feed(path.read_text())
-        pages[path.resolve()] = page
+    if len(html_files) >= 64:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=6) as ex:
+            for resolved, page in ex.map(_parse_html, html_files, chunksize=64):
+                pages[resolved] = page
+    else:
+        for path in html_files:
+            resolved, page = _parse_html(path)
+            pages[resolved] = page
     errors = Counter()
     checked = 0
     # /dl/<key> is served from R2 by functions/dl; it must name an uploaded file.

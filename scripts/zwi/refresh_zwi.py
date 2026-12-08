@@ -53,10 +53,41 @@ def catalog_entry(f: Path) -> dict:
             "last_modified": m.get("LastModified"), "page": m.get("SourceURL"), "license": m.get("License")}
 
 
+ZWI_CATALOG_CACHE = ROOT / "outputs" / "zwi-live" / "catalog-cache.json"
+
+
+def _load_zwi_cache() -> dict:
+    try:
+        return json.loads(ZWI_CATALOG_CACHE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_zwi_cache(cache: dict) -> None:
+    try:
+        ZWI_CATALOG_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        ZWI_CATALOG_CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def write_catalog(out: Path, files: list[Path]) -> None:
     """/zwi/catalog.json: every signed archive with its hash and version, so an importer (ZWIBook) can fetch only
-    what changed since its last run. One ship updates Via Patrum and every library that reads this list."""
-    rows = [catalog_entry(f) for f in files]
+    what changed since its last run. Caches unchanged archives by (size, mtime_ns) to save ~40s/ship."""
+    cache = _load_zwi_cache()
+    new_cache = {}
+    rows = []
+    for f in files:
+        st = f.stat()
+        sig = [st.st_size, st.st_mtime_ns]
+        hit = cache.get(f.name)
+        if isinstance(hit, dict) and hit.get("sig") == sig and isinstance(hit.get("row"), dict):
+            row = hit["row"]
+        else:
+            row = catalog_entry(f)
+        new_cache[f.name] = {"sig": sig, "row": row}
+        rows.append(row)
+    _save_zwi_cache(new_cache)
     data = {"schema": "viapatrum-zwi-catalog-1", "publisher": "Via Patrum", "key": KEY_URL,
             "generated": int(time.time()), "count": len(rows), "archives": rows}
     (out / "catalog.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -75,7 +106,17 @@ def write_bundle(out: Path, files: list[Path], limit: int = BUNDLE_MAX) -> bool:
     catalog still go out, so nothing points at a missing file."""
     import hashlib
     import zipfile
-    sums = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n" for f in files)
+    cache = _load_zwi_cache()
+    sum_lines = []
+    for f in files:
+        st = f.stat()
+        hit = cache.get(f.name)
+        if isinstance(hit, dict) and hit.get("sig") == [st.st_size, st.st_mtime_ns] and hit.get("row", {}).get("sha256"):
+            sha = hit["row"]["sha256"]
+        else:
+            sha = hashlib.sha256(f.read_bytes()).hexdigest()
+        sum_lines.append(f"{sha}  {f.name}\n")
+    sums = "".join(sum_lines)
     (out / "SHA256SUMS.txt").write_text(sums, encoding="utf-8")
     dest, tmp = out / BUNDLE, out / (BUNDLE + ".tmp")
     total = sum(f.stat().st_size for f in files)
