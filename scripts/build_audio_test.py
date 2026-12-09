@@ -7,6 +7,8 @@ random mid-phrase point. No model calls.
 import re
 import unittest
 
+import build_audio
+
 from build_audio import LONG_SENTENCE, split_sentences
 from speak_text import read_text, speak_text
 
@@ -1043,6 +1045,36 @@ class RereadGuardTests(unittest.TestCase):
         bad = self.dir / "fake.json"
         bad.write_text('{"what": "x"}')
         self.assertFalse(_reread_proof_ok(str(bad)))
+
+
+
+class PronunciationGateBlocksTests(unittest.TestCase):
+    """Element (e) on the site drain blocks (Dec 9 2026) after the Wesley synthesis prep was ported."""
+
+    def _gate(self, english):
+        import tempfile, json as _j
+        from pathlib import Path as _P
+        with tempfile.TemporaryDirectory() as d:
+            f = _P(d) / "x_english.json"
+            f.write_text(_j.dumps([{"english": english}]))
+            import os
+            os.environ["VP_CERT_BLOCK_LOG"] = d + "/blocks.jsonl"
+            return build_audio._pronunciation_gate("x", [f], _P(d))
+
+    def test_good_sample_passes_and_is_prepped(self):
+        self._gate(["In 1738 he said we shall live by faith. 74 A temptation is a thought that comes to the mind."])
+        self.assertIn("seventeen thirty-eight", build_audio.speak_text("In 1738 he said it."))
+        self.assertTrue(build_audio.speak_text("74 A temptation is a thought that comes").startswith("74 A temptation"))
+
+    def test_bad_sample_blocks(self):
+        with self.assertRaises(SystemExit) as cm:
+            self._gate(["Then read it."])   # no governing word: plain heteronym stays blocked
+        self.assertIn("pronunciation gate", str(cm.exception))
+
+    def test_context_sample_passes(self):
+        # Dec 9 2026 context rules: the governed reading is respelled, so the gate passes
+        self._gate(["You do not hear this book read throughout the whole year.", "Sow beside the water.",
+                    "He took the lead and did not refuse to live."])
 
 
 if __name__ == "__main__":

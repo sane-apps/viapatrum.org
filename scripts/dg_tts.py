@@ -158,7 +158,21 @@ def _join(parts: list[Path], dest: Path) -> None:
         raise RuntimeError("dg_tts join: %s" % p.stderr[-200:])
 
 
+def _number_pause():
+    """number_pause.py (element d): a defined pause after a list number, on every engine."""
+    gate_dir = Path.home() / "SaneApps/infra/SaneProcess/scripts/viapatrum-youtube"
+    if str(gate_dir) not in sys.path:
+        sys.path.insert(0, str(gate_dir))
+    import number_pause
+    return number_pause
+
+
 def synth_to_wav(text: str, wav_path: Path, speaker: str = SPEAKER) -> None:
+    # Numbered points ("74 A temptation ...") get the defined pause after the number (element d)
+    _number_pause().synth_numbered_to_wav(text, wav_path, lambda t, w: _synth_plain_to_wav(t, w, speaker))
+
+
+def _synth_plain_to_wav(text: str, wav_path: Path, speaker: str = SPEAKER) -> None:
     pieces = split_text(text)
     if len(pieces) == 1:
         wav_path.write_bytes(synth_wav_bytes(pieces[0], speaker))

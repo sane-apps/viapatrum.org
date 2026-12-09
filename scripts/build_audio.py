@@ -268,7 +268,29 @@ def sentence_offsets(wavs: list[Path]) -> list[tuple[float, float]]:
     return offsets
 
 
-from speak_text import read_text, speak_text
+from speak_text import read_text, speak_text as _site_speak_text
+
+
+def _gate_dir_on_path() -> None:
+    gate_dir = Path.home() / "SaneApps/infra/SaneProcess/scripts/viapatrum-youtube"
+    if str(gate_dir) not in sys.path:
+        sys.path.insert(0, str(gate_dir))
+
+
+def speak_text(text: str) -> str:
+    """What the engine is told to say: the site's own reading (verses, abbreviations) and then the
+    Wesley synthesis prep (digits to words, heteronym respelling, pronunciation table; synthesis_prep.py,
+    Dec 9 2026). A numbered point ("74 A temptation...") keeps its digit label, which number_pause
+    speaks as words with the defined pause; only the point itself is prepared. Display text and the
+    manifest keep the original English."""
+    _gate_dir_on_path()
+    import number_pause
+    import synthesis_prep
+    say = _site_speak_text(text)
+    np_ = number_pause.split_numbered_point(say)
+    if np_:
+        return np_[0] + " " + synthesis_prep.prepare_synthesis_text(np_[1])[0]
+    return synthesis_prep.prepare_synthesis_text(say)[0]
 
 
 _ENGINE = None
@@ -748,23 +770,26 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
             continue
         final = cache.target(say)
         wav = PartialCache.scratch(final) if final is not None else wavs[i]
-        if mlx is not None:
-            parts = []
-            for chunk in mlx.generate(text=say, voice=voice, speed=SPEED, lang_code=LANG):
-                parts.append(np.asarray(chunk.audio).squeeze())
-            clip = np.concatenate(parts)
-            assert np.isfinite(clip).all(), "non-finite mlx audio at sentence %d" % i
-            sf.write(str(wav), clip, 24000, format="WAV")
-        else:
-            audios = []
-            for _, _, audio in pipeline(say, voice=voice, speed=SPEED):
-                audios.append(audio)
-            clip = torch.cat(audios)
-            if cpu_fallback is not None and not bool(torch.isfinite(clip).all()):
-                print("mps fallback to cpu at sentence %d" % i)
-                audios = [a for _, _, a in cpu_fallback(say, voice=voice, speed=SPEED)]
+        def _speak_to_wav(text_, out_wav, _i=i):
+            if mlx is not None:
+                parts = []
+                for chunk in mlx.generate(text=text_, voice=voice, speed=SPEED, lang_code=LANG):
+                    parts.append(np.asarray(chunk.audio).squeeze())
+                clip = np.concatenate(parts)
+                assert np.isfinite(clip).all(), "non-finite mlx audio at sentence %d" % _i
+                sf.write(str(out_wav), clip, 24000, format="WAV")
+            else:
+                audios = []
+                for _, _, audio in pipeline(text_, voice=voice, speed=SPEED):
+                    audios.append(audio)
                 clip = torch.cat(audios)
-            sf.write(str(wav), clip.numpy(), 24000, format="WAV")
+                if cpu_fallback is not None and not bool(torch.isfinite(clip).all()):
+                    print("mps fallback to cpu at sentence %d" % _i)
+                    audios = [a for _, _, a in cpu_fallback(text_, voice=voice, speed=SPEED)]
+                    clip = torch.cat(audios)
+                sf.write(str(out_wav), clip.numpy(), 24000, format="WAV")
+        # Numbered points get the defined pause after the number on the torch and MLX engines too (element d)
+        _number_pause().synth_numbered_to_wav(say, wav, _speak_to_wav)
         if final is not None:
             cache.commit(wav, final, say)
             wavs[i] = final
@@ -940,29 +965,40 @@ def _number_pause():
     return number_pause
 
 
-def _pronunciation_advisory(work: str, english_files, work_out: Path) -> None:
-    """Pronunciation/heteronym gate (element e) on the sentences about to be spoken. ADVISORY here,
-    not blocking: site text does not yet pass through the Wesley synthesis prep (numerals as words,
-    heteronym respelling), so 23 of 25 sampled certified works would trip G1/G3 and a hard block would
-    halt the whole drain. Result goes to <audio>/<work>/pronunciation-gate.json and the log; flip to
-    blocking once the prep is ported (see pipeline-enforcement-20261209/REPORT.md)."""
-    try:
-        _number_pause()  # puts the viapatrum-youtube dir on sys.path
-        import chain_gates
-        plan = []
-        for f in english_files:
-            for row in json.loads(f.read_text(encoding="utf-8")):
-                eng = row.get("english") if isinstance(row, dict) else None
-                for para in (eng if isinstance(eng, list) else [eng] if isinstance(eng, str) else []):
-                    plan += [{"idx": len(plan) + i, "synthesis_text": t}
-                             for i, t in enumerate(split_sentences(speak_text(para)))]
-        ok, fails = chain_gates.check_pronunciation(plan)
-        (work_out / "pronunciation-gate.json").write_text(
-            json.dumps({"ok": ok, "enforcement": "advisory", "sentences": len(plan), "fails": fails[:200]}, indent=1))
-        if not ok:
-            _say("%s: pronunciation gate (advisory) found %d issue(s); see pronunciation-gate.json" % (work, len(fails)))
-    except Exception as exc:  # advisory: never stop the drain
-        _say("%s: pronunciation gate could not run: %s" % (work, exc), err=True)
+def _pronunciation_gate(work: str, english_files, work_out: Path) -> None:
+    """Pronunciation/heteronym gate (element e), BLOCKING (Dec 9 2026, after the Wesley synthesis prep
+    was ported into speak_text): the sentences about to be spoken must clear hetfix G1-G3, the registry
+    forms and one spelling per name. Report goes to <audio>/<work>/pronunciation-gate.json; a failure
+    stops the work (SystemExit) and is logged to prod-state/certification-blocks.jsonl."""
+    _number_pause()  # puts the viapatrum-youtube dir on sys.path
+    import chain_gates
+    import number_pause
+    import synthesis_prep
+    plan = []
+    for f in english_files:
+        for row in json.loads(f.read_text(encoding="utf-8")):
+            eng = row.get("english") if isinstance(row, dict) else None
+            for para in (eng if isinstance(eng, list) else [eng] if isinstance(eng, str) else []):
+                for t in split_sentences(speak_text(para)):
+                    np_ = number_pause.split_numbered_point(t)   # the label is spoken as words (number_pause)
+                    if np_ and np_[0].isdigit():
+                        t = synthesis_prep.cardinal_words(int(np_[0])) + ". " + np_[1]
+                    plan.append({"idx": len(plan), "synthesis_text": t})
+    ok, fails = chain_gates.check_pronunciation(plan)
+    (work_out / "pronunciation-gate.json").write_text(
+        json.dumps({"ok": ok, "enforcement": "blocking", "sentences": len(plan), "fails": fails[:200]}, indent=1))
+    if not ok:
+        try:
+            import datetime
+            log = Path.home() / "SaneApps/outputs/viapatrum/prod-state/certification-blocks.jsonl"
+            log.parent.mkdir(parents=True, exist_ok=True)
+            with log.open("a") as fh:
+                fh.write(json.dumps({"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+                                     "slug": work, "kind": "pronunciation", "reasons": fails[:10]}) + "\n")
+        except OSError:
+            pass
+        raise SystemExit("BLOCKED: %s fails the pronunciation gate (%d issue(s)): %s"
+                         % (work, len(fails), "; ".join(fails[:3])))
 
 
 def _require_certified(work: str) -> None:
@@ -991,7 +1027,7 @@ def render_book(work: str, voice: str | None = None, quote_voice=_UNSET) -> dict
         raise SystemExit("no English passages for %s" % work)
     work_out = OUT / work
     work_out.mkdir(parents=True, exist_ok=True)
-    _pronunciation_advisory(work, english_files, work_out)
+    _pronunciation_gate(work, english_files, work_out)
     pipeline, cpu_fallback, mlx = _load_engine()
     old = _old_manifest(work)
     narrator, qv = work_voices(work, old, voice, quote_voice)

@@ -124,8 +124,22 @@ def mp3_to_wav(mp3: bytes, wav_path: Path) -> None:
         raise RuntimeError("cf_tts decode: %s" % p.stderr[-200:])
 
 
-def synth_to_wav(text: str, wav_path: Path, speaker: str = SPEAKER) -> None:
+def _number_pause():
+    """number_pause.py (element d): a defined pause after a list number, on every engine."""
+    gate_dir = Path.home() / "SaneApps/infra/SaneProcess/scripts/viapatrum-youtube"
+    if str(gate_dir) not in sys.path:
+        sys.path.insert(0, str(gate_dir))
+    import number_pause
+    return number_pause
+
+
+def _synth_plain_to_wav(text: str, wav_path: Path, speaker: str = SPEAKER) -> None:
     mp3_to_wav(synth_mp3(text, speaker), wav_path)
+
+
+def synth_to_wav(text: str, wav_path: Path, speaker: str = SPEAKER) -> None:
+    # Numbered points ("74 A temptation ...") get the defined pause after the number (element d)
+    _number_pause().synth_numbered_to_wav(text, wav_path, lambda t, w: _synth_plain_to_wav(t, w, speaker))
 
 
 def render_all(says: list[str], wav_paths: list[Path],
