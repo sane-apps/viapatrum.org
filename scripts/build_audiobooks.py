@@ -56,6 +56,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.request
@@ -85,8 +86,14 @@ LIMIT = 0.708              # -3 dBFS sample peak: AAC at 64k overshoots by 1-3 d
 FADE = int(0.010 * SR)     # 10 ms fade at each cut so a slice edge is not a click
 HEAD_S, GAP_S, TAIL_S, PREROLL_S = 0.5, 1.5, 1.5, 0.3
 BITRATE = "64k"
-ENCODE_VERSION = "m4b-v3 fade aac_at|aac cbr %s sr%d I%.0f lim%.3f gap%.1f" % (
+# Do not bump this to force a rebuild: a bump re-encoded all 417 works when ~48 needed it
+# (2026-12-08). Codec choice (aac_at on Mac, native aac on Linux) is not part of the key;
+# keep_valid() judges each existing output on its own.
+ENCODE_VERSION = "m4b-v2 fade aac_at cbr %s sr%d I%.0f lim%.3f gap%.1f" % (
     BITRATE, SR, TARGET_LUFS, LIMIT, GAP_S)
+# Keys written by builds since 0fda2d32 (m4b-v3); still accepted as "same inputs".
+LEGACY_ENCODE_VERSIONS = ("m4b-v3 fade aac_at|aac cbr %s sr%d I%.0f lim%.3f gap%.1f" % (
+    BITRATE, SR, TARGET_LUFS, LIMIT, GAP_S),)
 YEAR = "2026"
 # Same voice as the Listen page (build_site.py, /listen/ lede).
 NARRATION_NOTE = "The narration is a computer voice reading our modern English translation."
@@ -334,9 +341,9 @@ def source_id(ch: dict) -> str:
     return ("r2:" + ch["r2"]) if ch["r2"] else ch["src"]
 
 
-def inputs_hash(plan: dict) -> str:
+def inputs_hash(plan: dict, version: str | None = None) -> str:
     h = hashlib.sha256()
-    h.update(ENCODE_VERSION.encode())
+    h.update((version or ENCODE_VERSION).encode())
     h.update(json.dumps([plan["title"], plan["author"], plan["slug"], HASHED_NOTE]).encode())
     for ch in plan["chapters"]:
         if ch["r2"]:
@@ -409,6 +416,27 @@ def measure(src: Path, ident: str) -> dict:
     return res
 
 
+def probe_codec(path: Path) -> str:
+    p = subprocess.run([FFPROBE, "-v", "error", "-select_streams", "a:0", "-show_entries",
+                        "stream=codec_name", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True, timeout=60)
+    return p.stdout.strip()
+
+
+def keep_valid(plan: dict, old: dict | None, final: Path) -> bool:
+    """An existing output stays when its inputs are unchanged (any encode version),
+    the file is the one the manifest recorded, it is AAC, and its duration matches."""
+    if not old or not final.is_file() or final.stat().st_size != old.get("bytes"):
+        return False
+    versions = (ENCODE_VERSION,) + LEGACY_ENCODE_VERSIONS
+    if old.get("inputs_hash") not in {inputs_hash(plan, v) for v in versions}:
+        return False
+    if probe_codec(final) != "aac":
+        return False
+    want = old.get("expected_s") or 0
+    return want > 0 and abs(probe_duration(final) - want) <= 2.0
+
+
 def probe_duration(path: Path) -> float:
     p = subprocess.run([FFPROBE, "-v", "error", "-show_entries", "format=duration",
                         "-of", "csv=p=0", str(path)], capture_output=True, text=True, timeout=60)
@@ -473,9 +501,11 @@ class ChangedError(RuntimeError):
 
 def build_work(plan: dict, out_dir: Path) -> dict:
     slug = plan["slug"]
-    work_tmp = SCRATCH / "work" / slug
-    shutil.rmtree(work_tmp, ignore_errors=True)
-    work_tmp.mkdir(parents=True)
+    # Unique per call: no other job, retry or stale process can delete this job's
+    # .raw files; only this call removes its own directory.
+    base = SCRATCH / "work"
+    base.mkdir(parents=True, exist_ok=True)
+    work_tmp = Path(tempfile.mkdtemp(prefix="%s.%d." % (slug, os.getpid()), dir=base))
     try:
         return _build_work(plan, out_dir, work_tmp)
     finally:
@@ -859,6 +889,7 @@ def main(argv: list) -> int:
         log("a site ship holds outputs/ship.lock; dist may be mid-rebuild. Try later.")
         return 3
     take_lock()
+    shutil.rmtree(SCRATCH / "work", ignore_errors=True)  # we hold the lock: only dead runs' leftovers
     # Read the inject page-text cache but never write it (not ours).
     try:
         ia._PLAIN_CACHE = {k: tuple(v) for k, v in json.loads(PLAIN_CACHE.read_text(encoding="utf-8")).items()}
@@ -927,8 +958,7 @@ def main(argv: list) -> int:
         ihash = inputs_hash(p)
         old = manifest["works"].get(p["slug"])
         final = out_dir / ("%s.m4b" % p["slug"])
-        if (not args.force and old and old.get("inputs_hash") == ihash and final.is_file()
-                and final.stat().st_size == old.get("bytes")):
+        if not args.force and keep_valid(p, old, final):
             continue
         todo.append((p, ihash))
     todo.sort(key=lambda t: -t[0]["audio_s"])  # long works first, short ones fill in
