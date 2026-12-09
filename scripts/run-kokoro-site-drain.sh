@@ -15,12 +15,13 @@
 # Local synthesis costs $0: no spend_guard, no vendor receipt, and NARRATION_USD_PER_DAY is
 # deliberately unset so the cloud drain's spent daily cap can never block local work.
 set -u
+# portable (sane-local, 8 Dec 2026): runs on Linux or macOS; interpreter overridable with NARRATION_PY
 export PATH="/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 set -a; source "$HOME/.config/nv/env" >/dev/null 2>&1; set +a
 # 7 Dec 2026 (agy): Prefer Beelink SER8 sane-kokoro (:11436, 4x2 kokoro-onnx, 9.4x RT, 0.167 dB parity)
 # over the direct Gigabit cable so the 8 GB Mini never swaps; fall back to local torch/cpu only if Beelink is unreachable.
 if [ -z "${KOKORO_ENGINE:-}" ]; then
-  if curl -fsS --max-time 2 http://10.77.0.2:11436/health >/dev/null 2>&1 || curl -fsS --max-time 2 http://100.125.21.57:11436/health >/dev/null 2>&1; then
+  if curl -fsS --max-time 2 http://127.0.0.1:11436/health >/dev/null 2>&1 || curl -fsS --max-time 2 http://10.77.0.2:11436/health >/dev/null 2>&1 || curl -fsS --max-time 2 http://100.125.21.57:11436/health >/dev/null 2>&1; then
     export KOKORO_ENGINE=sane-local
     export SANE_LOCAL_KOKORO_WORKERS="${SANE_LOCAL_KOKORO_WORKERS:-4}"
   else

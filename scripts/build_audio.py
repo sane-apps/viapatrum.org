@@ -1324,7 +1324,7 @@ def _pressure_level() -> int:
             text=True,
         ).strip()
         return int(out)
-    except (OSError, ValueError):
+    except (OSError, ValueError, subprocess.CalledProcessError):  # Linux (sane-local): no such sysctl, 0 = normal
         return 0
 
 
@@ -1336,7 +1336,7 @@ def _memory_heat() -> int:
             text=True,
         ).strip()
         return int(out)
-    except (OSError, ValueError):
+    except (OSError, ValueError, subprocess.CalledProcessError):  # Linux (sane-local): no such sysctl, 0 = normal
         return 0
 
 

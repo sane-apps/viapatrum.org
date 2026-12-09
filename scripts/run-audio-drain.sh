@@ -8,6 +8,7 @@
 # It waits while a ship runs. Exit (exec passes it to launchd): 0 all read,
 # 75 another narrator holds the lock, 1 narrator blocked or an item failed.
 set -u
+# portable (sane-local, 8 Dec 2026): runs on Linux or macOS; interpreter overridable with NARRATION_PY
 export PATH="/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 set -a; source "$HOME/.config/nv/env" >/dev/null 2>&1; set +a
 export KOKORO_ENGINE=cf-worker CF_TTS_WORKERS=12  # 2026-10-03: narration runs in the viapatrum-narrator Worker, mp3s go straight to R2
@@ -24,7 +25,7 @@ export AUDIO_REVOICE=0 REVOICE_USD_PER_DAY=150
 # Vendor SOP: cf_tts needs a smoked receipt (< 4 h); refresh after 3 h.
 RECEIPTS="$HOME/SaneApps/infra/SaneProcess/outputs/llm-api-research"
 R=$(ls -t "$RECEIPTS"/*-cf-_cf_deepgram_aura-2-en.json 2>/dev/null | head -1)
-if [ -z "$R" ] || [ $(( $(date +%s) - $(stat -f %m "$R") )) -ge 10800 ]; then
+if [ -z "$R" ] || [ $(( $(date +%s) - $(stat -c %Y "$R" 2>/dev/null || stat -f %m "$R") )) -ge 10800 ]; then
   timeout 300 ruby "$HOME/SaneApps/infra/SaneProcess/scripts/llm_api_research_gate.rb" --provider cf \
     --model @cf/deepgram/aura-2-en --kind tts --purpose tts-render --notes "build_audio --drain via cf_tts" --smoke >/dev/null 2>&1
   R=$(ls -t "$RECEIPTS"/*-cf-_cf_deepgram_aura-2-en.json 2>/dev/null | head -1)
@@ -42,4 +43,4 @@ if ! timeout 120 python3 "$HOME/SaneApps/clients/translations/scripts/spend_guar
   exit 0
 fi
 cd "$HOME/SaneApps/websites/viapatrum.org" || exit 1
-exec /usr/bin/nice -n 10 "$HOME/Models/kokoro/.venv/bin/python" scripts/build_audio.py --drain
+exec /usr/bin/nice -n 10 "${NARRATION_PY:-$HOME/Models/kokoro/.venv/bin/python}" scripts/build_audio.py --drain
