@@ -206,6 +206,18 @@ class DrainExitTests(unittest.TestCase):
 
 class DeferralTests(unittest.TestCase):
 
+    def setUp(self):
+        # dummy work "w" is not in the certification queue; the gate has its own tests
+        p = mock.patch.object(B, "_require_certified", lambda work: None)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_uncertified_work_is_refused(self):
+        with self.assertRaises(SystemExit) as cm:
+            mock.patch.stopall()
+            B._require_certified("definitely-not-a-real-work")
+        self.assertIn("not certified", str(cm.exception))
+
     def test_render_stems_returns_75_when_deferred(self):
         with Env():
             with mock.patch.object(B, "_ship_busy", lambda: True):

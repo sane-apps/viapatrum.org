@@ -35,7 +35,10 @@ def _say(msg: str, err: bool = False) -> None:
     """One log line with its ISO time (2026-10-06: the drain log had none)."""
     print("%s %s" % (_now(), msg), file=sys.stderr if err else sys.stdout, flush=True)
 
-VOICE = "bm_daniel"
+# Default narrator for NEW works: am_michael (rules B6, owner pick by ear Nov 22 2026; matches
+# the Wesley pipeline). Recorded works keep their recorded voice (work_voices, B3/B4); this
+# never re-voices anything. Was bm_daniel until Dec 9 2026 (reconciled by pipeline enforcement).
+VOICE = "am_michael"
 # Defaults for NEW works on the Cloudflare engines (owner 2026-10-09: Aura-2 arcas
 # narrates, Aura-2 mars reads Scripture quotations; Muse rejected as too manual).
 # A recorded work keeps its own voices; these never re-voice anything.
@@ -290,6 +293,8 @@ def _sane_local_tts_wav(text: str, voice: str, speed: float, lang_code: str) -> 
     defaults = ("http://10.77.0.2:11436", "http://100.125.21.57:11436")
     lang_map = {"b": "en-gb", "a": "en-us"}
     lang = lang_map.get(lang_code, lang_code)
+    if voice[:2] in ("am", "af"):  # American Kokoro voices speak en-us whatever LANG says
+        lang = "en-us"
     payload = json.dumps({"text": text, "voice": voice, "speed": float(speed), "lang": lang}).encode("utf-8")
     urls = []
     for u in (env_url, _SANE_LOCAL_KOKORO_URL_CACHE, *defaults):
@@ -717,7 +722,11 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
         workers = max(1, int(os.environ.get("SANE_LOCAL_KOKORO_WORKERS", "4")))
         def _synth_one(item):
             i, say, final, wav = item
-            wav_bytes = _sane_local_tts_wav(say, voice, SPEED, LANG)
+            # Numbered points get a defined pause after the number (number_pause.py, element d)
+            wav_bytes = _number_pause().synth_numbered(
+                say, lambda t: _sane_local_tts_wav(t, voice, SPEED, LANG))
+            if wav_bytes is None:
+                wav_bytes = _sane_local_tts_wav(say, voice, SPEED, LANG)
             Path(wav).write_bytes(wav_bytes)
             if final is not None:
                 cache.commit(wav, final, say)
@@ -923,15 +932,66 @@ def _write_manifest(work: str, manifest: dict, total_sentences: int) -> None:
 
 
 
+def _number_pause():
+    gate_dir = Path.home() / "SaneApps/infra/SaneProcess/scripts/viapatrum-youtube"
+    if str(gate_dir) not in sys.path:
+        sys.path.insert(0, str(gate_dir))
+    import number_pause
+    return number_pause
+
+
+def _pronunciation_advisory(work: str, english_files, work_out: Path) -> None:
+    """Pronunciation/heteronym gate (element e) on the sentences about to be spoken. ADVISORY here,
+    not blocking: site text does not yet pass through the Wesley synthesis prep (numerals as words,
+    heteronym respelling), so 23 of 25 sampled certified works would trip G1/G3 and a hard block would
+    halt the whole drain. Result goes to <audio>/<work>/pronunciation-gate.json and the log; flip to
+    blocking once the prep is ported (see pipeline-enforcement-20261209/REPORT.md)."""
+    try:
+        _number_pause()  # puts the viapatrum-youtube dir on sys.path
+        import chain_gates
+        plan = []
+        for f in english_files:
+            for row in json.loads(f.read_text(encoding="utf-8")):
+                eng = row.get("english") if isinstance(row, dict) else None
+                for para in (eng if isinstance(eng, list) else [eng] if isinstance(eng, str) else []):
+                    plan += [{"idx": len(plan) + i, "synthesis_text": t}
+                             for i, t in enumerate(split_sentences(speak_text(para)))]
+        ok, fails = chain_gates.check_pronunciation(plan)
+        (work_out / "pronunciation-gate.json").write_text(
+            json.dumps({"ok": ok, "enforcement": "advisory", "sentences": len(plan), "fails": fails[:200]}, indent=1))
+        if not ok:
+            _say("%s: pronunciation gate (advisory) found %d issue(s); see pronunciation-gate.json" % (work, len(fails)))
+    except Exception as exc:  # advisory: never stop the drain
+        _say("%s: pronunciation gate could not run: %s" % (work, exc), err=True)
+
+
+def _require_certified(work: str) -> None:
+    """Certification gate (Stephan, Dec 9 2026): only certified text becomes audio.
+    Fails closed: uncertified, receipt-less or Pass A/B-failing text is refused
+    and logged to prod-state/certification-blocks.jsonl."""
+    gate_dir = Path.home() / "SaneApps/infra/SaneProcess/scripts/viapatrum-youtube"
+    if str(gate_dir) not in sys.path:
+        sys.path.insert(0, str(gate_dir))
+    try:
+        from certification_gate import check_certified
+    except Exception as exc:  # fail closed: a missing gate refuses
+        raise SystemExit("certification gate unavailable (%s): refusing audio for %s" % (exc, work))
+    ok, reasons = check_certified(work)
+    if not ok:
+        raise SystemExit("BLOCKED: %s is not certified; no audio. %s" % (work, "; ".join(reasons[:3])))
+
+
 def render_book(work: str, voice: str | None = None, quote_voice=_UNSET) -> dict:
     """Read a whole work in its own voices (work_voices): the recorded ones,
     the book's book.yml choice, or the explicit --voice / --quote-voice."""
+    _require_certified(work)
     book = BOOKS / work
     english_files = sorted((book / "translations").glob("*_english.json"))
     if not english_files:
         raise SystemExit("no English passages for %s" % work)
     work_out = OUT / work
     work_out.mkdir(parents=True, exist_ok=True)
+    _pronunciation_advisory(work, english_files, work_out)
     pipeline, cpu_fallback, mlx = _load_engine()
     old = _old_manifest(work)
     narrator, qv = work_voices(work, old, voice, quote_voice)
@@ -985,6 +1045,7 @@ def render_stems(work: str, stems: list[str]) -> int:
     The whole-book renderer would also re-read every tip file.
     Returns 75 (EX_TEMPFAIL) when it defers, so callers can tell it from done.
     """
+    _require_certified(work)
     level = _pressure_level()
     heat = _memory_heat()
     shipping = _ship_busy()
