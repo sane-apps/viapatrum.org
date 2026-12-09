@@ -85,7 +85,7 @@ LIMIT = 0.708              # -3 dBFS sample peak: AAC at 64k overshoots by 1-3 d
 FADE = int(0.010 * SR)     # 10 ms fade at each cut so a slice edge is not a click
 HEAD_S, GAP_S, TAIL_S, PREROLL_S = 0.5, 1.5, 1.5, 0.3
 BITRATE = "64k"
-ENCODE_VERSION = "m4b-v2 fade aac_at cbr %s sr%d I%.0f lim%.3f gap%.1f" % (
+ENCODE_VERSION = "m4b-v3 fade aac_at|aac cbr %s sr%d I%.0f lim%.3f gap%.1f" % (
     BITRATE, SR, TARGET_LUFS, LIMIT, GAP_S)
 YEAR = "2026"
 # Same voice as the Listen page (build_site.py, /listen/ lede).
@@ -532,7 +532,8 @@ def _build_work(plan: dict, out_dir: Path, work_tmp: Path) -> dict:
     cmd += ["-map", "0:a", "-map_metadata", "1", "-map_chapters", "1"]
     if cover:
         cmd += ["-map", "2:v", "-c:v", "copy", "-disposition:v:0", "attached_pic"]
-    cmd += ["-c:a", "aac_at", "-aac_at_mode", "cbr", "-b:a", BITRATE, "-ar", str(SR), "-ac", "1",
+    cmd += audio_codec_args()
+    cmd += ["-ar", str(SR), "-ac", "1",
             "-movflags", "+faststart", "-brand", "M4B ", "-f", "ipod", str(tmp_out)]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     deadline = 900 + total / SR / 4
@@ -730,11 +731,29 @@ def entry_for(plan: dict, final: Path, ihash: str, built: dict) -> dict:
 
 # ---------------------------------------------------------------- machine load
 
+def audio_codec_args() -> list:
+    """aac_at (Apple AudioToolbox) when this ffmpeg has it (Mac); otherwise
+    ffmpeg's native aac at a bitrate of at least 96k for mono speech (Linux)."""
+    global _AAC_AT
+    if _AAC_AT is None:
+        try:
+            out = subprocess.run([FFMPEG, "-hide_banner", "-encoders"], capture_output=True,
+                                 text=True, timeout=30).stdout
+        except (OSError, subprocess.SubprocessError):
+            out = ""
+        _AAC_AT = any(l.split()[1:2] == ["aac_at"] for l in out.splitlines())
+    if _AAC_AT:
+        return ["-c:a", "aac_at", "-aac_at_mode", "cbr", "-b:a", BITRATE]
+    return ["-c:a", "aac", "-b:a", max(BITRATE, "96k", key=lambda b: int(b[:-1]))]
+
+
+_AAC_AT = None
+
+
 def machine_ok() -> bool:
     try:
-        load1 = float(subprocess.check_output(["/usr/sbin/sysctl", "-n", "vm.loadavg"], text=True)
-                      .strip("{} \n").split()[0])
-    except (OSError, ValueError, IndexError):
+        load1 = os.getloadavg()[0]
+    except (OSError, AttributeError):
         load1 = 0.0
     # Encodes run at nice 20 and hold under ~300 MB, so only a crowded CPU or
     # critical memory (kernel level 4) holds a new work back.
