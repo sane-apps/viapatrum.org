@@ -69,3 +69,13 @@ Lane/book/area owners: translations docs/OWNERSHIP.md. Before regenerating
 data/publication-review.json, hold scripts/manifest_lock.py (acquire with
 agent+task, release after). Never hand-merge manifest conflicts: take one
 side and regenerate from the current tree. Commit only your own files.
+
+<!-- BEGIN mac-only-mini rule (Grok, Watchdog, 8 Dec 2026) -->
+## RULE (Stephan, 8 Dec 2026): the Mini runs Mac-only work
+Owner's words: "site build needs to happen on the linux box. only mac related things on mini." and "the mac is old and slow and limited. We need it for mac apps to test them etc but outside of that the new linux box is the workhorse. Run all agents there etc."
+- **Mini (8 GB M1):** Xcode builds and tests, iOS/macOS simulators, code signing, notarization, App Store Connect and Setapp uploads, and things that truly need macOS (Keychain-only, TCC, iMessage). Nothing else.
+- **sane-local (Beelink, Ubuntu 24.04, 32 GB):** site builds and deploys, recert/translation lanes, agent runtimes and loops (Claude, Codex, agy/Gemini, Spark/Muse, Grok, Cursor), scrapers, watchers, local LLM and audio work. Trigger Mac steps on the Mini from there.
+- **Heavy Mac work runs one at a time:** wrap simulator boots, xcodebuild, UI gates and release steps in `ruby scripts/SaneMaster.rb heavy_run --name <label> -- <cmd>` (the Mini heavy lock is a single flock, so only one runs). Never boot a simulator outside heavy_run.
+- **Enforced:** `~/.sanemaster/bin/job-run.sh` refuses (exit 0, with a message) any label listed in `~/.sanemaster/linux-only-labels` when it runs on macOS. `SANE_ALLOW_ON_MINI=1` overrides one run.
+- Why: on 8 Dec 2026 at 12:55 PM ET the Mini kernel-panicked (launchd assertion) after hours at load 200+, with 7 recert lanes, a site ship and a simulator boot stacked at once (595 processes, about 70 MB free memory).
+<!-- END mac-only-mini rule -->

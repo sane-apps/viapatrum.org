@@ -95,9 +95,12 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+# Host gate (13 Sep 2026: Mini only). Stephan 8 Dec 2026: "site build needs to happen on the
+# linux box. only mac related things on mini." So sane-local, the Linux build host, is allowed
+# too; any other host is still refused. Browser verification runs here with Chromium.
 case "$(hostname)" in
-  *[Mm]ini*) ;;
-  *) echo "BLOCKED: Fathers builds and browser verification run on the Mini" >&2; exit 1 ;;
+  *[Mm]ini*|sane-local*) ;;
+  *) echo "BLOCKED: Fathers builds and browser verification run on sane-local (Linux) or the Mini" >&2; exit 1 ;;
 esac
 
 # Release lock. scripts/ship_lock.py holds it in one small process that lets go
