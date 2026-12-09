@@ -1,0 +1,32 @@
+{
+ "book": "Nehemiah",
+ "title": "The Fathers on Nehemiah",
+ "generated": "2026-11-27",
+ "license": "CC BY 4.0",
+ "credit": "Via Patrum (viapatrum.org)",
+ "rules": "Larry Sanger's rules for Deep Dive Bible commentary editions (emails of 8 and 9 Nov 2026): comments of at most 6 adjacent verses (Selected at most 3); cuts marked with an ellipsis; square brackets for editorial additions only; paragraphs added; one-sentence capsule no longer than 40% of the comment. Every word outside brackets is Via Patrum's published translation, checked by script.",
+ "scope": "Church Fathers (all died by 749) in works published on viapatrum.org as of 9 Nov 2026.",
+ "comment_count": 1,
+ "selected_count": 1,
+ "comments": [
+  {
+   "id": "NEH09-001",
+   "chapter": 9,
+   "verse_start": 20,
+   "verse_end": 20,
+   "capsule": "Nehemiah's words about God's 'good Spirit' instructing Israel confirm that the Holy Spirit is wholly good by nature, equal with Father and Son.",
+   "comment": "… But the Holy Spirit, as was said before, is the very Good that lacks nothing, the good that is whole, always and toward all, and not second to the one and first Good. On this point too he has received testimonies equal to those given the Father and the Son, as was shown in the first book. So Ezra, who spoke boldly to the divine goodness because he knew that, even if one stumbles, no harm can come from that goodness, prophesied: “And you gave your good Spirit to instruct them” (Nehemiah 9:20). …",
+   "editions": [
+    "complete",
+    "selected"
+   ],
+   "selected_reason": "Explains the phrase 'thy good spirit to instruct them' in Nehemiah 9:20 as testimony to the Spirit's divine goodness.",
+   "author": "Didymus the Blind",
+   "work": "On the Trinity",
+   "work_slug": "didymus-de-trinitate",
+   "section": "u15-rem-early",
+   "url": "https://viapatrum.org/works/didymus-de-trinitate/u15-rem-early/",
+   "from_cite": true
+  }
+ ]
+}

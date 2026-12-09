@@ -1,0 +1,32 @@
+{
+ "book": "Ezra",
+ "title": "The Fathers on Ezra",
+ "generated": "2026-11-27",
+ "license": "CC BY 4.0",
+ "credit": "Via Patrum (viapatrum.org)",
+ "rules": "Larry Sanger's rules for Deep Dive Bible commentary editions (emails of 8 and 9 Nov 2026): comments of at most 6 adjacent verses (Selected at most 3); cuts marked with an ellipsis; square brackets for editorial additions only; paragraphs added; one-sentence capsule no longer than 40% of the comment. Every word outside brackets is Via Patrum's published translation, checked by script.",
+ "scope": "Church Fathers (all died by 749) in works published on viapatrum.org as of 9 Nov 2026.",
+ "comment_count": 1,
+ "selected_count": 1,
+ "comments": [
+  {
+   "id": "EZR07-001",
+   "chapter": 7,
+   "verse_start": 6,
+   "verse_end": 6,
+   "capsule": "After Jerusalem's capture and the temple's restoration under Zerubbabel, Ezra the scribe introduced the later Hebrew script for the Law.",
+   "comment": "That the Hebrews have twenty-two letters is attested also by the language of the Syrians and the Chaldeans, which is for the most part close to Hebrew. For they too have twenty-two elements with the same sound, but different characters. The Samaritans also habitually write the Law of Moses with the same number of letters, differing only in shapes and points. And it is certain that Ezra the scribe, the teacher of the Law, after the capture of Jerusalem and the restoration of the temple under Zerubbabel, discovered other letters which we now use, since up to that time the characters of the Samaritans and the Hebrews had been the same. In the book of Numbers also this same reckoning is mystically shown under the census of the Levites and priests. …",
+   "editions": [
+    "complete",
+    "selected"
+   ],
+   "selected_reason": "Records early patristic witness to Ezra's role as scribe and teacher of the Law after the return from Babylon.",
+   "author": "Jerome",
+   "work": "Prefaces to the Books of Samuel and Kings, the Books of Solomon, and Daniel",
+   "work_slug": "jerome-prefaces-to-the-scriptures",
+   "section": "samuel-kings",
+   "url": "https://viapatrum.org/works/jerome-prefaces-to-the-scriptures/samuel-kings/",
+   "from_cite": true
+  }
+ ]
+}

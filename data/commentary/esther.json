@@ -1,0 +1,70 @@
+{
+ "book": "Esther",
+ "title": "The Fathers on Esther",
+ "generated": "2026-11-27",
+ "license": "CC BY 4.0",
+ "credit": "Via Patrum (viapatrum.org)",
+ "rules": "Larry Sanger's rules for Deep Dive Bible commentary editions (emails of 8 and 9 Nov 2026): comments of at most 6 adjacent verses (Selected at most 3); cuts marked with an ellipsis; square brackets for editorial additions only; paragraphs added; one-sentence capsule no longer than 40% of the comment. Every word outside brackets is Via Patrum's published translation, checked by script.",
+ "scope": "Church Fathers (all died by 749) in works published on viapatrum.org as of 9 Nov 2026.",
+ "comment_count": 3,
+ "selected_count": 3,
+ "comments": [
+  {
+   "id": "EST03-001",
+   "chapter": 3,
+   "verse_start": 2,
+   "verse_end": 2,
+   "capsule": "Mordecai's refusal to bow to Haman models the believer's stand not to put human glory above God's.",
+   "comment": "It was not only long ago that Nebuchadnezzar set up the “golden image” (Daniel 3:1), nor only then that he threatened Hananiah, Azariah and Mishael that, if they did not worship, he would throw them “into the furnace of fire” (Daniel 3:6). Even now Nebuchadnezzar says the same things to us, the true Hebrews, those who cross over. But, so that we may know by experience the heavenly dew that quenches every fire from us and cools our ruling mind, let us imitate those holy men. Perhaps even now Haman wants you, the Mordecais, to bow down to him (Esther 3:2); but you, Israel, must say: “I will not set the glory of men above the glory of God.” …",
+   "editions": [
+    "complete",
+    "selected"
+   ],
+   "selected_reason": "Applies Mordecai's refusal in Esther 3:2 directly to faithful endurance under persecution.",
+   "author": "Origen of Alexandria",
+   "work": "Exhortation to Martyrdom",
+   "work_slug": "origen-exhortation-to-martyrdom",
+   "section": "33",
+   "url": "https://viapatrum.org/works/origen-exhortation-to-martyrdom/33/",
+   "from_cite": true
+  },
+  {
+   "id": "EST04-001",
+   "chapter": 4,
+   "verse_start": 16,
+   "verse_end": 16,
+   "capsule": "Esther risked her life with fasting and humility, and God saw her lowliness and rescued Israel.",
+   "comment": "… No less did Esther, perfect in faith, put herself in danger, so that she might rescue the nation of Israel that was about to perish. For through her fasting and her humility she entreated the All-Seeing Master of the ages, who saw the lowliness of her soul and rescued the people for whose sake she had faced danger.",
+   "editions": [
+    "complete",
+    "selected"
+   ],
+   "selected_reason": "First-century witness praising Esther's faith, fasting, and humility before the king in Esther 4:16.",
+   "author": "Clement of Rome",
+   "work": "First Clement: The Letter to the Corinthians",
+   "work_slug": "clement-rome-corinthians",
+   "section": "55",
+   "url": "https://viapatrum.org/works/clement-rome-corinthians/55/",
+   "from_cite": true
+  },
+  {
+   "id": "EST07-001",
+   "chapter": 7,
+   "verse_start": 9,
+   "verse_end": 10,
+   "capsule": "Haman being hanged on the very wood he prepared for Mordecai shows how the enemies of truth fall into their own snare.",
+   "comment": "Even if the trappers and hunters seek to catch my foot, as if to throw it into a trap, I do not suffer this because I keep my eyes toward the Lord at all times. For often the settings of the wicked snares are called the disciplines of the Divine: 'the foot was caught in that trap which they hid' (Psalm 9:15). Frequently the enemies of truth prepare traps, and by catching others in these traps, they themselves are snared. And there is such a thing in history: Haman prepared wood in order to crucify the righteous Mordecai, and he himself was crucified upon it. And concerning this great man it is said: 'He dug a pit and hollowed it out, and he will fall into the pit which he made' (Psalm 7:15). Even if these things do not happen in this life, they certainly happen in the life to come, caught in the trap which he prepared. …",
+   "editions": [
+    "complete",
+    "selected"
+   ],
+   "selected_reason": "Reads Haman's fate in Esther 7:9-10 as a historical illustration of Psalm 7:15's justice.",
+   "author": "Didymus the Blind",
+   "work": "Commentary on the Psalms",
+   "work_slug": "didymus-commentarii-psalmos",
+   "section": "u14-rem-mid",
+   "url": "https://viapatrum.org/works/didymus-commentarii-psalmos/u14-rem-mid/",
+   "from_cite": true
+  }
+ ]
+}

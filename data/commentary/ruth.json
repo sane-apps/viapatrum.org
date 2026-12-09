@@ -1,0 +1,50 @@
+{
+ "book": "Ruth",
+ "title": "The Fathers on Ruth",
+ "generated": "2026-11-27",
+ "license": "CC BY 4.0",
+ "credit": "Via Patrum (viapatrum.org)",
+ "rules": "Larry Sanger's rules for Deep Dive Bible commentary editions (emails of 8 and 9 Nov 2026): comments of at most 6 adjacent verses (Selected at most 3); cuts marked with an ellipsis; square brackets for editorial additions only; paragraphs added; one-sentence capsule no longer than 40% of the comment. Every word outside brackets is Via Patrum's published translation, checked by script.",
+ "scope": "Church Fathers (all died by 749) in works published on viapatrum.org as of 9 Nov 2026.",
+ "comment_count": 2,
+ "selected_count": 1,
+ "comments": [
+  {
+   "id": "RU01-001",
+   "chapter": 1,
+   "verse_start": 4,
+   "verse_end": 4,
+   "capsule": "Ruth prefigures the Gentiles joining Israel, and the law barring Moabites does not shut out the righteous.",
+   "comment": "And the name of the second was Ruth (Ruth 1:4). Ruth bears a type of the Gentiles, for she left behind her ancestral customs and was joined to the Israelite way of life. But we must ask how Ruth, being a Moabite, entered the assembly of God when the law forbids a Moabite from entering (Deuteronomy 23:3). And seeking this, I apply the saying: “The law is not laid down for the righteous, but for the lawless and disobedient” (1 Timothy 1:9).",
+   "editions": [
+    "complete",
+    "selected"
+   ],
+   "selected_reason": "Directly explains how Ruth the Moabite enters Israel despite Deuteronomy 23:3.",
+   "author": "Origen of Alexandria",
+   "work": "On Ruth",
+   "work_slug": "origen-ruth-scrap",
+   "section": "frag-open",
+   "url": "https://viapatrum.org/works/origen-ruth-scrap/frag-open/",
+   "from_cite": true
+  },
+  {
+   "id": "RU02-001",
+   "chapter": 2,
+   "verse_start": 14,
+   "verse_end": 14,
+   "capsule": "In Ruth's meal, 'morsel' means a small piece of bread dipped in vinegar.",
+   "comment": "… “But you deprived the hungry of a morsel.” Why do I say, he says, that you did not give to the one in need, when you even took from the hungry man the small comfort of bread? For by “morsel” he means a piece of bread, as it stands also in Ruth: “Dip your morsel in the vinegar” (Ruth 2:14). …",
+   "editions": [
+    "complete"
+   ],
+   "selected_reason": "",
+   "author": "Origen of Alexandria",
+   "work": "Homilies on Job",
+   "work_slug": "origen-job-homilies",
+   "section": "u01-rem-close",
+   "url": "https://viapatrum.org/works/origen-job-homilies/u01-rem-close/",
+   "from_cite": true
+  }
+ ]
+}

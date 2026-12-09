@@ -1,0 +1,32 @@
+{
+ "book": "3 John",
+ "title": "The Fathers on 3 John",
+ "generated": "2026-11-27",
+ "license": "CC BY 4.0",
+ "credit": "Via Patrum (viapatrum.org)",
+ "rules": "Larry Sanger's rules for Deep Dive Bible commentary editions (emails of 8 and 9 Nov 2026): comments of at most 6 adjacent verses (Selected at most 3); cuts marked with an ellipsis; square brackets for editorial additions only; paragraphs added; one-sentence capsule no longer than 40% of the comment. Every word outside brackets is Via Patrum's published translation, checked by script.",
+ "scope": "Church Fathers (all died by 749) in works published on viapatrum.org as of 9 Nov 2026.",
+ "comment_count": 1,
+ "selected_count": 1,
+ "comments": [
+  {
+   "id": "3JN01-001",
+   "chapter": 1,
+   "verse_start": 11,
+   "verse_end": 11,
+   "capsule": "Seeing God belongs to a pure heart doing good, not to physical eyes, which even an evil-doer can have.",
+   "comment": "The good-doer, in practice and in contemplation, having God — Christ — existing as the true light, is far from darkness and from Beliar. But since doing evil is the opposite of doing good, the evil-doer, by this very activity, being of Beliar and of darkness, has not seen God nor has any knowledge of him (3 John 1:11): “for everyone who sins has not seen God nor known him” (1 John 3:6). Since seeing a body or not seeing it is recognized by using sight or not using it — the sensible object being seen by the evil-doer too, if he has sight, but not seen by the one deprived of sight, even if he be a good-doer — it is shown indisputably by the same things together: that to the good-doer, because he has a pure heart, he is seen, even if he lacks sight; but he is not seen by the evil-doer, even if he be most sharp-sighted. He presents that doing good and doing evil are opposites and therefore incompatible, both from “turn away from evil and do good” (Psalm 37:27; LXX 36:27) and from the passages written similarly. …",
+   "editions": [
+    "complete",
+    "selected"
+   ],
+   "selected_reason": "Explains what 'hath not seen God' means in 3 John 1:11 by contrasting physical sight with a pure heart.",
+   "author": "Didymus the Blind",
+   "work": "Notes on the Catholic Epistles",
+   "work_slug": "didymus-enarratio-catholicas",
+   "section": "u03-rem-early",
+   "url": "https://viapatrum.org/works/didymus-enarratio-catholicas/u03-rem-early/",
+   "from_cite": true
+  }
+ ]
+}
