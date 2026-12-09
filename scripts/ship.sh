@@ -171,7 +171,7 @@ fi
 # ship stops. FATHERS_FREE_GB_TEST can only lower the number, so tests can fake
 # a full disk but nothing can skip the floor (scripts/builder_gate_test.py).
 FREE_GB="$(python3 -c 'import os, shutil
-g = shutil.disk_usage("/System/Volumes/Data").free // 2**30
+g = shutil.disk_usage("/System/Volumes/Data" if os.path.isdir("/System/Volumes/Data") else "/").free // 2**30  # Linux: / (same fallback as build_site._free_gb)
 t = os.environ.get("FATHERS_FREE_GB_TEST", "")
 print(min(g, int(t)) if t.isdigit() else g)' 2>/dev/null)"
 if ! [[ "$FREE_GB" =~ ^[0-9]+$ ]]; then
