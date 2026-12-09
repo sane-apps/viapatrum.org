@@ -493,7 +493,7 @@ _ws = re.search(
 _ws_caps = re.search(
     r"\bPHYS\b|\bOCR\b|\bCOMPLETE\b|\bCLOSEOUT\b|\bFINIS\b|\bTODO\b"
     r"|FOUND PHYS|NOT FOUND|Liber [IVX]+\b|Exercitatio|\bPG \d|\bANF \d"
-    r"|Salmond|Crombie|Walford|Routh|Bidez|Vossius|Wither|Migne",
+    r"|Salmond|Crombie|Walford|Routh|Bidez|Vossius|\bWither\b|Migne",
     works_html)
 assert not _ws and not _ws_caps, "Works catalogue shows worksheet scaffolding"
 assert len(page.rows) > 0, "No author-entry rows on Works"

@@ -3073,7 +3073,7 @@ def mast_meta_line(w: dict, edition_label: str, scope: str = "") -> tuple[str, b
     # Notes on the date ("(Oxford reprint of 1621 St Andrews; Reformed)") go to About.
     period = re.sub(r"\s*\([^()]*\)", "", format_bc_ad(w.get("period") or "")).strip()
     # "c. 9th cent.? AD" -> "perhaps in the 9th century AD".
-    cent = re.fullmatch(r"(?:c\.\s*)?(\d+(?:st|nd|rd|th))\s+cent(?:\.|ury)?(\?)?\s*(AD|BC)?\??", period)
+    cent = re.fullmatch(r"(?:c\.\s*)?(\d+(?:st|nd|rd|th)(?:\s*[–-]\s*\d+(?:st|nd|rd|th))?)\s+cent(?:\.|ury)?(\?)?\s*(AD|BC)?\??", period)
     if cent:
         period = f"{'perhaps ' if '?' in period else ''}in the {cent.group(1)} century {cent.group(3) or 'AD'}"
     elif "?" in period:
