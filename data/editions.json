@@ -301,6 +301,18 @@
     "notes": []
    }
   ],
+  "arethas-fragmenta-1cor": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "e89c31e008cd760d",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "asterius-homilia-9": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -359,6 +371,18 @@
     "notes": []
    }
   ],
+  "athanasius-epistula-marcellinum": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "e77f30a0cc14dae1",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "athanasius-epistula-maximum": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -387,6 +411,18 @@
     "hash": "9713f6b6b5a84c0f",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "athanasius-in-illud-omnia": [
+   {
+    "at": "2026-11-29T17:10:16-05:00",
+    "counts": null,
+    "date": "2026-11-29",
+    "hash": "e793340fff4af84f",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "athanasius-scholia-job": [
@@ -419,6 +455,30 @@
     "notes": []
    }
   ],
+  "augustine-adulterous-marriages": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "f4e4c425f47a2a34",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "augustine-against-the-fundamental-letter": [
+   {
+    "at": "2026-11-25T00:04:04-05:00",
+    "counts": null,
+    "date": "2026-11-25",
+    "hash": "55033ce5dfba9d84",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "augustine-care-for-the-dead": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -430,6 +490,23 @@
     "kind": "first",
     "notes": [
      "2 Scripture references corrected"
+    ]
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 2
+    },
+    "date": "2026-11-18",
+    "hash": "2de7ef115e42fe98",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 2 sentences"
     ]
    }
   ],
@@ -455,6 +532,23 @@
     "hash": "e265abd89c3c2200",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 3
+    },
+    "date": "2026-11-18",
+    "hash": "c9d3cf19ca9724eb",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 3 sentences"
+    ]
    }
   ],
   "augustine-proceedings-with-emeritus": [
@@ -583,6 +677,18 @@
     ]
    }
   ],
+  "basil-homilia-lacisis": [
+   {
+    "at": "2026-11-19T17:57:16-05:00",
+    "counts": null,
+    "date": "2026-11-19",
+    "hash": "1037ded3e1d964c0",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "basil-homilia-misericordia-judicio": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -671,6 +777,18 @@
     "notes": []
    }
   ],
+  "carpus-papylus-agathonice": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "8ee56b6e9bfc5a6d",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "chrysostom-catecheses-illuminandos": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -731,6 +849,18 @@
     "notes": []
    }
   ],
+  "chrysostom-in-principium-actorum": [
+   {
+    "at": "2026-12-05T15:34:22-05:00",
+    "counts": null,
+    "date": "2026-12-05",
+    "hash": "9776fb53260d3526",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "chrysostom-in-romanum": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -739,6 +869,18 @@
     "hash": "b5e6086193aa9dd8",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "chrysostom-salutate-priscillam": [
+   {
+    "at": "2026-11-27T16:18:09-05:00",
+    "counts": null,
+    "date": "2026-11-27",
+    "hash": "23940cfb38a712ae",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "clement-alexandria-newly-baptized": [
@@ -759,6 +901,35 @@
     "hash": "3b771a5be562eb6a",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 6
+    },
+    "date": "2026-11-18",
+    "hash": "8dc77b3ef70f1546",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 6 sentences"
+    ]
+   }
+  ],
+  "clement-rome-corinthians": [
+   {
+    "at": "2026-11-24T11:01:48-05:00",
+    "counts": null,
+    "date": "2026-11-24",
+    "hash": "cced915a10fa6ffe",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "conon-gardener": [
@@ -769,6 +940,18 @@
     "hash": "0c8b5d5f283cf36a",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "council-of-laodicea-canons": [
+   {
+    "at": "2026-11-24T11:01:48-05:00",
+    "counts": null,
+    "date": "2026-11-24",
+    "hash": "891f95214cd8ea4f",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "crocius-syntagma": [
@@ -809,6 +992,30 @@
     "kind": "change",
     "notes": [
      "1 Scripture reference corrected"
+    ]
+   }
+  ],
+  "cyprian-on-the-good-of-patience": [
+   {
+    "at": "2026-12-04T15:10:36-05:00",
+    "counts": null,
+    "date": "2026-12-04",
+    "hash": "5d76fccd7c7ae9da",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "cyprian-on-the-lords-prayer": [
+   {
+    "at": "2026-11-25T23:16:32-05:00",
+    "counts": null,
+    "date": "2026-11-25",
+    "hash": "e53a95eae6a4e625",
+    "kind": "added",
+    "notes": [
+     "added to the library"
     ]
    }
   ],
@@ -1111,6 +1318,25 @@
     "hash": "13921c3548ecea6d",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-01T16:46:00-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 8,
+     "removed": 0,
+     "sentences": 33
+    },
+    "date": "2026-12-01",
+    "hash": "5f0ff1be1fe31e00",
+    "kind": "change",
+    "notes": [
+     "8 Scripture references corrected",
+     "wording corrected in 33 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "cyril-epistula-domnum": [
@@ -1155,6 +1381,25 @@
     "notes": [
      "1 Scripture reference corrected"
     ]
+   },
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 32,
+     "layout": 0,
+     "refs": 191,
+     "removed": 0,
+     "sentences": 1289
+    },
+    "date": "2026-12-08",
+    "hash": "ceaafa53d7bbb386",
+    "kind": "change",
+    "notes": [
+     "191 Scripture references corrected",
+     "wording corrected in 1,289 sentences",
+     "32 section titles corrected"
+    ]
    }
   ],
   "cyril-fragmenta-2-corinthios": [
@@ -1165,6 +1410,25 @@
     "hash": "0ecd2b2764ef89aa",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 17,
+     "layout": 0,
+     "refs": 117,
+     "removed": 0,
+     "sentences": 721
+    },
+    "date": "2026-12-08",
+    "hash": "ee1fa52e2e519cf8",
+    "kind": "change",
+    "notes": [
+     "117 Scripture references corrected",
+     "wording corrected in 721 sentences",
+     "17 section titles corrected"
+    ]
    }
   ],
   "cyril-fragmenta-acta-catholicas": [
@@ -1197,6 +1461,25 @@
      "65 Scripture references corrected",
      "wording corrected in 206 sentences",
      "1 section title corrected"
+    ]
+   },
+   {
+    "at": "2026-12-06T15:40:02-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 16,
+     "layout": 0,
+     "refs": 81,
+     "removed": 0,
+     "sentences": 520
+    },
+    "date": "2026-12-06",
+    "hash": "bdf7a0d92e90fde5",
+    "kind": "change",
+    "notes": [
+     "81 Scripture references corrected",
+     "wording corrected in 520 sentences",
+     "16 section titles corrected"
     ]
    }
   ],
@@ -1325,6 +1608,25 @@
     "hash": "b41429ea3985b931",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 12,
+     "layout": 0,
+     "refs": 29,
+     "removed": 0,
+     "sentences": 273
+    },
+    "date": "2026-12-08",
+    "hash": "6921a9f72b9a4d29",
+    "kind": "change",
+    "notes": [
+     "29 Scripture references corrected",
+     "wording corrected in 273 sentences",
+     "12 section titles corrected"
+    ]
    }
   ],
   "cyril-fragmenta-romanos": [
@@ -1423,6 +1725,18 @@
     "hash": "dfe73cf01074f5f9",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "cyril-in-parabolam-vineae": [
+   {
+    "at": "2026-11-23T12:39:32-05:00",
+    "counts": null,
+    "date": "2026-11-23",
+    "hash": "ceb38fc42d9a48ed",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "cyril-isaiah": [
@@ -1583,6 +1897,23 @@
     "hash": "c34cdba3ca8d151c",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 2
+    },
+    "date": "2026-11-18",
+    "hash": "f9dfab9a18ec4d20",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 2 sentences"
+    ]
    }
   ],
   "didymus-commentarii-ecclesiasten": [
@@ -1827,6 +2158,25 @@
     "notes": [
      "16 Scripture references corrected"
     ]
+   },
+   {
+    "at": "2026-11-29T17:10:16-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 16,
+     "layout": 0,
+     "refs": 120,
+     "removed": 0,
+     "sentences": 479
+    },
+    "date": "2026-11-29",
+    "hash": "26d06dac04ca9133",
+    "kind": "change",
+    "notes": [
+     "120 Scripture references corrected",
+     "wording corrected in 479 sentences",
+     "16 section titles corrected"
+    ]
    }
   ],
   "diognetus-epistle": [
@@ -1853,6 +2203,23 @@
     "kind": "change",
     "notes": [
      "38 Scripture references corrected"
+    ]
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 1
+    },
+    "date": "2026-11-18",
+    "hash": "9effaf139e6635fe",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 1 sentence"
     ]
    }
   ],
@@ -1935,6 +2302,25 @@
     "hash": "cdd2974ff11cf415",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T13:19:42-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 8,
+     "removed": 0,
+     "sentences": 40
+    },
+    "date": "2026-11-25",
+    "hash": "a83773cb9c9c4d9e",
+    "kind": "change",
+    "notes": [
+     "8 Scripture references corrected",
+     "wording corrected in 40 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "epiphanius-de-fide": [
@@ -2005,6 +2391,25 @@
     "hash": "01722113606b79d3",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T13:19:42-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 2,
+     "removed": 0,
+     "sentences": 53
+    },
+    "date": "2026-11-25",
+    "hash": "eaddab2d3c82f258",
+    "kind": "change",
+    "notes": [
+     "2 Scripture references corrected",
+     "wording corrected in 53 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "epiphanius-enumeratio-lxxii-prophetarum-et-prophetissarum": [
@@ -2099,6 +2504,25 @@
     "hash": "e6c6730c7ce7c109",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T15:05:40-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 15,
+     "removed": 0,
+     "sentences": 101
+    },
+    "date": "2026-11-25",
+    "hash": "9575043ff5fb04b8",
+    "kind": "change",
+    "notes": [
+     "15 Scripture references corrected",
+     "wording corrected in 101 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "epiphanius-homilia-in-christi-resurrectionem": [
@@ -2163,6 +2587,25 @@
     "hash": "f857cb9f45a184a4",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-26T03:40:09-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 3,
+     "removed": 0,
+     "sentences": 146
+    },
+    "date": "2026-11-26",
+    "hash": "428d14bf82a0983f",
+    "kind": "change",
+    "notes": [
+     "3 Scripture references corrected",
+     "wording corrected in 146 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "epiphanius-liturgia-praesanctificatorum": [
@@ -2270,6 +2713,18 @@
     "hash": "59b171c0433616b6",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "eusebius-fragmenta-danielem": [
+   {
+    "at": "2026-12-05T17:36:42-05:00",
+    "counts": null,
+    "date": "2026-12-05",
+    "hash": "130e344823eb2cbf",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "eusebius-letter-flacillus": [
@@ -2425,6 +2880,25 @@
     "kind": "first",
     "notes": [
      "7 Scripture references corrected"
+    ]
+   },
+   {
+    "at": "2026-11-27T03:12:18-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 8,
+     "layout": 0,
+     "refs": 18,
+     "removed": 0,
+     "sentences": 164
+    },
+    "date": "2026-11-27",
+    "hash": "cd402dcddcb5ff2b",
+    "kind": "change",
+    "notes": [
+     "18 Scripture references corrected",
+     "wording corrected in 164 sentences",
+     "8 section titles corrected"
     ]
    }
   ],
@@ -2613,6 +3087,25 @@
     "hash": "a98ae77e08c0c474",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-26T03:40:09-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 3,
+     "removed": 0,
+     "sentences": 100
+    },
+    "date": "2026-11-26",
+    "hash": "4c0182a538fda6b3",
+    "kind": "change",
+    "notes": [
+     "3 Scripture references corrected",
+     "wording corrected in 100 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "evagrius-expositio-proverbia": [
@@ -2641,6 +3134,25 @@
     "notes": [
      "2 Scripture references corrected"
     ]
+   },
+   {
+    "at": "2026-11-25T07:38:43-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 7,
+     "removed": 0,
+     "sentences": 57
+    },
+    "date": "2026-11-25",
+    "hash": "b3033ecd4d778e1d",
+    "kind": "change",
+    "notes": [
+     "7 Scripture references corrected",
+     "wording corrected in 57 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "evagrius-institutio-monachos": [
@@ -2655,6 +3167,25 @@
     "notes": [
      "2 Scripture references corrected"
     ]
+   },
+   {
+    "at": "2026-11-23T22:02:36-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 5,
+     "removed": 0,
+     "sentences": 39
+    },
+    "date": "2026-11-23",
+    "hash": "d074f6728e883460",
+    "kind": "change",
+    "notes": [
+     "5 Scripture references corrected",
+     "wording corrected in 39 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "evagrius-practicus": [
@@ -2665,6 +3196,23 @@
     "hash": "6ad08ebbc923da28",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-08T23:50:24-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 4
+    },
+    "date": "2026-12-08",
+    "hash": "c9e863c63d30fadf",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 4 sentences"
+    ]
    }
   ],
   "evagrius-rerum-monachalium": [
@@ -2721,6 +3269,25 @@
     "notes": [
      "2 Scripture references corrected"
     ]
+   },
+   {
+    "at": "2026-11-25T07:38:43-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 3,
+     "removed": 0,
+     "sentences": 73
+    },
+    "date": "2026-11-25",
+    "hash": "0ec501a6f5a8c74e",
+    "kind": "change",
+    "notes": [
+     "3 Scripture references corrected",
+     "wording corrected in 73 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "evagrius-spiritales-sententiae": [
@@ -2731,6 +3298,24 @@
     "hash": "a84afda8f4116100",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T07:38:43-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 80
+    },
+    "date": "2026-11-25",
+    "hash": "7866c97c3460f51d",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 80 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "gennadius-fragmenta-corinthios": [
@@ -2821,6 +3406,90 @@
     "notes": []
    }
   ],
+  "gregory-nazianzus-oration-10": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "67dfb856a99f5d46",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "gregory-nazianzus-oration-19": [
+   {
+    "at": "2026-12-01T22:12:12-05:00",
+    "counts": null,
+    "date": "2026-12-01",
+    "hash": "8e3415c28e360491",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "gregory-nazianzus-oration-24": [
+   {
+    "at": "2026-11-18T01:24:53-05:00",
+    "counts": null,
+    "date": "2026-11-18",
+    "hash": "c2368e9e047d2aa4",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "gregory-nazianzus-oration-34": [
+   {
+    "at": "2026-11-17T01:09:55-05:00",
+    "counts": null,
+    "date": "2026-11-17",
+    "hash": "58372d207cac01ed",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "gregory-nazianzus-oration-36": [
+   {
+    "at": "2026-11-17T01:09:55-05:00",
+    "counts": null,
+    "date": "2026-11-17",
+    "hash": "22ea076a97f97bc6",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "gregory-nyssa-de-oratione-dominica": [
+   {
+    "at": "2026-12-04T09:27:59-05:00",
+    "counts": null,
+    "date": "2026-12-04",
+    "hash": "46711eb83a8d1334",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "gregory-nyssa-in-ascensionem": [
+   {
+    "at": "2026-12-08T21:28:47-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "2713cfad073dcee3",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "gregory-thaumaturgus-ad-tatianum-de-anima": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -2829,6 +3498,24 @@
     "hash": "916c27fc4560985c",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T00:04:04-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 7,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 73
+    },
+    "date": "2026-11-25",
+    "hash": "8e6965aed296436c",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 73 sentences",
+     "7 section titles corrected"
+    ]
    }
   ],
   "gregory-thaumaturgus-de-fide-xii": [
@@ -2839,6 +3526,25 @@
     "hash": "3581714a69fddc7e",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T00:04:04-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 10,
+     "layout": 0,
+     "refs": 49,
+     "removed": 0,
+     "sentences": 71
+    },
+    "date": "2026-11-25",
+    "hash": "64a01bd98120ec96",
+    "kind": "change",
+    "notes": [
+     "49 Scripture references corrected",
+     "wording corrected in 71 sentences",
+     "10 section titles corrected"
+    ]
    }
   ],
   "gregory-thaumaturgus-ecclesiastes-metaphrase": [
@@ -2849,6 +3555,25 @@
     "hash": "0a4ed02b7b164cd1",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T07:38:43-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 26,
+     "layout": 0,
+     "refs": 198,
+     "removed": 0,
+     "sentences": 282
+    },
+    "date": "2026-11-25",
+    "hash": "a0568d7e55ea1cb2",
+    "kind": "change",
+    "notes": [
+     "198 Scripture references corrected",
+     "wording corrected in 282 sentences",
+     "26 section titles corrected"
+    ]
    }
   ],
   "gregory-thaumaturgus-epistula-canonica": [
@@ -2859,6 +3584,25 @@
     "hash": "40402759fe72b9ef",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-24T11:01:48-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 10,
+     "layout": 0,
+     "refs": 10,
+     "removed": 0,
+     "sentences": 49
+    },
+    "date": "2026-11-24",
+    "hash": "737a0353bcce7bc0",
+    "kind": "change",
+    "notes": [
+     "10 Scripture references corrected",
+     "wording corrected in 49 sentences",
+     "10 section titles corrected"
+    ]
    }
   ],
   "gregory-thaumaturgus-expositio-fidei": [
@@ -2879,6 +3623,25 @@
     "hash": "bd2c0021e5918192",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T00:04:04-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 20,
+     "layout": 0,
+     "refs": 34,
+     "removed": 0,
+     "sentences": 114
+    },
+    "date": "2026-11-25",
+    "hash": "0a0649649b6de49c",
+    "kind": "change",
+    "notes": [
+     "34 Scripture references corrected",
+     "wording corrected in 114 sentences",
+     "20 section titles corrected"
+    ]
    }
   ],
   "gregory-thaumaturgus-jeremiah-fragments": [
@@ -2939,6 +3702,37 @@
     "hash": "bd30f1a98b1bb48d",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-24T11:01:48-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 2,
+     "layout": 0,
+     "refs": 7,
+     "removed": 0,
+     "sentences": 23
+    },
+    "date": "2026-11-24",
+    "hash": "c0dd45bc41c256c4",
+    "kind": "change",
+    "notes": [
+     "7 Scripture references corrected",
+     "wording corrected in 23 sentences",
+     "2 section titles corrected"
+    ]
+   }
+  ],
+  "hermas-shepherd": [
+   {
+    "at": "2026-11-17T17:59:48-05:00",
+    "counts": null,
+    "date": "2026-11-17",
+    "hash": "1e90b317ef7fd81e",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "hesychius-homilia-i-hypapante": [
@@ -2983,6 +3777,25 @@
     "hash": "a843a25d134c3f8a",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-26T03:40:09-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 5,
+     "removed": 0,
+     "sentences": 75
+    },
+    "date": "2026-11-26",
+    "hash": "808a79bc3c456a67",
+    "kind": "change",
+    "notes": [
+     "5 Scripture references corrected",
+     "wording corrected in 75 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "hesychius-homilia-i-pascha": [
@@ -2993,6 +3806,25 @@
     "hash": "f85464f183799033",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T23:16:32-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 8,
+     "removed": 0,
+     "sentences": 46
+    },
+    "date": "2026-11-25",
+    "hash": "7f77414ddb66fb88",
+    "kind": "change",
+    "notes": [
+     "8 Scripture references corrected",
+     "wording corrected in 46 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "hesychius-homilia-ii-hypapante": [
@@ -3003,6 +3835,25 @@
     "hash": "dc76faa8851d2e0c",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-26T03:40:09-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 30,
+     "removed": 0,
+     "sentences": 127
+    },
+    "date": "2026-11-26",
+    "hash": "7d7aec50c316c674",
+    "kind": "change",
+    "notes": [
+     "30 Scripture references corrected",
+     "wording corrected in 127 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "hesychius-homilia-ii-lazarum": [
@@ -3051,6 +3902,25 @@
     "hash": "3570d7365346e429",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T23:16:32-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 5,
+     "removed": 0,
+     "sentences": 41
+    },
+    "date": "2026-11-25",
+    "hash": "1ac93c6b3454e33f",
+    "kind": "change",
+    "notes": [
+     "5 Scripture references corrected",
+     "wording corrected in 41 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "hesychius-homilia-jejunio": [
@@ -3085,6 +3955,25 @@
     "notes": [
      "1 Scripture reference corrected"
     ]
+   },
+   {
+    "at": "2026-11-26T03:40:09-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 18,
+     "removed": 0,
+     "sentences": 96
+    },
+    "date": "2026-11-26",
+    "hash": "71e46be209273463",
+    "kind": "change",
+    "notes": [
+     "18 Scripture references corrected",
+     "wording corrected in 96 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "hesychius-in-conceptionem-praecursoris": [
@@ -3105,6 +3994,25 @@
     "hash": "45cd1745ac7a9984",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-01T11:29:57-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 8,
+     "layout": 0,
+     "refs": 60,
+     "removed": 0,
+     "sentences": 151
+    },
+    "date": "2026-12-01",
+    "hash": "1f3e967832849fdc",
+    "kind": "change",
+    "notes": [
+     "60 Scripture references corrected",
+     "wording corrected in 151 sentences",
+     "8 section titles corrected"
+    ]
    }
   ],
   "hesychius-in-lucam": [
@@ -3119,6 +4027,25 @@
     "notes": [
      "1 Scripture reference corrected"
     ]
+   },
+   {
+    "at": "2026-11-25T23:16:32-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 7,
+     "removed": 0,
+     "sentences": 110
+    },
+    "date": "2026-11-25",
+    "hash": "cf68510b09e230d1",
+    "kind": "change",
+    "notes": [
+     "7 Scripture references corrected",
+     "wording corrected in 110 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "hesychius-in-petrum-paulum": [
@@ -3132,6 +4059,25 @@
     "kind": "first",
     "notes": [
      "3 Scripture references corrected"
+    ]
+   },
+   {
+    "at": "2026-11-26T03:40:09-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 20,
+     "removed": 0,
+     "sentences": 114
+    },
+    "date": "2026-11-26",
+    "hash": "b9ee043f2943fa21",
+    "kind": "change",
+    "notes": [
+     "20 Scripture references corrected",
+     "wording corrected in 114 sentences",
+     "4 section titles corrected"
     ]
    }
   ],
@@ -3167,6 +4113,25 @@
     "hash": "fdbbeb124e64a8d4",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-01T05:21:22-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 8,
+     "layout": 0,
+     "refs": 31,
+     "removed": 0,
+     "sentences": 201
+    },
+    "date": "2026-12-01",
+    "hash": "b992b4f1fbecaeb3",
+    "kind": "change",
+    "notes": [
+     "31 Scripture references corrected",
+     "wording corrected in 201 sentences",
+     "8 section titles corrected"
+    ]
    }
   ],
   "ignatius-letters": [
@@ -3177,6 +4142,23 @@
     "hash": "3e511693ccf7ad7e",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 2
+    },
+    "date": "2026-11-18",
+    "hash": "dfac95cbb2713088",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 2 sentences"
+    ]
    }
   ],
   "irenaeus": [
@@ -3197,6 +4179,30 @@
     "hash": "6f487c5c5d33f839",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "jerome-prefaces-to-the-scriptures": [
+   {
+    "at": "2026-11-21T23:22:14-05:00",
+    "counts": null,
+    "date": "2026-11-21",
+    "hash": "c5f34729d6fffb63",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "john-damascus-de-animato": [
+   {
+    "at": "2026-12-09T03:47:09-05:00",
+    "counts": null,
+    "date": "2026-12-09",
+    "hash": "e5450d65805253a1",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "john-damascus-de-partibus-animae": [
@@ -3229,6 +4235,18 @@
     "notes": []
    }
   ],
+  "john-damascus-ex-thesauro-orthodoxiae-nicetae-choniatae": [
+   {
+    "at": "2026-12-09T03:47:09-05:00",
+    "counts": null,
+    "date": "2026-12-09",
+    "hash": "ff058d5a7d3f656d",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "john-damascus-fragmenta-in-lucam": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -3253,6 +4271,30 @@
     "kind": "change",
     "notes": [
      "6 Scripture references corrected"
+    ]
+   }
+  ],
+  "john-damascus-fragmenta-in-matthaeum": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "03d329827df5c2f5",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "john-damascus-homilia-in-ficum-arefactam": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "9e9270e6476739d9",
+    "kind": "added",
+    "notes": [
+     "added to the library"
     ]
    }
   ],
@@ -3920,6 +4962,23 @@
     "notes": [
      "3 Scripture references corrected"
     ]
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 2
+    },
+    "date": "2026-11-18",
+    "hash": "2b878e904008ea63",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 2 sentences"
+    ]
    }
   ],
   "maximus": [
@@ -3999,6 +5058,78 @@
     "notes": []
    }
   ],
+  "oecumenius-fragmenta-1thess": [
+   {
+    "at": "2026-12-07T19:09:44-05:00",
+    "counts": null,
+    "date": "2026-12-07",
+    "hash": "b3d8972c065a41d2",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "oecumenius-fragmenta-1tim": [
+   {
+    "at": "2026-12-07T19:09:44-05:00",
+    "counts": null,
+    "date": "2026-12-07",
+    "hash": "5d5fd1fb0466d366",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "oecumenius-fragmenta-2tim": [
+   {
+    "at": "2026-12-07T19:09:44-05:00",
+    "counts": null,
+    "date": "2026-12-07",
+    "hash": "53363b64fdf03f3d",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "oecumenius-fragmenta-ephesios": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "f0d0d6efb2c3794b",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "oecumenius-fragmenta-galatas": [
+   {
+    "at": "2026-12-07T19:09:44-05:00",
+    "counts": null,
+    "date": "2026-12-07",
+    "hash": "e2a38896e163f5a8",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "oecumenius-fragmenta-hebraeos": [
+   {
+    "at": "2026-12-07T19:09:44-05:00",
+    "counts": null,
+    "date": "2026-12-07",
+    "hash": "18bdb7013b02a893",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "oecumenius-fragmenta-philippenses": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -4027,6 +5158,18 @@
     "hash": "7ef36070b520ba75",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "olympiodorus-commentarii-jeremiae-epistulam": [
+   {
+    "at": "2026-12-07T19:09:44-05:00",
+    "counts": null,
+    "date": "2026-12-07",
+    "hash": "dc5145ff1c9c32a5",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "olympiodorus-fragmentum-gaudete": [
@@ -4074,6 +5217,18 @@
     "hash": "b86c7e6372fd20d2",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "origen-adnotationes-deuteronomy": [
+   {
+    "at": "2026-12-06T18:40:13-05:00",
+    "counts": null,
+    "date": "2026-12-06",
+    "hash": "66b54fa3fecc1785",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "origen-adnotationes-exodus": [
@@ -4337,6 +5492,18 @@
     ]
    }
   ],
+  "origen-ezekiel-fragments": [
+   {
+    "at": "2026-11-18T01:24:53-05:00",
+    "counts": null,
+    "date": "2026-11-18",
+    "hash": "b2236dd252d41d3c",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "origen-genesis-homily-10": [
    {
     "at": "2026-11-14T19:31:12-05:00",
@@ -4470,6 +5637,25 @@
     "hash": "b5452845b8b2186c",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T20:54:28-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 8,
+     "layout": 0,
+     "refs": 40,
+     "removed": 0,
+     "sentences": 237
+    },
+    "date": "2026-11-25",
+    "hash": "a1bb4dfb3b4f558a",
+    "kind": "change",
+    "notes": [
+     "40 Scripture references corrected",
+     "wording corrected in 237 sentences",
+     "8 section titles corrected"
+    ]
    }
   ],
   "origen-lamentations-fragments": [
@@ -4529,6 +5715,25 @@
      "33 Scripture references corrected",
      "wording corrected in 100 sentences",
      "7 section titles corrected"
+    ]
+   },
+   {
+    "at": "2026-11-25T00:04:04-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 8,
+     "layout": 0,
+     "refs": 23,
+     "removed": 0,
+     "sentences": 110
+    },
+    "date": "2026-11-25",
+    "hash": "4a28c6a98cd11ec7",
+    "kind": "change",
+    "notes": [
+     "23 Scripture references corrected",
+     "wording corrected in 110 sentences",
+     "8 section titles corrected"
     ]
    }
   ],
@@ -4685,6 +5890,30 @@
     ]
    }
   ],
+  "origen-selecta-deuteronomy": [
+   {
+    "at": "2026-12-05T13:58:13-05:00",
+    "counts": null,
+    "date": "2026-12-05",
+    "hash": "6eb01fb259587d01",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "origen-selecta-exodus": [
+   {
+    "at": "2026-12-06T22:16:16-05:00",
+    "counts": null,
+    "date": "2026-12-06",
+    "hash": "54cf51bbf72701f0",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "origen-selecta-judges": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -4733,6 +5962,24 @@
     "hash": "3ce10905c4855b12",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T20:54:28-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 1,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 24
+    },
+    "date": "2026-11-25",
+    "hash": "b6f4ea20d1e8c837",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 24 sentences",
+     "1 section title corrected"
+    ]
    }
   ],
   "photius-bibliotheca": [
@@ -4743,6 +5990,18 @@
     "hash": "699e31973b895db9",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "photius-commentarii-joannem": [
+   {
+    "at": "2026-12-07T19:09:44-05:00",
+    "counts": null,
+    "date": "2026-12-07",
+    "hash": "af5ec1ee0e324977",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "photius-epigramma": [
@@ -4822,6 +6081,18 @@
     ]
    }
   ],
+  "procopius-gaza-catena-ecclesiasten": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "2713f03dbc7dcc8b",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "procopius-gaza-epistula": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -4864,6 +6135,23 @@
     "notes": [
      "1 Scripture reference corrected"
     ]
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 1
+    },
+    "date": "2026-11-18",
+    "hash": "902b93428f71b89e",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 1 sentence"
+    ]
    }
   ],
   "serapion-antioch-fragmenta": [
@@ -4874,6 +6162,18 @@
     "hash": "3de013771eb38f9d",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "severian-in-cosmogoniam-homilia-5": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "7df4510d402f9dbd",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "severianus-de-caeco-nato": [
@@ -4932,6 +6232,25 @@
     "kind": "change",
     "notes": [
      "8 Scripture references corrected"
+    ]
+   },
+   {
+    "at": "2026-11-29T17:10:16-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 8,
+     "layout": 0,
+     "refs": 32,
+     "removed": 0,
+     "sentences": 197
+    },
+    "date": "2026-11-29",
+    "hash": "0b1ff600f6646038",
+    "kind": "change",
+    "notes": [
+     "32 Scripture references corrected",
+     "wording corrected in 197 sentences",
+     "8 section titles corrected"
     ]
    }
   ],
@@ -5004,6 +6323,25 @@
     "hash": "db484139028e4582",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-25T07:38:43-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 20,
+     "removed": 0,
+     "sentences": 76
+    },
+    "date": "2026-11-25",
+    "hash": "682f03671bacd22e",
+    "kind": "change",
+    "notes": [
+     "20 Scripture references corrected",
+     "wording corrected in 76 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "severianus-fragmenta-2tim": [
@@ -5083,6 +6421,25 @@
     "notes": [
      "15 Scripture references corrected",
      "wording corrected in 128 sentences"
+    ]
+   },
+   {
+    "at": "2026-11-25T07:38:43-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 15,
+     "removed": 0,
+     "sentences": 128
+    },
+    "date": "2026-11-25",
+    "hash": "6858c2e27af7c469",
+    "kind": "change",
+    "notes": [
+     "15 Scripture references corrected",
+     "wording corrected in 128 sentences",
+     "4 section titles corrected"
     ]
    }
   ],
@@ -5220,6 +6577,25 @@
      "18 Scripture references corrected",
      "wording corrected in 2 sentences"
     ]
+   },
+   {
+    "at": "2026-11-25T13:19:42-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 12,
+     "removed": 0,
+     "sentences": 100
+    },
+    "date": "2026-11-25",
+    "hash": "db70212fc2010bf5",
+    "kind": "change",
+    "notes": [
+     "12 Scripture references corrected",
+     "wording corrected in 100 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "severianus-in-illud-quando": [
@@ -5252,6 +6628,18 @@
     "notes": []
    }
   ],
+  "tertullian-antidote-to-the-scorpion": [
+   {
+    "at": "2026-12-03T07:18:38-05:00",
+    "counts": null,
+    "date": "2026-12-03",
+    "hash": "098480cabd971c40",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "tertullian-on-patience": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -5260,6 +6648,23 @@
     "hash": "063ace073b12f88a",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 2
+    },
+    "date": "2026-11-18",
+    "hash": "a869f526e0d4d926",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 2 sentences"
+    ]
    }
   ],
   "tertullian-on-repentance": [
@@ -5278,6 +6683,35 @@
     "counts": null,
     "date": "2026-11-14",
     "hash": "64c3ac9c30c2e387",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   },
+   {
+    "at": "2026-11-18T04:53:11-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 8
+    },
+    "date": "2026-11-18",
+    "hash": "f10198c44dd0d1dd",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 8 sentences"
+    ]
+   }
+  ],
+  "tertullian-on-the-veiling-of-virgins": [
+   {
+    "at": "2026-11-25T01:08:24-05:00",
+    "counts": null,
+    "date": "2026-11-25",
+    "hash": "40a12e43f494e801",
     "kind": "added",
     "notes": [
      "added to the library"
@@ -5332,6 +6766,18 @@
     "kind": "first",
     "notes": [
      "1 Scripture reference corrected"
+    ]
+   }
+  ],
+  "theodorus-pg86a-fragmenta-joannem": [
+   {
+    "at": "2026-12-08T21:17:51-05:00",
+    "counts": null,
+    "date": "2026-12-08",
+    "hash": "2b0c0ee0a0a2849f",
+    "kind": "added",
+    "notes": [
+     "added to the library"
     ]
    }
   ],
