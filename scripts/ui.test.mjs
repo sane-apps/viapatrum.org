@@ -430,8 +430,9 @@ test('authors: dates on every row but known gaps, no "0 passages", Augustine on 
   const doc=page('authors/index.html');
   const rows=[...doc.querySelectorAll('.card-list > li > a')];
   // Georgius Peccator waits for dating research (his hymn is also counted as Synesius' Hymn 10).
+  // Theodorus (pg86a) is undated on purpose (d565021c; check_catalogue allows it too).
   const undated=rows.filter(a=>!a.querySelector('.author-dates')).map(a=>a.getAttribute('href'));
-  assert.deepEqual(undated.filter(h=>h!=='/authors/georgius-peccator/'),[]);
+  assert.deepEqual(undated.filter(h=>h!=='/authors/georgius-peccator/'&&h!=='/authors/theodorus-pg86a/'),[]);
   assert.ok(!rows.some(a=>/\b0 (passages|works)\b/.test(a.textContent)));
   const aug=page('authors/augustine-of-hippo/index.html');
   assert.ok(aug.querySelector('.fa-head .author-dates'),'Augustine hub shows dates');
