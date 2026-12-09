@@ -43,10 +43,14 @@ class EraZips(unittest.TestCase):
         self.assertEqual(ls.audio_zip_of({"author": "Louis Le Blanc de Beaulieu", "slug": "le-blanc-theses-theologicae", "year": 1675}), "louis-le-blanc")
         self.assertEqual(ls.audio_zip_of({"author": "John Davenant", "slug": "d", "year": 1641}), "later-writers")
         self.assertEqual(ls.audio_zip_of({"author": "John of Damascus", "slug": "j", "year": 749}), "after-chalcedon")
+        # 2026-12-09: Before Nicaea hit 2.40 GB; Origen has his own zip, Tertullian stays.
+        self.assertEqual(ls.audio_zip_of({"author": "Origen of Alexandria", "slug": "origen-on-prayer", "year": 254}), "origen")
+        self.assertEqual(ls.audio_zip_of({"author": "Tertullian", "slug": "t", "year": 220}), "before-nicaea")
 
     def test_every_routed_zip_is_declared(self):
         keys = {k for k, _, _ in ls.AUDIO_ZIPS}
-        for author in ("Cyril of Alexandria", "Didymus the Blind", "Origen", "John Wesley", "Louis Le Blanc de Beaulieu"):
+        for author in ("Cyril of Alexandria", "Didymus the Blind", "Origen", "Origen of Alexandria",
+                       "John Wesley", "Louis Le Blanc de Beaulieu"):
             self.assertIn(ls.audio_zip_of({"author": author, "slug": "x", "year": 400}), keys)
 
 

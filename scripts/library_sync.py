@@ -485,7 +485,7 @@ def bundle(name: str, files: list[tuple[Path, str]]) -> Path | None:
 # zips match the era headings on /downloads/. Each zip stays at or under
 # ZIP_MAX so older unzip tools cope.
 AUDIO_ZIPS = (
-    ("before-nicaea", "Before Nicaea", ""),
+    ("before-nicaea", "Before Nicaea", "Origen of Alexandria is in his own zip."),
     ("nicaea-to-chalcedon", "Nicaea to 400 AD", "Didymus the Blind and Cyril of Alexandria are in their own zips."),
     ("didymus-psalms", "Didymus the Blind on the Psalms", ""),
     ("didymus-other", "Didymus the Blind, other works", ""),
@@ -501,6 +501,9 @@ AUDIO_ZIPS = (
     # 2026-12-02: Later writers reached 2.27 GB and blocked assemble; Le Blanc (753 MB) gets his own (1.52 GB / 0.75 GB).
     # Added last so all earlier zips keep their numbered file names.
     ("louis-le-blanc", "Louis Le Blanc de Beaulieu", ""),
+    # 2026-12-09: Before Nicaea reached 2.40 GB and blocked assemble; Origen (1.37 GB) gets his own (1.03 GB / 1.37 GB).
+    # Added last so all earlier zips keep their numbered file names.
+    ("origen", "Origen of Alexandria", ""),
 )
 ZIP_MAX = 2 * 1024 ** 3
 FREE_MIN = 15 * 1000 ** 3  # never zip below this much free disk (2026-10-06 disk-full crash)
@@ -516,6 +519,8 @@ def audio_zip_of(w: dict) -> str:
         return "john-wesley"
     if (w.get("author") or "").strip().lower() == "louis le blanc de beaulieu":
         return "louis-le-blanc"
+    if (w.get("author") or "").strip().lower() == "origen of alexandria":
+        return "origen"
     y = w.get("year")
     y = 9999 if y is None else int(y)
     # 2026-10-23: one After Chalcedon zip reached 2.19 GB; the site's own era
