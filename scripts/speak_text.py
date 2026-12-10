@@ -117,10 +117,48 @@ def spoken_seam(text: str) -> str:
     return CONT_LABEL_RE.sub("", text, count=1)
 
 
+# Greek script reached the engine as letters: Origen, On Prayer read "εὐχή" as "Epsilon
+# letter 1 F 5 0 Chi Eta" (video audit 9 Dec 2026, 5 high rows on -EHXnbXYCHs). Spoken text
+# gets a plain transliteration (εὐχή -> euche, προσευχή -> proseuche); the page keeps the Greek.
+_GREEK_PAIRS = [("γγ", "ng"), ("γκ", "nk"), ("γξ", "nx"), ("γχ", "nch"),
+                ("αυ", "au"), ("ευ", "eu"), ("ηυ", "eu"), ("ου", "ou"), ("υι", "ui")]
+_GREEK_ONE = dict(zip("αβγδεζηθικλμνξοπρσςτυφχψω",
+                      ["a", "b", "g", "d", "e", "z", "e", "th", "i", "k", "l", "m", "n", "x", "o",
+                       "p", "r", "s", "s", "t", "y", "ph", "ch", "ps", "o"]))
+GREEK_WORD_RE = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff\u0300-\u036f]+")
+
+
+def _greek_word(word: str) -> str:
+    import unicodedata
+    d = unicodedata.normalize("NFD", word)
+    rough = "\u0314" in d[:4]
+    base = "".join(c for c in d if not unicodedata.combining(c))
+    cap = base[:1].isupper()
+    low = base.lower()
+    out, i = "", 0
+    while i < len(low):
+        pair = low[i:i + 2]
+        hit = next((lat for gr, lat in _GREEK_PAIRS if gr == pair), None)
+        if hit:
+            out += hit; i += 2; continue
+        out += _GREEK_ONE.get(low[i], "" if low[i] in "\u0374\u0375\u037e\u0387" else low[i]); i += 1
+    if out.startswith("r") and rough:
+        out = "rh" + out[1:]
+    elif rough:
+        out = "h" + out
+    return out.capitalize() if cap else out
+
+
+def spoken_greek(text: str) -> str:
+    """Transliterate Greek-script words for the engine (spoken text only)."""
+    return GREEK_WORD_RE.sub(lambda m: _greek_word(m.group(0)) if re.search(r"[\u0370-\u03ff\u1f00-\u1fff]", m.group(0)) else m.group(0), text)
+
+
 def speak_text(text: str) -> str:
     """Spoken words: read_text plus citation/abbreviation expansion."""
     text = read_text(text)
     text = spoken_seam(text)
+    text = spoken_greek(text)
     text = REF_RE.sub(_expand_ref, text)
     text = re.sub(r"\bSt\.", "Saint", text)
     text = re.sub(r"\be\.g\.", "for example", text)
