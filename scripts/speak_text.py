@@ -102,9 +102,25 @@ def legacy_read_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+# A source chunk that splits a sentence ends "...for one must follow…" and the next
+# chunk opens "Cyril: …the good record". On the page the label and ellipsis mark the seam;
+# read aloud, the listener heard the speaker label in the middle of a sentence (video audit
+# 9 Dec 2026, 42 high rows on 11 public videos). A label followed by "…" is never a change
+# of speaker, so it is not spoken. The trailing "…" stays: in fragment collections it marks
+# a real break in the text. Spoken text only; the page and manifest keep both.
+CONT_LABEL_RE = re.compile(r"^\s*[A-Z][\w’'.-]*(?:\s+[A-Z][\w’'.-]*){0,2}\s*:\s*(?:…|\.\.\.)\s*")
+
+
+def spoken_seam(text: str) -> str:
+    """Drop a continuation's leading "Speaker: …", so a sentence split across two chunks
+    is not interrupted by the speaker's name."""
+    return CONT_LABEL_RE.sub("", text, count=1)
+
+
 def speak_text(text: str) -> str:
     """Spoken words: read_text plus citation/abbreviation expansion."""
     text = read_text(text)
+    text = spoken_seam(text)
     text = REF_RE.sub(_expand_ref, text)
     text = re.sub(r"\bSt\.", "Saint", text)
     text = re.sub(r"\be\.g\.", "for example", text)
