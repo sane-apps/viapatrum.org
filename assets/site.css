@@ -2189,7 +2189,9 @@ h1, h2, h3,
 .vp-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .vp-actions .btn { padding: 0.4rem 1rem; font-size: 0.92rem; }
 .vp-sc { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
-.vp-sc[hidden] { display: none; }
+.vp-sc[hidden], .vp-sc [hidden], .vp-today-card .btn[hidden] { display: none; }
+.vp-rd { flex-wrap: wrap; }
+.vp-rd .vp-rd-plain { padding: 0.5rem 0.2rem; color: var(--ink-soft); }
 .vp-quote.vp-sc-q { font-size: 1.15rem; margin: 0.4rem 0 0.6rem; }
 .vp-shelf ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .vp-shelf li { border-bottom: 1px dotted var(--rule); }

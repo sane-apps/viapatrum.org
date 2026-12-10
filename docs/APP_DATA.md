@@ -17,6 +17,7 @@ iPad only, free on the App Store, no Mac app.
 | Timeline | `dist/data/explore-index.json` (`eras`, `authors`, `points`, …) + `data/author-dates.json` | Use as is |
 | Authors | `data/author-bios.json`, `data/author-dates.json` | Use as is |
 | Daily quote | `dist/data/daily.json` | Optional home card |
+| Reading calendar | `dist/data/reading-calendar.json` (`scripts/reading_calendar.py publish`, from `data/reading-calendar.json` and `data/reading-plan-mcheyne.json`): `{plan, plan_days, bible, days[366]}`; each day `{date "MM-DD", day 1-365 or null on 29 Feb, readings[{ref, book, chapter, h?}], q, a, d, c, work, section, sr, sch, sv, rh?, sh?}`. `q` is word for word from `works/<work>.json` section `section`, minus bracketed Bible references. `h`, `rh`, `sh` are site links the app ignores. | Today page: the app ships a copy (`ViaPatrum/Resources/reading-calendar.json`) and replaces it with this file when it is a whole year |
 | Search | `dist/data/search/` shards plus `manifest.json` | Do not ship these in the app; it builds a local SQLite FTS index from the work files |
 
 ## Export to add (one step at the end of `build_site.py`)

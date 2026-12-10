@@ -10275,9 +10275,11 @@ def build() -> None:
             f'<a class="btn vp-daily-th" href="{escape(r["th"])}">What other Fathers said</a></div>'
             # Today's Scripture (owner 2026-10-23): a way into the Scripture reader from the home page.
             f'<div class="vp-sc" data-daily-sc{"" if r.get("sr") else " hidden"}>'
-            f'<p class="eyebrow">Today&rsquo;s Scripture</p>'
+            f'<p class="eyebrow vp-sc-label">Today&rsquo;s Scripture</p>'
             f'<blockquote class="vp-quote vp-sc-q"><p>{daily_quote_html("vp-sc-v", r.get("sv", ""))}</p></blockquote>'
             f'<p class="vp-who"><span class="vp-sc-r">{escape(r.get("sr", ""))}</span> · BSB</p>'
+            # The day's chapters from the reading calendar (site.js fills it; empty and hidden without it).
+            f'<div class="vp-actions vp-rd" data-daily-rd hidden></div>'
             f'<div class="vp-actions"><a class="btn vp-sc-h" href="{escape(r.get("sh", "/scripture/"))}">'
             f'Read <span class="vp-sc-ch">{escape(r.get("sch", ""))}</span> with the Fathers &rarr;</a></div>'
             f"</div>"
@@ -12533,6 +12535,10 @@ def build() -> None:
             _app_ids[_tid] = {e["id"] for e in json.loads(_tf.read_text(encoding="utf-8"))["excerpts"]} if _tf.exists() else set()
         if _eid not in _app_ids[_tid]:
             raise SystemExit(f"BLOCKED: today's passage {_eid} is not in the app's {_tid} topic")
+    # The reading calendar (owner 10 Dec 2026: a quote for every day of the year, with the day's Bible reading):
+    # each quote is proven word for word against this build's own text before it is published.
+    import reading_calendar  # noqa: E402
+    reading_calendar.publish(DIST)
     # The edition log this build would publish: the books, Word files, audiobooks and ZWI archives read it from
     # here (app/v1 is not crawled); ship.sh copies it to data/editions.json only after a verified deploy.
     exported = {p.stem for p in (DIST / "app" / "v1" / "works").glob("*.json")}

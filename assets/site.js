@@ -113,22 +113,71 @@
   // Home: the day's passage. The page ships one at rest; swap in today's.
   const dailyCard = document.querySelector("[data-daily]");
   if (dailyCard) {
-    fetch("/data/daily.json").then((r) => (r.ok ? r.json() : [])).then((rows) => {
+    const set = (sel, text) => {
+      const el = dailyCard.querySelector(sel);
+      if (el) el.textContent = text;
+    };
+    // Text that opens or ends with its own quote mark drops both outer marks (as the builder does).
+    const quote = (sel, text) => {
+      set(sel, text);
+      const el = dailyCard.querySelector(sel);
+      const own = /^\s*["“‘]|["”’]\s*$/.test(text || "");
+      if (el) el.parentElement.querySelectorAll(".vp-qm").forEach((m) => (m.hidden = own));
+    };
+    // The reading calendar (scripts/reading_calendar.py): today's Bible reading from the one-year plan and a
+    // quote from the Fathers that cites a verse of it, by the reader's own month and day. The app shows the same row.
+    const fromCalendar = (cal) => {
+      const now = new Date();
+      const key = String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      const r = cal && Array.isArray(cal.days) && cal.days.length === 366 ? cal.days.find((d) => d.date === key) : null;
+      if (!r) return false;
+      quote(".vp-daily-q", r.q);
+      set(".vp-daily-a", r.a);
+      set(".vp-daily-d", r.d);
+      set(".vp-daily-c", r.c);
+      set(".vp-daily-topic", r.day ? "Day " + r.day + " of " + cal.plan_days : "29 February");
+      const read = dailyCard.querySelector(".vp-daily-h");
+      if (read) {
+        read.hidden = !r.rh;
+        if (r.rh) {
+          read.setAttribute("href", r.rh);
+          read.textContent = "Keep reading this book";
+        }
+      }
+      dailyCard.querySelectorAll(".vp-daily-th").forEach((a) => {
+        a.hidden = !r.sh;
+        if (r.sh) a.setAttribute("href", r.sh);
+      });
+      const sc = dailyCard.querySelector("[data-daily-sc]");
+      if (sc) {
+        set(".vp-sc-label", "Today\u2019s reading \u00b7 " + cal.plan);
+        const q = sc.querySelector(".vp-sc-q");
+        if (q) q.hidden = !r.sv;
+        if (r.sv) quote(".vp-sc-v", r.sv);
+        set(".vp-sc-r", r.sr);
+        const go = sc.querySelector(".vp-sc-h");
+        if (go) go.hidden = true;
+        const list = sc.querySelector("[data-daily-rd]");
+        if (list) {
+          list.textContent = "";
+          r.readings.forEach((x) => {
+            const el = document.createElement(x.h ? "a" : "span");
+            if (x.h) el.setAttribute("href", x.h);
+            el.className = x.h ? "btn" : "vp-rd-plain";
+            el.textContent = x.ref.replace(/-/g, "\u2013");
+            list.appendChild(el);
+          });
+          list.hidden = false;
+        }
+        sc.hidden = false;
+      }
+      return true;
+    };
+    const fromDaily = () => fetch("/data/daily.json").then((r) => (r.ok ? r.json() : [])).then((rows) => {
       if (rows.length) {
         const now = new Date();
         const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
         const r = rows[day % rows.length];
-        const set = (sel, text) => {
-          const el = dailyCard.querySelector(sel);
-          if (el) el.textContent = text;
-        };
-        // Text that opens or ends with its own quote mark drops both outer marks (as the builder does).
-        const quote = (sel, text) => {
-          set(sel, text);
-          const el = dailyCard.querySelector(sel);
-          const own = /^\s*["“‘]|["”’]\s*$/.test(text || "");
-          if (el) el.parentElement.querySelectorAll(".vp-qm").forEach((m) => (m.hidden = own));
-        };
         quote(".vp-daily-q", r.q);
         set(".vp-daily-a", r.a);
         set(".vp-daily-d", r.d);
@@ -157,6 +206,9 @@
     }).catch(() => {
       /* keep the passage the page shipped with */
     });
+    fetch("/data/reading-calendar.json").then((r) => (r.ok ? r.json() : null)).then((cal) => {
+      if (!fromCalendar(cal)) fromDaily();
+    }).catch(fromDaily);
   }
 
   // Scripture reader: select a verse to open what the Fathers said about it.
