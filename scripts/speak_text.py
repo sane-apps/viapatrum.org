@@ -64,6 +64,11 @@ BIBLE_BOOKS = {
     "pet": "Peter", "peter": "Peter",
     "jude": "Jude", "jud": "Jude",
     "rev": "Revelation", "revelation": "Revelation",
+    # Deuterocanonical books (QC gate repair spec 2026-12-05 class F4; 11 Dec 2026): without them
+    # "(Sirach 13:1)" was spoken "thirteen,one" and the listeners wrote "Sirach 131" (NUMBER_MERGED).
+    # Full names only: "Wisdom" and short forms are ordinary words in prose.
+    "sirach": "Sirach", "ecclesiasticus": "Ecclesiasticus", "baruch": "Baruch",
+    "tobit": "Tobit", "judith": "Judith", "maccabees": "Maccabees",
 }
 ORDINALS = {"1": "First", "2": "Second", "3": "Third"}
 
