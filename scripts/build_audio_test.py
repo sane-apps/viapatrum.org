@@ -1077,5 +1077,40 @@ class PronunciationGateBlocksTests(unittest.TestCase):
                     "He took the lead and did not refuse to live."])
 
 
+class NumberedLabelPerWorkOverrideTests(unittest.TestCase):
+    """grok decision 10 Dec 2026 6:38 PM: "2. Timothy, who became bishop..." in
+    epiphanius-index-discipulorum speaks its leading label as words (scoped to that one work, not site-wide)."""
+    LINE = "2. Timothy, who became bishop of Ephesus, was ordained by the apostle Paul."
+    WORK = "epiphanius-index-discipulorum"
+
+    def test_override_is_one_work(self):
+        self.assertEqual(build_audio.NUMBERED_LABEL_AS_WORDS, frozenset({self.WORK}))
+
+    def test_overridden_work_keeps_the_label(self):
+        import number_pause
+        say = build_audio.speak_text(self.LINE, self.WORK)
+        self.assertTrue(say.startswith("two. Timothy"), say)
+        self.assertFalse(any(c.isdigit() for c in say), say)
+
+    def test_other_works_unchanged(self):
+        self.assertEqual(build_audio.speak_text(self.LINE), build_audio.speak_text(self.LINE, "polycarp"))
+        self.assertTrue(build_audio.speak_text(self.LINE).startswith("2 Timothy"))
+        self.assertTrue(build_audio.speak_text("74 A temptation is a thought that comes", self.WORK)
+                        .startswith("seventy-four. A temptation"))
+        self.assertTrue(build_audio.speak_text("74 A temptation is a thought that comes")
+                        .startswith("74 A temptation"))
+
+    def test_gate_passes_only_for_the_overridden_work(self):
+        import tempfile, json as _j, os
+        from pathlib import Path as _P
+        with tempfile.TemporaryDirectory() as d:
+            f = _P(d) / "x_english.json"
+            f.write_text(_j.dumps([{"english": [self.LINE, "1. Peter, who was also called Simon, was crucified in Rome."]}]))
+            os.environ["VP_CERT_BLOCK_LOG"] = d + "/blocks.jsonl"
+            build_audio._pronunciation_gate(self.WORK, [f], _P(d))   # passes: no SystemExit
+            with self.assertRaises(SystemExit):
+                build_audio._pronunciation_gate("polycarp", [f], _P(d))
+
+
 if __name__ == "__main__":
     unittest.main()

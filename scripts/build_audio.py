@@ -277,7 +277,16 @@ def _gate_dir_on_path() -> None:
         sys.path.insert(0, str(gate_dir))
 
 
-def speak_text(text: str) -> str:
+# Per-work override (grok decision, 10 Dec 2026 6:38 PM; scoped to one work, not site-wide): works whose
+# English is a real numbered list whose points start with a word number_pause treats as a book name
+# ("2. Timothy, who became bishop of Ephesus..."). Site-wide the label is kept bare ("2 Timothy"), which
+# number_pause cannot tell from the epistle, so the digit is left in the synthesis text. For these works
+# the leading label is spoken as words, the same "two. <point>" form the pronunciation gate and
+# number_pause give every other label. Add a work here only by decision.
+NUMBERED_LABEL_AS_WORDS = frozenset({"epiphanius-index-discipulorum"})
+
+
+def speak_text(text: str, work: str | None = None) -> str:
     """What the engine is told to say: the site's own reading (verses, abbreviations) and then the
     Wesley synthesis prep (digits to words, heteronym respelling, pronunciation table; synthesis_prep.py,
     Dec 9 2026). A numbered point ("74 A temptation...") keeps its digit label, which number_pause
@@ -289,6 +298,8 @@ def speak_text(text: str) -> str:
     say = _site_speak_text(text)
     np_ = number_pause.split_numbered_point(say)
     if np_:
+        if work in NUMBERED_LABEL_AS_WORDS and np_[0].isdigit():
+            return synthesis_prep.cardinal_words(int(np_[0])) + ". " + synthesis_prep.prepare_synthesis_text(np_[1])[0]
         return np_[0] + " " + synthesis_prep.prepare_synthesis_text(np_[1])[0]
     return synthesis_prep.prepare_synthesis_text(say)[0]
 
@@ -714,7 +725,7 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
                  ", %d with quotations in %s" % (len(mixed), quote_voice) if quote_voice else ""), flush=True)
         plain = [i for i in todo if i not in parts_of]
         if plain:
-            render_all([speak_text(sentences[i]) for i in plain],
+            render_all([speak_text(sentences[i], work) for i in plain],
                        [wavs[i] for i in plain], CF_SPEAKER)
         jobs: dict[str, list] = {}
         pieces: dict[int, list] = {}
@@ -722,7 +733,7 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
             pieces[i] = []
             for k, (text, is_quote) in enumerate(parts_of[i]):
                 w = tmpdir / ("%s_%04d_%d.wav" % (eng_file.stem, i, k))
-                jobs.setdefault(quote_voice if is_quote else CF_SPEAKER, []).append((speak_text(text), w))
+                jobs.setdefault(quote_voice if is_quote else CF_SPEAKER, []).append((speak_text(text, work), w))
                 pieces[i].append(w)
         for speaker, job in jobs.items():
             render_all([t for t, _ in job], [w for _, w in job], speaker)
@@ -733,7 +744,7 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
         from concurrent.futures import ThreadPoolExecutor
         pending = []
         for i in todo:
-            say = speak_text(sentences[i])
+            say = speak_text(sentences[i], work)
             hit = cache.get(say)
             if hit is not None:
                 wavs[i] = hit
@@ -763,7 +774,7 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
         sentence = sentences[i]
         if n and n % 25 == 0:
             print("  %s sentence %d/%d" % (eng_file.stem, n, len(todo)), flush=True)
-        say = speak_text(sentence)
+        say = speak_text(sentence, work)
         hit = cache.get(say)
         if hit is not None:  # spoken on an earlier, stopped run: same text, voice and engine
             wavs[i] = hit
@@ -846,10 +857,10 @@ def _worker_spec(eng_file: Path, work: str, plan=None, manifest: dict | None = N
     job = []
     for i, sentence in enumerate(sentences):
         if i in parts_of:
-            job.append({"text": speak_text(sentence),
-                        "parts": [{"text": speak_text(t), "quote": bool(q)} for t, q in parts_of[i]]})
+            job.append({"text": speak_text(sentence, work),
+                        "parts": [{"text": speak_text(t, work), "quote": bool(q)} for t, q in parts_of[i]]})
         else:
-            job.append({"text": speak_text(sentence)})
+            job.append({"text": speak_text(sentence, work)})
     return {"work": work, "stem": eng_file.stem, "sentences": sentences, "sig": sig,
             "quote_voice": quote_voice, "n_quotes": len(parts_of), "job": job,
             "voice": voice, "speaker": _cf_speaker(voice)}
@@ -979,7 +990,7 @@ def _pronunciation_gate(work: str, english_files, work_out: Path) -> None:
         for row in json.loads(f.read_text(encoding="utf-8")):
             eng = row.get("english") if isinstance(row, dict) else None
             for para in (eng if isinstance(eng, list) else [eng] if isinstance(eng, str) else []):
-                for t in split_sentences(speak_text(para)):
+                for t in split_sentences(speak_text(para, work)):
                     np_ = number_pause.split_numbered_point(t)   # the label is spoken as words (number_pause)
                     if np_ and np_[0].isdigit():
                         t = synthesis_prep.cardinal_words(int(np_[0])) + ". " + np_[1]
