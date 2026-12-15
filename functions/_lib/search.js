@@ -1,3 +1,5 @@
+// Monthly Workers AI neuron cap (15 Dec 2026): every env.AI call here goes through capRun.
+import { capRun, isCapRefusal } from "./workers_ai_cap.js";
 /**
  * Shared retrieval for /api/search and /api/ask (owner 2026-10-03, 2026-10-06).
  * Query -> qwen3-embedding-0.6b -> nearest 20 chunks (Vectorize cap with
@@ -103,7 +105,13 @@ export async function retrieve(env, q, opts = {}) {
   if (!AI || !VEC) return { error: "search not configured", status: 503 };
   let vector = opts.vector;
   if (!vector) {
-    const emb = await AI.run(EMBED, { queries: [q], instruction: INSTRUCTION });
+    let emb;
+    try {
+      emb = await capRun(env, "viapatrum.search.embed", EMBED, { queries: [q], instruction: INSTRUCTION }, { estNeurons: 5 });
+    } catch (e) {
+      if (isCapRefusal(e)) return { error: PAUSED, status: 503, paused: true };
+      throw e;
+    }
     vector = emb?.data?.[0];
   }
   if (!vector) return { error: "embedding failed", status: 502 };
@@ -114,7 +122,7 @@ export async function retrieve(env, q, opts = {}) {
   let order = top.map((m, i) => ({ i, score: m.score }));
   if (top.length > 1 && opts.passageRerank !== false) {
     try {
-      const rr = await AI.run(RERANK, { query: q, contexts: top.map((m) => ({ text: String(m.metadata.t || "").slice(0, 2000) })) });
+      const rr = await capRun(env, "viapatrum.search.rerank", RERANK, { query: q, contexts: top.map((m) => ({ text: String(m.metadata.t || "").slice(0, 2000) })) }, { estNeurons: 20 });
       const ranked = (rr?.response || []).filter((r) => Number.isInteger(r.id));
       if (ranked.length) order = ranked.map((r) => ({ i: r.id, score: r.score }));
     } catch (e) {
@@ -289,7 +297,13 @@ export async function retrieveWide(env, q, metaP, n = 10) {
   const { AI, VEC } = env;
   if (!AI || !VEC) return { error: "search not configured", status: 503 };
   if (typeof VEC.getByIds !== "function") return { list: null, vector: null };
-  const emb = await AI.run(EMBED, { queries: [q], instruction: INSTRUCTION });
+  let emb;
+  try {
+    emb = await capRun(env, "viapatrum.search.embed-wide", EMBED, { queries: [q], instruction: INSTRUCTION }, { estNeurons: 5 });
+  } catch (e) {
+    if (isCapRefusal(e)) return { error: PAUSED, status: 503, paused: true };
+    throw e;
+  }
   const vector = emb?.data?.[0];
   if (!vector) return { error: "embedding failed", status: 502 };
   try {

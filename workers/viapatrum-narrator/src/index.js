@@ -27,6 +27,7 @@
 //   so a finished key is never rewritten.
 import { WorkflowEntrypoint } from "cloudflare:workers";
 import { Mp3Encoder } from "@breezystack/lamejs";
+import { capRun } from "./workers_ai_cap.js";
 
 const MODEL = "@cf/deepgram/aura-2-en";
 const SR = 24000;
@@ -142,7 +143,8 @@ async function toBytes(out) {
 const DEEPGRAM_TRIES = 5;
 async function synth(env, unit) {
   if (!env.DEEPGRAM_API_KEY) {
-    return await toBytes(await env.AI.run(MODEL, { text: unit.text, speaker: unit.speaker, encoding: "linear16", container: "none", sample_rate: SR }));
+    // Monthly Workers AI neuron cap (15 Dec 2026): a refusal fails the job, never falls back.
+    return await toBytes(await capRun(env, "viapatrum-narrator.aura", MODEL, { text: unit.text, speaker: unit.speaker, encoding: "linear16", container: "none", sample_rate: SR }, { estNeurons: 50 }));
   }
   const url = `https://api.deepgram.com/v1/speak?model=aura-2-${unit.speaker}-en&encoding=linear16&container=none&sample_rate=${SR}`;
   let last = "";

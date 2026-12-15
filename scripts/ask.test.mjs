@@ -14,6 +14,12 @@ import {
 } from '../functions/_lib/ask.js';
 import { cleanTitle, planWide, sha1Hex, vectorKeyMap, WIDE_CHUNKS } from '../functions/_lib/search.js';
 
+// Workers AI monthly cap (functions/_lib/workers_ai_cap.js, 15 Dec 2026) reads usage from caches.open("workers-ai-cap")
+// first; node has no Cache API, so serve a cached reading. capUsed = 0 is under the cap; one test sets it over.
+let capUsed = 0;
+const capStore = { match: async () => new Response(String(capUsed)), put: async () => {} };
+globalThis.caches = { open: async () => capStore };
+
 // Vector ids are sha1(document key) truncated to 24 hex chars + "-<chunk>".
 const vid = (key, n = 0) => `${createHash('sha1').update(key).digest('hex').slice(0, 24)}-${n}`;
 
@@ -301,7 +307,7 @@ test('/api/search keeps its output after the retrieval move', async () => {
 test('/api/ask: the edge cache key carries the deployed search map ETag', async () => {
   const keys = [];
   const saved = globalThis.caches;
-  globalThis.caches = { default: { match: async (req) => { keys.push(req.url); return undefined; }, put: async () => {} } };
+  globalThis.caches = { open: saved?.open, default: { match: async (req) => { keys.push(req.url); return undefined; }, put: async () => {} } };
   try {
     const s = stubEnv({ rerankSentences: (text) => (/baptiz|water/i.test(text) ? 4 : -4) });
     const assets = s.env.ASSETS.fetch;
@@ -386,7 +392,7 @@ test('CORS: only the site origins get an allow header; preflight is 204', async 
 test('/api/search: cached by normalised query, n and deploy tag; a repeat makes no model call', async () => {
   const store = new Map();
   const saved = globalThis.caches;
-  globalThis.caches = { default: { match: async (req) => store.get(req.url)?.clone(), put: async (req, res) => { store.set(req.url, res); } } };
+  globalThis.caches = { open: saved?.open, default: { match: async (req) => store.get(req.url)?.clone(), put: async (req, res) => { store.set(req.url, res); } } };
   try {
     const s = stubEnv({});
     const assets = s.env.ASSETS.fetch;
@@ -486,4 +492,19 @@ test('/api/ask: a repeat question is served from the R2 answer cache with no mod
   const second = await run(fresh.onRequest, 'https://viapatrum.org/api/ask?q=baptism', s.env);
   assert.equal(s.calls.length, callsAfterFirst, 'the repeat made no model call');
   assert.deepEqual(second.body, first.body);
+});
+
+test('over the monthly Workers AI cap: search and ask answer 503 paused without any model call', async () => {
+  capUsed = 1287190;
+  try {
+    for (const [fn, path] of [[search, 'search'], [ask, 'ask']]) {
+      const s = stubEnv({ rerankSentences: () => 4 });
+      const { res, body } = await run(fn, `https://viapatrum.org/api/${path}?q=baptism`, s.env);
+      assert.equal(res.status, 503, path);
+      assert.equal(body.paused, true, path);
+      assert.equal(s.calls.length, 0, `${path} made no AI call`);
+    }
+  } finally {
+    capUsed = 0;
+  }
 });

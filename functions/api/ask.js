@@ -29,6 +29,7 @@
  */
 import { PAUSED, RERANK, aiBlocked, cleanTitle, json, loadMeta, passages, preflight, retrieve, retrieveWide, searchMapTag, withCors } from "../_lib/search.js";
 import { THIN_NOTE, candidates, matchTopics, normaliseQuestion, normaliseScores, selectAnswer } from "../_lib/ask.js";
+import { capRun } from "../_lib/workers_ai_cap.js"; // monthly Workers AI neuron cap (15 Dec 2026)
 
 const PASSAGES = 10;
 const DAY = "public, max-age=86400";
@@ -135,7 +136,7 @@ export async function onRequest(context) {
     let degraded = false;
     if (cands.length) {
       try {
-        const rr = await env.AI.run(RERANK, { query: q, contexts: cands.map((c) => ({ text: c.text })), top_k: cands.length });
+        const rr = await capRun(env, "viapatrum.ask.rerank", RERANK, { query: q, contexts: cands.map((c) => ({ text: c.text })), top_k: cands.length }, { estNeurons: 20 });
         scores = normaliseScores(rr?.response, cands.length);
       } catch (e) {
         // No sentence scores: every score stays 0, so the answer is "thin" and
