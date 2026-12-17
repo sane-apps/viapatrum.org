@@ -86,6 +86,23 @@ class Env:
         self._tmp.cleanup()
 
 
+class ShipProbeTests(unittest.TestCase):
+    def test_concurrent_shelf_checks_do_not_look_like_a_ship(self):
+        import fcntl
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(B, 'ROOT', Path(tmp)):
+            lock = Path(tmp) / 'outputs' / 'ship.lock'
+            lock.parent.mkdir()
+            self.assertFalse(B._ship_busy())
+            with lock.open('w') as other:
+                # An overlapping read-only check by another encoder.
+                fcntl.flock(other, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                self.assertFalse(B._ship_busy())
+                # The actual deployment takes an exclusive lock.
+                fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                self.assertTrue(B._ship_busy())
+            self.assertFalse(B._ship_busy())
+
+
 class DrainFailureTests(unittest.TestCase):
 
     def test_raising_item_is_set_aside_and_next_runs(self):

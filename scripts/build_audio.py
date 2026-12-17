@@ -1457,7 +1457,8 @@ def _ship_busy() -> bool:
         return False
     fd = os.open(str(lock), os.O_RDONLY)
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # Concurrent probes can coexist. The actual ship holds LOCK_EX.
+        fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
     except BlockingIOError:
         return True
     else:
