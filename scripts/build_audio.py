@@ -665,7 +665,6 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
     cf_mode = _os.environ.get("KOKORO_ENGINE") in CF_ENGINES
     if not cf_mode:
         import soundfile as sf
-        import torch
         import numpy as np
     voice = manifest.get("voice") or _voice_name()  # this work's narrator
     sentences, parts_of, sig, quote_voice = _passage_plan(
@@ -790,6 +789,7 @@ def _render_english_file(eng_file: Path, pipeline, cpu_fallback, mlx, tmpdir: Pa
                 assert np.isfinite(clip).all(), "non-finite mlx audio at sentence %d" % _i
                 sf.write(str(out_wav), clip, 24000, format="WAV")
             else:
+                import torch
                 audios = []
                 for _, _, audio in pipeline(text_, voice=voice, speed=SPEED):
                     audios.append(audio)
@@ -1505,22 +1505,11 @@ def render_next() -> int:
         if stems:
             print("restem %s: %s" % (manifest_path.parent.name, " ".join(stems)), flush=True)
             return _render_stems_locked(manifest_path.parent.name, stems)
-    candidates = []
-    for work_dir in published.iterdir():
-        if not work_dir.is_dir():
-            continue
-        slug = book_for_site(work_dir.name)
-        if not slug or (OUT / slug / "manifest.json").is_file():
-            continue
-        words, scaffold = _work_words(slug)
-        if scaffold or words < 40 or words > MAX_WORDS:
-            continue
-        candidates.append((words, slug))
+    candidates, _aside = _book_candidates(_queue_tiers(), _load_failures())
     if not candidates:
         print("no short published work is waiting for audio", flush=True)
         return 0
-    candidates.sort()
-    words, slug = candidates[0]
+    _tier, words, slug = candidates[0]
     print("next audiobook: %s (%d words)" % (slug, words), flush=True)
     render_book(slug)
     return 0
@@ -1646,6 +1635,15 @@ def _skipped(key: str, failures: dict) -> bool:
     return int(rec.get("count", 0)) >= FAIL_LIMIT and time.time() - float(rec.get("at", 0)) < FAIL_SKIP_S
 
 
+def _queue_refusal(key: str, rec: dict) -> bool:
+    """Only the canonical book's explicit queue refusal can wait on a tier change.
+    Receipt, gate and rendering failures retain their normal cooldown."""
+    kind, _, book = key.partition(":")
+    return (kind == "book" and bool(book) and isinstance(rec, dict)
+            and str(rec.get("error", "")).startswith(
+                f"BLOCKED: {book} is not certified; no audio. queue result is "))
+
+
 def _book_candidates(tiers: dict, failures: dict) -> tuple[list, int]:
     """([(tier, words, book)] published works with no audio yet, number set aside)."""
     published = ROOT / "dist" / "works"
@@ -1658,10 +1656,18 @@ def _book_candidates(tiers: dict, failures: dict) -> tuple[list, int]:
         words, scaffold = _work_words(book)
         if scaffold or words < 40 or words > MAX_WORDS:
             continue
-        if _skipped("book:" + book, failures):
+        key = "book:" + book
+        tier = tiers.get(book, 1)
+        if _queue_refusal(key, failures.get(key)):
+            # A new certification can release the wait immediately, but never
+            # rerun a book already attempted in this drain or bypass render gates.
+            skip = tier != 0 or key in _RUN["done"]
+        else:
+            skip = _skipped(key, failures)
+        if skip:
             aside += 1
             continue
-        candidates.append((tiers.get(work_dir.name, 1), words, book))
+        candidates.append((tier, words, book))
     return sorted(candidates), aside
 
 
@@ -2082,6 +2088,8 @@ def _narrate_batch(groups: list[dict]) -> int:
         g.update(errors=[], deferred=[], sentences=0, written=False, finished=False)
         try:
             if g["fresh"]:
+                if g["key"].startswith("book:"):
+                    _require_certified(g["work"])
                 if not g["files"]:
                     raise SystemExit("no English passages for %s" % g["work"])
                 if "voice" in g:
@@ -2239,7 +2247,10 @@ def _prune_failures(failures: dict) -> dict:
         published = {book_for_site(d.name) for d in works.iterdir() if d.is_dir()} - {None}
     kept = {}
     for key, rec in failures.items():
-        if not isinstance(rec, dict) or time.time() - float(rec.get("at", 0) or 0) > FAIL_KEEP_S:
+        # A pending certification can outlast the usual seven-day retention.
+        if not isinstance(rec, dict):
+            continue
+        if not _queue_refusal(key, rec) and time.time() - float(rec.get("at", 0) or 0) > FAIL_KEEP_S:
             continue
         kind, _, work = key.partition(":")
         has_audio = (OUT / work / "manifest.json").is_file()
@@ -2296,8 +2307,11 @@ def write_reports(scan: dict | None = None, books_waiting: int | None = None,
                  "re-reads the whole work in one new voice (voice rule 2026-10-09)."),
         "files": sum(len(r["stems"]) for r in rows), "works": rows})
     unmapped = unmapped_sites()
-    set_aside = sorted(k for k, v in failures.items() if int(v.get("count", 0)) >= FAIL_LIMIT)
-    retrying = sorted(k for k in failures if k not in set_aside)
+    refusals = {k for k, v in failures.items() if _queue_refusal(k, v)}
+    awaiting = sorted(k for k in refusals if tiers.get(k.partition(":")[2]) != 0)
+    set_aside = sorted(k for k, v in failures.items()
+                       if k not in refusals and int(v.get("count", 0)) >= FAIL_LIMIT)
+    retrying = sorted(set(failures) - set(set_aside) - set(awaiting))
     counts = {
         "works_without_audio": books_waiting,
         "stale_current_voice": scan["counts"]["stale_current_voice"],
@@ -2309,11 +2323,13 @@ def write_reports(scan: dict | None = None, books_waiting: int | None = None,
         "sentence_drift": _ship_drift(),
         "unmapped_works": len(unmapped),
         "retrying": len(retrying),
+        "certification": len(awaiting),
         "revoice_works": len(revoice_queue(tiers, failures, scan)) if _revoice_on() else 0,
     }
     backlog = counts["works_without_audio"] + counts["stale_current_voice"]
     status = {"generated": _now(), "minutes": round(minutes, 1), "voice": _voice_name(),
               "done": done or {}, "backlog": backlog, "counts": counts, "waiting": waiting,
+              "waiting_for_certification": awaiting[:100],
               "scan_errors": scan["counts"]["scan_errors"],
               "unmapped": unmapped[:100], "failing": set_aside[:100], "retrying": retrying[:100],
               "old_voice_first": [r["work"] for r in rows[:10]]}

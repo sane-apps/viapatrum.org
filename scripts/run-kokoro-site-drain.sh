@@ -43,6 +43,7 @@ for pass in 1 2 3 4 5 6 7 8 9 10 11 12; do
   /usr/bin/nice -n 10 "$PY" scripts/build_audio.py --drain
   rc=$?
   [ "$rc" -eq 0 ] || exit "$rc"
+  if [ "${VP_SPARE_PASS:-0}" = 1 ]; then exit 0; fi
   hour="${NARRATION_HOUR:-$(date +%-H)}"
   # Night is 22:00 to 07:00. No new pass after 6 AM: it would be cut off before it finished a sentence batch.
   if [ "$hour" -ge 6 ] && [ "$hour" -lt 22 ]; then exit 0; fi

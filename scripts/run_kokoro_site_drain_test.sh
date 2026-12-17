@@ -25,6 +25,9 @@ check "a failing first pass ends the job with its code" "[ $rc -eq 1 ] && [ \"\$
 rm -f "$T/count"; NARRATION_HOUR=14 run; rc=$?
 check "in the daytime one pass and no more" "[ $rc -eq 0 ] && [ \"\$(cat $T/count)\" = 1 ]"
 
+rm -f "$T/count"; VP_SPARE_PASS=1 NARRATION_HOUR=23 run; rc=$?
+check "idle mode sleeps after one pass at night" "[ $rc -eq 0 ] && [ $(cat $T/count) = 1 ]"
+
 echo "$pass passed, $fail failed"
 trash "$T" 2>/dev/null || true
 [ "$fail" -eq 0 ]

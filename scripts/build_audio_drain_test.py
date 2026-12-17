@@ -21,6 +21,9 @@ import spend_guard as _spend_guard  # noqa: E402
 # Offline: the gate itself is tested in test_spend_gate.py.
 _spend_guard.reserve = lambda caller, usd, now=None: (True, "test stub")
 
+B._gate_dir_on_path()
+import certification_gate as gate  # noqa: E402
+
 REAL_VOICE_NAME = B._voice_name  # before any test patches it
 
 
@@ -47,6 +50,8 @@ class Env:
         self.out.mkdir(parents=True)
         lock = self.root / "lock"
         self.patches = [
+            mock.patch.object(gate, "BLOCK_LOG", t / "blocks.jsonl"),
+            mock.patch.object(gate, "TRANSLATIONS", t),
             mock.patch.object(B, "ROOT", self.root),
             mock.patch.object(B, "BOOKS", self.books),
             mock.patch.object(B, "OUT", self.out),
@@ -61,6 +66,13 @@ class Env:
             mock.patch.dict(os.environ, {"KOKORO_ENGINE": self.engine, "CF_TTS_QUOTE_VOICE": "", "DRAIN_NEW_WORKS_CLOUD": "1"}),
             mock.patch.object(cf_tts, "require_llm_receipt", lambda *a, **k: True),
         ]
+        if self.engine == "cf-worker":
+            # These tests exercise the simulated worker after approval. Only
+            # fixture books qualify. Never consult or log to the live queue.
+            def fixture_status(slug):
+                ok = (self.books / slug / "translations").is_dir()
+                return (True, []) if ok else (False, ["missing fixture book"])
+            self.patches.append(mock.patch.object(gate, "check_certified", fixture_status))
         for p in self.patches:
             p.start()
         return self
@@ -215,7 +227,8 @@ class DeferralTests(unittest.TestCase):
     def test_uncertified_work_is_refused(self):
         with self.assertRaises(SystemExit) as cm:
             mock.patch.stopall()
-            B._require_certified("definitely-not-a-real-work")
+            with Env():
+                B._require_certified("definitely-not-a-real-work")
         self.assertIn("not certified", str(cm.exception))
 
     def test_render_stems_returns_75_when_deferred(self):
