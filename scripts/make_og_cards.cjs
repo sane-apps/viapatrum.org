@@ -24,7 +24,7 @@
 //   --plan             print how many cards would be drawn and exit (writes nothing)
 //   --prune-all        let one run move more than 100 unused cards to outputs/og-retired
 //
-// Run on the Mini: nice -n 10 node scripts/make_og_cards.cjs
+// Run on the build host: nice -n 10 node scripts/make_og_cards.cjs
 'use strict';
 
 const fs = require('fs');
@@ -39,7 +39,10 @@ const CACHE = argOut ? path.join(OUT, 'og-cards-cache.json') : path.join(ROOT, '
 const RETIRED = argOut ? path.join(OUT, '..', path.basename(OUT) + '-retired') : path.join(ROOT, 'outputs', 'og-retired');
 // How each work shows the way of the Fathers: slug -> "How they spoke" and so on (scripts/way_verbs_test.py).
 const WAY = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'way-verbs.json'), 'utf8'));
-const BRAVE = '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser';
+// Blink uses its installed Chromium. Keep Brave on Macs that have it.
+const browserPath = (process.platform === 'darwin'
+  ? ['/Applications/Brave Browser.app/Contents/MacOS/Brave Browser']
+  : ['/usr/local/bin/chromium', '/usr/bin/chromium']).find(p => fs.existsSync(p));
 const sha1 = s => crypto.createHash('sha1').update(s).digest('hex');
 // Until 2026-10-06 the cache keyed on a hash of this whole file, so any edit
 // redrew all 2,467 cards (964 s in one ship). Entries made by that last
@@ -506,7 +509,7 @@ async function main() {
     const saveCache = () => { fs.mkdirSync(path.dirname(CACHE), { recursive: true }); fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1) + '\n'); };
     for (let start = 0; start < todo.length; start += 500) {
     const batch = todo.slice(start, start + 500);
-    const browser = await chromium.launch({ executablePath: BRAVE, headless: true });
+    const browser = await chromium.launch({ executablePath: browserPath, headless: true });
     try {
       const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
       await page.setContent(TEMPLATE, { waitUntil: 'networkidle' });
