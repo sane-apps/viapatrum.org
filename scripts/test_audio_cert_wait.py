@@ -76,6 +76,31 @@ class CertificationWait(unittest.TestCase):
         a._RUN["done"].add("book:tiny")
         self.assertEqual(self.candidates(), [])
 
+    def test_long_works_need_local_route_matching_receipt_and_no_hold(self):
+        import hashlib
+        self.queue(tiny="certified")
+        receipt = a.BOOKS / "tiny/reviews/work_receipt.json"
+        receipt.parent.mkdir(parents=True)
+        receipt.write_bytes(b"reviewed")
+        a.OUT.mkdir(exist_ok=True)
+        route = a.OUT / "local-long-work.json"
+        row = dict(words=25943, receipt=hashlib.sha256(receipt.read_bytes()).hexdigest(),
+                   colab_unavailable="no attached runtime")
+        with patch.object(a, "_work_words", return_value=(25943, False)), patch.dict(
+                a.os.environ, KOKORO_ENGINE="sane-local"):
+            self.assertEqual(self.candidates(), [])
+            route.write_text(json.dumps({"tiny": row}))
+            self.assertEqual(self.candidates(), [(0, 25943, "tiny")])
+            with patch.dict(a.os.environ, KOKORO_ENGINE="cf-worker"):
+                self.assertEqual(self.candidates(), [])
+            with patch.object(a, "_held_works", return_value={"tiny": "hold"}):
+                self.assertEqual(self.candidates(), [])
+            self.queue(tiny="held")
+            self.assertEqual(self.candidates(), [])
+            self.queue(tiny="certified")
+            receipt.write_text("changed")
+            self.assertEqual(self.candidates(), [])
+
     def test_ready_book_not_starved(self):
         (self.works / "long").mkdir()
         self.queue(tiny="held", long="certified")

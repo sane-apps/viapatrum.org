@@ -1644,6 +1644,22 @@ def _queue_refusal(key: str, rec: dict) -> bool:
                 f"BLOCKED: {book} is not certified; no audio. queue result is "))
 
 
+def _long_local_ready(book: str, words: int) -> bool:
+    """Allow oversized titles only on the free local lane against a checked receipt."""
+    import hashlib
+    if os.environ.get("KOKORO_ENGINE") != "sane-local" or Path(book).name != book:
+        return False
+    try:
+        approval = json.loads((OUT / "local-long-work.json").read_text())[book]
+        if approval["words"] != words or not approval["colab_unavailable"].strip():
+            return False
+        receipt = BOOKS / book / "reviews" / "work_receipt.json"
+        return (approval["receipt"] == hashlib.sha256(receipt.read_bytes()).hexdigest()
+                and book not in _held_works() and not any((OUT / book).glob("*.mp3")))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def _book_candidates(tiers: dict, failures: dict) -> tuple[list, int]:
     """([(tier, words, book)] published works with no audio yet, number set aside)."""
     published = ROOT / "dist" / "works"
@@ -1654,10 +1670,12 @@ def _book_candidates(tiers: dict, failures: dict) -> tuple[list, int]:
             continue
         seen.add(book)
         words, scaffold = _work_words(book)
-        if scaffold or words < 40 or words > MAX_WORDS:
+        if scaffold or words < 40:
             continue
         key = "book:" + book
         tier = tiers.get(book, 1)
+        if words > MAX_WORDS and (tier != 0 or not _long_local_ready(book, words)):
+            continue
         if _queue_refusal(key, failures.get(key)):
             # A new certification can release the wait immediately, but never
             # rerun a book already attempted in this drain or bypass render gates.
