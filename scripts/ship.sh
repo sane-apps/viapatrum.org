@@ -834,6 +834,11 @@ if [[ "$SKIP_BUILD" -ne 0 ]]; then
   AUDIO_CUT="$(python3 -c 'import os,sys; print(int(os.stat(sys.argv[1]).st_mtime))' "$BUILD_QUALITY")"
 fi
 
+if [[ "${BROWNSVILLE_REFRESH:-0}" == 1 && "$SKIP_BUILD" == 1 ]]; then
+  step "Reconcile verified Brownsville videos"
+  "$PYTHON" "$ROOT/scripts/brownsville_refresh.py"
+fi
+
 step "Catalogue regressions"
 "$PYTHON" "$ROOT/scripts/check_catalogue.py"
 # Reference ratchet (2026-11-08): impossible Bible references may only go down.

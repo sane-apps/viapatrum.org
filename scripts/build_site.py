@@ -12243,6 +12243,9 @@ def build() -> None:
         ),
     )
 
+    from brownsville_page import attach_brownsville
+    attach_brownsville(DIST)
+
     # --- Authors ---
     author_links = []
     hubs_done = set()
