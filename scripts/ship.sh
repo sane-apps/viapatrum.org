@@ -839,6 +839,9 @@ if [[ "${BROWNSVILLE_REFRESH:-0}" == 1 && "$SKIP_BUILD" == 1 ]]; then
   "$PYTHON" "$ROOT/scripts/brownsville_refresh.py"
 fi
 
+step "Check Brownsville video players and entrances"
+"$PYTHON" "$ROOT/scripts/brownsville_page.py" --check
+
 step "Catalogue regressions"
 "$PYTHON" "$ROOT/scripts/check_catalogue.py"
 # Reference ratchet (2026-11-08): impossible Bible references may only go down.
