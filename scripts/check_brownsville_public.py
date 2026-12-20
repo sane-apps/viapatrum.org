@@ -39,24 +39,37 @@ def verify_bytes():
 
 def verify_film(p, vid, duration, keyboard, failures, shot, delivery):
     card = p.locator(f'article[data-video="{vid}"]')
-    button = card.locator("button.launch")
-    assert button.is_visible()
-    button.scroll_into_view_if_needed()
-    button.locator("img").evaluate("img=>img.decode()")
+    assert not card.locator('img, button.launch, video, template').count()
+    frame = card.locator("iframe")
+    frame.wait_for(state="visible")
+    frame.scroll_into_view_if_needed()
+    src = frame.get_attribute("src")
+    assert src.startswith("https://www.youtube-nocookie.com/embed/" + vid + "?")
+    assert 'autoplay=1' not in src and frame.get_attribute('loading') == 'lazy'
+    assert p.url.split("#")[0] == URL
+    bounds = frame.bounding_box()
+    assert bounds["height"] >= 200 and bounds['x'] + bounds['width'] <= p.viewport_size['width']
+    assert bounds['width'] <= card.bounding_box()['width']
+    player = frame.element_handle().content_frame()
+    # Inspect YouTube's own poster and play control. The background check never presses play.
+    player.wait_for_function("""id => {
+        const visible = el => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+        const matches = url => url.includes('ytimg.com/') && url.includes('/' + id + '/');
+        return [...document.querySelectorAll('img,[style*="ytimg.com"],.ytp-cued-thumbnail-overlay-image,.ytmVideoCoverThumbnail')]
+           .some(el=>visible(el) && (matches(el.currentSrc||'') || matches(getComputedStyle(el).backgroundImage)));
+    }""",arg=vid,timeout=20000)
+    button = player.locator('button[aria-label="Play video"]:visible,button.ytp-large-play-button:visible').first
+    button.wait_for(state="visible",timeout=15000)
+    print("native YouTube thumbnail and play control", vid)
+    shot("poster-" + vid)
+    if delivery:
+        assert player.evaluate("!Array.from(document.querySelectorAll('video')).some(v=>!v.paused)")
+        return
     if keyboard:
         button.focus()
         button.press("Enter")
     else:
         button.click()
-    frame = card.locator("iframe")
-    frame.wait_for(state="visible")
-    assert frame.get_attribute("src").startswith("https://www.youtube-nocookie.com/embed/" + vid + "?")
-    assert p.locator("iframe").count() == 1 and p.url.split("#")[0] == URL
-    assert frame.bounding_box()["height"] >= 200
-    if delivery:
-        print('iframe target verified without a YouTube play request', vid)
-        return
-    player = frame.element_handle().content_frame()
     player.wait_for_function(
         """() => Array.from(document.querySelectorAll('video')).some(
             a => a.readyState >= 2 && a.currentTime > .25 && a.videoWidth > 0 && !a.paused)""", timeout=22000)
@@ -65,6 +78,12 @@ def verify_film(p, vid, duration, keyboard, failures, shot, delivery):
     assert abs(seconds - duration) < 1.2, (vid, seconds, duration)
     print("embedded playback", vid, seconds)
     shot('playing-' + vid)
+    for other in p.locator('.screen iframe').all():
+        if other.get_attribute('src') == src:
+            continue
+        peer = other.element_handle().content_frame()
+        if peer and peer.url.startswith('https://www.youtube-nocookie.com/'):
+            peer.wait_for_function("!Array.from(document.querySelectorAll('video')).some(v=>!v.paused)", timeout=7000)
     target = int(seconds * .6)
     # Exercise the embedded player's own seek UI. Direct currentTime writes can
     # leave its streaming buffer on the previous chunk.
@@ -105,9 +124,8 @@ def verify(preview=False, proof=None, all_films=False, delivery=False):
                 for name in PAGES:
                     p.route(ORIGIN + name[:-10], lambda r, request, n=name: r.fulfill(
                         status=200, body=pages[n], content_type="text/html; charset=utf-8"))
-            errors, embeds = [], []
+            errors = []
             p.on("pageerror", lambda error: errors.append(str(error)))
-            p.on("request", lambda req: embeds.append(req.url) if 'youtube-nocookie.com/embed/' in req.url else None)
 
             def shot(name):
                 if proof:
@@ -132,7 +150,15 @@ def verify(preview=False, proof=None, all_films=False, delivery=False):
                 assert p.evaluate("document.documentElement.dataset.theme") == theme
                 assert p.evaluate("getComputedStyle(document.body).backgroundColor") == paper
                 assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                p.locator('#watch img').first.evaluate('img=>img.decode()')
+                assert p.locator('#watch iframe').count() == len(records)
+                if proof:
+                    # A document load event can precede the native YouTube poster by several frames.
+                    for frame in p.locator('#watch iframe').all()[:2 if width > 740 else 1]:
+                        yt = frame.element_handle().content_frame()
+                        yt.locator('button[aria-label="Play video"]:visible,button.ytp-large-play-button:visible').first.wait_for(timeout=20000)
+                        yt.wait_for_function("""() => [...document.querySelectorAll('img,[style*="ytimg.com"],.ytp-cued-thumbnail-overlay-image,.ytmVideoCoverThumbnail')]
+                            .some(n => (n.currentSrc||getComputedStyle(n).backgroundImage).includes('ytimg.com/vi'))""",timeout=15000)
+                    p.wait_for_timeout(450)
                 shot("watch-" + theme)
                 if route:
                     p.locator("a.brand").click()
@@ -140,12 +166,7 @@ def verify(preview=False, proof=None, all_films=False, delivery=False):
                 print(width, route or "home", theme, "passed")
             if preview:
                 p.unroute_all()
-            if delivery:
-                # Exercise the site's click handlers without generating artificial views.
-                # This is a delivery check only. Default (manual) mode tests actual streaming.
-                p.route('https://www.youtube-nocookie.com/embed/**',
-                        lambda r: r.fulfill(status=200, content_type="text/html", body="<title>Delivery test</title>"))
-            assert not embeds and not p.locator("iframe,video").count(), "Unexpected preloaded player"
+            assert not p.locator('.screen video,button.launch').count()
             ids = p.locator("article.film").evaluate_all("a=>a.map(v=>v.dataset.video)")
             expected = {v["id"]: v["seconds"] for v in records.values()}
             assert len(ids) == len(expected) and set(ids) == set(expected)
@@ -156,7 +177,7 @@ def verify(preview=False, proof=None, all_films=False, delivery=False):
             for i, vid in enumerate(sample):
                 verify_film(p, vid, expected[vid], keyboard=(i == 0), failures=failures, shot=shot, delivery=delivery)
             p.locator('.bv nav a[href="#speakers"]').click()
-            p.locator("iframe").wait_for(state="detached")
+            p.wait_for_function("document.querySelectorAll('#watch iframe').length===0")
             assert p.locator("details").count() == 12
             p.locator("#speakers input").fill("cooley")
             assert p.locator("details:visible").count() == 1
@@ -181,7 +202,10 @@ def verify(preview=False, proof=None, all_films=False, delivery=False):
             p.wait_for_function("document.querySelector('#title').textContent.includes('sings')")
             p.locator('.bv nav a[href="#watch"]').click()
             assert p.locator("audio").evaluate("e=>e.paused")
-            assert p.locator("button.launch:visible").count() == len(ids)
+            p.wait_for_function("n=>document.querySelectorAll('#watch iframe').length===n", arg=len(ids))
+            assert p.locator(".film iframe:visible").count() == len(ids)
+            for vid in ids:
+                assert ('/embed/' + vid + '?') in p.locator(f'article[data-video="{vid}"] iframe').get_attribute("src")
             assert len(p.context.pages) == 1 and not errors, errors
             p.close()
         browser.close()
@@ -194,6 +218,6 @@ if __name__ == "__main__":
     args.add_argument("--preview", action="store_true")
     args.add_argument("--proof-dir", type=Path)
     args.add_argument("--all-films", action="store_true")
-    args.add_argument('--delivery', action='store_true', help='Check live site and iframe targets without playing YouTube')
+    args.add_argument('--delivery', action='store_true', help='Check site and YouTube thumbnails without starting playback')
     opt = args.parse_args()
     verify(opt.preview, opt.proof_dir, opt.all_films, opt.delivery)

@@ -34,49 +34,110 @@ a.brownsville-feature:hover .bv-go{background:var(--ink)}
 }
 </style>"""
 PLAYER_CSS = """<style id="bv-films">
-.bv .film .screen{position:relative;background:#151413;isolation:isolate}
-.bv .screen,.bv .screen iframe,.bv .launch{width:100%;aspect-ratio:16/9;min-height:200px}
-.bv .launch,.bv .screen iframe{display:block;border:0;padding:0}
-.bv .launch{cursor:pointer;text-align:left;position:relative;background:none;overflow:hidden;border-radius:0}
-.bv .launch img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:left center}
-.bv .launch span{display:flex;align-items:center;gap:.55rem;position:absolute;right:.9rem;bottom:.9rem;padding:.7rem 1rem;border-radius:2rem;background:#fffaf0;color:#241914;box-shadow:0 2px 12px #0006;font:600 1rem/1 var(--font-body)}
-@media(max-width:359px){.bv .launch img{object-fit:contain}.bv .launch span{bottom:.35rem;right:.45rem;padding:.5rem .75rem}}
-.bv .launch svg{color:#aa281d;width:.85rem}
-.bv .launch:is(:hover,:focus-visible) span{background:#a3291f;color:white}
-.bv .launch:is(:hover,:focus-visible) svg{color:inherit}
-.bv .launch:focus-visible{outline:3px solid white;outline-offset:-6px}
+.bv .film .screen{position:relative;width:100%;min-width:0;aspect-ratio:16/9;min-height:200px;background:#151413;isolation:isolate}
+.bv .screen iframe{position:absolute;inset:0;display:block;border:0;width:100%;height:100%;min-height:200px}
 .bv .caption h2{font-size:clamp(1.85rem,3.25vw,2.4rem);text-wrap:balance}
 .bv .caption{overflow-wrap:anywhere}
 .bv .film .bv-credit{margin:.42rem 0 .7rem;font-weight:600;color:var(--ink)}
 .bv .film .bv-blurb{font:1rem/1.55 var(--font-read)}
 .bv .film{scroll-margin-top:5.2rem}
 </style>"""
+# The original public upload has caption references, but no in-picture titles.
+# Match only this exact recording. Times are relative to the published sermon.
+PILOT_ID = 'M7I5sn6CCKU'
+READINGS = [[130.52,152.96,"Revelation 19:6"],
+            [153.72,162.64,"Revelation 19:7"],
+            [163.72,176.94,"Revelation 19:8"],
+            [177.1,187.3,"Revelation 19:9"],
+            [953.32,971.44,"John 3:16"],
+            [1069.72,1083.2,"1 Peter 1:18–19"],
+            [1083.4,1088.14,"1 Corinthians 6:20, 7:23"],
+            [1109.1,1122.44,"2 Peter 3:9"],
+            [1149.62,1162.3,"Isaiah 1:18"],
+            [1214.92,1229.06,"Revelation 19:8"],
+            [1404.9,1421.34,"John 14:2–3"],
+            [1473.84,1484.64,"1 Peter 1:15"],
+            [1542.42,1556.5,"Ephesians 5:25–27"],
+            [1594.12,1607.08,"2 Timothy 3:1, 4"],
+            [2389.92,2398.62,"1 Thessalonians 4:14"],
+            [2398.62,2407.92,"1 Thessalonians 4:15"],
+            [2407.92,2418.24,"1 Thessalonians 4:16"],
+            [2418.24,2425.54,"1 Thessalonians 4:17"],
+            [2425.92,2427.36,"1 Thessalonians 4:18"],
+            [2961.02,2967.08,"Ephesians 5:27"]]
 PLAYER_JS = """<script id="bv-play">
 (()=>{
  const list=document.getElementById("watch");
- let active=null;
- function stopFilm(){
-   if(!active)return;
-   active.frame.remove();
-   active.button.hidden=false;
-   active=null;
+ const players=new Map(), frames=new Map(), clocks=new Map();
+ function update(frame,player,state){
+   const label=frame.closest(".film")?.querySelector("[data-readings]");
+   if(!label)return;
+   clearInterval(clocks.get(frame));
+   clocks.delete(frame);
+   const readings=JSON.parse(label.dataset.readings);
+   const original=label.dataset.heading;
+   function display(){
+     const t=player.getCurrentTime();
+     const cue=readings.find(row=>row[0]<=t && t<row[1]);
+     const text=cue?cue[2]:original;
+     if(label.textContent!==text)label.textContent=text;
+   }
+   if(state===0 || state===-1 || state===5)label.textContent=original;
+   else display();
+   if(state===1)clocks.set(frame,setInterval(display,250));
  }
- list.addEventListener("click",e=>{
-   const button=e.target.closest("button.launch");
-   if(!button || button.hidden)return;
-   stopFilm();
-   document.querySelectorAll(".bv audio,.bv video").forEach(a=>a.pause());
-   const frame=button.parentNode.querySelector("template").content.firstElementChild.cloneNode(true);
-   button.hidden=true;
-   button.parentNode.appendChild(frame);
-   active={button,frame};
-   frame.focus({preventScroll:true});
- });
- new MutationObserver(()=>{if(list.hidden)stopFilm()}).observe(list,{attributes:true,attributeFilter:["hidden"]});
- document.addEventListener("play",e=>{if(e.target.matches(".bv audio,.bv video"))stopFilm()},true);
- window.addEventListener("pagehide",stopFilm);
+ for(const frame of list.querySelectorAll(".screen iframe"))frames.set(frame.parentElement,frame);
+ function pauseOthers(except){
+   for(const player of players.values()){
+     if(player!==except && typeof player.pauseVideo==="function")player.pauseVideo();
+   }
+   for(const audio of document.querySelectorAll(".bv audio"))if(audio!==except)audio.pause();
+ }
+ function watch(frame){
+   if(list.hidden || !frame.isConnected || players.has(frame) || !window.YT?.Player)return;
+   const player=new YT.Player(frame,{host:"https://www.youtube-nocookie.com",events:{
+     onStateChange:event=>{
+       if(!list.hidden && frame.isConnected)update(frame,event.target,event.data);
+       if(event.data===YT.PlayerState.PLAYING){
+         if(list.hidden || !frame.isConnected)event.target.pauseVideo();
+         else pauseOthers(event.target);
+       }
+     }
+   }});
+   players.set(frame,player);
+ }
+ const near=window.IntersectionObserver && new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting)watch(entry.target);
+ },{rootMargin:"480px 0px"});
+ function open(){
+   if(list.hidden)return;
+   for(const [screen,frame] of frames){
+     if(!frame.isConnected)screen.appendChild(frame);
+     if(near)near.observe(frame);else watch(frame);
+   }
+ }
+ function close(){
+   if(near)near.disconnect();
+   for(const timer of clocks.values())clearInterval(timer);
+   clocks.clear();
+   for(const label of list.querySelectorAll("[data-readings]"))label.textContent=label.dataset.heading;
+   for(const [screen,frame] of frames){
+     const player=players.get(frame);
+     const restored=frame.cloneNode(false);
+     if(typeof player?.destroy==="function")player.destroy();
+     frame.remove();
+     frames.set(screen,restored);
+   }
+   players.clear();
+ }
+ new MutationObserver(()=>{if(list.hidden)close();else open()}).observe(list,{attributes:true,attributeFilter:["hidden"]});
+ document.addEventListener("play",e=>{if(e.target.matches(".bv audio"))pauseOthers(e.target)},true);
+ window.addEventListener("pagehide",close);
+ window.addEventListener("pageshow",open);
+ window.onYouTubeIframeAPIReady=()=>{if(near)near.disconnect();open()};
+ open();
 })();
-</script>"""
+</script><script async src="https://www.youtube.com/iframe_api"></script>"""
 WATCH = '<div class="grid" id="watch">'
 END = '<div id="listen" hidden>'
 LINK = '<li><a href="/brownsville/">Brownsville Revival archive</a></li>'
@@ -133,21 +194,23 @@ def film(key, row):
     blurb = escape(row["description"].strip().split('\n')[0])
     if not title or not blurb:
         raise ValueError("Missing film title or introduction")
-    poster = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
     category = 'Sermon'
     if key == 'sermon':
-        byline, poster = "Steve Hill · January 21, 1998", "sermon.jpg"
+        byline = "Steve Hill · January 21, 1998"
     elif key == 'worship':
-        category, byline, poster = "Worship", "Brownsville congregation · August 10, 1996", "worship.jpg"
+        category, byline = "Worship", "Brownsville congregation · August 10, 1996"
     if '(partial recording)' in title.lower():
         category = 'Sermon excerpt'
     credit = f'<p class="bv-credit">{escape(byline)}</p>' if byline else ''
-    # Only instantiate the privacy-enhanced iframe on a deliberate play gesture.
-    # Each card contains its own immutable ID. Avoid an index-based fallback.
+    special = key == 'sermon' and vid == PILOT_ID
+    reading = (' data-heading="Sermon · ' + duration + '" data-readings="' +
+               escape(json.dumps(READINGS, separators=(',', ':'))) + '"') if special else ''
+    captions = '&amp;cc_load_policy=1&amp;cc_lang_pref=en' if special else ''
+    # The iframe owns the poster, play button, accessibility and all streaming controls.
+    # Never keep a second poster or an external "watch" link in this card.
     return f"""<article class="film" data-video="{vid}" id="recording-{vid}">
-<div class="screen"><button type="button" class="launch" aria-label="Play {title}, {duration} on this page"><img src="{poster}" width="1280" height="720" alt="" loading="lazy" referrerpolicy="no-referrer"><span><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1v14l12-7z"/></svg>Play · {duration}</span></button>
-<template><iframe title="{title}" src="https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&amp;playsinline=1&amp;rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></template></div>
-<div class="caption"><p class="eyebrow">{category} · {duration}</p><h2>{title}</h2>{credit}<p class="bv-blurb">{blurb}</p></div></article>"""
+<div class="screen"><iframe loading="lazy" title="{title} · {duration}" src="https://www.youtube-nocookie.com/embed/{vid}?playsinline=1&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fviapatrum.org{captions}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="caption"><p class="eyebrow"{reading}>{category} · {duration}</p><h2>{title}</h2>{credit}<p class="bv-blurb">{blurb}</p></div></article>"""
 
 
 def ordered_keys(records):
@@ -214,7 +277,7 @@ def check_documents(pages, records):
     # Ignore order here because JSON stores may reorder keys between runs.
     section = html[html.index(WATCH):html.index(END)]
     if (section.count('<iframe ') != len(records) or section.count('<article ') != len(records)
-            or '<video' in section):
+            or any(marker in section for marker in ('<video', '<template', 'class="launch"', '<img ', 'autoplay=1'))):
         raise ValueError("Unexpected recording count or preview replacing a full recording")
     for key in ordered_keys(records):
         if section.count(film(key, records[key])) != 1:

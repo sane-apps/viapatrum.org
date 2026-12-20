@@ -47,14 +47,43 @@ class Archive(unittest.TestCase):
         self.assertNotIn('<video', html)
         self.assertNotIn('watch?v=', html)
         self.assertEqual(html.count('youtube-nocookie.com/embed/'), 2)
-        self.assertIn('Play · 56:21', html)
-        self.assertIn('Play · 7:14', html)
+        self.assertIn('title="Pilot · 56:21"', html)
+        self.assertIn('title="Singing &amp; music · 7:14"', html)
         self.assertIn('Singing &amp; music', html)
         self.assertTrue(html.endswith('scenes'))
         self.assertEqual(written, self.apply())
         for name, doc in written.items():
             (self.last / 'dist' / name).write_text(doc)
         self.assertEqual(written, self.apply())
+
+    def test_youtube_provides_every_thumbnail_and_play_button(self):
+        html = self.apply()[page.PAGES[-1]]
+        section = html[html.index(page.WATCH):html.index(page.END)]
+        self.assertEqual(section.count('<iframe loading="lazy"'), len(self.records))
+        self.assertEqual(section.count('enablejsapi=1'), len(self.records))
+        for marker in ('<template', '<button', '<img ', 'autoplay=1', 'i.ytimg.com', 'poster=', 'button.launch'):
+            self.assertNotIn(marker, section)
+        for record in self.records.values():
+            self.assertEqual(section.count('/embed/' + record['id'] + '?'), 1)
+        self.assertIn('https://www.youtube.com/iframe_api', section)
+
+    def test_reference_clock_belongs_to_the_exact_edition(self):
+        self.records['sermon']['id'] = page.PILOT_ID
+        film = page.film('sermon', self.records['sermon'])
+        self.assertIn('cc_load_policy=1', film)
+        self.assertIn('data-readings=', film)
+        self.assertNotIn('data-readings=', page.film('worship', self.records['worship']))
+        self.assertNotIn('data-readings=', page.film('edit-other', self.records['worship']))
+        self.assertNotIn('cc_load_policy', page.film('worship', self.records['worship']))
+        def current(t):
+            return [r for a,b,r in page.READINGS if a <= t < b]
+        self.assertEqual(current(139.0), ['Revelation 19:6'])
+        self.assertEqual(current(143.2), ['Revelation 19:6'])
+        self.assertEqual(current(157), ['Revelation 19:7'])
+        self.assertEqual(current(190), [])
+        self.assertEqual(len(page.READINGS), 20)
+        self.assertTrue(all(0 <= a < b < 3381 for a,b,_ in page.READINGS))
+        self.assertTrue(all(r[1] <= s[0] for r,s in zip(page.READINGS, page.READINGS[1:])))
 
     def test_partial_interruption_resumes(self):
         _, expected = refresh.changes(self.last, self.dist, self.records)
@@ -67,7 +96,7 @@ class Archive(unittest.TestCase):
         html = self.apply()[page.PAGES[-1]]
         self.assertEqual(html.count('youtube-nocookie.com/embed/'), 3)
         self.assertIn('/embed/3_Qa-b1GmZX?', html)
-        self.assertIn('Play · 1:01:15', html)
+        self.assertIn('title="New &lt;title&gt; · 1:01:15"', html)
         self.assertNotIn('<script>alert(', html)
         self.assertNotIn('<title>', html)
         self.assertEqual(html, page.render_full(html, self.records))
@@ -87,7 +116,10 @@ class Archive(unittest.TestCase):
                                     (archive, '/embed/abc12345678', '/embed/xyz87654321'),
                                     (archive, '<iframe ', '<a '),
                                     (archive, page.PLAYER_JS, ''),
-                                    (archive, '<template>', '<a href="https://www.youtube.com/watch?v=xyz87654321">watch</a>')]:
+                                    (archive, '<iframe ', '<template><iframe '),
+                                    (archive, '<iframe ', '<button class="launch">Play</button><iframe '),
+                                    (archive, '<iframe ', '<img src="fake.jpg"><iframe '),
+                                    (archive, '<iframe ', '<a href="https://www.youtube.com/watch?v=xyz87654321">watch</a>')]:
             bad = {**docs, name: docs[name].replace(before, after)}
             with self.subTest(before=before[:20]), self.assertRaises(ValueError):
                 page.check_documents(bad, self.records)
