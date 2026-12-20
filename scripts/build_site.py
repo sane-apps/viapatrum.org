@@ -12220,7 +12220,9 @@ def build() -> None:
     n_listen = n_audio
     assert n_listen == sum(len(v) for v in listen_by_author.values())
     n_yt_total = len(youtube_catalog.load_catalog().get("videos") or [])
-    extra_yt_groups = youtube_catalog.listen_extra_groups_html(published_work_slugs)
+    # A work can have a video even if its read-along is still under review.
+    listed_audio = {w["slug"] for ws in listen_by_author.values() for w in ws}
+    extra_yt_groups = youtube_catalog.listen_extra_groups_html(listed_audio)
     listen_filters = (
         f'<div class="ls-filters" role="group" aria-label="Filter audio and video">'
         f'<button type="button" data-ls-filter="all" aria-pressed="true">All audio ({n_listen})</button>'
@@ -12233,7 +12235,7 @@ def build() -> None:
             "Listen and watch the Church Fathers, read aloud in modern English",
             f"""<p class="eyebrow">Listen</p>
 <h1>Hear the Fathers read aloud</h1>
-<p class="lede">{n_listen} works have read-along audio: press Play on any passage and the text follows the voice. {n_yt_total} full video readings are also linked directly to <a href="{escape(YOUTUBE_URL)}" target="_blank" rel="noopener">YouTube</a>.{f' To keep them, {LIBRARY.audio_count()} of these are free audiobooks on the <a href="/downloads/">downloads page</a>.' if LIBRARY and LIBRARY.audio_count() else ''}</p>
+<p class="lede">Follow along in {n_listen} works wherever you see Play. Watch {n_yt_total} videos on <a href="{escape(YOUTUBE_URL)}" target="_blank" rel="noopener">YouTube</a>.{f' Find {LIBRARY.audio_count()} free audiobooks on the <a href="/downloads/">downloads page</a>.' if LIBRARY and LIBRARY.audio_count() else ''}</p>
 {listen_filters}
 <div class="ls-groups">{''.join(listen_groups)}{extra_yt_groups}</div>""",
             crumb=[("Home", "/"), ("Listen", "")],

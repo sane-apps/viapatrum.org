@@ -15,6 +15,7 @@ import csv
 import html
 import io
 import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PAGE_URL = "https://viapatrum.org/downloads/logos/"
@@ -143,6 +144,30 @@ source text is public domain.
 """
 
 
+def docx_identity(data: bytes) -> tuple[str, str, str]:
+    """File and folder names lose punctuation and are truncated at 80 characters."""
+    dc = "{http://purl.org/dc/elements/1.1/}"
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as doc:
+            core = ET.fromstring(doc.read("docProps/core.xml"))
+            title, writer = core.findtext(dc + "title"), core.findtext(dc + "creator")
+            byline = ""
+            for _, p in ET.iterparse(io.BytesIO(doc.read("word/document.xml"))):
+                if p.tag != w + "p":
+                    continue
+                style = p.find(w + "pPr/" + w + "pStyle")
+                if style is None:
+                    break
+                if style.get(w + "val") == "Subtitle":
+                    byline = "".join(t.text or "" for t in p.iter(w + "t"))
+            if not title or not writer or not byline:
+                raise ValueError("incomplete Word title page")
+            return title, writer, byline
+    except ET.ParseError as exc:
+        raise ValueError("malformed Word metadata") from exc
+
+
 def books_csv(zips: list[tuple[Path, str]]) -> str:
     """books.csv for the all-books zip, read from the book zips themselves so
     every name matches what the reader unzips."""
@@ -156,8 +181,8 @@ def books_csv(zips: list[tuple[Path, str]]) -> str:
             folder = docx.split("/")[0] if "/" in docx else ""
             desc_name = next((n for n in names if n.endswith("/description.txt")), "")
             desc = z.read(desc_name).decode("utf-8").strip() if desc_name else ""
-        authors, _, title = folder.partition(" - ")
-        w.writerow([arc, folder, docx.split("/")[-1], title or folder, authors, desc])
+            title, authors, _ = docx_identity(z.read(docx))
+        w.writerow([arc, folder, docx.split("/")[-1], title, authors, desc])
     return out.getvalue()
 
 

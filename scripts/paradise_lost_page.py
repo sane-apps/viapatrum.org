@@ -23,6 +23,11 @@ from html import escape
 from pathlib import Path
 from typing import Callable
 
+if __package__:
+    from . import youtube_catalog
+else:
+    import youtube_catalog
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "paradise-lost"
 # Staged deliveries, first match wins (27 Nov 2026): MP3-time sentence timing (Claude, aligned to the Nov 25
@@ -987,10 +992,19 @@ def build(
 
     playlist_btn = (
         f'<a class="pl-btn pl-btn-ghost" href="{escape(playlist_url)}" target="_blank" rel="noopener">'
-        f"Watch Playlist ({live_video_count} of 12)</a>"
+        f"Watch playlist</a>"
         if playlist_url
         else ""
     )
+
+    # The single complete recording is an alternate edition, never a thirteenth book.
+    for video in youtube_catalog.work_videos("paradise-lost"):
+        if video.get("part_label") == "Complete poem" and video.get("playlist_id") == playlist_id:
+            playlist_btn += (
+                f'<a class="pl-btn pl-btn-ghost" href="{escape(youtube_catalog.watch_url(video["id"]))}" '
+                f'target="_blank" rel="noopener">Watch the complete poem · {escape(video["duration"])}</a>'
+            )
+            break
 
     atlas_bits = []
     if total_lines:

@@ -133,6 +133,17 @@ async function run(base,out) {
   async function shot(label,width) {
    const height=width<800?900:1000;
    if(page.viewportSize().width!==width || page.viewportSize().height!==height) await page.setViewportSize({width,height});
+   // Resizing can move the requested subject out of frame, especially after a sort.
+   if(label==="author-alpha" || label==="author-group" || label==="scripture-verse"){
+    let subject=visible.first();
+    if(label==="author-group"){
+     const multi=visible.filter({has:page.locator(".author-sub",{hasText:/works/})}).first();
+     if(await multi.count())subject=multi;
+    }
+    if(label==="scripture-verse")subject=page.locator(".v.is-on").first();
+    await subject.evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
+    assert(await subject.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}),label+" subject outside capture at "+width);
+   }
    await page.waitForTimeout(350); // Settle layout before measuring and capturing.
    const layout=await geometry(page);
    assert.equal(layout.failures.length,0,label+": "+layout.failures.join("; "));
@@ -144,9 +155,6 @@ async function run(base,out) {
   for(const width of [1440,1024,768,390]) {
    await page.evaluate(()=>scrollTo(0,0));
    await shot("author",width);
-   const multi=page.locator("#works-list > li.author-entry:visible").filter({has: page.locator(".author-sub",{hasText:/works/})}).first();
-   if(await multi.count()) await multi.scrollIntoViewIfNeeded();
-   else await rows.first().scrollIntoViewIfNeeded();
    await shot("author-group",width);
   }
   await page.setViewportSize({width:1440,height:1000});
@@ -301,8 +309,7 @@ async function run(base,out) {
     assert.match(await page.locator('.desk-verse[data-for="26"] h2').textContent(),/Genesis 1:26/);
    }
    for(const width of [1440,390]) {
-    if(label==="scripture-verse")await page.locator(".v.is-on").first().evaluate(e=>e.scrollIntoView({block:"center"}));
-    else await page.evaluate(()=>scrollTo(0,0));
+    if(label!=="scripture-verse")await page.evaluate(()=>scrollTo(0,0));
     await shot(label,width);
    }
   }

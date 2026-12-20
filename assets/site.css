@@ -2959,6 +2959,11 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
   .header-search input { width: 7.5rem; }
 }
 @media (max-width: 380px) { .header-search input { width: 5.5rem; } }
+@media (max-width: 342px) {
+  .header-inner { gap: 0.25rem; }
+  .nav-toggle { padding-inline: 0.5rem; }
+  .header-tools { gap: 0.2rem; }
+}
 
 .home .vp-hero { gap: 0.75rem; padding: 1.2rem 0 0.4rem; }
 .home .vp-hero h1 { margin: 0; }
@@ -3344,7 +3349,18 @@ details.fmt-watch-menu > summary {
   justify-content: space-between;
   gap: 0.75rem;
 }
-.ls-list li.ls-row a.ls-work { flex: 1 1 auto; min-width: 0; }
+.ls-list li.ls-row a.ls-work { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; row-gap: 0.1rem; }
+.ls-row .ls-work .t { overflow-wrap: anywhere; }
+.ls-list .ls-row:has(details.fmt-watch-menu) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0;
+}
+.ls-row details.fmt-watch-menu { display: contents; }
+.ls-row details.fmt-watch-menu::details-content { grid-column: 1 / -1; }
+.ls-row .fmt-watch-panel { grid-column: 1 / -1; margin: 0.2rem 0 0.6rem; padding: 0.45rem; }
+.ls-list .fmt-watch-panel a.fmt-part { flex: 1 1 10rem; gap: 0.5rem; padding: 0.4rem 0.55rem; }
+.ls-list .fmt-watch-panel .fmt-dur { margin-left: auto; }
 .ls-list li.ls-row a.ls-watch {
   flex: 0 0 auto;
   display: inline-flex;

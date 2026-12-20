@@ -95,6 +95,37 @@ def video_badge_html(slug: str, *, path: Path | None = None) -> str:
     return '<span class="yt-mark">video</span>' if has_video(slug, path=path) else ""
 
 
+def _parts_menu(vids: list[dict], label: str, path: Path | None, *, listening: bool = False) -> str:
+    """Offer the very same chapters in a work and in the listening index."""
+    pls_by_id = _indexes(path)[3]
+    links = []
+    pl_id = next((v.get("playlist_id") for v in vids if v.get("playlist_id")), None)
+    for idx, v in enumerate(vids, 1):
+        lbl = v.get("part_label") or f"Part {idx}"
+        dur = f' <span class="fmt-dur">{escape(v["duration"])}</span>' if v.get("duration") else ""
+        href = watch_url(v["id"], v.get("playlist_id"))
+        links.append(
+            f'<a class="fmt-part" href="{escape(href)}" target="_blank" rel="noopener">'
+            f'{escape(lbl)}{dur} <span class="fmt-ext" aria-hidden="true">↗</span></a>'
+        )
+    if pl_id and pl_id in pls_by_id:
+        pl = pls_by_id[pl_id]
+        link_class = "ls-watch fmt-part fmt-playlist" if listening else "fmt-part fmt-playlist"
+        name = f'{escape(pl["title"])} playlist'
+        link_text = "View playlist" if listening else name
+        links.append(
+            f'<a class="{link_class}" aria-label="{name}" href="{escape(playlist_url(pl_id))}" target="_blank" rel="noopener">'
+            f'{link_text} <span class="fmt-ext" aria-hidden="true">↗</span></a>'
+        )
+    return (
+        f'<details class="fmt-watch-menu">'
+        f'<summary class="fmt-pill fmt-watch"><span class="fmt-play" aria-hidden="true">▶</span> '
+        f'{escape(label)}</summary>'
+        f'<div class="fmt-watch-panel">{"".join(links)}</div>'
+        f'</details>'
+    )
+
+
 def work_format_bar_html(
     slug: str,
     *,
@@ -107,7 +138,6 @@ def work_format_bar_html(
     vids = work_videos(slug, path=path)
     if not has_audio and not vids:
         return ""
-    _, _, _, pls_by_id = _indexes(path)
     parts: list[str] = [
         f'<a class="fmt-pill fmt-read" href="{escape(read_href)}">Read below</a>'
     ]
@@ -126,29 +156,7 @@ def work_format_bar_html(
             f' <span class="fmt-ext" aria-hidden="true">↗</span></a>'
         )
     elif len(vids) > 1:
-        links = []
-        pl_id = next((v.get("playlist_id") for v in vids if v.get("playlist_id")), None)
-        for idx, v in enumerate(vids, 1):
-            lbl = v.get("part_label") or f"Part {idx}"
-            dur = f' <span class="fmt-dur">{escape(v["duration"])}</span>' if v.get("duration") else ""
-            href = watch_url(v["id"], v.get("playlist_id"))
-            links.append(
-                f'<a class="fmt-part" href="{escape(href)}" target="_blank" rel="noopener">'
-                f'{escape(lbl)}{dur} <span class="fmt-ext" aria-hidden="true">↗</span></a>'
-            )
-        if pl_id and pl_id in pls_by_id:
-            pl = pls_by_id[pl_id]
-            links.append(
-                f'<a class="fmt-part fmt-playlist" href="{escape(playlist_url(pl_id))}" target="_blank" rel="noopener">'
-                f'{escape(pl["title"])} playlist <span class="fmt-ext" aria-hidden="true">↗</span></a>'
-            )
-        parts.append(
-            f'<details class="fmt-watch-menu">'
-            f'<summary class="fmt-pill fmt-watch"><span class="fmt-play" aria-hidden="true">▶</span> '
-            f'Watch on YouTube ({len(vids)} parts)</summary>'
-            f'<div class="fmt-watch-panel">{"".join(links)}</div>'
-            f'</details>'
-        )
+        parts.append(_parts_menu(vids, f"Watch on YouTube ({len(vids)} parts)", path))
     return f'<div class="work-formats" role="group" aria-label="Formats for this work">{"".join(parts)}</div>'
 
 
@@ -206,13 +214,14 @@ def listen_watch_link_html(slug: str, work_title: str = "", *, path: Path | None
     vids = work_videos(slug, path=path)
     if not vids:
         return ""
+    if len(vids) > 1:
+        return _parts_menu(vids, f"Watch ({len(vids)})", path, listening=True)
     v0 = vids[0]
     href = watch_url(v0["id"], v0.get("playlist_id"))
-    label = f"Watch ({len(vids)})" if len(vids) > 1 else "Watch"
     aria = f"Watch {work_title} on YouTube" if work_title else "Watch on YouTube"
     return (
         f'<a class="ls-watch" href="{escape(href)}" target="_blank" rel="noopener" '
-        f'aria-label="{escape(aria)}"><span aria-hidden="true">▶</span> {escape(label)} ↗</a>'
+        f'aria-label="{escape(aria)}"><span aria-hidden="true">▶</span> Watch ↗</a>'
     )
 
 
@@ -223,7 +232,7 @@ def listen_extra_groups_html(published_slugs: set[str], *, path: Path | None = N
 
     pl_vids = work_videos("paradise-lost", path=path)
     if pl_vids:
-        pl_id = pl_vids[0].get("playlist_id") or "PLYzkGznBx9CU"
+        watch = _parts_menu(pl_vids, f"Watch ({len(pl_vids)})", path, listening=True)
         groups.append(
             f'<section class="ls-group" data-has-video="1">'
             f'<h2><a href="/paradise-lost/">John Milton</a> <span class="author-dates">AD 1674</span></h2>'
@@ -231,8 +240,7 @@ def listen_extra_groups_html(published_slugs: set[str], *, path: Path | None = N
             f'<li class="ls-row" data-has-video="1">'
             f'<a class="ls-work" href="/paradise-lost/"><span class="t">Paradise Lost, in Modern English</span>'
             f'<span class="c">12 books</span></a>'
-            f'<a class="ls-watch" href="{escape(playlist_url(pl_id))}" target="_blank" rel="noopener" '
-            f'aria-label="Watch Paradise Lost playlist on YouTube"><span aria-hidden="true">▶</span> Watch (12) ↗</a>'
+            f'{watch}'
             f'</li></ul></section>'
         )
 

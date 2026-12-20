@@ -360,7 +360,7 @@ def index_page(data: dict, topics: list[dict] | None = None) -> str:
   <p class="lede">Explore what Christians taught from the apostles onward. Click any topic or question to see every witness in date order, in the writers' own words, one click from the Greek or Latin and the full work.</p>
   <div class="search" id="searchbox" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" type="search" autocomplete="off" placeholder="Search topics, questions, or writers…" aria-label="Search topics, questions, and quotes" aria-controls="results">
+    <input id="q" type="search" autocomplete="off" placeholder="Search the timeline…" aria-label="Search topics, questions, and quotes" aria-controls="results">
     <kbd>/</kbd>
     <div class="results" id="results" role="listbox" hidden></div>
   </div>

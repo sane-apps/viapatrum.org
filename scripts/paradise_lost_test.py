@@ -38,6 +38,9 @@ class ParadiseLostPageTest(unittest.TestCase):
             self.assertIn("/paradise-lost/book-12/", hub)
             self.assertIn("PLYzkGznBx9CU", hub)
             self.assertIn("Rorate Caeli", hub)
+            self.assertIn("oJS8I3GO-MQ", hub)
+            self.assertIn("Watch the complete poem", hub)
+            self.assertNotIn("/book-13/", hub)
 
             b1 = (dist / "paradise-lost" / "book-1" / "index.html").read_text(encoding="utf-8")
             self.assertIn("gyCv8OAPp3I", b1)

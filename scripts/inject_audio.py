@@ -696,6 +696,53 @@ def _mapped_sites(book: str) -> dict:
     return out
 
 
+def realign_direct_stems(book: str, manifest: dict, sites: dict, mapped: dict) -> None:
+    """Recover one extra leading sentence on an otherwise identical recording.
+
+    Evagrius has one orphaned sentence before three complete passages. Restrict
+    this to a direct, single-work source with unambiguous, consecutive cuts.
+    Recheck *every* word against the rendered pages. Never move a working cut,
+    switch stems, splice voices or promote this to a new download edition.
+    """
+    if set(sites) != {book} or set(mapped) != {book} or not mapped[book]:
+        return
+    assignments = sites[book]
+    groups: dict[str, list] = {}
+    for sec, opts in assignments.items():
+        for stem, first, last in opts:
+            if stem in mapped[book]:
+                groups.setdefault(stem, []).append((first, last, sec))
+    for stem, bounds in groups.items():
+        bounds.sort()
+        if len(bounds) < 2 or bounds[0][0] != 0:
+            continue
+        if any(len(assignments[sec]) != 1 or not _safe_sec(sec) or end < start
+               for start, end, sec in bounds):
+            continue
+        if any(nxt[0] != cur[1] + 1 for cur, nxt in zip(bounds, bounds[1:])):
+            continue
+        entry = (manifest.get("passages") or {}).get(stem) or {}
+        rows = entry.get("sentences") or []
+        if len(rows) != bounds[-1][1] + 2 or not entry.get("r2_key"):
+            continue
+        try:
+            if any(not (0 <= row["s"] < row["e"]) for row in rows) or any(
+                    a["e"] > b["s"] for a, b in zip(rows, rows[1:])):
+                continue
+        except (KeyError, TypeError):
+            continue
+        for start, end, sec in bounds:
+            page = _dist() / "works" / book / sec / "index.html"
+            plain = _cached_plain(page) if page.is_file() else ""
+            if not plain or matching_choices(assignments[sec], manifest["passages"], plain):
+                break
+            if _expected_plain(rows[start + 1:end + 2]) != plain:
+                break
+        else:
+            for start, end, sec in bounds:
+                assignments[sec] = [(stem, start + 1, end + 1)]
+
+
 def route_mapped_pages(book: str, cands: dict, manifest: dict, sites: dict, mapped: dict) -> dict:
     """Give the pages of `mapped` works that routing left without a recording
     one whose words are the page's words (text-first rule, limited to the
@@ -1301,6 +1348,7 @@ def inject_work(work: str) -> None:
         sites = locate_sites_text_first(work, cands, manifest)
     mapped = _mapped_sites(work)
     sites = route_mapped_pages(work, cands, manifest, sites, mapped)
+    realign_direct_stems(work, manifest, sites, mapped)
     if not sites and not mapped:
         print("SKIP %s: not on this site, audio kept" % work)
         label_manifest(work, [])

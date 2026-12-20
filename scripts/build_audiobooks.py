@@ -241,12 +241,44 @@ def text_first_index(book: str) -> tuple[dict, dict]:
     return win, loose
 
 
+def recording_key(keys, source, book, passages, sidecar):
+    """Distinguish identical words in separate recordings of the same collection.
+
+    Both Wesley discourses open with Romans 8:16. Their published source map
+    identifies distinct sermons. Accept a tie-break only when the reader uses
+    that same recording and exact sentence window. Shared windows still go
+    through the cross-page ownership check below.
+    """
+    if len({k[0] for k in keys}) < 2:
+        return keys[0]
+    if not source or source["book"] != book or not source["stems"]:
+        return None
+    stems = {s.removesuffix(".json") for s in source["stems"]}
+    try:
+        attached = json.loads(sidecar.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(attached, dict):
+        return None
+    matches = []
+    for stem, first, last in dict.fromkeys(keys):
+        if stem not in stems:
+            continue
+        r2 = passages[stem].get("r2_key")
+        if not r2 or attached.get("audio") != AUDIO_PUBLIC + "/" + r2:
+            continue
+        if attached.get("sentences") == passages[stem]["sentences"][first:last + 1]:
+            matches.append((stem, first, last))
+    return matches[0] if len(matches) == 1 else None
+
+
 def plan_all(app_dir: Path, also: set | None = None) -> tuple[list, dict]:
     """Every audio work with its sections and the recording chosen for each.
     `also`: slugs planned even when the catalogue says no audio (built files
     whose page no longer plays, so they can be listed for the owner)."""
     dist = app_dir.parent.parent
     catalog = load_json(app_dir / "catalog.json")
+    sources, _ = ba._work_sources(dist / "data" / "work-sources.json")
     authors = {a["slug"]: a for a in catalog.get("authors") or []}
     pend = pending_sources()
     plans = []
@@ -264,6 +296,15 @@ def plan_all(app_dir: Path, also: set | None = None) -> tuple[list, dict]:
             head = (s.get("head") or "").strip() or "Section %s" % s.get("n")
             secs.append({"id": str(s["id"]), "n": s.get("n"), "title": head,
                          "plain": plain, "pick": None})
+        def choose(opts, book, passages, sec):
+            if not opts:
+                return
+            sidecar = dist / "assets" / "audio" / slug / (sec["id"] + ".json")
+            key = recording_key(opts, sources.get(slug), book, passages, sidecar)
+            if key:
+                window = ia._window(passages, *key)[1]
+                sec["pick"] = (book, *key, window)
+
         id_hit = set()
         for book in books:
             passages, cands = book_data(book)
@@ -271,9 +312,8 @@ def plan_all(app_dir: Path, also: set | None = None) -> tuple[list, dict]:
                 if sec["pick"] or not sec["plain"]:
                     continue
                 hits = ia.matching_choices(cands.get(sec["id"]) or [], passages, sec["plain"])
-                if hits:
-                    stem, first, last, window, _full = hits[0]
-                    sec["pick"] = (book, stem, first, last, window)
+                choose([hit[:3] for hit in hits], book, passages, sec)
+                if sec["pick"]:
                     id_hit.add(book)
         for book in books:
             if book in id_hit:
@@ -284,10 +324,7 @@ def plan_all(app_dir: Path, also: set | None = None) -> tuple[list, dict]:
                 if sec["pick"] or not sec["plain"]:
                     continue
                 keys = win.get(sec["plain"]) or loose.get(ia.match_key(sec["plain"]))
-                if keys:
-                    stem, first, last = keys[0]
-                    window = ia._window(passages, stem, first, last)[1]
-                    sec["pick"] = (book, stem, first, last, window)
+                choose(keys, book, passages, sec)
         for sec in secs:
             if sec["pick"]:
                 key = sec["pick"][:4]
@@ -877,6 +914,8 @@ def main(argv: list) -> int:
     ap.add_argument("--verify", action="store_true", help="probe built files, build nothing")
     ap.add_argument("--force", action="store_true", help="rebuild even when inputs are unchanged")
     args = ap.parse_args(argv)
+    if args.plan and (args.covers_only or args.retag):
+        ap.error("--plan cannot edit covers or tags")
     try:
         os.nice(10)
     except OSError:
@@ -888,8 +927,9 @@ def main(argv: list) -> int:
     if ba._ship_busy():
         log("a site ship holds outputs/ship.lock; dist may be mid-rebuild. Try later.")
         return 3
-    take_lock()
-    shutil.rmtree(SCRATCH / "work", ignore_errors=True)  # we hold the lock: only dead runs' leftovers
+    if not args.plan:
+        take_lock()
+        shutil.rmtree(SCRATCH / "work", ignore_errors=True)  # only dead runs' leftovers
     # Read the inject page-text cache but never write it (not ours).
     try:
         ia._PLAIN_CACHE = {k: tuple(v) for k, v in json.loads(PLAIN_CACHE.read_text(encoding="utf-8")).items()}
@@ -919,7 +959,7 @@ def main(argv: list) -> int:
         % (len(plans), len(eligible), args.min_coverage * 100, len(short), stats["dropped_shared"],
            sum(p["audio_s"] for p in eligible) / 3600, time.monotonic() - t_start))
     for p in sorted(plans, key=lambda p: p["coverage"]):
-        if p["coverage"] < 1.0:
+        if p["coverage"] < 1.0 or (args.plan and only):
             log("  %-60s %3d/%-3d %5.1f%%%s" % (p["slug"], p["narrated"], p["total"], p["coverage"] * 100,
                                                 "" if p in eligible else "  SKIP"))
     # Owner 2026-10-06: nothing comes off the shelf. A built audiobook whose page
@@ -1015,13 +1055,19 @@ def main(argv: list) -> int:
             else:
                 failures[p["slug"]] = note
                 log("[%d/%d] FAILED %s: %s" % (done, len(todo), p["slug"], note))
-    covers_pass(manifest, man_path, out_dir, release=False)
+    covers_pass(manifest, man_path, out_dir, release=False, only=only)
     # A new edition date reaches files that did not need a new encode (stream copy, no re-encode); each
     # rewritten file gets a new sha256, so the next upload sends it.
     if EDITIONS and not only:
         retag_pass(manifest, man_path, out_dir)
     with _manifest_lock:
-        manifest["failed"] = failures
+        if only:
+            failed = manifest.setdefault("failed", {})
+            for p in eligible:
+                failed.pop(p["slug"], None)
+            failed.update(failures)
+        else:
+            manifest["failed"] = failures
         write_manifest(man_path, manifest)
     works = manifest["works"]
     log("done in %.0f min: %d files, %.1f h, %.2f GB, %d failed, %d too incomplete, %d without cover" % (
@@ -1031,9 +1077,12 @@ def main(argv: list) -> int:
     return 1 if failures else 0
 
 
-def covers_pass(manifest: dict, man_path: Path, out_dir: Path, release: bool = True) -> int:
+def covers_pass(manifest: dict, man_path: Path, out_dir: Path, release: bool = True,
+                only: set | None = None) -> int:
     added = missing = 0
     for slug, e in sorted(manifest["works"].items()):
+        if only and slug not in only:
+            continue
         if e.get("cover"):
             continue
         cover = cover_for(slug)

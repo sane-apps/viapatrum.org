@@ -5,6 +5,7 @@ ledger, and honest copy on /downloads/ (2026-10-06 audits).
 
   python3 scripts/library_sync_test.py
 """
+import hashlib
 import io
 import json
 import os
@@ -131,7 +132,8 @@ class LogosGuide(unittest.TestCase):
             with zipfile.ZipFile(book, "w") as z:
                 z.writestr("Ammonius - Fragments on John/README.txt", "x")
                 z.writestr("Ammonius - Fragments on John/description.txt", "Ammonius, Fragments on John.\n")
-                z.writestr("Ammonius - Fragments on John/Fragments on John.docx", b"x")
+                z.writestr("Ammonius - Fragments on John/Fragments on John.docx",
+                           title_page("Text.", "Fragments on John", "Ammonius"))
             rows = list(csv.DictReader(io.StringIO(lg.books_csv([(book, "Fragments on John - Ammonius.zip")]))))
             self.assertEqual(rows, [{"zip": "Fragments on John - Ammonius.zip", "folder": "Ammonius - Fragments on John",
                                      "word_file": "Fragments on John.docx", "title": "Fragments on John",
@@ -142,6 +144,18 @@ class LogosGuide(unittest.TestCase):
                 again = ls.logos_extras([(book, "Fragments on John - Ammonius.zip")])
             self.assertEqual([a for _, a in again], [lg.CSV_NAME, lg.GUIDE_NAME])
             self.assertEqual([p.stat().st_mtime_ns for p, _ in again], stamps)  # unchanged text, no rewrite
+
+
+    def test_csv_takes_title_from_document_not_shortened_folder(self):
+        import csv
+        title = 'A very long title: ' + 'on John ' * 10 + 'and Acts'
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "a.zip"
+            path.write_bytes(word_zip_bytes("Text.", title))
+            rows = list(csv.DictReader(io.StringIO(ls.logos_guide.books_csv([(path, "A.zip")]))))
+            self.assertEqual(rows[0]["title"], title)
+            self.assertNotIn("and Acts", rows[0]["folder"])
+            self.assertEqual(rows[0]["authors"], "Writer")
 
 
 class SiteCatalogue(unittest.TestCase):
@@ -207,6 +221,18 @@ class LogosLinks(unittest.TestCase):
         out = ls.linked(para, lambda s: s)
         self.assertIn("[[Luke 2:22–24 >> Bible:Luke 2:22-24]]", out)
         self.assertIn("[[Lev 12:2 >> Bible:Leviticus 12:2]]", out)
+
+
+    def test_only_an_exact_reviewed_paragraph_can_supply_a_missing_span(self):
+        text = "A quotation (Baruch 3:3)."
+        cite = {("a", "one"): (hashlib.sha256(text.encode()).hexdigest(), "Baruch 3:3")}
+        with mock.patch.object(ls, "REVIEWED_WORD_CITES", cite):
+            expected = "A quotation ([[Baruch 3:3 >> Bible:Baruch 3:3]])."
+            self.assertEqual(ls.linked({"t": text}, str, "a", "one"), expected)
+            for slug, section, raw in [("b", "one", text), ("a", "two", text), ("a", "one", text + "!")]:
+                self.assertEqual(ls.linked({"t": raw}, str, slug, section), raw)
+            para = {"t": text, "r": [(text.index("Baruch"), text.index(")"), "Baruch 3:3")]}
+            self.assertEqual(ls.linked(para, str, "a", "one"), expected)
 
 
 class SkipKey(unittest.TestCase):
@@ -321,7 +347,7 @@ class WordRekey(unittest.TestCase):
                 page.write_text('<link href="/assets/site.css?v=1e3ab26209"><p>Text.</p>')
             z = out / "word" / "a.zip"
             z.parent.mkdir(parents=True)
-            z.write_bytes(word_zip_bytes("Text."))
+            z.write_bytes(word_zip_bytes("Text.", writer="W"))
             site_dir = root / "site"
             old = f"h-a:{be.page_key(site_dir, 'a', legacy=True)}:{ls.LEGACY_WORD_VERSION}"
             man = out / "manifest-word.json"
@@ -335,6 +361,47 @@ class WordRekey(unittest.TestCase):
             self.assertEqual(got["held"], {"b": "old failure"})
             self.assertFalse((out / "word" / "b.zip").exists())
             self.assertIn("1 keys current, 1 would build; nothing built", log.getvalue())
+
+
+    def test_known_word_transition_keeps_only_unchanged_approved_editions(self):
+        prev = "hash:page:70929184e579"
+        after = "hash:page:64344f71b5d6"
+        self.assertTrue(ls.compatible_word(prev, after, "a"))
+        self.assertFalse(ls.compatible_word(prev, after, "cyril-fragmentum-baruch"))
+        self.assertFalse(ls.compatible_word(prev, after.replace("hash", "changed"), "a"))
+        self.assertFalse(ls.compatible_word(prev, after.replace("page", "changed"), "a"))
+        self.assertFalse(ls.compatible_word(prev, after + "changed", "a"))
+
+
+class ReviewedQuotes(unittest.TestCase):
+    def test_transition_does_not_reuse_an_edition_needing_a_new_link(self):
+        old = "hash:page:70929184e579"
+        prev = "hash:page:64344f71b5d6"
+        current = "hash:page:bd5ea93e6eea"
+        for source in (old,prev):
+            self.assertFalse(ls.compatible_word(source, current, "evagrius-de-magistris"))
+            self.assertFalse(ls.compatible_word(source, current+"1","unchanged"))
+            self.assertTrue(ls.compatible_word(source, current,"unchanged"))
+        self.assertFalse(ls.compatible_word(old, current,"cyril-fragmentum-baruch"))
+        self.assertTrue(ls.compatible_word(prev, current,"cyril-fragmentum-baruch"))
+
+    def test_quote_bound_to_exact_text_location_and_no_original_span(self):
+        import hashlib
+        from unittest import mock
+        t = "Moses speaks. The words of the Gospel remain."
+        key = ("work", "section")
+        display = "words of the Gospel"
+        verified = (hashlib.sha256(t.encode()).hexdigest(), t.index(display), display, "John 1:1")
+        with mock.patch.dict(ls.REVIEWED_WORD_QUOTES,{key:verified}):
+            expected = t.replace(display, "[[words of the Gospel >> Bible:John 1:1]]")
+            self.assertEqual(ls.linked({"t":t}, str, *key), expected)
+            self.assertEqual(ls.linked({"t":t+"!"}, str, *key), t+"!")
+            self.assertEqual(ls.linked({"t":t}, str, "other", "section"), t)
+            self.assertEqual(ls.linked({"t":t}, str, "work", "other"), t)
+            self.assertEqual(ls.linked({"t":t,"r":[(0,5,"Exodus 3:1")]},str,*key),
+                             t.replace("Moses","[[Moses >> Bible:Exodus 3:1]]"))
+            ls.REVIEWED_WORD_QUOTES[key] = (verified[0], 1, *verified[2:])
+            self.assertEqual(ls.linked({"t":t}, str, *key),t)
 
 
 class Fixture(unittest.TestCase):
@@ -369,12 +436,64 @@ def epub_bytes(text: str) -> bytes:
     return buf.getvalue()
 
 
-def word_zip_bytes(text: str) -> bytes:
+def title_page(text, title, writer):
+    from xml.sax.saxutils import escape
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("Book/README.txt", "Add the Word file in Logos.")
-        z.writestr("Book/Book.docx", docx_bytes(text))
+        z.writestr("docProps/core.xml", '<meta xmlns:dc="http://purl.org/dc/elements/1.1/">'
+                   f'<dc:title>{escape(title)}</dc:title><dc:creator>{escape(writer)}</dc:creator></meta>')
+        z.writestr("word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                   '<w:body><w:p><w:pPr><w:pStyle w:val="Subtitle"/></w:pPr>'
+                   f'<w:r><w:t>{escape(writer)}</w:t></w:r></w:p><w:p><w:r><w:t>{escape(text)}</w:t>'
+                   '</w:r></w:p></w:body></w:document>')
     return buf.getvalue()
+
+
+def word_zip_bytes(text: str, title: str = "A", writer: str = "Writer") -> bytes:
+    folder = ls.safe_folder(f"{writer} - {title}")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr(f"{folder}/README.txt", "Add the Word file in Logos.")
+        z.writestr(f"{folder}/Book.docx", title_page(text, title, writer))
+    return buf.getvalue()
+
+
+class WordBuild(Fixture):
+    def test_actual_docx_preserves_heading_and_holds_an_uncited_revision(self):
+        import build_ebooks as be
+        import logos_readiness as check
+
+        def job(para):
+            body = {"slug": "a", "sections": [{"id": "1", "p": [para]}]}
+            blob = json.dumps(body).encode()
+            (self.app / "works/a.json").write_bytes(blob)
+            return {"work": {"slug": "a", "hash": hashlib.sha256(blob).hexdigest()[:12]}, "author": {},
+                    "app_dir": str(self.app), "site_dir": str(self.app.parent), "licence": "test",
+                    "built": "2026-12-20", "key": "a"}
+
+        book = {"title": "Example", "subtitle": "", "author": "Writer", "author_dates": "c. 200",
+                "url": "https://viapatrum.org/works/a/", "about": [], "author_bio": "", "intro": [],
+                "edition": "", "period": "", "notes": [], "original_english": "", "built": "2026-12-20",
+                "parts": [{"title": "", "chunks": [{"title": "Chapter [1]", "range": "", "supplied": [],
+                                                       "sections": [{"id": "1"}]}]}]}
+        self.put("covers/a.jpg", b"fixture")
+        with mock.patch.object(be, "assemble", return_value=(book, [])):
+            approved = job({"t": "Luke 2:2", "r": [[0, 8, "Luke 2:2"]]})
+            result = ls.word_build_one(approved)
+            self.assertTrue(result["ok"], result)
+            path = self.out / "word/a.zip"
+            digest = ls.sha256(path)
+            with zipfile.ZipFile(path) as z:
+                with zipfile.ZipFile(io.BytesIO(z.read("Writer - Example/Example.docx"))) as doc:
+                    xml = doc.read("word/document.xml")
+            self.assertIn(b"Chapter [1]", xml)
+            self.assertIn(b"[[@Headword:Chapter (1)]]", xml)
+            self.assertEqual(list(check.body_of(xml)), ["[[Luke 2:2 >> Bible:Luke 2:2]]"])
+            result = ls.word_build_one(job({"t": "No citation."}))
+            self.assertFalse(result["ok"])
+            self.assertIn("no Bible datatype links", result["why"])
+            self.assertIn("differs from catalog", ls.word_build_one(approved)["why"])
+            self.assertEqual(ls.sha256(path), digest)
 
 
 class Assemble(Fixture):
@@ -392,7 +511,7 @@ class Assemble(Fixture):
         (self.out / "manifest-books.json").write_text(json.dumps({"works": books}))
         wman = {}
         for slug, text in words.items():
-            p = self.put(f"word/{slug}.zip", word_zip_bytes(text))
+            p = self.put(f"word/{slug}.zip", word_zip_bytes(text, slug.upper()))
             wman[slug] = {"key": f"{(word_hash or {}).get(slug, f'h-{slug}')}:page:ver", "bytes": p.stat().st_size,
                           "sha256": ls.sha256(p)}
         (self.out / "manifest-word.json").write_text(json.dumps({"works": wman}))
@@ -580,6 +699,59 @@ class Assemble(Fixture):
         kept = [b for b in data["bundles"] if b["kind"] == "audio"]
         self.assertEqual([(b["key"], b["sha256"], b["count"]) for b in kept], [(era["key"], era["sha256"], 1)])
 
+    def test_word_hold_supersedes_local_file_and_previous_remote_upload(self):
+        for local in (True, False):
+            with self.subTest(local=local):
+                _, data, _ = self.build({"a": "Text."}, {"a": "Text."})
+                self.ledger_from(data)
+                if not local:
+                    (self.out / "word/a.zip").unlink()
+                man = ls.load(ls.WORD_MANIFEST)
+                man["held"] = {"a": "no Bible datatype links found"}
+                ls.save(ls.WORD_MANIFEST, man)
+                _, checked, _ = self.assemble_again()
+                self.assertEqual(self.files(checked), {"a": ["epub"]})
+                self.assertFalse(any(b["kind"] == "word" for b in checked["bundles"]))
+
+    def test_missing_word_cannot_retain_an_obsolete_edition_or_incomplete_bundle(self):
+        _, data, _ = self.build({}, {"a": "Text.", "b": "Other."})
+        self.ledger_from(data)
+        for slug in "ab":
+            (self.out / "word" / (slug + ".zip")).unlink()
+        cat = ls.load(self.app / "catalog.json")
+        cat["works"][0]["hash"] = "new-edition"
+        ls.save(self.app / "catalog.json", cat)
+        _, checked, _ = self.assemble_again()
+        self.assertEqual(self.files(checked), {"b": ["word"]})
+        self.assertFalse(any(b["kind"] == "word" for b in checked["bundles"]))
+
+    def test_word_collection_compares_digests_even_when_count_and_mtime_match(self):
+        _, data, _ = self.build({}, {"a": "Text."})
+        self.ledger_from(data)
+        old = data["bundles"][0]
+        path = self.put("word/a.zip", word_zip_bytes("Edit."))
+        os.utime(path, (946684800, 946684800))
+        man = ls.load(ls.WORD_MANIFEST)
+        man["works"]["a"].update(bytes=path.stat().st_size, sha256=ls.sha256(path))
+        ls.save(ls.WORD_MANIFEST, man)
+        _, checked, _ = self.assemble_again()
+        new = checked["bundles"][0]
+        self.assertNotEqual(new["sha256"], old["sha256"])
+        self.assertFalse(new["uploaded"])
+        with zipfile.ZipFile(self.out / new["key"]) as z:
+            self.assertEqual(z.read(checked["works"][0]["files"]["word"]["name"]), path.read_bytes())
+
+    def test_dates_alone_can_invalidate_an_unchanged_word_file(self):
+        _, data, _ = self.build({}, {"a": "Text."})
+        self.ledger_from(data)
+        cat = ls.load(self.app / "catalog.json")
+        cat["authors"][0]["dates"] = "c. 195 AD"
+        ls.save(self.app / "catalog.json", cat)
+        self.assertEqual(self.assemble_again()[1]["works"], [])
+        (self.out / "word/a.zip").unlink()
+        ls.save(ls.CATALOG, data)
+        self.assertEqual(self.assemble_again()[1]["works"], [])
+
     def test_uploaded_word_stays_when_the_local_zip_is_gone(self):
         rc, data, log = self.build({}, {"a": "Clean English."})
         self.assertEqual(rc, 0, log)
@@ -642,6 +814,31 @@ class Assemble(Fixture):
         zipped = next(b for b in data["bundles"] if b["kind"] == "epub")
         self.assertEqual(zipped["count"], 1)
 
+    def test_same_count_different_edition_never_keeps_the_previous_collection(self):
+        rc, first, log = self.build({"a": "Former page."}, {}, audio={"a": (4, 4, [])})
+        self.assertEqual(rc, 0, log)
+        self.ledger_from(first)
+        rc, _, log = self.build({"a": "Revised page."}, {}, audio={"a": (4, 4, [])})
+        self.assertEqual(rc, 0, log)
+        audio = self.put("audio/a.m4b", b"new" * 10)
+        m = self.out / "manifest-audio.json"
+        data = json.loads(m.read_text())
+        data["works"]["a"]["sha256"] = ls.sha256(audio)
+        m.write_text(json.dumps(data))
+        os.utime(audio, (946684800, 946684800))
+        rc, after, log = self.assemble_again()
+        self.assertEqual(rc, 0, log)
+        for kind in ("epub", "audio"):
+            before = next(b for b in first["bundles"] if b["kind"] == kind)
+            newer = next(b for b in after["bundles"] if b["kind"] == kind)
+            self.assertEqual(before["count"], newer["count"])
+            self.assertNotEqual(before["sha256"], newer["sha256"])
+            self.assertFalse(newer["uploaded"])
+            with zipfile.ZipFile(self.out / newer["key"]) as z:
+                member = z.read(z.namelist()[0])
+                source = after["works"][0]["files"][kind]["key"]
+                self.assertEqual(member, (self.out / source).read_bytes())
+
     def test_kept_audio_zip_that_lacks_books_is_rebuilt(self):
         rc, data, log = self.build({}, {}, audio={"a": (4, 4, [])})
         self.assertEqual(rc, 0, log)
@@ -690,6 +887,20 @@ class Assemble(Fixture):
 
 
 class Upload(Fixture):
+    def test_word_bundle_selector_does_not_touch_other_formats_or_send_changed_bytes(self):
+        files = [self.put(key, b"approved") for key in (ls.WORD_BUNDLE, "bundles/other.zip")]
+        data = {"works": [], "bundles": [{"key": str(p.relative_to(self.out)), "sha256": ls.sha256(p)} for p in files]}
+        ls.save(ls.CATALOG, data)
+        with mock.patch.dict(os.environ, {"CLOUDFLARE_API_TOKEN": "test"}), \
+                mock.patch.object(ls, "put_direct", return_value=8) as put, mock.patch("sys.stdout", io.StringIO()):
+            self.assertEqual(ls.upload("http://127.0.0.1:9", "word-bundle", True, 1), 0)
+            put.assert_called_once_with("test", files[0], ls.WORD_BUNDLE)
+            ls.save(ls.LEDGER, {})
+            files[0].write_bytes(b"tampered")
+            with self.assertRaisesRegex(SystemExit, "changed after assemble"):
+                ls.upload("http://127.0.0.1:9", "word-bundle", True, 1)
+            self.assertEqual(put.call_count, 1)
+
     def test_failed_size_check_stays_out_of_the_ledger(self):
         good = self.put("epub/a.epub", b"a" * 100)
         bad = self.put("epub/b.epub", b"b" * 100)

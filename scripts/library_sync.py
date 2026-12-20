@@ -45,7 +45,7 @@ site build that made them (--app-dir, required: no build, no sync).
   env too, sent as x-admin-token)
 """
 import argparse
-import atexit
+import fcntl
 import hashlib
 import html
 import io
@@ -74,16 +74,24 @@ STATE = Path(os.environ["LIBRARY_STATE"]) if os.environ.get("LIBRARY_STATE") els
 CATALOG = STATE / "library.json"
 LEDGER = STATE / "uploaded.json"  # R2 key -> sha256 of what is up there
 PART = int(os.environ.get("LIBRARY_PART_MB") or 50) * 1024 * 1024  # R2 parts must be >= 5 MB
-LOCK = OUT / ".sync.lock"
+_sync_lock = None
 
 
 def lock() -> None:
+    """Serialize writers. The OS releases the lock even on a hard interruption."""
+    global _sync_lock
     OUT.mkdir(parents=True, exist_ok=True)
+    if (OUT / ".sync.lock").exists():  # A pre-upgrade uploader may still own this.
+        sys.exit("BLOCKED: previous library_sync has not finished")
+    if _sync_lock is not None:
+        sys.exit("BLOCKED: library_sync already holds a lock")
+    handle = (OUT / ".library-write.lock").open("a+")
     try:
-        LOCK.mkdir()
-    except FileExistsError:
-        sys.exit(f"BLOCKED: another library_sync holds {LOCK}")
-    atexit.register(lambda: LOCK.rmdir() if LOCK.exists() else None)
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        handle.close()
+        sys.exit("BLOCKED: another library_sync holds the shelf")
+    _sync_lock = handle
 
 
 def sha256(path: Path) -> str:
@@ -202,10 +210,77 @@ def safe_folder(name: str) -> str:
     return cleaned[:80] or "book"
 
 
-def linked(para: dict, clean) -> str:
+# The site Bible omits Baruch. These are explicit citations in the approved
+# Greek/English editions, reviewed 2026-12-20. Re-review changed paragraphs.
+# Do not guess other references or relink passages suppressed by the site.
+REVIEWED_WORD_CITES = {
+    ("cyril-fragmentum-baruch", "frag-open"): (
+        "41e879eb325053592c616f15f39e7ac487fa1155c1fb29811863a87b3fb4ac8e", "Baruch 3:3"),
+    ("eustathius-fragmenta-varia", "frag-rem-mid"): (
+        "a1ed71e7bd769f0189e498b7e63bab0125499be036eaf67681c4f6e2ffde0676", "Baruch 3:36-38"),
+}
+
+
+# Source-checked quotations and cross-references for Logos. Arbitrary word
+# matches must never generate links. Each entry addresses an exact paragraph
+# within an already published work. Reader annotations take precedence.
+REVIEWED_WORD_QUOTES = {
+    ("evagrius-de-magistris", "u01-rem-early"): (
+        "6987734c7a0d8faf54a655d520264a99de55eb9d527a6443f0fe0b340fdac77d", 472,
+        "the shield of faith", "Ephesians 6:16"),
+    ("photius-bibliotheca", "1"): (
+        "e00b38444d176b96215b89b504579f10ac708150119666e17d76126370998455", 541,
+        "as the Acts make plain", "Acts 17:34"),
+    ("severianus-in-illud-quando", "u02-rem-early"): (
+        "e9846c21feff6ff38cb5ce8e9fa34d3edb711f7f243b920255456a69c34cd6d9", 0,
+        "Blessed are the poor in spirit, for theirs is the kingdom of heaven", "Matthew 5:3"),
+    ("severianus-in-job", "u01-rem-early"): (
+        "5a5c6843faf3afebac8cffa029b6ca583dd76e67a8d07b6064b6c94cce0d7c47", 88,
+        "There was a man in the land of Uz, whose name was Job", "Job 1:1"),
+    ("epiphanius-homilia-in-laudes-mariae-deiparae", "u02-open"): (
+        "0cebf4e9859e83232daf6ee8b49bbe40aa3d4579183f1944cc943f2b24c013d6", 167,
+        "For a child is born to us, and a son is given to us, and the government shall be upon his shoulder", "Isaiah 9:6"),
+    ("epiphanius-epistula-ad-eusebium", "u01-rem-mid"): (
+        "3cdfa39ba6f6c0a37d17a61169fe75d40e34e606e3b52612d2b71f89f2d9d934", 227,
+        "And coming to a place called Golgotha, which is a place of a skull", "Matthew 27:33"),
+    ("epiphanius-liturgia-praesanctificatorum", "u01-rem-early"): (
+        "5ce6eb2d6ecc45b3563df4f21c8f10491ea727cfaddfcddfd7536134961f7b39", 640,
+        "He who eats My flesh and drinks My blood abides in Me, and I in him", "John 6:56"),
+    ("epiphanius-homilia-in-divini-corporis-sepulturam", "u02-rem-mid"): (
+        "b591da00bb7d21c2200df9fa091cdf6bb3088ca4f978e5d9f3922905513b8c85", 223,
+        "The Lord is mighty and powerful; the Lord is able and strong and invincible in wars", "Psalm 24:8"),
+    ("epiphanius-homilia-in-christi-resurrectionem", "u01-rem-mid"): (
+        "399f97c88b0562c9ebea7329289aeefa137e9c02747f66106a2aaf0c7e04d969", 138,
+        "concerning any request which they shall ask, it shall be done for them", "Matthew 18:19"),
+    ("origen-de-resurrectione-scrap", "frag-open"): (
+        "a4e193714586eed8f1227e9064dd2bf2d8b2864591f7c065b4e462939cdbd756", 368,
+        "I have five brothers", "Luke 16:28"),
+    ("hermas-shepherd", "17"): (
+        "58de0e0ec834362e5add604e1000c95a7808242f8cabcfbb99f67e9f90f25a82", 172,
+        "if you resist him, he will be beaten, and he will flee from you in shame", "James 4:7"),
+    ("eustathius-in-proverbia", "frag-open"): (
+        "1bec2bb58189965cc148dfb3e42fb7b7b1af25e2f515749d5b88a6466dca4425", 8,
+        "wine and bread", "Proverbs 9:1-6"),
+    ("epiphanius-index-apostolorum", "u01-rem-close"): (
+        "846f0848367b5a31e68c11353278d89aff0e9b66b24a2f90a7257fe3010f98e9", 645,
+        "Luke the physician greets you", "Colossians 4:14"),
+}
+
+def linked(para: dict, clean, slug: str = "", section: str = "") -> str:
     """Paragraph text with its Scripture spans as Logos Bible links."""
     t = para.get("t") or ""
-    for a, b, ref in sorted(para.get("r") or [], key=lambda x: -x[0]):
+    spans = para.get("r") or []
+    reviewed = REVIEWED_WORD_CITES.get((slug, section))
+    if not spans and reviewed and hashlib.sha256(t.encode()).hexdigest() == reviewed[0]:
+        ref = reviewed[1]
+        if t.count(ref) == 1:
+            a = t.index(ref)
+            spans = [(a, a + len(ref), ref)]
+    if not spans and (quote := REVIEWED_WORD_QUOTES.get((slug, str(section)))):
+        digest, start, display, target = quote
+        if hashlib.sha256(t.encode()).hexdigest() == digest and t.startswith(display, start):
+            spans = [(start, start + len(display), target)]
+    for a, b, ref in sorted(spans, key=lambda x: -x[0]):
         if 0 <= a < b <= len(t) and "[[" not in t[a:b]:
             target = ref.replace("\u2013", "-").replace("\u2014", "-")
             t = f"{t[:a]}[[{t[a:b]} >> Bible:{target}]]{t[b:]}"
@@ -224,12 +299,18 @@ def word_build_one(job: dict) -> dict:
     app_dir, site_dir = Path(job["app_dir"]), Path(job["site_dir"])
     try:
         book, warnings = be.assemble(app_dir, site_dir, job["work"], job["author"], job["licence"], job["built"])
-        export = json.loads((app_dir / "works" / f"{slug}.json").read_text(encoding="utf-8"))
+        blob = (app_dir / "works" / f"{slug}.json").read_bytes()
+        if hashlib.sha256(blob).hexdigest()[:12] != job["work"].get("hash"):
+            return {"slug": slug, "ok": False, "why": "reader file differs from catalog"}
+        export = json.loads(blob)
         raw = {str(s["id"]): s for s in export["sections"]}
         cover = OUT / "covers" / f"{slug}.jpg"
         if not cover.is_file():
             return {"slug": slug, "ok": False, "why": "no cover (run build_ebooks.py)"}
         title, author = book["title"], book["author"]
+        cover_book = job.get("cover_book") or {}
+        if writer_changed(cover_book, book) or (cover_book.get("title") and cover_book["title"] != title):
+            return {"slug": slug, "ok": False, "why": "stale cover metadata (run build_ebooks.py)"}
         doc = setup_document(title=title, author=author, subject=book["subtitle"],
                              keywords="Church Fathers; Via Patrum", comments=book["url"])
         doc.add_paragraph(title, style="Title")
@@ -265,6 +346,9 @@ def word_build_one(job: dict) -> dict:
                 head = ch["title"] or ch["label"] or ch["range"] or title
                 doc.add_heading(head, 2)
                 hw = logos_safe_headword(f"{head} ({(part['title'] + ' ') if multi and part['title'] else ''}{rng})" if rng else head)
+                # Brackets in a numbered heading terminate the Logos milestone.
+                # Preserve the displayed heading exactly as it appears on the page.
+                hw = hw.translate(str.maketrans("[]", "()"))
                 while hw in seen_hw:
                     hw += " *"
                 seen_hw.add(hw)
@@ -273,7 +357,7 @@ def word_build_one(job: dict) -> dict:
                     doc.add_paragraph().add_run(ch["supplied"][0]).italic = True
                 many = len(ch["sections"]) > 1
                 for sec in ch["sections"]:
-                    paras = [linked(x, be.clean) for x in (raw.get(sec["id"]) or {}).get("p") or []]
+                    paras = [linked(x, be.clean, slug, sec["id"]) for x in (raw.get(sec["id"]) or {}).get("p") or []]
                     for i, text in enumerate(x for x in paras if x):
                         para = doc.add_paragraph()
                         if i == 0 and many:
@@ -335,17 +419,20 @@ def word(app_dir: Path, only: str, jobs: int, force: bool, rekey: bool = False) 
         works = [w for w in works if w["slug"] in want]
     man = load(WORD_MANIFEST) or {"works": {}, "held": {}}
     version, built, licence = word_version(), time.strftime("%Y-%m-%d"), be.licence_line()
+    cover_books = load(OUT / "manifest-books.json").get("works") or {}
     todo, skipped = [], 0
     for w in works:
         prev = man["works"].get(w["slug"]) or {}
         current, key = be.up_to_date(prev.get("key", ""), w.get("hash", ""), site_dir, w["slug"],
                                      version, LEGACY_WORD_VERSION)
         out = OUT / "word" / f"{w['slug']}.zip"
-        if not force and current and out.is_file() and prev.get("sha256") == sha256(out):
+        current = current or compatible_word(prev.get("key", ""), key, w["slug"])
+        if (not force and current and w["slug"] not in man["held"] and out.is_file()
+                and prev.get("sha256") == sha256(out) and not word_metadata_issue(out, site[w["slug"]])):
             prev["key"] = key  # an old-style key is rewritten in the new form
             skipped += 1
             continue
-        todo.append({"work": w, "author": authors.get(w["author"]) or {}, "app_dir": str(app_dir),
+        todo.append({"work": w, "cover_book": cover_books.get(w["slug"]), "author": authors.get(w["author"]) or {}, "app_dir": str(app_dir),
                      "site_dir": str(site_dir), "licence": licence, "built": built, "key": key})
     print(f"word: {len(todo)} to build, {skipped} up to date", flush=True)
     if rekey:  # rewrite old-style keys in the new form; build and hold nothing
@@ -362,7 +449,7 @@ def word(app_dir: Path, only: str, jobs: int, force: bool, rekey: bool = False) 
             else:
                 man["works"].pop(r["slug"], None)
                 man["held"][r["slug"]] = r["why"]
-                (OUT / "word" / f"{r['slug']}.zip").unlink(missing_ok=True)  # never list a stale build
+                # Preserve the last good file. The hold blocks local and remote reuse.
             if i % 25 == 0:
                 print(f"  {i}/{len(todo)}, {int(time.time() - started)}s", flush=True)
     man["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -394,6 +481,45 @@ def word_version() -> str:
     return h.hexdigest()[:12]
 
 
+def compatible_word(previous: str, wanted: str, slug: str) -> bool:
+    """Preserve only unchanged paragraphs, titles and pages for reviewed transitions."""
+    before, _, version = previous.rpartition(":")
+    after, _, target = wanted.rpartition(":")
+    if not before or before != after:
+        return False
+    # The earlier builder already rejected malformed milestones. Only the two
+    # books gaining literal Baruch citations needed that first transition.
+    if version == "70929184e579":
+        if slug in {k[0] for k in REVIEWED_WORD_CITES}:
+            return False
+        if target == "64344f71b5d6":
+            return True
+        version = "64344f71b5d6"
+    return (version == "64344f71b5d6" and target == "bd5ea93e6eea"
+            and slug not in {k[0] for k in REVIEWED_WORD_QUOTES})
+
+
+def word_metadata_issue(path: Path, site: dict) -> str:
+    """Catalog body hashes omit the title, writer and writer's dates."""
+    import build_ebooks as be
+    writer = be.clean(site.get("author") or "Unknown")
+    title = be.clean(site["title"])
+    try:
+        with zipfile.ZipFile(path) as z:
+            docx, = [n for n in z.namelist() if n.endswith(".docx")]
+            top = docx.split("/")[0]
+            if top != safe_folder(f"{writer} - {title}"):
+                return f"built under {top.split(' - ')[0]!r} or a different title"
+            book_title, author, byline = logos_guide.docx_identity(z.read(docx))
+    except (zipfile.BadZipFile, ValueError, KeyError, OSError):
+        return "missing or corrupt Word metadata"
+    dates = site.get("author_dates") or ""
+    expected = writer + (f" ({dates})" if dates else "")
+    if (book_title, author, byline) != (title, writer, expected):
+        return "Word metadata differs from the reader"
+    return ""
+
+
 def word_zips(site: dict[str, dict]) -> dict[str, Path]:
     """slug -> Word zip, only for books the word step built and recorded from
     the English in this site build. The skip key starts with the catalogue
@@ -401,7 +527,10 @@ def word_zips(site: dict[str, dict]) -> dict[str, Path]:
     so it is never listed as current (2026-10-06 audit: Logos files still had
     the pre-recert wording)."""
     made = {}
-    for slug, e in (load(WORD_MANIFEST).get("works") or {}).items():
+    manifest = load(WORD_MANIFEST)
+    for slug, e in (manifest.get("works") or {}).items():
+        if slug not in site or slug in (manifest.get("held") or {}):
+            continue
         p = OUT / "word" / f"{slug}.zip"
         if not (p.is_file() and p.stat().st_size == e.get("bytes")):
             continue
@@ -412,16 +541,9 @@ def word_zips(site: dict[str, dict]) -> dict[str, Path]:
         if e.get("sha256") != sha256(p):
             print(f"  refused word/{slug}.zip: not the file the word step recorded (run the word step)", flush=True)
             continue
-        # The zip's folder is "<writer> - <title>" (word_build_one).
-        writer = (site.get(slug) or {}).get("author") or ""
-        try:
-            with zipfile.ZipFile(p) as z:
-                top = next((n.split("/")[0] for n in z.namelist() if "/" in n), "")
-        except zipfile.BadZipFile:
-            top = ""
-        if writer and " - " in top and not plain_name(top).startswith(safe_folder(plain_name(f"{writer} - "))[:80]):
-            print(f"  refused word/{slug}.zip: built under {top.split(' - ')[0]!r}, the site has {writer!r}"
-                  " (run the word step with --force)", flush=True)
+        issue = word_metadata_issue(p, site[slug])
+        if issue:
+            print(f"  refused word/{slug}.zip: {issue} (run the word step)", flush=True)
             continue
         made[slug] = p
     return made
@@ -455,14 +577,14 @@ def logos_extras(word_zips: list[tuple[Path, str]]) -> list[tuple[Path, str]]:
     return out
 
 
-def bundle(name: str, files: list[tuple[Path, str]]) -> Path | None:
+def bundle(name: str, files: list[tuple[Path, str]], *, force: bool = False) -> Path | None:
     """Store-only zip (the files are already compressed). Rebuilt when any input is newer."""
     if not files:
         return None
     out = OUT / "bundles" / name
     out.parent.mkdir(parents=True, exist_ok=True)
     newest = max(p.stat().st_mtime for p, _ in files)
-    if out.is_file() and out.stat().st_mtime >= newest and len(zipfile.ZipFile(out).namelist()) == len(files):
+    if not force and out.is_file() and out.stat().st_mtime >= newest and len(zipfile.ZipFile(out).namelist()) == len(files):
         return out
     tmp = out.with_suffix(".tmp")
     seen: set[str] = set()
@@ -489,7 +611,7 @@ AUDIO_ZIPS = (
     ("nicaea-to-chalcedon", "Nicaea to 400 AD", "Didymus the Blind and Cyril of Alexandria are in their own zips."),
     ("didymus-psalms", "Didymus the Blind on the Psalms", ""),
     ("didymus-other", "Didymus the Blind, other works", ""),
-    ("cyril-alexandria", "Cyril of Alexandria", ""),
+    ("cyril-alexandria", "Cyril of Alexandria", "On Worship has its own download."),
     ("after-chalcedon", "After Chalcedon", ""),
     ("later-writers", "Later writers who read the Fathers", "John Wesley and Louis Le Blanc de Beaulieu are in their own zips."),
     # 2026-11-17: Later writers reached 2.30 GB and blocked assemble; Wesley (784 MB) gets his own.
@@ -504,6 +626,9 @@ AUDIO_ZIPS = (
     # 2026-12-09: Before Nicaea reached 2.40 GB and blocked assemble; Origen (1.37 GB) gets his own (1.03 GB / 1.37 GB).
     # Added last so all earlier zips keep their numbered file names.
     ("origen", "Origen of Alexandria", ""),
+    # Append only. Old links retain their number when an era would exceed 2 GiB.
+    ("cyril-adoration", "Cyril of Alexandria on Worship", ""),
+    ("placeus", "Josué de la Place", ""),
 )
 ZIP_MAX = 2 * 1024 ** 3
 FREE_MIN = 15 * 1000 ** 3  # never zip below this much free disk (2026-10-06 disk-full crash)
@@ -514,7 +639,9 @@ def audio_zip_of(w: dict) -> str:
     if "didymus" in (w.get("author") or "").lower():
         return "didymus-psalms" if "psalm" in w["slug"] else "didymus-other"
     if (w.get("author") or "").strip().lower() == "cyril of alexandria":
-        return "cyril-alexandria"
+        return "cyril-adoration" if w.get("slug", "").startswith("cyril-adoration-") else "cyril-alexandria"
+    if w.get("slug") == "placeus-de-imputatione":
+        return "placeus"
     if (w.get("author") or "").strip().lower() == "john wesley":
         return "john-wesley"
     if (w.get("author") or "").strip().lower() == "louis le blanc de beaulieu":
@@ -545,12 +672,140 @@ def retained_row(prev: dict, slug: str, kind: str, ledger: dict) -> dict | None:
     return None
 
 
+def retained_word(w: dict, site: dict, ledger: dict, manifest: dict) -> dict | None:
+    """An upload proves storage, not current approval or edition."""
+    slug = w["slug"]
+    item = (w.get("files") or {}).get("word") or {}
+    entry = (manifest.get("works") or {}).get(slug) or {}
+    if (slug in (manifest.get("held") or {}) or not site.get("hash")
+            or entry.get("key", "").split(":")[0] != site["hash"]
+            or any(plain_name(w.get(k)) != plain_name(site.get(k)) for k in ("title", "author", "author_dates"))
+            or item.get("key") != f"word/{slug}.zip" or not entry.get("bytes")
+            or item.get("bytes") != entry.get("bytes") or not item.get("sha256")
+            or item["sha256"] != entry.get("sha256") or ledger.get(item["key"]) != item["sha256"]):
+        return None
+    return dict(item)
+
+
+def member_digest(rows: list[dict]) -> str:
+    """File count and timestamps both miss same-length edition changes."""
+    entries = sorted((row["key"], row["name"], row["sha256"], row["bytes"]) for row in rows)
+    return hashlib.sha256(json.dumps(entries, ensure_ascii=False).encode()).hexdigest()
+
+
 def retained_bundle(prev: dict, key: str, ledger: dict) -> dict | None:
     """The last zip row, when R2 still holds that sha."""
     for b in prev.get("bundles") or []:
         if b.get("key") == key and b.get("sha256") and ledger.get(key) == b["sha256"]:
             return dict(b)
     return None
+
+
+def verified_audio(edition: dict, local: dict, ledger: dict) -> dict:
+    """Require the same quality and provenance even after local copies are gone."""
+    key = local["key"]
+    retained = local.get("verified_cloud")
+    original = retained or local["sha256"]
+    error = f"BLOCKED: {key} needs a fresh remote recording check"
+    if not edition or edition.get("original") != original:
+        if retained:
+            sys.exit(error)
+        return local
+    try:
+        duration = edition["duration_s"]
+        if retained:
+            local_seconds = local.get("original_duration_s")
+            if local_seconds is None:
+                # Older comparisons stored the measured difference separately.
+                local_seconds = duration - edition["duration_delta"]
+            if (local["sha256"] != edition["sha256"] or local["bytes"] != edition["bytes"]
+                    or local["duration_s"] != duration):
+                sys.exit(error)
+        else:
+            local_seconds = local["duration_s"]
+        if not (edition["match"] is True and edition["meta_equal"] is True
+                and edition["windows"] > 0 and edition["low"] == 0 and edition["one_quiet"] == 0
+                and .88 <= edition["min_corr"] <= 1.001 and .96 < edition["median_corr"] <= 1.001
+                and -200 < edition["peak_db"] < 0 and edition["bitrate"] >= edition["old_bitrate"] > 0
+                and duration > 0 and abs(duration - local_seconds) < .21
+                and abs(edition.get("duration_delta", 0)) < .21
+                and 0 <= edition["max_shift"] < .21 and edition["chapters"] == edition["local_chapters"] > 0
+                and edition["bytes"] > 0 and re.fullmatch(r"[a-f0-9]{64}", edition["sha256"])
+                and re.fullmatch(r"[a-f0-9]{64}", original) and ledger.get(key) == edition["sha256"]):
+            sys.exit(error)
+    except (KeyError, TypeError, ValueError):
+        sys.exit(error)
+    return {**local, "bytes": edition["bytes"], "duration_s": duration, "original_duration_s": local_seconds,
+            "sha256": edition["sha256"], "verified_cloud": original}
+
+
+def retained_audio(kept, record, site, failed, older):
+    if not kept or not record or failed or writer_changed(record, site):
+        return None
+    if (not record.get("sha256") or record["sha256"] != (kept.get("verified_cloud") or kept["sha256"])
+            or record.get("sections_total") != kept.get("sections")
+            or record.get("sections_narrated") != kept.get("narrated")
+            or (site.get("sections") and kept.get("sections") != site["sections"])):
+        return None
+    if kept.get("verified_cloud"):
+        if not record.get("duration_s"):
+            return None
+        kept = dict(kept, original_duration_s=record["duration_s"])
+    elif record.get("bytes") != kept.get("bytes"):
+        return None
+    return dict(kept, older_text=older)
+
+
+def cloud_editions() -> dict | None:
+    path = CATALOG.with_name("verified-audio-editions.json")
+    if not path.exists():
+        if any(w["files"].get("audio", {}).get("verified_cloud") for w in load(CATALOG).get("works", [])):
+            sys.exit("BLOCKED: missing recording comparison ledger")
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema") != 1 or not isinstance(data.get("verified"), dict):
+        sys.exit("BLOCKED: invalid cloud edition receipt")
+    uploaded = load(LEDGER)
+    for work in load(CATALOG).get("works", []):
+        prior = work["files"].get("audio", {})
+        if not prior.get("verified_cloud"):
+            continue
+        proof = data["verified"].get(prior["key"], {})
+        if (prior["verified_cloud"] != proof.get("original") or prior["sha256"] != proof.get("sha256")
+                or prior["bytes"] != proof.get("bytes") or proof.get("match") is not True):
+            sys.exit(f"BLOCKED: lost recording evidence for {prior['key']}")
+        verified_audio(proof, prior, uploaded)
+    return data["verified"]
+
+
+def audio_edition_plan(works: list[dict], prev: dict, ledger: dict) -> tuple[list[dict], list[dict]]:
+    """Keep verified collections and prepare changed ones for one-at-a-time assembly.
+
+    The collection catalogue never lists a planned or incomplete ZIP. This keeps
+    the peak at one archive even when every era changes in a single release.
+    """
+    ready, pending = [], []
+    for i, (era, label, note) in enumerate(AUDIO_ZIPS, 1):
+        rows = [w["files"]["audio"] for w in works if "audio" in w["files"] and audio_zip_of(w) == era]
+        if not rows:
+            continue
+        name = f"via-patrum-audiobooks-{i}-{era}.zip"
+        key = f"bundles/{name}"
+        digest = member_digest(rows)
+        kept = retained_bundle(prev, key, ledger)
+        if kept and kept.get("member_sha256") == digest and kept.get("count") == len(rows):
+            ready.append(dict(kept, era=era, label=label, note=note))
+            continue
+        if sum(r["bytes"] for r in rows) > ZIP_MAX:
+            sys.exit(f"BLOCKED: split {era} before assembling more than 2 GiB")
+        import library_composition as compose
+        try:
+            compose.preflight(rows, ZIP_MAX)
+        except ValueError as error:
+            sys.exit(f"BLOCKED: {era}: {error}")
+        pending.append({"kind": "audio", "era": era, "label": label, "note": note, "key": key,
+                        "count": len(rows), "name": name, "member_sha256": digest})
+    return ready, pending
 
 
 def audio_bundles(works: list[dict], prev: dict | None = None, ledger: dict | None = None) -> list[dict]:
@@ -562,14 +817,16 @@ def audio_bundles(works: list[dict], prev: dict | None = None, ledger: dict | No
     prev = prev or {}
     ledger = ledger or {}
     groups: dict[str, list[tuple[Path, str]]] = {k: [] for k, _, _ in AUDIO_ZIPS}
+    contents: dict[str, list[dict]] = {k: [] for k, _, _ in AUDIO_ZIPS}
     remote: dict[str, list[str]] = {k: [] for k, _, _ in AUDIO_ZIPS}
     for w in works:
         f = (w.get("files") or {}).get("audio")
         if not f:
             continue
         era = audio_zip_of(w)
+        contents[era].append(f)
         path = OUT / f["key"]
-        if path.is_file():
+        if path.is_file() and not f.get("verified_cloud") and path.stat().st_size == f["bytes"]:
             groups[era].append((path, f["name"]))
         else:
             remote[era].append(w["slug"])
@@ -582,12 +839,12 @@ def audio_bundles(works: list[dict], prev: dict | None = None, ledger: dict | No
         # Kept as the uploaded zip (file still matches, or the file is already
         # gone). Either way this era is not rebuilt and needs no free space.
         kept = retained_bundle(prev, key, ledger)
-        if kept and kept.get("count") == len(groups[k]) and (not out.is_file() or ledger.get(key) == sha256(out)):
+        if kept and kept.get("count") == len(groups[k]) and kept.get("member_sha256") == member_digest(contents[k]):
             continue
         total = sum(p.stat().st_size for p, _ in groups[k])
         if total > ZIP_MAX:
             sys.exit(f"BLOCKED: the {k} audiobook zip would be {total / 1e9:.2f} GB, over the 2 GB cap; split it in AUDIO_ZIPS")
-        if groups[k] and (not out.is_file() or out.stat().st_size < total):
+        if groups[k]:
             need += total
     free = shutil.disk_usage(OUT).free
     # Too little disk: build no era zip this run and keep each uploaded one.
@@ -607,21 +864,30 @@ def audio_bundles(works: list[dict], prev: dict | None = None, ledger: dict | No
         # R2 already has this zip. Keep that row when members are gone, when
         # the local zip is gone, or when the local zip still matches. Rebuilding
         # would change the sha and the next upload would replace the uploaded file.
-        current = kept is not None and kept.get("count") == len(groups[k]) + len(remote[k])
-        if kept and (remote[k] or (current and (not zip_path.is_file() or ledger.get(key) == sha256(zip_path)))):
+        identity = member_digest(contents[k])
+        if not contents[k]:
+            continue
+        if kept and kept.get("count") == len(contents[k]) and kept.get("member_sha256") == identity:
             entries.append(kept)
             continue
         if remote[k]:
-            print(f"  {name}: local audiobooks missing and the uploaded zip is not in the ledger; left off this build", flush=True)
+            print(f"  {name}: changed edition, requires verified cloud files", flush=True)
             continue
         if low_disk:
-            if kept:
+            # Only a strict subset of unchanged editions may stay as an explicitly smaller set.
+            prior = [w["files"]["audio"] for w in prev.get("works", [])
+                     if "audio" in w["files"] and audio_zip_of(w) == k]
+            current = {(r["key"], r["name"], r["sha256"]) for r in contents[k]}
+            if (kept and prior and kept.get("member_sha256") == member_digest(prior)
+                    and kept.get("count") == len(prior)
+                    and all((r["key"], r["name"], r["sha256"]) in current for r in prior)):
                 entries.append(kept)
             continue
-        p = bundle(name, sorted(groups[k], key=lambda x: x[1]))
+        p = bundle(name, sorted(groups[k], key=lambda x: x[1]), force=True)
         if p:
             entries.append({"kind": "audio", "era": k, "label": label, "note": note, "key": key,
-                            "bytes": p.stat().st_size, "count": len(groups[k]), "name": name, "sha256": sha256(p)})
+                            "bytes": p.stat().st_size, "count": len(contents[k]), "name": name, "sha256": sha256(p),
+                            "member_sha256": identity})
     return entries
 
 
@@ -635,7 +901,11 @@ def audio_zips(app_dir: Path) -> int:
     site = site_catalog(app_dir)
     works = [{**w, "year": (site.get(w["slug"]) or {}).get("year", w.get("year"))} for w in data["works"]]
     ledger = load(LEDGER)
-    fresh = audio_bundles(works, data, ledger)
+    data["works"] = works
+    if cloud_editions() is not None or any(w["files"].get("audio", {}).get("verified_cloud") for w in works):
+        fresh, data["pending_audio_bundles"] = audio_edition_plan(works, data, ledger)
+    else:
+        fresh = audio_bundles(works, data, ledger)
     for b in fresh:
         b["uploaded"] = ledger.get(b["key"]) == b["sha256"]
         print(f"  {b['name']}: {b['count']} audiobooks, {b['bytes'] / 1e9:.2f} GB, uploaded={b['uploaded']}", flush=True)
@@ -700,12 +970,48 @@ def section_marks(app_dir: Path, slug: str, ids: list) -> list[str]:
     return [mark.get(str(i), str(i)) for i in ids]
 
 
+WORD_BUNDLE = "bundles/via-patrum-library-logos-word.zip"
+
+
+def word_bundle(works: list[dict], prev: dict, ledger: dict) -> dict | None:
+    """Keep a whole collection only for exactly the same approved members."""
+    rows = [w["files"]["word"] for w in works if "word" in w["files"]]
+    if not rows:
+        return None
+    key = WORD_BUNDLE
+    path = OUT / key
+    identity = [(r["key"], r["name"], r["sha256"]) for r in rows]
+    digest = hashlib.sha256(json.dumps([identity, logos_guide.guide_text(len(rows))]).encode()).hexdigest()
+    prior = next((b for b in prev.get("bundles", []) if b["key"] == key), {})
+    if (prior.get("count") == len(rows) and prior.get("member_sha256") == digest and prior.get("sha256")
+            and (ledger.get(key) == prior["sha256"] or (path.is_file() and sha256(path) == prior["sha256"]))):
+        return dict(prior)
+    if any(not (OUT / r["key"]).is_file() for r in rows):
+        print("  held Word collection: changed members and local Word files missing", flush=True)
+        return None
+    # Resolve duplicate names once, before generating the companion books.csv.
+    members, names = [], set()
+    for r in rows:
+        source, arc = OUT / r["key"], r["name"]
+        if arc in names:
+            arc = f"{Path(arc).stem} [{source.stem}].zip"
+        if arc in names:
+            raise ValueError(f"duplicate Word archive entry: {arc}")
+        names.add(arc)
+        members.append((source, arc))
+    p = bundle(path.name, members + logos_extras(members), force=True)
+    return {"kind": "word", "label": "Every book for Logos (Word)", "key": key,
+            "bytes": p.stat().st_size, "count": len(rows), "name": path.name, "sha256": sha256(p),
+            "member_sha256": digest}
+
+
 def assemble(app_dir: Path) -> int:
     site = site_catalog(app_dir)
     books = load(OUT / "manifest-books.json").get("works") or {}
     audio_man = load(OUT / "manifest-audio.json")
     audio = audio_man.get("works") or {}
     audio_failed = audio_man.get("failed") or {}
+    editions = cloud_editions()
     # Owner 2026-10-06: an audiobook whose page text moved on stays on the shelf.
     # The shelf says so (decided 2026-10-07) instead of implying it matches.
     audio_older = set(audio_man.get("text_mismatch") or {})
@@ -714,17 +1020,18 @@ def assemble(app_dir: Path) -> int:
     uploaded = load(LEDGER)
     # Word-only books are listed from the zip on disk. Once that zip is gone,
     # the slug has to come from the last catalogue or the download drops off.
-    remote_slugs = set()
+    word_manifest = load(WORD_MANIFEST)
+    remote_words = {}
     for w in prev.get("works") or []:
         slug = w.get("slug") or ""
         item = (w.get("files") or {}).get("word") or {}
         key = item.get("key") or ""
         if not slug or slug not in site or not key or (OUT / key).is_file():
             continue
-        if item.get("sha256") and uploaded.get(key) == item["sha256"]:
-            remote_slugs.add(slug)
+        if retained := retained_word(w, site[slug], uploaded, word_manifest):
+            remote_words[slug] = retained
     works, refused = [], []
-    for slug in sorted(set(books) | set(audio) | set(words) | remote_slugs):
+    for slug in sorted(set(books) | set(audio) | set(words) | set(remote_words)):
         if slug not in site:
             continue  # not published on the site (withheld or retired): never list it
         if slug in HOLD:
@@ -765,10 +1072,8 @@ def assemble(app_dir: Path) -> int:
         if slug in words:
             p = words[slug]
             f["word"] = {"key": f"word/{slug}.zip", "bytes": p.stat().st_size, "name": nice_name(title, author, "zip").replace(" (Via Patrum).zip", " (Word for Logos).zip"), "sha256": sha256(p)}
-        elif not (OUT / "word" / f"{slug}.zip").is_file():
-            kept = retained_row(prev, slug, "word", uploaded)
-            if kept:
-                f["word"] = kept
+        elif slug in remote_words:
+            f["word"] = remote_words[slug]
         a = audio.get(slug) or {}
         p = OUT / "audio" / f"{slug}.m4b"
         if p.is_file() and a:
@@ -780,7 +1085,8 @@ def assemble(app_dir: Path) -> int:
                    else writer_changed({"author": a.get("author")}, s) if writer_changed({"author": a.get("author")}, s)
                    else "planned for %s sections, the site has %s" % (a.get("sections_total"), s["sections"])
                    if s.get("sections") and a.get("sections_total") != s["sections"]
-                   else "not the file build_audiobooks recorded" if p.stat().st_size != a.get("bytes") else "")
+                   else "not the file build_audiobooks recorded" if p.stat().st_size != a.get("bytes")
+                   or not a.get("sha256") or sha256(p) != a.get("sha256") else "")
             if why:
                 refused.append(f"audio/{slug}.m4b: {why} (run build_audiobooks)")
             else:
@@ -790,9 +1096,12 @@ def assemble(app_dir: Path) -> int:
                               "missing": section_marks(app_dir, slug, a.get("missing_sections") or []),
                               "older_text": slug in audio_older}
         elif not p.is_file():
-            kept = retained_row(prev, slug, "audio", uploaded)
+            kept = retained_audio(retained_row(prev, slug, "audio", uploaded), a, s,
+                                  slug in audio_failed, slug in audio_older)
             if kept:
                 f["audio"] = kept
+        if "audio" in f and editions is not None:
+            f["audio"] = verified_audio(editions.get(f["audio"]["key"]), f["audio"], uploaded)
         if not f:
             continue
         cover = OUT / "covers" / f"{slug}.jpg"
@@ -821,38 +1130,39 @@ def assemble(app_dir: Path) -> int:
                      for kind in ("epub", "pdf", "word")}
     bundles = []
     for kind, label, name in (("epub", "Every book as EPUB", "via-patrum-library-epub.zip"),
-                              ("pdf", "Every book as PDF", "via-patrum-library-pdf.zip"),
-                              ("word", "Every book for Logos (Word)", "via-patrum-library-logos-word.zip")):
+                              ("pdf", "Every book as PDF", "via-patrum-library-pdf.zip")):
         key = f"bundles/{name}"
-        missing = [w["slug"] for w in works if kind in w["files"] and not (OUT / w["files"][kind]["key"]).is_file()]
+        rows = [w["files"][kind] for w in works if kind in w["files"]]
+        if not rows:
+            continue
+        identity = member_digest(rows)
         kept = retained_bundle(prev, key, uploaded)
-        zip_path = OUT / key
-        # A partial zip would replace the full one. A zip R2 already has stays
-        # when a member is gone, when the zip itself is gone, or when the local
-        # zip still matches, so a newer file does not get uploaded over it.
-        # A kept zip must still hold every book: the shelf listed 319 EPUBs
-        # beside a kept "All 317 books" zip (2026-10-14 audit). A shorter
-        # zip is rebuilt when every member is here.
-        current = not kept or kept.get("count") == len(files_by_kind[kind])
-        if missing or (kept and current and (not zip_path.is_file() or uploaded.get(key) == sha256(zip_path))):
-            if kept:
-                bundles.append(kept)
+        if kept and kept.get("count") == len(rows) and kept.get("member_sha256") == identity:
+            bundles.append(kept)
             continue
         members = files_by_kind[kind]
-        if kind == "word":
-            members = members + logos_extras(files_by_kind[kind])
-        p = bundle(name, members)
+        if any(not path.is_file() for path, _ in members):
+            print(f"  held {kind} collection: revised members missing locally", flush=True)
+            continue
+        p = bundle(name, members, force=True)
         if p:
             bundles.append({"kind": kind, "label": label, "key": key, "bytes": p.stat().st_size,
-                            "count": len(files_by_kind[kind]), "name": name, "sha256": sha256(p)})
-    bundles += audio_bundles(works, prev, uploaded)
+                            "count": len(rows), "name": name, "sha256": sha256(p), "member_sha256": identity})
+    if collection := word_bundle(works, prev, uploaded):
+        bundles.append(collection)
+    pending = []
+    if editions is not None or any(w["files"].get("audio", {}).get("verified_cloud") for w in works):
+        fresh, pending = audio_edition_plan(works, prev, uploaded)
+        bundles += fresh
+    else:
+        bundles += audio_bundles(works, prev, uploaded)
     for item in [x for w in works for x in w["files"].values()] + bundles:
         item["uploaded"] = bool(item.get("sha256") and uploaded.get(item["key"]) == item["sha256"])
     hours = sum((w["files"].get("audio") or {}).get("duration_s", 0) for w in works) / 3600
     data = {"generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "dirty": dirty,
             "counts": {"books": len(works), **{k: sum(1 for w in works if k in w["files"]) for k in ("epub", "pdf", "word", "audio")},
                        "audio_hours": round(hours)},
-            "bundles": bundles, "works": works}
+            "bundles": bundles, "works": works, "pending_audio_bundles": pending}
     save(CATALOG, data, ensure_ascii=False, indent=1)
     print(json.dumps(data["counts"]), f"bundles={len(bundles)}", flush=True)
     if dirty:
@@ -871,18 +1181,24 @@ def call(base: str, token: str, method: str, params: dict, data=None, timeout=90
     if ctype:
         headers["content-type"] = ctype
     headers.update(extra or {})
+    import library_composition as compose
+    client = urllib.request.build_opener(compose.NoRedirect)
     for attempt in range(5):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=headers), timeout=timeout) as r:
+            with client.open(urllib.request.Request(url, data=data, method=method, headers=headers), timeout=timeout) as r:
                 return json.loads(r.read() or b"{}")
         except urllib.error.HTTPError as e:
-            if e.code in (400, 403, 404):
+            if e.code == 410:
+                if params.get("action") in ("compose", "complete") and json.loads(e.read(1024)).get("error") == "expired upload":
+                    raise compose.ExpiredUpload("expired storage session") from e
+                raise SystemExit("upload refused (410)")
+            if e.code in (400, 401, 403, 404, 409, 413):
                 raise SystemExit(f"upload refused ({e.code}): {e.read()[:300]!r}")
             print(f"  retry {params.get('action')} {params.get('key', '')}: HTTP {e.code}", flush=True)
         except Exception as e:  # noqa: BLE001
             print(f"  retry {params.get('action')} {params.get('key', '')}: {e}", flush=True)
         time.sleep(min(60, 5 * 2 ** attempt))
-    raise SystemExit(f"upload failed: {params}")
+    raise SystemExit(f"upload failed: {params.get('action')} {params.get('key')}")
 
 
 R2_API = "https://api.cloudflare.com/client/v4/accounts/2c267ab06352ba2522114c3081a8c5fa/r2/buckets/viapatrum-downloads/objects/"
@@ -930,6 +1246,256 @@ def put_file(base: str, token: str, path: Path, key: str, name: str, digest: str
          data=json.dumps({"parts": parts}).encode(), ctype="application/json")
 
 
+def send_audio_collections(data, ledger, base, token, inventory, editions) -> int:
+    """Resume from completed parts, commit a receipt only after bucket readback."""
+    import library_composition as compose
+
+    failures = 0
+    for item in list(data.get("pending_audio_bundles") or []):
+        key = item["key"]
+        rows = [w["files"]["audio"] for w in data["works"]
+                if "audio" in w["files"] and audio_zip_of(w) == item["era"]]
+        if not rows or item["member_sha256"] != member_digest(rows) or not compose.ZIP_KEY.fullmatch(key):
+            sys.exit(f"BLOCKED: reassemble changed {key}")
+        if (key in inventory.held or any(r["key"] in inventory.held or ledger.get(r["key"]) != r["sha256"]
+                                         for r in rows)):
+            print(f"  pending {key}: members not uploaded yet", flush=True)
+            failures += 1
+            continue
+
+        checkpoint = CATALOG.with_name(".compose-" + Path(key).stem + ".json")
+        def remember(state):
+            save(checkpoint, state, separators=(",", ":"))
+
+        def source(row):
+            p = OUT / row["key"]
+            if not row.get("verified_cloud") and p.is_file():
+                return p.open("rb")
+            return compose.cloud_audio(R2_API, token, row)
+
+        def check_members():
+            # A resumed recipe may skip reading every byte of its early parts.
+            current = inventory.fetch("audio/")
+            check_remote_audio({"works": [{"files": {"audio": r}} for r in rows]},
+                               ledger, editions, current, inventory)
+            if any(ledger.get(r["key"]) != r["sha256"] for r in rows):
+                raise ValueError("book version changed while composing archive")
+
+        def target_version():
+            obj = call(base, token, "GET", {"action": "head", "key": key})
+            if obj.get("key") != key:
+                raise ValueError("wrong archive key")
+            if obj.get("missing") is True:
+                return ""
+            if not tag(obj) or not ledger.get(key):
+                raise ValueError("cannot replace an unknown archive")
+            inventory.measure(obj, {ledger[key]})
+            return tag(obj)
+
+        initial = None
+        def request(action, *, upload=None, n=None, payload=None, sha256=None):
+            nonlocal initial
+            params = {"action": action, "key": key}
+            if upload:
+                params["upload"] = upload
+            if n:
+                params["n"] = n
+            if action == "head":
+                return call(base, token, "GET", params)
+            if action in ("create", "compose", "complete") and initial is None:
+                initial = target_version()
+            if action == "create":
+                return call(base, token, "POST", params, data=b"",
+                            extra={"x-filename": item["name"], "x-sha256": sha256})
+            if action == "complete":
+                check_members()
+                if initial != target_version():
+                    raise ValueError("archive changed during upload")
+                payload = dict(payload, previousEtag=initial)
+            # Keep requests below the shared domain rate allowance.
+            started = time.monotonic()
+            reply = call(base, token, "POST", params, data=json.dumps(payload).encode(), ctype="application/json")
+            if action == "compose":
+                time.sleep(max(0, 1.35 - (time.monotonic() - started)))
+            return reply
+
+        try:
+            state = load(checkpoint)
+            if state and state.get("origin") != base:
+                raise ValueError("recheck checkpoint origin")
+            if state and (time.time() - state.get("began", 0) > 5 * 86400
+                          or item["member_sha256"] != state.get("members")):
+                # This key might already have completed. A fresh plan always reads
+                # the finished object before starting a new upload.
+                state = {}
+            began = state.get("began", time.time())
+            def write_progress(progress):
+                remember(dict(progress, origin=base, began=began))
+            print(f"  {key}: checking {len(rows)} books", flush=True)
+            done = compose.publish(item, rows, state, write_progress, request, source, ZIP_MAX)
+            latest = request("head")
+            inventory.check_archive(done, latest)
+            check_members()
+            final = request("head")
+            if (not tag(latest) or tag(latest) != tag(final)
+                    or final.get("key") != key or final.get("size") != done["bytes"]
+                    or final.get("sha256") != done["sha256"]):
+                raise ValueError("archive changed during readback")
+        except (Exception, SystemExit) as error:
+            print(f"  {key} paused: {type(error).__name__}: {str(error)[:150]}", flush=True)
+            failures += 1
+            # A provider-wide failure must not retry an entire shelf.
+            if isinstance(error, SystemExit) or failures >= 3:
+                break
+            continue
+        ledger[key] = done["sha256"]
+        data["bundles"] = [b for b in data["bundles"] if b["key"] != key] + [done]
+        data["pending_audio_bundles"].remove(item)
+        save(LEDGER, ledger, indent=1)
+        save(CATALOG, data, ensure_ascii=False, indent=1)
+        checkpoint.unlink(missing_ok=True)
+        print(f"  {key}: verified {done['count']} books, {done['bytes']} bytes", flush=True)
+    return int(bool(failures or data.get("pending_audio_bundles")))
+
+
+def tag(obj):
+    return str((obj or {}).get("etag") or "").strip('"')
+
+
+def measured_version(token, obj):
+    """Never trust user-set SHA metadata to recover an interrupted upload."""
+    import library_composition as compose
+    key = obj["key"]
+    if not (compose.AUDIO_KEY.fullmatch(key) or compose.ZIP_KEY.fullmatch(key)) or not tag(obj):
+        raise ValueError("unidentified remote object")
+    req = urllib.request.Request(R2_API + key, headers={"Authorization": "Bearer " + token})
+    count, digest = 0, hashlib.sha256()
+    with urllib.request.build_opener(compose.NoRedirect).open(req, timeout=120) as stream:
+        if stream.status != 200 or tag({"etag": stream.headers.get("ETag")}) != tag(obj):
+            raise ValueError("object version changed before readback")
+        while block := stream.read(1024 * 1024):
+            count += len(block)
+            if count > obj["size"]:
+                raise ValueError("unexpected extra bytes")
+            digest.update(block)
+    if count != obj["size"]:
+        raise ValueError(f"short read of {key}")
+    return {"etag": tag(obj), "bytes": count, "sha256": digest.hexdigest()}
+
+
+class AudioInventory:
+    """Receipts for real bytes, scoped to a specific key, size and version."""
+    def __init__(self, base, token):
+        self.base, self.token = base, token
+        self.path = CATALOG.with_name("verified-objects.json")
+        self.proofs = load(self.path)
+        self.held = set()
+
+    def fetch(self, prefix):
+        resp = call(self.base, self.token, "GET", {"action": "list", "prefix": prefix}, timeout=60)
+        rows = {x["key"]: x for x in resp["objects"]}
+        if len(rows) != len(resp["objects"]) or any(not k.startswith(prefix) for k in rows):
+            sys.exit(f"BLOCKED: inconsistent storage listing for {prefix}")
+        return rows
+
+    def measure(self, obj, expected):
+        key = obj["key"]
+        old = self.proofs.get(key, {})
+        if not tag(obj):
+            raise ValueError(f"missing storage version for {key}")
+        if (old.get("etag") != tag(obj) or old.get("bytes") != obj["size"]
+                or not old.get("sha256") or old["sha256"] not in expected):
+            old = measured_version(self.token, obj)
+            if old["sha256"] not in expected or (obj.get("sha256") and old["sha256"] != obj["sha256"]):
+                raise ValueError(f"unrecognized remote bytes for {key}")
+            self.proofs[key] = old
+            save(self.path, self.proofs, indent=1)
+        if obj.get("sha256") and obj["sha256"] != old["sha256"]:
+            raise ValueError(f"conflicting checksum for {key}")
+        return old
+
+    def check_archive(self, row, obj):
+        if not obj or obj["size"] != row["bytes"]:
+            raise ValueError("archive absent or changed")
+        if self.measure(obj, {row["sha256"]})["sha256"] != row["sha256"]:
+            raise ValueError("archive differs from catalogue")
+
+
+def check_remote_audio(data, ledger, editions, remote, inventory=None):
+    """Reconcile the one exact recording or retain a hold on conflicting bytes."""
+    for work in data["works"]:
+        row = work["files"].get("audio")
+        if not row:
+            continue
+        key = row["key"]
+        proof, previous = editions.get(key, {}), ledger.get(key)
+        obj = remote.get(key)
+        if row.get("verified_cloud"):
+            verified_audio(proof, row, ledger)
+        if not previous and not obj and not row.get("verified_cloud"):
+            continue  # A genuinely new local file.
+        if not obj or not tag(obj):
+            sys.exit(f"BLOCKED: missing recording or version for {key}")
+        if previous and previous == proof.get("sha256") and tag(obj) == tag(proof):
+            if obj["size"] != proof["bytes"] or (obj.get("sha256") and obj["sha256"] != previous):
+                sys.exit(f"BLOCKED: remote audio differs from decoded edition for {key}")
+            if previous == row["sha256"]:
+                if obj["size"] != row["bytes"]:
+                    sys.exit(f"BLOCKED: wrong recording size for {key}")
+                row["uploaded"] = True
+            continue
+        if row.get("verified_cloud") or inventory is None:
+            sys.exit(f"BLOCKED: unverified recording version for {key}")
+        # A prior write may have succeeded immediately before the process died.
+        # Never retry an ambiguous PUT or bless a matching size alone.
+        actual = inventory.measure(obj, {row["sha256"], previous} - {None})
+        if actual["sha256"] == row["sha256"]:
+            if actual["bytes"] != row["bytes"]:
+                sys.exit(f"BLOCKED: wrong recording size for {key}")
+            ledger[key] = row["sha256"]
+            row["uploaded"] = True
+        elif actual["sha256"] != previous or previous == proof.get("sha256"):
+            sys.exit(f"BLOCKED: inventory for {key} changed, reconcile audio first")
+
+
+def reconcile_shelf(data, ledger, editions, inventory):
+    """Invalidate stale links before attempting a repair. Isolate individual conflicts."""
+    audio = inventory.fetch("audio/")
+    for work in data["works"]:
+        row = work["files"].get("audio")
+        if not row:
+            continue
+        try:
+            check_remote_audio({"works": [work]}, ledger, editions, audio, inventory)
+        except (ValueError, SystemExit) as error:
+            inventory.held.add(row["key"])
+            row["uploaded"] = False
+            print(f"  held {row['key']}: {error}", flush=True)
+    if data.get("pending_audio_bundles") or any(b.get("kind") == "audio" for b in data["bundles"]):
+        remote = inventory.fetch("bundles/")
+        ready, pending = audio_edition_plan(data["works"], data, ledger)
+        kept = []
+        for old in ready:
+            key = old["key"]
+            obj = remote.get(key)
+            held_member = any(w["files"].get("audio", {}).get("key") in inventory.held
+                              and audio_zip_of(w) == old["era"] for w in data["works"])
+            try:
+                if held_member:
+                    raise ValueError("recording is on hold")
+                inventory.check_archive(old, obj)
+                kept.append(old)
+            except ValueError as error:
+                if obj or held_member:
+                    inventory.held.add(key)
+                pending.append({k: v for k, v in old.items() if k not in ("bytes", "sha256", "uploaded")})
+                print(f"  removed stale link to {key}: {error}", flush=True)
+        data["bundles"] = [b for b in data["bundles"] if b.get("kind") != "audio"] + kept
+        data["pending_audio_bundles"] = pending
+    save(LEDGER, ledger, indent=1)
+    save(CATALOG, data, ensure_ascii=False, indent=1)
+
+
 def upload(base: str, only: str, direct: bool, jobs: int) -> int:
     token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
     if not token:
@@ -944,14 +1510,33 @@ def upload(base: str, only: str, direct: bool, jobs: int) -> int:
     held = (lambda kind, slug: kind in dirty) if isinstance(dirty, list) else \
         (lambda kind, slug: slug in (dirty.get(kind) or ()))
     ledger = load(LEDGER)
+    inventory = None
+    editions = None
+    if direct and only and "audio-bundles" in only.split(","):
+        sys.exit("BLOCKED: use --base for cloud-assembled audiobook ZIPs")
+    if not only or {"audio", "audio-bundles", "bundles"}.intersection(only.split(",")):
+        editions = cloud_editions()
+        if editions is not None or data.get("pending_audio_bundles") or "audio-bundles" in only.split(","):
+            inventory = AudioInventory(base, token)
+            reconcile_shelf(data, ledger, editions or {}, inventory)
     items = [x for w in data["works"] for k, x in w["files"].items() if not held(k, w["slug"])] + data["bundles"]
     if only:
-        items = [x for x in items if x["key"].split("/")[0] in only.split(",")]
+        kinds = set(only.split(","))
+        items = [x for x in items if x["key"].split("/")[0] in kinds
+                 or (x["key"] == WORD_BUNDLE and "word-bundle" in kinds)
+                 or (x.get("kind") in ("epub", "pdf") and "ebook-bundles" in kinds)]
     sent = skipped = 0
     started = time.time()
     todo = []
     for it in items:
+        if inventory and (it["key"] in inventory.held or it.get("kind") == "audio"):
+            continue  # Never PUT a superseded local collection over a cloud edition.
         path = OUT / it["key"]
+        if it.get("verified_cloud"):
+            if ledger.get(it["key"]) != it["sha256"]:
+                sys.exit(f"BLOCKED: verified cloud edition changed for {it['key']}")
+            skipped += 1
+            continue
         if not path.is_file():
             continue
         digest = it.get("sha256") or sha256(path)
@@ -959,6 +1544,8 @@ def upload(base: str, only: str, direct: bool, jobs: int) -> int:
         if ledger.get(it["key"]) == digest:
             it["uploaded"] = True
             skipped += 1
+        elif ("bytes" in it and path.stat().st_size != it["bytes"]) or sha256(path) != digest:
+            sys.exit(f"BLOCKED: {it['key']} changed after assemble")
         elif direct and path.stat().st_size > DIRECT_MAX:
             print(f"  later (too big for a direct PUT, needs --base upload): {it['key']}", flush=True)
         else:
@@ -981,7 +1568,10 @@ def upload(base: str, only: str, direct: bool, jobs: int) -> int:
                 got = put_direct(token, path, it["key"])
             else:
                 put_file(base, token, path, it["key"], it["name"], digest)
-                got = call(base, token, "GET", {"action": "head", "key": it["key"]}).get("size")
+                meta = call(base, token, "GET", {"action": "head", "key": it["key"]})
+                if meta.get("sha256") != digest or meta.get("key") != it["key"]:
+                    raise ValueError("upload digest mismatch")
+                got = meta.get("size")
         except (SystemExit, Exception) as e:  # noqa: BLE001 - one failed PUT must not end the whole upload
             problems.append(it["key"])
             return job, f"upload failed: {e}"
@@ -1002,7 +1592,7 @@ def upload(base: str, only: str, direct: bool, jobs: int) -> int:
             ledger[it["key"]] = digest
             it["uploaded"] = True
             sent += 1
-            if sent % 10 == 0 or path.stat().st_size > PART:
+            if it["key"].startswith("audio/") or sent % 10 == 0 or path.stat().st_size > PART:
                 save(LEDGER, ledger, indent=1)
                 save(CATALOG, data, ensure_ascii=False, indent=1)
                 print(f"  {sent}/{len(todo)} sent, {skipped} unchanged, {int(time.time() - started)}s", flush=True)
@@ -1012,7 +1602,12 @@ def upload(base: str, only: str, direct: bool, jobs: int) -> int:
     if failed:
         print("FAILED: " + "; ".join(failed[:10]) + (f" and {len(failed) - 10} more" if len(failed) > 10 else ""), flush=True)
         return 1
-    return 0
+    if (not direct and data.get("pending_audio_bundles")
+            and (not only or {"audio-bundles", "bundles"}.intersection(only.split(",")))):
+        return send_audio_collections(data, ledger, base, token, inventory, editions or {}) or int(bool(inventory.held))
+    if direct and data.get("pending_audio_bundles") and (not only or "bundles" in only.split(",")):
+        print(f"  deferred {len(data['pending_audio_bundles'])} audiobook ZIPs for --base upload", flush=True)
+    return int(bool(inventory and inventory.held))
 
 
 def main() -> int:
@@ -1032,7 +1627,7 @@ def main() -> int:
     gt.add_argument("paths", nargs="+")
     u = sub.add_parser("upload")
     u.add_argument("--base", default="https://viapatrum.org")
-    u.add_argument("--only", default="", help="comma list of kinds: epub,pdf,word,audio,bundles")
+    u.add_argument("--only", default="", help="comma list of kinds: epub,pdf,word,audio,bundles,word-bundle,ebook-bundles,audio-bundles")
     u.add_argument("--jobs", type=int, default=6, help="parallel uploads (default 6)")
     u.add_argument("--direct", action="store_true", help="PUT straight to R2 with the REST API (files up to 280 MB); no deployed site needed")
     a = ap.parse_args()
