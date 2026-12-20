@@ -1,6 +1,7 @@
 """Verify exact site delivery, the real YouTube player, navigation and each audio scene."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 from subprocess import check_output
 from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
@@ -15,19 +16,28 @@ def fetch(url):
 
 
 def verify_bytes():
+    # The main builder recreates dist/ during its run. Only compare to a verified
+    # deployment and reject a snapshot that changes while downloading the files.
+    snapshot = ROOT / "outputs/ship-last"
+    receipt = snapshot / "receipt.json"
+    pinned = receipt.read_bytes()
+    if json.loads(pinned).get('verified') is not True:
+        raise ValueError("No confirmed live release")
     pages = {name: fetch(ORIGIN + name[:-10]).decode() for name in PAGES}
     check_documents(pages, catalogue())
     for name in FILES:
-        expected = (ROOT / "dist/brownsville" / name).read_bytes()
+        expected = (snapshot / "dist/brownsville" / name).read_bytes()
         actual = pages[PAGES[-1]].encode() if name == "index.html" else fetch(URL + name)
         # Cloudflare prepends these four search discovery tags before canonical.
         if name == "index.html":
             actual = actual.replace(b'<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://viapatrum.org/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">', b"", 1)
         assert actual == expected, name
         print(name, hashlib.sha256(actual).hexdigest()[:12])
+    if receipt.read_bytes() != pinned:
+        raise ValueError("Release changed during verification")
 
 
-def verify_film(p, vid, duration, keyboard, failures, shot):
+def verify_film(p, vid, duration, keyboard, failures, shot, delivery):
     card = p.locator(f'article[data-video="{vid}"]')
     button = card.locator("button.launch")
     assert button.is_visible()
@@ -43,6 +53,9 @@ def verify_film(p, vid, duration, keyboard, failures, shot):
     assert frame.get_attribute("src").startswith("https://www.youtube-nocookie.com/embed/" + vid + "?")
     assert p.locator("iframe").count() == 1 and p.url.split("#")[0] == URL
     assert frame.bounding_box()["height"] >= 200
+    if delivery:
+        print('iframe target verified without a YouTube play request', vid)
+        return
     player = frame.element_handle().content_frame()
     player.wait_for_function(
         """() => Array.from(document.querySelectorAll('video')).some(
@@ -76,7 +89,7 @@ def verify_film(p, vid, duration, keyboard, failures, shot):
     print("played on page", vid, seconds, "seek passed", target)
 
 
-def verify(preview=False, proof=None, all_films=False):
+def verify(preview=False, proof=None, all_films=False, delivery=False):
     records = catalogue()
     if preview:
         from brownsville_refresh import changes
@@ -127,6 +140,11 @@ def verify(preview=False, proof=None, all_films=False):
                 print(width, route or "home", theme, "passed")
             if preview:
                 p.unroute_all()
+            if delivery:
+                # Exercise the site's click handlers without generating artificial views.
+                # This is a delivery check only. Default (manual) mode tests actual streaming.
+                p.route('https://www.youtube-nocookie.com/embed/**',
+                        lambda r: r.fulfill(status=200, content_type="text/html", body="<title>Delivery test</title>"))
             assert not embeds and not p.locator("iframe,video").count(), "Unexpected preloaded player"
             ids = p.locator("article.film").evaluate_all("a=>a.map(v=>v.dataset.video)")
             expected = {v["id"]: v["seconds"] for v in records.values()}
@@ -136,7 +154,7 @@ def verify(preview=False, proof=None, all_films=False):
             # Validate every card statically even on large collections.
             sample = dict.fromkeys(ids if all_films else [ids[0], records["sermon"]["id"], records["worship"]["id"]])
             for i, vid in enumerate(sample):
-                verify_film(p, vid, expected[vid], keyboard=(i == 0), failures=failures, shot=shot)
+                verify_film(p, vid, expected[vid], keyboard=(i == 0), failures=failures, shot=shot, delivery=delivery)
             p.locator('.bv nav a[href="#speakers"]').click()
             p.locator("iframe").wait_for(state="detached")
             assert p.locator("details").count() == 12
@@ -176,5 +194,6 @@ if __name__ == "__main__":
     args.add_argument("--preview", action="store_true")
     args.add_argument("--proof-dir", type=Path)
     args.add_argument("--all-films", action="store_true")
+    args.add_argument('--delivery', action='store_true', help='Check live site and iframe targets without playing YouTube')
     opt = args.parse_args()
-    verify(opt.preview, opt.proof_dir, opt.all_films)
+    verify(opt.preview, opt.proof_dir, opt.all_films, opt.delivery)
