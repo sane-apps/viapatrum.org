@@ -968,45 +968,61 @@ def builder_version() -> str:
     return h.hexdigest()[:12]
 
 
+def _page_keys(site_dir: Path, slug: str) -> tuple[str, str]:
+    """Same edition before and after adding playback buttons. Preserve the
+    former key only for the exact masthead and page facts we can verify now."""
+    page = site_dir / "works" / slug / "index.html"
+    if not page.exists():
+        empty = hashlib.sha256().hexdigest()[:12]
+        return empty, empty
+    doc = parse_html(page.read_text(encoding="utf-8"))
+    main = doc.find(lambda n: n.tag == "main") or doc
+    mast = main.find(tag_cls("header", "reader-mast"))
+    original = mast.text() if mast else ""
+    # youtube_catalog.work_format_bar_html adds a direct child to reader-mast.
+    # Lengths, chapters, and Play links live on the website only. Keep title,
+    # dates, source, author, and every other masthead field in the fingerprint.
+    book = "".join(
+        node if isinstance(node, str) else node.text()
+        for node in (mast.children if mast else [])
+        if not (isinstance(node, Node) and node.tag == "div" and "work-formats" in node.cls())
+    )
+    facts = json.dumps(page_facts(site_dir, slug), sort_keys=True, ensure_ascii=False).encode()
+
+    def digest(text):
+        return hashlib.sha256(squash(text).encode() + facts).hexdigest()[:12]
+
+    return digest(book), digest(original)
+
+
 def page_key(site_dir: Path, slug: str, legacy: bool = False) -> str:
-    """Hash of what a book takes from its work page: the masthead (title,
-    author, dates, subtitle) and page_facts (edition line, intro, About,
-    notes, passage headings and Contents labels). Asset ?v= hashes, the audio
-    player, download sizes and site navigation are left out, so a site-wide
-    page or style edit does not rebuild every book (2026-10-06: hashing the
-    whole page would have rebuilt 325 of 334 books on the next ship).
-    legacy=True hashes the raw pages as keys written before 2026-10-06 did,
-    with the site asset hash set back to LEGACY_ASSET_VER."""
-    h = hashlib.sha256()
+    """Book-only fingerprint, or the raw pre-October page with its old asset version."""
+    if not legacy:
+        return _page_keys(site_dir, slug)[0]
     base = site_dir / "works" / slug
-    if legacy:
-        for p in [base / "index.html", *sorted(base.glob("book-*/index.html"))]:
-            if p.exists():
-                data = p.read_bytes()
-                if m := SITE_ASSET.search(data):
-                    data = data.replace(b"?v=" + m.group(1), b"?v=" + LEGACY_ASSET_VER)
-                h.update(data)
-        return h.hexdigest()[:12]
-    page = base / "index.html"
-    if page.exists():
-        doc = parse_html(page.read_text(encoding="utf-8"))
-        main = doc.find(lambda n: n.tag == "main") or doc
-        mast = main.find(tag_cls("header", "reader-mast"))
-        h.update(squash(mast.text()).encode() if mast is not None else b"")
-        h.update(json.dumps(page_facts(site_dir, slug), sort_keys=True, ensure_ascii=False).encode())
+    h = hashlib.sha256()
+    for p in [base / "index.html", *sorted(base.glob("book-*/index.html"))]:
+        if p.exists():
+            data = p.read_bytes()
+            if m := SITE_ASSET.search(data):
+                data = data.replace(b"?v=" + m.group(1), b"?v=" + LEGACY_ASSET_VER)
+            h.update(data)
     return h.hexdigest()[:12]
 
 
 def up_to_date(prev_key: str, catalog_hash: str, site_dir: Path, slug: str, version: str,
-               legacy_version: str) -> tuple[bool, str]:
+               legacy_version: str | None, *, compatible=None) -> tuple[bool, str]:
     """(still current?, key to store). A key written before 2026-10-06 counts
     when it was built by legacy_version from the same catalogue hash and the
     same raw page (site asset hash aside); it is then stored in the new form.
     Run --rekey against the build those keys came from (outputs/ship-last)
     before the next ship changes its pages."""
-    key = f"{catalog_hash}:{page_key(site_dir, slug)}:{version}"
-    if prev_key == key:
-        return True, key
+    clean, prior = _page_keys(site_dir, slug)
+    key = f"{catalog_hash}:{clean}:{version}"
+    for page in {clean, prior}:
+        candidate = f"{catalog_hash}:{page}:{version}"
+        if prev_key == candidate or (compatible and compatible(prev_key, candidate, slug)):
+            return True, key
     if legacy_version and prev_key == f"{catalog_hash}:{page_key(site_dir, slug, legacy=True)}:{legacy_version}":
         return True, key
     return False, key

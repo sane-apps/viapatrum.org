@@ -27,6 +27,45 @@ def chapter(book: str, chap: int):
     return BSB[book][str(chap)]
 
 
+class ReadingOrderTest(unittest.TestCase):
+    def ordered(self, slug, *ids):
+        rows = [{"section": x, "english": ["unit " + str(x)]} for x in ids]
+        ordered = build_site.reading_order(slug, rows)
+        self.assertCountEqual([id(s) for s in rows], [id(s) for s in ordered])
+        return [s["section"] for s in ordered]
+
+    def test_letters_open_with_the_greeting(self):
+        self.assertEqual(self.ordered("martyrdom-polycarp", "2", "epilogus_alius", "praef", "1"),
+                         ["praef", "1", "2", "epilogus_alius"])
+        self.assertEqual(self.ordered("polycarp-philippians", "1", "praef"), ["praef", "1"])
+        self.assertEqual(self.ordered("clement-rome-corinthians", "1", "preface"), ["preface", "1"])
+
+    def test_ignatius_keeps_each_greeting_with_its_own_letter(self):
+        self.assertEqual(self.ordered("ignatius-letters", "5.praef", "1.11", "1.praef", "1.2", "5.1"),
+                         ["1.praef", "1.2", "1.11", "5.praef", "5.1"])
+        self.assertEqual(build_site.section_ordinals(["5.praef", "5.1"])["5.praef"], "5. Preface")
+
+    def test_photius_reads_codices_in_numeric_order_across_source_files(self):
+        self.assertEqual(self.ordered("photius-bibliotheca", "10", "17", "1", "9"), ["1", "9", "10", "17"])
+
+    def test_cyril_reads_the_prologue_then_all_five_books(self):
+        correct = ["prologue", "logos1-open", "logos1-rem-mid", "logos1-rem-close",
+                   "logos5-open", "book2-open", "book2-rem-early", "book2-tomos2-open",
+                   "book3-tomos5-rem-close", "book4-logos3-open", "book5-part2-rem-close"]
+        self.assertEqual(self.ordered("cyril-isaiah", *reversed(correct)), correct)
+        labels = build_site.section_ordinals(correct)
+        self.assertEqual([labels[k] for k in correct[:3]], ["Prologue", "1", "2"])
+
+    def test_review_new_or_conflicting_loci_without_resorting_other_works(self):
+        self.assertEqual(self.ordered("other", "31", "praef", "2"), ["31", "praef", "2"])
+        with self.assertRaisesRegex(ValueError, "Unplaced"):
+            self.ordered("cyril-isaiah", "book2", "logos1-open")
+        with self.assertRaisesRegex(ValueError, "same position"):
+            self.ordered("photius-bibliotheca", "01", "1")
+        with self.assertRaisesRegex(ValueError, "same position"):
+            self.ordered("cyril-isaiah", "book2-open", "book2-tomos1-open")
+
+
 class SharedBookIntroTest(unittest.TestCase):
     def test_lamentations_gets_its_own_intro(self):
         # Its book folder (origen-jeremiah-samuel) has a Jeremiah/1 Samuel intro.

@@ -270,6 +270,46 @@ class SkipKey(unittest.TestCase):
             self.assertNotEqual(key(self.page(head="The second prayer")), base)
             self.assertNotEqual(key(self.page().replace("On Prayer", "On Praying")), base)  # title in the masthead
 
+    def test_listen_and_watch_controls_do_not_change_a_book(self):
+        import build_ebooks as be
+        with tempfile.TemporaryDirectory() as d:
+            def key(extra):
+                bar = '<div class="work-formats" role="group">Read below' + extra + '</div>'
+                return be.page_key(self.site(d, self.page().replace("</header>", bar + "</header>")), "a")
+            expected = be.page_key(self.site(d, self.page()), "a")
+            self.assertEqual(key('<a class="fmt-listen">Listen</a>'), expected)
+            self.assertEqual(key('<a class="fmt-watch">▶ Watch on YouTube · 8:06 ↗</a>'), expected)
+            self.assertEqual(key('<a class="fmt-watch">▶ Watch on YouTube · 8:07 ↗</a>'), expected)
+            self.assertEqual(key('<details class="fmt-watch-menu"><a>Part 2</a></details>'), expected)
+            changed = self.page().replace("</header>", '<div class="edition">Another author</div></header>')
+            self.assertNotEqual(expected, be.page_key(self.site(d, changed), "a"))
+
+    def test_old_media_keys_still_require_the_exact_page_and_edition(self):
+        import build_ebooks as be
+        with tempfile.TemporaryDirectory() as d:
+            bar = '<div class="work-formats">Read below<a>Listen</a></div>'
+            html = self.page().replace("</header>", bar + "</header>")
+            site = self.site(d, html)
+            facts = json.dumps(be.page_facts(site, "a"), sort_keys=True, ensure_ascii=False).encode()
+            raw = be.parse_html(html).find(be.tag_cls("header", "reader-mast")).text()
+            old = hashlib.sha256(be.squash(raw).encode() + facts).hexdigest()[:12]
+            new = be.page_key(site, "a")
+            self.assertNotEqual(old, new)
+            def check(key, rev="body"):
+                return be.up_to_date(key, rev, site, "a", "bd5ea93e6eea", None, compatible=ls.compatible_word)
+            expected = True, f"body:{new}:bd5ea93e6eea"
+            prior = f"body:{old}:70929184e579"
+            self.assertEqual(check(f"body:{old}:bd5ea93e6eea"), expected)
+            self.assertEqual(check(prior), expected)
+            self.assertFalse(check(prior, "another-edition")[0])
+            self.assertFalse(check(f"body:{old}:unknown")[0])
+            self.assertFalse(check("body:badpage:bd5ea93e6eea")[0])
+            for original in ("On Prayer", "Origen", "233 AD", "Translated from the Greek.", "The first prayer"):
+                self.site(d, html.replace(original, "Different text"))
+                self.assertFalse(check(prior)[0])
+                self.assertFalse(check(expected[1])[0])
+
+
     def test_old_style_key_is_accepted_only_for_the_same_page(self):
         import build_ebooks as be
         with tempfile.TemporaryDirectory() as d:
@@ -459,6 +499,71 @@ def word_zip_bytes(text: str, title: str = "A", writer: str = "Writer") -> bytes
 
 
 class WordBuild(Fixture):
+    def test_missing_citation_stays_held_until_source_or_builder_changes(self):
+        import build_ebooks as be
+        slug = "a"
+        path = self.app / "works" / "a.json"
+        cat = self.app / "catalog.json"
+        hold = "no Bible datatype links found"
+
+        def book(text):
+            path.write_text(json.dumps({"sections": [{"id": "1", "p": [{"t": text}]}]}))
+            cat.write_text(json.dumps({"works": [{"slug": slug, "author": "b", "title": "A",
+                                                   "hash": ls.sha256(path)[:12]}], "authors": []}))
+
+        book("No chapter and verse given.")
+        # The worker has already verified the file. Test scheduling decisions independently.
+        with mock.patch("concurrent.futures.ProcessPoolExecutor") as pool, \
+                mock.patch.object(be, "licence_line", return_value="test"), \
+                mock.patch.object(ls, "word_version", return_value="rev1") as ver:
+            seen = []
+            def attempt(fn, jobs):
+                for job in jobs:
+                    seen.append(job["key"])
+                    yield {"slug": slug, "ok": False, "why": hold}
+            pool.return_value.__enter__.return_value.map.side_effect = attempt
+            def run(n, force=False):
+                self.assertEqual(ls.word(self.app, "", 1, force), 0)
+                man = ls.load(ls.WORD_MANIFEST)
+                self.assertEqual(len(seen), n)
+                self.assertNotIn(slug, man["works"])
+                self.assertEqual(man["held"][slug], hold)
+            run(1)
+            run(1)
+            book("A revised reading.")
+            run(2)
+            run(2)
+            ver.return_value = "rev2"
+            run(3)
+            run(4, force=True)
+            path.write_text("corrupt")
+            run(5)
+            run(6)
+
+    def test_other_word_failures_retry_and_a_success_clears_the_hold(self):
+        import build_ebooks as be
+        p = self.app / "works/a.json"
+        p.write_text('{"sections":[]}')
+        cat = {"works": [{"slug": "a", "author": "b", "title": "A", "hash": ls.sha256(p)[:12]}], "authors": []}
+        (self.app / "catalog.json").write_text(json.dumps(cat))
+        self.put(".word-build/from-a-different-run", b"preserve")
+        answers = iter([{"ok": False, "why": "no cover (run build_ebooks.py)"},
+                        {"ok": False, "why": "no Bible datatype links found; another issue"},
+                        {"ok": False, "why": "no Bible datatype links found"},
+                        {"ok": True, "entry": {"key": "new"}}])
+        with mock.patch("concurrent.futures.ProcessPoolExecutor") as pool, \
+                mock.patch.object(be, "licence_line", return_value="test"):
+            def attempt(fn, jobs):
+                return [dict(next(answers), slug=j["work"]["slug"]) for j in jobs]
+            pool.return_value.__enter__.return_value.map.side_effect = attempt
+            for force in (False, False, False, False, True):
+                self.assertEqual(ls.word(self.app, "", 1, force), 0)
+        man = ls.load(ls.WORD_MANIFEST)
+        self.assertNotIn("a", man["held"])
+        self.assertNotIn("a", man.get("held_inputs", {}))
+        self.assertEqual(man["works"]["a"], {"key": "new"})
+        self.assertEqual((self.out / ".word-build/from-a-different-run").read_bytes(), b"preserve")
+
     def test_actual_docx_preserves_heading_and_holds_an_uncited_revision(self):
         import build_ebooks as be
         import logos_readiness as check

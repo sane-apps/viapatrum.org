@@ -420,13 +420,26 @@ def word(app_dir: Path, only: str, jobs: int, force: bool, rekey: bool = False) 
     man = load(WORD_MANIFEST) or {"works": {}, "held": {}}
     version, built, licence = word_version(), time.strftime("%Y-%m-%d"), be.licence_line()
     cover_books = load(OUT / "manifest-books.json").get("works") or {}
-    todo, skipped = [], 0
+    # A reviewed absence of citations cannot be solved by writing the same
+    # Word file again. Remember only this one deterministic hold. A changed
+    # edition, new verse link, updated book or Word builder, or --force gets
+    # a real build. All other failures always go back through verification.
+    held_inputs = man.setdefault("held_inputs", {})
+    no_links = "no Bible datatype links found"
+    ebook_version = be.builder_version()
+    todo, skipped, unchanged_holds = [], 0, 0
     for w in works:
         prev = man["works"].get(w["slug"]) or {}
         current, key = be.up_to_date(prev.get("key", ""), w.get("hash", ""), site_dir, w["slug"],
-                                     version, LEGACY_WORD_VERSION)
-        out = OUT / "word" / f"{w['slug']}.zip"
-        current = current or compatible_word(prev.get("key", ""), key, w["slug"])
+                                     version, LEGACY_WORD_VERSION, compatible=compatible_word)
+        slug = w["slug"]
+        out = OUT / "word" / f"{slug}.zip"
+        if (not force and not prev and man["held"].get(slug) == no_links
+                and held_inputs.get(slug) == [key, ebook_version]):
+            src = app_dir / "works" / f"{slug}.json"
+            if src.is_file() and not src.is_symlink() and sha256(src)[:12] == w.get("hash"):
+                unchanged_holds += 1
+                continue
         if (not force and current and w["slug"] not in man["held"] and out.is_file()
                 and prev.get("sha256") == sha256(out) and not word_metadata_issue(out, site[w["slug"]])):
             prev["key"] = key  # an old-style key is rewritten in the new form
@@ -434,7 +447,7 @@ def word(app_dir: Path, only: str, jobs: int, force: bool, rekey: bool = False) 
             continue
         todo.append({"work": w, "cover_book": cover_books.get(w["slug"]), "author": authors.get(w["author"]) or {}, "app_dir": str(app_dir),
                      "site_dir": str(site_dir), "licence": licence, "built": built, "key": key})
-    print(f"word: {len(todo)} to build, {skipped} up to date", flush=True)
+    print(f"word: {len(todo)} to build, {skipped} up to date, {unchanged_holds} unchanged on hold", flush=True)
     if rekey:  # rewrite old-style keys in the new form; build and hold nothing
         save(WORD_MANIFEST, man, ensure_ascii=False, indent=1)
         print(f"word --rekey: {skipped} keys current, {len(todo)} would build; nothing built", flush=True)
@@ -443,19 +456,29 @@ def word(app_dir: Path, only: str, jobs: int, force: bool, rekey: bool = False) 
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(max_workers=max(1, jobs)) as pool:
         for i, r in enumerate(pool.map(word_build_one, todo), 1):
+            job = todo[i - 1]  # executor.map retains input order
+            if r["slug"] != job["work"]["slug"]:
+                raise ValueError("wrong Word result for submitted work")
+            held_inputs.pop(r["slug"], None)
             if r["ok"]:
                 man["works"][r["slug"]] = r["entry"]
                 man["held"].pop(r["slug"], None)
             else:
                 man["works"].pop(r["slug"], None)
                 man["held"][r["slug"]] = r["why"]
+                if r["why"] == no_links:
+                    held_inputs[r["slug"]] = [job["key"], ebook_version]
                 # Preserve the last good file. The hold blocks local and remote reuse.
             if i % 25 == 0:
                 print(f"  {i}/{len(todo)}, {int(time.time() - started)}s", flush=True)
     man["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     man["app_dir"] = str(app_dir)
     save(WORD_MANIFEST, man, ensure_ascii=False, indent=1)
-    shutil.rmtree(OUT / ".word-build", ignore_errors=True)
+    # Each job removes its own temporary files. Leave unrelated files intact.
+    try:
+        (OUT / ".word-build").rmdir()
+    except OSError:
+        pass
     print(f"word done: {len(man['works'])} books, {len(man['held'])} held, {int(time.time() - started)}s", flush=True)
     return 0
 

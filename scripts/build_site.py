@@ -976,7 +976,7 @@ def clean_reader_notation(text: str, at_start: bool = True) -> str:
     return reader_text.clean_notation(text, at_start=at_start, is_ref=_SCRIPTURE_RE.search)
 
 
-_NAMED_SECTION_LABEL = {"proem": "Preface", "praef": "Preface", "prologus": "Preface",
+_NAMED_SECTION_LABEL = {"prologue": "Prologue", "proem": "Preface", "praef": "Preface", "prologus": "Preface",
                         "epilogus": "Epilogue", "epilogus_alius": "Second epilogue"}
 
 
@@ -990,7 +990,9 @@ def section_ordinals(sections) -> dict[str, str]:
     for sid in rows:
         if sid in numeric:
             continue
-        if sid.lower() in _NAMED_SECTION_LABEL:
+        if greeting := re.fullmatch(r"(\d+)\.praef", sid):
+            out[sid] = f"{greeting[1]}. Preface"
+        elif sid.lower() in _NAMED_SECTION_LABEL:
             out[sid] = _NAMED_SECTION_LABEL[sid.lower()]
         elif numeric:
             # A stray word id beside real loci: a running number would clash.
@@ -9721,6 +9723,51 @@ def dead_withhold_slugs(loaded: set[str]) -> list[str]:
                   if slug not in loaded and not (BOOKS / slug).is_dir())
 
 
+def reading_order(slug: str, sections: list[dict]) -> list[dict]:
+    """Order edition loci once all translation files have been joined.
+
+    Keep the editor's sequence for every other work, including grouped
+    fragments and works carrying explicit sort keys. IDs remain stable.
+    """
+    if slug not in {
+        "clement-rome-corinthians", "martyrdom-polycarp", "polycarp-philippians",
+        "ignatius-letters", "photius-bibliotheca", "cyril-isaiah",
+    }:
+        return sections
+
+    def rank(s: dict) -> tuple:
+        sid = str(s["section"])
+        if slug == "cyril-isaiah":
+            if sid == "prologue":
+                return (0,)
+            # Book I uses logos1 through logos5. Book II starts with
+            # book2 itself before book2-tomos2. Keep each continuation.
+            m = re.fullmatch(
+                r"(?:(?:book(\d+))(?:-(?:tomos|logos|part)(\d+))?|logos(\d+))"
+                r"-(open|rem-early|rem-mid|rem-close)", sid)
+            if m:
+                book, part, first, portion = m.groups()
+                return (int(book or 1), int(part or first or 1),
+                        ("open", "rem-early", "rem-mid", "rem-close").index(portion))
+        elif slug == "ignatius-letters":
+            m = re.fullmatch(r"(\d+)\.(praef|\d+)", sid)
+            if m:
+                return (int(m[1]), 0 if m[2] == "praef" else int(m[2]))
+        else:
+            if sid in ("preface", "praef"):
+                return (0,)
+            if sid.isdigit():
+                return (1, int(sid))
+            if sid == "epilogus_alius":
+                return (2,)
+        raise ValueError(f"Unplaced section in {slug}: {sid}")
+
+    keys = [rank(s) for s in sections]
+    if len(keys) != len(set(keys)):
+        raise ValueError(f"Two sections have the same position in {slug}")
+    return [s for _, s in sorted(zip(keys, sections), key=lambda pair: pair[0])]
+
+
 def drop_repeated_sections(sections: list[dict]) -> list[dict]:
     """A section whose English repeats an earlier section word for word.
     Short scraps split into open/early/mid/close units showed one comment up
@@ -10010,7 +10057,7 @@ def build() -> None:
             merged_works[work["slug"]] = work
     works = list(merged_works.values())
     for w in works:
-        w["sections"] = drop_repeated_sections(w["sections"])
+        w["sections"] = reading_order(w["slug"], drop_repeated_sections(w["sections"]))
         w["section_count"] = len(w["sections"])
         retitled = SECTION_TITLES.get(str(w.get("slug")), {})
         for sec in w["sections"]:
