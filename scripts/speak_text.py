@@ -94,6 +94,86 @@ def _expand_ref(m: "re.Match") -> str:
     return out
 
 
+# Also cover short labels and alternate chapter numbering, but only immediately
+# before an explicit chapter:verse. "Wisdom 2 Corinthians" is ordinary prose.
+# Keep ambiguous labels such as "Jo" intact. Do not guess which book was meant.
+_EXPLICIT = {
+    "song of solomon": "Song of Solomon", "song of sol": "Song of Solomon",
+    "wisdom of solomon": "Wisdom of Solomon", "acts of the apostles": "Acts of the Apostles",
+    "prayer of azariah": "Prayer of Azariah", "sir": "Sirach", "wis": "Wisdom",
+    "ecclus": "Ecclesiasticus", "dt": "Deuteronomy", "ki": "Kings", "chron": "Chronicles",
+    "ro": "Romans", "philem": "Philemon", "macc": "Maccabees", "bar": "Baruch",
+    "tt": "Titus", "sus": "Susanna", "zach": "Zechariah", "clem": "Clement",
+}
+_NUMBERING = ('LXX', 'Vulgate', 'Hebrew', 'numbering', 'Susanna', 'Kingdoms', 'Wisdom',
+              'Song', 'Esdras', 'Zachariah', 'Jo', 'Ec', 'chapter')
+_EXACT_BOOKS = {**BIBLE_BOOKS, **_EXPLICIT, **{s.lower(): s for s in _NUMBERING}}
+_EXACT_NAMES = "|".join(re.escape(k) for k in sorted(_EXACT_BOOKS, key=len, reverse=True))
+_DASH = r"[-–—−‑]"
+_EXACT_REF = re.compile(
+    r"(?<!\w)((?:[1-4]|first|second|third|fourth)\s+)?(" + _EXACT_NAMES + r")\.?\s+"
+    r"(\d+)\s*:\s*(\d+)(?:\s*" + _DASH + r"\s*(?:(\d+)\s*:\s*)?(\d+))?(?!\d)",
+    re.I,
+)
+# A verse list can continue across punctuation, e.g. (Psalm 59:6 LXX; 60:4),
+# (John 5:28; 6:39–40) or (Psalm 118:18 [119:18]).
+_MORE_REF = re.compile(
+    r"(?<![\d:])(\d{1,3})\s*:\s*(\d{1,3})"
+    r"(?:\s*" + _DASH + r"\s*(?:(\d+)\s*:\s*)?(\d+))?(?!\d|:\d)"
+)
+_CLOCK = re.compile(r"\s*(?:[ap]\.?m\.?\b|UTC\b|GMT\b|ratio\b|odds\b)", re.I)
+_CUE = re.compile(
+    r"(?:\b\d+ verse \d+[^!?]*|\b(?:regarding|allusion to|as he says in|and|or)"
+    r"|[\[(;]|\bPsalm \d+(?:;|,)|\b(?:says|said|asks|verse)\s+in|\b\d+[,;])\s*$",
+    re.I,
+)
+
+
+def _numbers(chapter, verse, next_chapter, last):
+    label = chapter + " verse " + verse
+    if last:
+        label += " to " + ((next_chapter + " verse ") if next_chapter else "") + last
+    return label
+
+
+def _explicit(m):
+    number, book, *parts = m.groups()
+    prefix = ""
+    if number:
+        n = number.strip()
+        prefix = ORDINALS.get(n, "Fourth" if n == "4" else n.title()) + " "
+    return prefix + _EXACT_BOOKS[book.lower()] + " " + _numbers(*parts)
+
+
+def expand_references(text: str) -> str:
+    """Give each spoken reference an unambiguous separator before digit expansion."""
+    # An anonymous second reference needs a clear antecedent, or an explicit
+    # reference label. A colon in other numeric text must never become a
+    # thousands separator at the synthesis step.
+    named = _EXACT_REF.sub(_explicit, text)
+
+    def more(m):
+        before = named[max(0, m.start()-120):m.start()]
+        if _CLOCK.match(named[m.end():]) or re.search(r"\d:\s*$", before):
+            return m.group()
+        if re.search(r"\b(?:at|ratio|time|odds|score|scale)\s*$", before, re.I):
+            return m.group()
+        if _CUE.search(before) or re.fullmatch(r"\s*(?:\d+\s+)?", before):
+            return _numbers(*m.groups())
+        return m.group()
+
+    named = _MORE_REF.sub(more, named)
+    # "two [fourteen verse two]" sounds like a single long number even
+    # after the second colon is expanded. Repeat only the unambiguous
+    # Psalm label for an immediately following alternative Psalm number.
+    named = re.sub(
+        r"\b(Psalm \d+ verse \d+(?: to \d+)?)\s*\[(\d+ verse \d+(?: to \d+)?)\]",
+        r"\1, Psalm \2", named,
+    )
+    named = re.sub(r"(?<=\d)\s*:\s*(?=\d)", " colon ", named)
+    return REF_RE.sub(_expand_ref, named)
+
+
 def read_text(text: str) -> str:
     """Display words: the reader page's words for one paragraph."""
     return reader_text.read_text(text)
@@ -164,7 +244,7 @@ def speak_text(text: str) -> str:
     text = read_text(text)
     text = spoken_seam(text)
     text = spoken_greek(text)
-    text = REF_RE.sub(_expand_ref, text)
+    text = expand_references(text)
     text = re.sub(r"\bSt\.", "Saint", text)
     text = re.sub(r"\be\.g\.", "for example", text)
     text = re.sub(r"\bi\.e\.", "that is", text)
