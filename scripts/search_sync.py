@@ -5,7 +5,7 @@
   python3 scripts/search_sync.py upload   # embed new/changed chunks into Vectorize, delete removed
 
 Backend: Cloudflare Vectorize index "viapatrum-search" (1024-d, cosine) with
-Workers AI @cf/qwen/qwen3-embedding-0.6b document embeddings. functions/api/search.js
+local Qwen3-Embedding-0.6B documents checked against the existing Workers AI index. functions/api/search.js
 embeds the query with the same model, takes the nearest chunks, reranks them with
 @cf/baai/bge-reranker-base and returns one result per passage. (AI Search would
 replace this backend later without changing /api/search.)
@@ -18,7 +18,10 @@ each run sends only what changed.
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
+import math
+import tempfile
 import json
 import os
 import re
@@ -31,7 +34,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "outputs" / "search-docs"
 ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "2c267ab06352ba2522114c3081a8c5fa")
 INDEX = os.environ.get("VP_SEARCH_INDEX", "viapatrum-search")
-EMBED = "@cf/qwen/qwen3-embedding-0.6b"
 DIMS = 1024
 CF = f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}"
 CHUNK, OVERLAP = 1600, 200
@@ -74,6 +76,8 @@ def export() -> int:
         if not text:
             continue
         key = key_for(it)
+        if key in keep:
+            raise ValueError(f"Duplicate search key: {key}")
         keep.add(key)
         body = f"# {it.get('title', '')}\n\nWriter: {it.get('author', '')}\n\n{text}\n"
         path = DOCS / key
@@ -86,6 +90,8 @@ def export() -> int:
             meta[key]["year"] = year
         if dates:
             meta[key]["dates"] = dates
+    if not keep:
+        raise ValueError("Refusing empty export")
     for old in DOCS.glob("*.md"):
         if old.name not in keep:
             old.unlink()
@@ -143,19 +149,237 @@ def _req(method: str, url: str, token: str, data: bytes | None = None, ctype: st
     return {}
 
 
-def ensure_index(token: str) -> None:
+def _api(token, suffix="", data=None):
+    path = f"{CF}/vectorize/v2/indexes/{INDEX}" + suffix
+    if data is None:
+        envelope = _req("GET", path, token)
+    elif isinstance(data, bytes):
+        envelope = _req("POST", path, token, data, "application/x-ndjson")
+    else:
+        envelope = _req("POST", path, token, json.dumps(data).encode())
+    if envelope.get("success") is not True or envelope.get("result") is None:
+        raise RuntimeError(f"Vectorize rejected {suffix or 'index check'}")
+    return envelope["result"]
+
+
+def _id(key, n):
+    return hashlib.sha1(key.encode()).hexdigest()[:24] + f"-{n}"
+
+
+def _groups(items, size):
+    for i in range(0, len(items), size):
+        yield items[i:i + size]
+
+
+def _get(token, ids):
+    found = {}
+    for group in _groups(list(ids), 20):
+        rows = _api(token, "/get_by_ids", {"ids": group})
+        for row in rows:
+            if row["id"] not in group or row["id"] in found:
+                raise RuntimeError("Unexpected id in Vectorize response")
+            found[row["id"]] = row
+    return found
+
+
+def _valid(v):
+    return (isinstance(v, list) and len(v) == DIMS
+            and all(type(x) in (float, int) and math.isfinite(x) for x in v)
+            and 0 < sum(x*x for x in v) < math.inf)
+
+
+def _cos(v, w):
+    return sum(a*b for a, b in zip(v, w)) / math.sqrt(sum(a*a for a in v) * sum(b*b for b in w))
+
+
+def _local(texts):
+    # Same document model, without a query prefix. Shared router tries the
+    # dedicated CPU service first, then its local fallback. Never add spend.
+    scripts = str(Path.home() / "SaneApps/clients/translations/scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import plan_calls
+    if plan_calls.LOCAL_EMBED_MODEL != "qwen3-embedding:0.6b":
+        raise RuntimeError("Unexpected local document model")
+    return plan_calls.embed_local(texts, timeout=12)
+
+
+def _vectors(texts):
+    vectors = []
+    for group in _groups(texts, 3):
+        vs = _local(group)
+        if len(vs) != len(group) or not all(map(_valid, vs)):
+            raise RuntimeError("Incomplete or invalid document embeddings")
+        vectors.extend(vs)
+    return vectors
+
+
+def _controls(token, references):
+    # Sample across the unchanged library. A dimension check alone cannot
+    # detect the wrong model, a query prefix or permuted batch results.
+    if len(references) < 6:
+        raise RuntimeError("Too few unchanged search controls")
+    sample = [references[i * len(references) // 6] for i in range(6)]
+    actual = _get(token, [r[0] for r in sample])
+    controls = []
+    for vid, meta in sample:
+        row = actual.get(vid, {})
+        if row.get("metadata") != meta or not _valid(row.get("values")):
+            raise RuntimeError(f"Search control missing or changed: {vid}")
+        controls.append(row["values"])
+    local = _vectors([meta["t"] for _, meta in sample])
+    scores = []
+    for i, v in enumerate(local):
+        sims = [_cos(v, w) for w in controls]
+        if sims[i] < .99 or sims[i] < max(sims):
+            raise RuntimeError("Local model incompatible with live document embeddings")
+        scores.append(sims[i])
+    print(f"Search controls {len(scores)}/{len(sample)}, minimum cosine {min(scores):.5f}", flush=True)
+
+
+def _wait(token, expected, *, removed=False):
+    # The mutation id acknowledges an asynchronous write, not its visibility.
+    missing = dict(expected)
+    for delay in (0, 2, 4, 8, 16, 24, 32):
+        if delay:
+            time.sleep(delay)
+        found = _get(token, missing)
+        for vid in list(missing):
+            row = found.get(vid)
+            if removed:
+                if row is None:
+                    missing.pop(vid)
+            elif (row and row.get("metadata") == missing[vid]["metadata"]
+                  and _valid(row.get("values"))
+                  and _cos(row["values"], missing[vid]["values"]) >= .99998):
+                missing.pop(vid)
+        if not missing:
+            return
+    raise RuntimeError(f"Search changes pending for {len(missing)} vectors, will reconcile next run")
+
+
+def _plan(state):
+    docs = sorted(DOCS.glob("*.md"))
+    meta = (DOCS / "meta.json").read_bytes()
+    if (not docs or set(json.loads(meta)) != {p.name for p in docs}
+            or meta != (ROOT / "dist/data/search-meta.json").read_bytes()
+            or (DOCS / ".exporting").exists()):
+        raise RuntimeError("Incomplete or mismatched search export")
+    current, pending, references = {}, {}, []
+    for path in docs:
+        if path.is_symlink():
+            raise RuntimeError("Unsafe document path")
+        body = path.read_text(encoding="utf-8")
+        key, parts = path.name, chunks(body)
+        ids = [_id(key, i) for i in range(len(parts))]
+        record = {"sha": hashlib.sha256(body.encode()).hexdigest(), "ids": ids}
+        current[key] = record
+        # A previous partial batch can have the right SHA but only the last ids.
+        if record == state.get(key):
+            if len(parts[0]) <= 2000:
+                references.append((ids[0], {"k": key, "t": parts[0]}))
+            continue
+        for vid, text in zip(ids, parts):
+            if len(text) > 3000:
+                raise RuntimeError("Cannot verify truncated chunk")
+            pending[vid] = {"k": key, "t": text}
+
+    prior = {}
+    for key, record in state.items():
+        for vid in record["ids"]:
+            if not re.fullmatch(_id(key, 0)[:-1] + r"[0-9]+", vid) or vid in prior:
+                raise RuntimeError("Invalid search ledger id")
+            prior[vid] = key
+    for record in current.values():
+        for vid in record["ids"]:
+            prior.pop(vid, None)
+    return current, pending, prior, references
+
+
+def _publish(token, pending, stale, references):
+    if INDEX != "viapatrum-search":
+        raise RuntimeError("Refusing to mix another index with the production search ledger")
+    config = _api(token)["config"]
+    if config["dimensions"] != DIMS or config["metric"] != "cosine":
+        raise RuntimeError("Wrong production index configuration")
+    # If a previous write lost its reply, compare the actual vectors before
+    # accepting metadata alone. The journal contains ids, never document text.
+    journal = DOCS / ".unverified.json"
+    old = journal.read_bytes() if journal.exists() else None
+    uncertain = set(json.loads(old)) if old else set()
+    sent = reused = 0
+    calibrated = False
+    for group in _groups(list(pending), 60):
+        remote = _get(token, group)
+        missing = []
+        for vid in group:
+            row = remote.get(vid, {})
+            if row and row.get("metadata", {}).get("k") != pending[vid]["k"]:
+                raise RuntimeError("Search id belongs to another work")
+            if vid not in uncertain and row.get("metadata") == pending[vid] and _valid(row.get("values")):
+                reused += 1
+            else:
+                missing.append(vid)
+        if not missing:
+            continue
+        if not calibrated:
+            _controls(token, references)
+            calibrated = True
+        vectors = _vectors([pending[vid]["t"] for vid in missing])
+        writes = {vid: {"id": vid, "values": v, "metadata": pending[vid]}
+                  for vid, v in zip(missing, vectors)}
+        for vid in uncertain.intersection(missing):
+            row = remote.get(vid, {})
+            if (row.get("metadata") == pending[vid] and _valid(row.get("values"))
+                    and _cos(row["values"], writes[vid]["values"]) >= .99998):
+                writes.pop(vid)
+                reused += 1
+        uncertain.difference_update(missing)
+        if not writes:
+            continue
+        _commit_ledger(journal, old, sorted(uncertain.union(writes)))
+        old = journal.read_bytes()
+        result = _api(token, "/upsert", b"".join((json.dumps(v) + "\n").encode() for v in writes.values()))
+        if not result.get("mutationId"):
+            raise RuntimeError("No upsert mutation receipt")
+        _wait(token, writes)
+        _commit_ledger(journal, old, sorted(uncertain))
+        old = journal.read_bytes()
+        sent += len(writes)
+        print(f"Search vectors verified {sent + reused}/{len(pending)}", flush=True)
+
+    # Never delete ids used by the new edition. Only obsolete tail chunks
+    # and withdrawn passages can reach here, after replacement verification.
+    for group in _groups(list(stale), 100):
+        rows = _get(token, group)
+        if not rows:
+            continue
+        if any(row["metadata"]["k"] != stale[vid] for vid, row in rows.items()):
+            raise RuntimeError("Unexpected owner of obsolete vector")
+        result = _api(token, "/delete_by_ids", {"ids": list(rows)})
+        if not result.get("mutationId"):
+            raise RuntimeError("No delete mutation receipt")
+        _wait(token, rows, removed=True)
+    print(f"Search verified {sent} writes, {reused} reused, {len(stale)} retired")
+
+
+def _commit_ledger(path, before, current):
+    fd, tmp = tempfile.mkstemp(prefix=".search-", dir=DOCS)
     try:
-        _req("GET", f"{CF}/vectorize/v2/indexes/{INDEX}", token)
-    except RuntimeError:
-        _req("POST", f"{CF}/vectorize/v2/indexes", token,
-             json.dumps({"name": INDEX, "config": {"dimensions": DIMS, "metric": "cosine"},
-                         "description": "viapatrum.org passages (qwen3-embedding-0.6b)"}).encode())
-        print(f"created index {INDEX}")
-
-
-def embed_docs(token: str, texts: list[str]) -> list[list[float]]:
-    res = _req("POST", f"{CF}/ai/run/{EMBED}", token, json.dumps({"documents": texts}).encode())
-    return (res.get("result") or {}).get("data") or []
+        with os.fdopen(fd, "w") as f:
+            json.dump(current, f)
+            f.flush()
+            os.fsync(f.fileno())
+        if path.is_symlink() or (path.read_bytes() if path.exists() else None) != before:
+            raise RuntimeError("Search ledger changed during upload")
+        os.replace(tmp, path)
+        d = os.open(DOCS, os.O_RDONLY)
+        try:
+            os.fsync(d)
+        finally:
+            os.close(d)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
 
 
 def upload() -> int:
@@ -163,78 +387,36 @@ def upload() -> int:
     if not token:
         print("no CLOUDFLARE_API_TOKEN", file=sys.stderr)
         return 2
-    ensure_index(token)
-    state_path = DOCS / ".uploaded.json"
-    state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    docs = sorted(DOCS.glob("*.md"))
-    pending, stale_ids = [], []   # (key, sha, chunk_no, text)
-    for path in docs:
-        body = path.read_text(encoding="utf-8")
-        sha = hashlib.sha256(body.encode()).hexdigest()
-        if state.get(path.name, {}).get("sha") == sha:
-            continue
-        stale_ids += state.get(path.name, {}).get("ids", [])
-        for n, c in enumerate(chunks(body)):
-            pending.append((path.name, sha, n, c))
-    live = {p.name for p in docs}
-    for name in [k for k in state if k not in live]:
-        stale_ids += state.pop(name).get("ids", [])
-    print(f"{len(pending)} chunks to embed, {len(stale_ids)} stale vectors", flush=True)
-    for i in range(0, len(stale_ids), 100):  # API max 100 ids per delete
-        _req("POST", f"{CF}/vectorize/v2/indexes/{INDEX}/delete_by_ids", token,
-             json.dumps({"ids": stale_ids[i:i + 100]}).encode())
-    new_ids: dict[str, list] = {}
-    shas: dict[str, str] = {}
-    failed = 0
-    from concurrent.futures import ThreadPoolExecutor
-    import threading
-    lock = threading.Lock()
+    path = DOCS / ".uploaded.json"
+    if path.is_symlink() or not path.is_file():
+        raise RuntimeError("Existing production search ledger required")
+    before = path.read_bytes()
+    current, pending, stale, references = _plan(json.loads(before))
+    print(f"Search {len(pending)} changed or incomplete, {len(stale)} retired vectors", flush=True)
+    if pending or stale:
+        _publish(token, pending, stale, references)
+        _commit_ledger(path, before, current)
+        (DOCS / ".unverified.json").unlink(missing_ok=True)
+    print(f"Search up to date for {len(current)} documents")
+    return 0
 
-    def one(batch):
-        vecs = embed_docs(token, [c[3] for c in batch])
-        if len(vecs) != len(batch):
-            raise RuntimeError(f"got {len(vecs)} vectors for {len(batch)} chunks")
-        lines, ids = [], []
-        for (key, sha, n, text), v in zip(batch, vecs):
-            vid = hashlib.sha1(key.encode()).hexdigest()[:24] + f"-{n}"
-            lines.append(json.dumps({"id": vid, "values": v, "metadata": {"k": key, "t": text[:3000]}}))
-            ids.append((key, sha, vid))
-        _req("POST", f"{CF}/vectorize/v2/indexes/{INDEX}/upsert", token, ("\n".join(lines)).encode(), "application/x-ndjson")
-        return ids
 
-    # Network-bound: 8 batches in flight (2026-10-03: serial ran ~170 chunks/min).
-    batches = [pending[b:b + 32] for b in range(0, len(pending), 32)]
-    done = 0
-    with ThreadPoolExecutor(8) as ex:
-        futs = {ex.submit(one, bt): bt for bt in batches}
-        for fu in futs:
-            try:
-                for key, sha, vid in fu.result():
-                    with lock:
-                        new_ids.setdefault(key, []).append(vid)
-                        shas[key] = sha
-            except Exception as e:
-                failed += 1
-                for key, *_ in futs[fu]:
-                    new_ids.pop(key, None)
-                    shas.pop(key, None)
-                if failed <= 5:
-                    print(f"batch failed: {e}", file=sys.stderr, flush=True)
-            done += 1
-            if done % 50 == 0:
-                print(f"  {done}/{len(batches)} batches", flush=True)
-                for key, ids in new_ids.items():
-                    if key in shas:
-                        state[key] = {"sha": shas[key], "ids": ids}
-                state_path.write_text(json.dumps(state))
-    for key, ids in new_ids.items():
-        if key in shas:
-            state[key] = {"sha": shas[key], "ids": ids}
-    state_path.write_text(json.dumps(state))
-    print(f"upload done: {len(state)} documents indexed, {failed} failed batches")
-    return 1 if failed else 0
+def main(cmd):
+    if cmd not in ("export", "upload"):
+        print(__doc__)
+        return 2
+    DOCS.mkdir(parents=True, exist_ok=True)
+    with (DOCS / ".sync.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if cmd == "upload":
+            return upload()
+        flag = DOCS / ".exporting"
+        flag.touch()
+        rc = export()
+        if rc == 0:
+            flag.unlink()
+        return rc
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    sys.exit({"export": export, "upload": upload}.get(cmd, lambda: (print(__doc__), 2)[1])())
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else ""))
