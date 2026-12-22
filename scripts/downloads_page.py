@@ -395,7 +395,7 @@ def build(dist: Path, lib: Library, layout, write, *, covers_dir: Path, sort_key
       <a class="dl-go" href="#shelf">Go to the shelf</a>
       <a class="dl-textbtn" href="{SPONSORS}" rel="noopener">Give on GitHub Sponsors</a>
     </div>
-    <p class="dl-fine">Reading, listening and downloads are free for everyone. Gifts pay for more translation and narration.</p>
+    <p class="dl-fine">Reading, listening and downloads are free for everyone. Gifts go to SaneApps LLC and fund Via Patrum, SaneCite and SaneApps development.</p>
   </div>
   <div class="dl-stack" aria-hidden="true">{stack}</div>
 </section>

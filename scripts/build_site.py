@@ -12675,8 +12675,8 @@ def build() -> None:
               <li class="help-option" id="donate">
                 <p class="n">1</p>
                 <h2>Donate</h2>
-                <p>A gift on GitHub Sponsors goes straight to keeping this work going.</p>
-                <p><a class="btn primary" href="https://github.com/sponsors/MrSaneApps" rel="noopener">GitHub Sponsors</a></p>
+                <p>Gifts go to SaneApps LLC and fund Via Patrum, SaneCite and SaneApps development. To fund one of them, email hi@saneapps.com and say which. Give once or monthly. Gifts are not tax-deductible.</p>
+                <p><a class="btn primary" href="https://github.com/sponsors/MrSaneApps" rel="noopener">Give on GitHub Sponsors</a></p>
               </li>{shelf_card}
               <li class="help-option" id="mac-app">
                 <p class="n">{2 + shelf_n}</p>
@@ -12714,7 +12714,7 @@ def build() -> None:
               <li class="help-option" id="sponsor-book">
                 <p class="n">{7 + shelf_n}</p>
                 <h2>Give for one book</h2>
-                <p>Want your gift to go to one work? Name it in your gift note, and it goes to finishing and checking that work. You can also suggest a book you would like to see here.</p>
+                <p>Want your gift to go to one work? Email its name to hi@saneapps.com after you give, and your gift goes to finishing and checking that work. You can also suggest a book you would like to see here.</p>
                 <p><a class="btn primary" href="https://github.com/sponsors/MrSaneApps" rel="noopener">Give on GitHub Sponsors</a> <a class="btn" href="https://github.com/sane-apps/viapatrum-translations/issues/new" rel="noopener">Suggest a book</a></p>
               </li>
               <li class="help-option" id="spread">

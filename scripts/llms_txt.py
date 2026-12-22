@@ -74,7 +74,8 @@ def _rights() -> list[str]:
         "## Rights and reuse",
         "",
         "- Everything is free: reading, read-along audio, and downloads (EPUB, PDF, Word files for Logos, "
-        "and audiobooks). The library runs on gifts: " + SPONSORS,
+        "and audiobooks). Gifts go to SaneApps LLC and fund Via Patrum, "
+        "SaneCite and SaneApps development: " + SPONSORS,
         "- The ancient texts are public domain. The English translations are Via Patrum's own, made from the "
         "Greek and Latin and checked against them, except where a page credits a public-domain translation "
         "(for example the Ante-Nicene Fathers); the credit line on each work and passage page governs that text.",
