@@ -235,6 +235,18 @@
     "notes": []
    }
   ],
+  "anonymous-antimontanist": [
+   {
+    "at": "2026-12-15T18:02:26-05:00",
+    "counts": null,
+    "date": "2026-12-15",
+    "hash": "f0a3436c558d2222",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "apollinaris-fragmenta-joannem": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -585,6 +597,18 @@
     ]
    }
   ],
+  "augustine-spirit-and-the-letter": [
+   {
+    "at": "2026-12-12T08:16:33-05:00",
+    "counts": null,
+    "date": "2026-12-12",
+    "hash": "9f52e50195f6d673",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "baron-philosophia-theologiae-ancillans": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -929,6 +953,23 @@
     "kind": "added",
     "notes": [
      "added to the library"
+    ]
+   },
+   {
+    "at": "2026-12-21T06:03:20-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 0
+    },
+    "date": "2026-12-21",
+    "hash": "76b05e4c9776a3ed",
+    "kind": "change",
+    "notes": [
+     "paragraph breaks or spacing adjusted"
     ]
    }
   ],
@@ -1400,6 +1441,23 @@
      "wording corrected in 1,289 sentences",
      "32 section titles corrected"
     ]
+   },
+   {
+    "at": "2026-12-10T18:16:17-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 7
+    },
+    "date": "2026-12-10",
+    "hash": "4cee26f723f1fbd6",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 7 sentences"
+    ]
    }
   ],
   "cyril-fragmenta-2-corinthios": [
@@ -1428,6 +1486,23 @@
      "117 Scripture references corrected",
      "wording corrected in 721 sentences",
      "17 section titles corrected"
+    ]
+   },
+   {
+    "at": "2026-12-10T18:16:17-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 1
+    },
+    "date": "2026-12-10",
+    "hash": "2f6649eb8567b4c3",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 1 sentence"
     ]
    }
   ],
@@ -1511,6 +1586,24 @@
     "hash": "de63339b0e8c88e3",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-16T16:32:51-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 1,
+     "removed": 0,
+     "sentences": 17
+    },
+    "date": "2026-12-16",
+    "hash": "f66a137b8eeb61d1",
+    "kind": "change",
+    "notes": [
+     "1 Scripture reference corrected",
+     "wording corrected in 17 sentences"
+    ]
    }
   ],
   "cyril-fragmenta-contra-theodorum-3": [
@@ -1781,6 +1874,23 @@
     "hash": "29b8de727d1a66d0",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-21T06:03:20-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 0
+    },
+    "date": "2026-12-21",
+    "hash": "bdcec501a24686b2",
+    "kind": "change",
+    "notes": [
+     "paragraph breaks or spacing adjusted"
+    ]
    }
   ],
   "cyril-jerusalem-epistula-constantium": [
@@ -2211,6 +2321,23 @@
      "wording corrected in 479 sentences",
      "16 section titles corrected"
     ]
+   },
+   {
+    "at": "2026-12-16T16:32:51-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 7
+    },
+    "date": "2026-12-16",
+    "hash": "3942ac501f77ff46",
+    "kind": "change",
+    "notes": [
+     "wording corrected in 7 sentences"
+    ]
    }
   ],
   "diognetus-epistle": [
@@ -2591,6 +2718,23 @@
     "notes": [
      "1 Scripture reference corrected"
     ]
+   },
+   {
+    "at": "2026-12-15T10:54:38-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 1,
+     "removed": 0,
+     "sentences": 0
+    },
+    "date": "2026-12-15",
+    "hash": "17921b8a7db61a7f",
+    "kind": "change",
+    "notes": [
+     "1 Scripture reference corrected"
+    ]
    }
   ],
   "epiphanius-homilia-in-laudes-mariae-deiparae": [
@@ -2727,6 +2871,25 @@
     "hash": "da9331676e4e8484",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-22T12:21:28-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 4,
+     "layout": 0,
+     "refs": 21,
+     "removed": 0,
+     "sentences": 132
+    },
+    "date": "2026-12-22",
+    "hash": "d01414361f907dc0",
+    "kind": "change",
+    "notes": [
+     "21 Scripture references corrected",
+     "wording corrected in 132 sentences",
+     "4 section titles corrected"
+    ]
    }
   ],
   "eusebius-emesa-fragmenta-romanos": [
@@ -4227,6 +4390,23 @@
     "notes": [
      "wording corrected in 2 sentences"
     ]
+   },
+   {
+    "at": "2026-12-21T06:03:20-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 0
+    },
+    "date": "2026-12-21",
+    "hash": "0da0cd8f14bc32a6",
+    "kind": "change",
+    "notes": [
+     "paragraph breaks or spacing adjusted"
+    ]
    }
   ],
   "irenaeus": [
@@ -4374,6 +4554,25 @@
     "hash": "92e5ffc372608f9d",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-13T02:54:39-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 42,
+     "layout": 0,
+     "refs": 176,
+     "removed": 0,
+     "sentences": 779
+    },
+    "date": "2026-12-13",
+    "hash": "6c7b59b8eca4a983",
+    "kind": "change",
+    "notes": [
+     "176 Scripture references corrected",
+     "wording corrected in 779 sentences",
+     "42 section titles corrected"
+    ]
    }
   ],
   "john-damascus-quid-est-homo": [
@@ -5046,6 +5245,23 @@
     "kind": "change",
     "notes": [
      "wording corrected in 2 sentences"
+    ]
+   },
+   {
+    "at": "2026-12-21T06:03:20-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 0
+    },
+    "date": "2026-12-21",
+    "hash": "cd62dc42050cd94d",
+    "kind": "change",
+    "notes": [
+     "paragraph breaks or spacing adjusted"
     ]
    }
   ],
@@ -6022,6 +6238,30 @@
     "notes": []
    }
   ],
+  "philo-on-sobriety": [
+   {
+    "at": "2026-12-14T15:13:31-05:00",
+    "counts": null,
+    "date": "2026-12-14",
+    "hash": "36065cd1a331f68a",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
+  "philo-on-the-giants": [
+   {
+    "at": "2026-12-13T02:54:39-05:00",
+    "counts": null,
+    "date": "2026-12-13",
+    "hash": "eeac6fd0919929ba",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
+   }
+  ],
   "philostorgius-he": [
    {
     "at": "2026-11-08T17:29:18-05:00",
@@ -6058,6 +6298,23 @@
     "hash": "699e31973b895db9",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-21T06:03:20-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 0
+    },
+    "date": "2026-12-21",
+    "hash": "d2cc880734e1df38",
+    "kind": "change",
+    "notes": [
+     "paragraph breaks or spacing adjusted"
+    ]
    }
   ],
   "photius-commentarii-joannem": [
@@ -6120,6 +6377,23 @@
     "hash": "8071bd5a12218bed",
     "kind": "first",
     "notes": []
+   },
+   {
+    "at": "2026-12-21T06:03:20-05:00",
+    "counts": {
+     "added": 0,
+     "heads": 0,
+     "layout": 0,
+     "refs": 0,
+     "removed": 0,
+     "sentences": 0
+    },
+    "date": "2026-12-21",
+    "hash": "5c4c6f6460a268ed",
+    "kind": "change",
+    "notes": [
+     "paragraph breaks or spacing adjusted"
+    ]
    }
   ],
   "polycrates-ephesus-letter-victor": [
@@ -6189,6 +6463,18 @@
     "hash": "5932a682da3f90c9",
     "kind": "first",
     "notes": []
+   }
+  ],
+  "pseudo-clement-virginity": [
+   {
+    "at": "2026-12-14T21:13:17-05:00",
+    "counts": null,
+    "date": "2026-12-14",
+    "hash": "3917a8e3f6932ae5",
+    "kind": "added",
+    "notes": [
+     "added to the library"
+    ]
    }
   ],
   "second-clement": [
