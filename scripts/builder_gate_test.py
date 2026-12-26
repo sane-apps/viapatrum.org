@@ -45,6 +45,20 @@ class ReadingOrderTest(unittest.TestCase):
                          ["1.praef", "1.2", "1.11", "5.praef", "5.1"])
         self.assertEqual(build_site.section_ordinals(["5.praef", "5.1"])["5.praef"], "5. Preface")
 
+    def test_shared_loci_distinguish_fragments_in_reading_order(self):
+        ids = ["2-5-10-collective-04", "2-5-10", "4-1-1",
+               "4-2-2-collective-17", "4-2-2-collective-18", "4-2-2"]
+        rows = [{"section": sid} for sid in ids]
+        labels = build_site.section_ordinals(rows)
+        self.assertEqual([build_site.shown_section(sid, labels) for sid in ids], [
+            "2.5.10 (1 of 2)", "2.5.10 (2 of 2)", "4.1.1",
+            "4.2.2 (1 of 3)", "4.2.2 (2 of 3)", "4.2.2 (3 of 3)",
+        ])
+        nav = build_site.prev_next_nav("julian-collective-letter", rows, 4)
+        self.assertIn('href="/works/julian-collective-letter/4-2-2-collective-17/">← §4.2.2 (1 of 3)', nav)
+        self.assertIn('href="/works/julian-collective-letter/4-2-2/">§4.2.2 (3 of 3) →', nav)
+        self.assertEqual(build_site.section_ordinals(ids[:1]), {})
+
     def test_photius_reads_codices_in_numeric_order_across_source_files(self):
         self.assertEqual(self.ordered("photius-bibliotheca", "10", "17", "1", "9"), ["1", "9", "10", "17"])
 

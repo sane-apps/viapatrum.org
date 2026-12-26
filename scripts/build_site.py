@@ -984,11 +984,20 @@ def section_ordinals(sections) -> dict[str, str]:
     """Plain 1, 2, 3 for machine ids (gregory-close, u03-rem-mid). Edition loci
     stay dotted; proem/praef read 'Preface'. URLs keep the raw id."""
     rows = [str(s.get("section") if isinstance(s, dict) else s) for s in sections or []]
-    numeric = [sid for sid in rows if re.fullmatch(r"[\d.]+[a-z]?", display_section(sid))]
+    numeric = {sid: label for sid in rows
+               if re.fullmatch(r"[\d.]+[a-z]?", label := display_section(sid))}
+    # Distinct fragments may cite the same source. Number them in reading
+    # order, including the last fragment which keeps the original short URL.
+    totals = Counter(numeric.values())
+    positions = Counter()
     out: dict[str, str] = {}
     n = 0
     for sid in rows:
         if sid in numeric:
+            locus = numeric[sid]
+            if totals[locus] > 1:
+                positions[locus] += 1
+                out[sid] = f"{locus} ({positions[locus]} of {totals[locus]})"
             continue
         if greeting := re.fullmatch(r"(\d+)\.praef", sid):
             out[sid] = f"{greeting[1]}. Preface"
