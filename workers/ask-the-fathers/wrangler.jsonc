@@ -1,0 +1,27 @@
+{
+  "name": "viapatrum-ask-fathers-staging",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "viapatrum-ask-fathers"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "viapatrum-ask-fathers",
+      "database_id": "b66fc403-c7f7-4687-bd9f-5d1def743e92"
+    }
+  ],
+  "vars": {
+    "SITE_ORIGIN": "https://viapatrum.org",
+    "STAGING_MODE": "1",
+    "PER_QUESTION_COST_CAP_USD": "0.05",
+    "DAILY_COST_CAP_USD": "25.00",
+    "STRIPE_ENABLED": "false",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAB"
+  }
+}
