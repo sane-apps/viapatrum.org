@@ -30,6 +30,7 @@ import games_page  # noqa: E402  (/games/: every game, owner 2026-10-06)
 import ask_page  # noqa: E402  (/ask/: answers in the writers' own sentences, owner 2026-10-06)
 import creeds_page  # noqa: E402  (/creeds/: creeds timeline + church cards, owner 2026-10-06)
 import paradise_lost_page  # noqa: E402  (/paradise-lost/: Milton in modern English, Finished Edition Standard)
+import shakespeare_page  # noqa: E402  (/shakespeare/: Shakespeare sonnets in modern English)
 import history_page  # noqa: E402  (/history/christ-died-for-all/: history of the question, owner 2026-10-27; preview first)
 import timeline_page  # noqa: E402  (/explore/: 100 reader questions from checked dossiers, owner 2026-10-13)
 import commentary_view  # noqa: E402  (Fathers' commentary tabs on a Scripture verse, owner 2026-11-08)
@@ -7387,7 +7388,7 @@ def layout(
     </div>
     <nav aria-label="Read">
       <h2>Read</h2>
-      <ul><li><a href="/works/">Works</a></li><li><a href="/authors/">Fathers</a></li><li><a href="/scripture/">Scripture</a></li><li><a href="/explore/">Timeline</a></li><li><a href="/listen/">Listen</a></li><li><a href="/games/">Games</a></li><li><a href="/paradise-lost/">Paradise Lost</a></li>{'<li><a href="/downloads/">Downloads</a></li>' if LIBRARY else ''}</ul>
+      <ul><li><a href="/works/">Works</a></li><li><a href="/authors/">Fathers</a></li><li><a href="/scripture/">Scripture</a></li><li><a href="/explore/">Timeline</a></li><li><a href="/listen/">Listen</a></li><li><a href="/games/">Games</a></li><li><a href="/paradise-lost/">Paradise Lost</a></li><li><a href="/shakespeare/">Shakespeare</a></li>{'<li><a href="/downloads/">Downloads</a></li>' if LIBRARY else ''}</ul>
     </nav>
     <nav aria-label="About the library">
       <h2>About</h2>
@@ -12903,6 +12904,8 @@ def build() -> None:
     print(f"history: {history_page.build(DIST, layout, write)} quotes on {history_page.URL}", flush=True)
     pl_res = paradise_lost_page.build(DIST, layout, write)
     print(f"paradise-lost: {pl_res['pages']} pages ({pl_res['glossary']} glossary, {pl_res['live_videos']}/12 videos) on {paradise_lost_page.URL}", flush=True)
+    sh_res = shakespeare_page.build(DIST, layout, write)
+    print(f"shakespeare: {sh_res["pages"]} pages on {shakespeare_page.URL}", flush=True)
     print(f"charts: {charts_page.build(DIST, layout, write, author_links, works, sys.modules[__name__])} "
           f"Fathers on {charts_page.URL}", flush=True)
 
