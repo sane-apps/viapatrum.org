@@ -1,6 +1,6 @@
 """Shakespeare's Sonnets, in Modern English (/shakespeare/).
 
-All 154 sonnets rewritten in fully modern English, keeping each sonnet's
+The sonnets that passed review, rewritten in fully modern English, keeping each sonnet's
 argument and the ABAB CDCD EFEF GG rhyme scheme. The modern text is the main
 text; Shakespeare's original sits underneath in a dropdown. Each page has a
 plain title, a one-line intro, and read-along narration with word highlighting

@@ -12905,7 +12905,7 @@ def build() -> None:
     pl_res = paradise_lost_page.build(DIST, layout, write)
     print(f"paradise-lost: {pl_res['pages']} pages ({pl_res['glossary']} glossary, {pl_res['live_videos']}/12 videos) on {paradise_lost_page.URL}", flush=True)
     sh_res = shakespeare_page.build(DIST, layout, write)
-    print(f"shakespeare: {sh_res["pages"]} pages on {shakespeare_page.URL}", flush=True)
+    print(f"shakespeare: {sh_res['pages']} pages on {shakespeare_page.URL}", flush=True)
     print(f"charts: {charts_page.build(DIST, layout, write, author_links, works, sys.modules[__name__])} "
           f"Fathers on {charts_page.URL}", flush=True)
 
