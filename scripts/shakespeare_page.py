@@ -11,6 +11,7 @@ data/shakespeare/audio/sonnet-NNN.mp3 and sonnet-NNN.timings.json.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from html import escape
@@ -44,7 +45,9 @@ def _audio(n: int) -> tuple[str, str]:
     mp3 = DATA / "audio" / ("sonnet-%03d.mp3" % n)
     tim = DATA / "audio" / ("sonnet-%03d.timings.json" % n)
     if mp3.is_file() and tim.is_file():
-        return "/assets/shakespeare/audio/" + mp3.name, "/assets/shakespeare/audio/" + tim.name
+        base = "/assets/shakespeare/audio/"
+        version = hashlib.sha256(mp3.read_bytes() + tim.read_bytes()).hexdigest()[:12]
+        return f"{base}{mp3.name}?v={version}", f"{base}{tim.name}?v={version}"
     return "", ""
 
 
@@ -113,6 +116,7 @@ def page(d: dict, items: list[dict], layout) -> str:
     i = nums.index(n)
     prev = items[i - 1] if i > 0 else None
     nxt = items[i + 1] if i + 1 < len(items) else None
+    # Spencer reads the title and poem. The editorial introduction stays on screen.
     mp3, tim = _audio(n)
     player = ""
     if mp3:
@@ -133,9 +137,9 @@ def page(d: dict, items: list[dict], layout) -> str:
 <article class="sh-sheet">
 <p class="sh-eyebrow">Sonnet {roman(n)}</p>
 <h1>{_words(d["title"], 0) if mp3 else escape(d["title"])}</h1>
-<p class="sh-intro">{_words(d["intro"], len(d["title"].split())) if mp3 else escape(d["intro"])}</p>
+<p class="sh-intro">{escape(d["intro"])}</p>
 {player}
-<div class="sh-read">{_lines_html(d["lines"], "sh-poem", bool(mp3), len(d["title"].split()) + len(d["intro"].split()))}</div>
+<div class="sh-read">{_lines_html(d["lines"], "sh-poem", bool(mp3), len(d["title"].split()))}</div>
 <details class="sh-original"><summary>Shakespeare's original</summary><div class="sh-original-body">{orig_html}</div></details>
 </article>
 <nav class="sh-pn" aria-label="Previous and next sonnet">{"".join(pn)}</nav>
