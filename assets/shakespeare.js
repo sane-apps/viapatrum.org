@@ -1,5 +1,7 @@
 // Read-along word highlighting for /shakespeare/ pages.
 (function () {
+  var cur = document.querySelector(".sh-chip.is-cur");
+  if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.offsetLeft - (cur.parentNode.clientWidth - cur.offsetWidth) / 2;
   var box = document.querySelector(".sh-player[data-timings]");
   if (!box) return;
   var audio = box.querySelector("audio");
