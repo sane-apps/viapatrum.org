@@ -272,9 +272,10 @@ class CopyAndGuardTest(unittest.TestCase):
 
     def test_builder_feeds_only_the_kjv(self) -> None:
         src = (ROOT / "scripts" / "build_site.py").read_text(encoding="utf-8")
-        calls = re.findall(r"listen\.chapter\((.*?)\) if spans", src, re.S)
-        self.assertEqual(len(calls), 1)
-        self.assertIn("kjv_books", calls[0])
+        calls = re.findall(r"listen\.chapter\(\s*(.*)", src)
+        self.assertEqual(len(calls), 2)  # John 1 first, for the painted reader links, then every other chapter
+        for call in calls:
+            self.assertIn("kjv_books", call)
 
 
 if __name__ == "__main__":
