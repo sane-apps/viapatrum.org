@@ -5,6 +5,8 @@ python3 scripts/kjv_listen_test.py
 """
 from __future__ import annotations
 
+import gzip
+import hashlib
 import json
 import re
 import tempfile
@@ -264,18 +266,72 @@ class CopyAndGuardTest(unittest.TestCase):
         self.assertIn("0:00 / 6:40", html)
         self.assertIn('class="bx-listen-rate" type="button"', html)
 
-    def test_listen_script_only_plays_the_kjv(self) -> None:
+    def test_listen_script_plays_only_recorded_versions(self) -> None:
         js = (ROOT / "assets" / "bx-listen.js").read_text(encoding="utf-8")
-        self.assertIn("button[data-tr=\"kjv\"]", js.replace("'", '"'))
+        self.assertEqual(re.findall(r"\bSRC(?: = \{ |\.)(\w+)", js), ["kjv", "web"])
+        self.assertIn('use(SRC[shown] ? shown : "kjv")', js)
         self.assertNotRegex(js, r"youversion|data-yv|niv|nasb|bolls", "the Listen bar touches no licensed text")
-        self.assertIn("vt.textContent !== kjv[", js)  # a verse lights only while it is the KJV text
+        self.assertIn("vt.textContent !== shipped[", js)  # a verse lights only while it is the recorded text
 
-    def test_builder_feeds_only_the_kjv(self) -> None:
+    def test_builder_feeds_only_the_kjv_and_web(self) -> None:
         src = (ROOT / "scripts" / "build_site.py").read_text(encoding="utf-8")
-        calls = re.findall(r"listen\.chapter\(\s*(.*)", src)
+        calls = [part[:260] for part in src.split("listen.chapter(")[1:]]
         self.assertEqual(len(calls), 2)  # John 1 first, for the painted reader links, then every other chapter
         for call in calls:
             self.assertIn("kjv_books", call)
+            self.assertIn("web_books", call)
+
+
+class WebReadingTest(unittest.TestCase):
+    """Our own World English Bible readings (data/listen-web)."""
+    TEXT = [[1, "The third day,"], [2, "Jesus also \u201d"]]
+
+    def setUp(self) -> None:
+        self.dir = Path(tempfile.mkdtemp())
+        self.good = {"size": 9, "audio": "a" * 64, "dur": 3.0,
+                     "text": hashlib.sha256(json.dumps(self.TEXT, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest(),
+                     "verses": [{"v": 1, "s": 0.1, "e": 1.5, "w": [0.1, 0.4, 0.9]}, {"v": 2, "s": 1.5, "e": 3.0, "w": [1.5, 2.0, 2.1]}]}
+
+    def read(self, text=None, **change):
+        (self.dir / "2.json").write_text(json.dumps({**self.good, **change}))
+        return kl.web_reading(self.dir / "2.json", text or self.TEXT)
+
+    def test_a_matching_record_loads_and_a_missing_one_is_none(self) -> None:
+        self.assertEqual(self.read()["dur"], 3.0)
+        self.assertIsNone(kl.web_reading(self.dir / "3.json", self.TEXT))
+
+    def test_changed_text_or_times_stop_the_build(self) -> None:
+        v = self.good["verses"]
+        for text, change in ((
+            [[1, "The third day."], self.TEXT[1]], {}), (None, {"verses": v[:1]}),
+            (None, {"verses": [v[0], {**v[1], "w": [1.5, 2.0]}]}), (None, {"verses": [v[0], {**v[1], "w": [1.5, 1.2, 2.1]}]})):
+            with self.assertRaises(AssertionError):
+                self.read(text, **change)
+
+    def test_the_bar_carries_both_recordings_and_credits(self) -> None:
+        (self.dir / "john").mkdir()
+        (self.dir / "john/2.json").write_text(json.dumps(self.good))
+        listen = kl.Listen(self.dir / "dist", None, None, base="https://a", web_dir=self.dir)
+        bar = kl.bar_html("/k.json", "https://a/k.mp3", 9, listen.web("JHN", "john", 2, self.TEXT))
+        self.assertIn('data-audio="https://a/k.mp3"', bar)
+        self.assertIn('data-web-audio="https://a/web/JHN/2.aaaaaaaaaa.mp3" data-web-dur="3.00"', bar)
+        self.assertEqual(listen.pending, [{"key": "web/JHN/2.aaaaaaaaaa.mp3", "size": 9}])
+        self.assertEqual(json.loads((self.dir / "dist/data/listen/web/john/2.json").read_text())["verses"], self.good["verses"])
+        self.assertIn("Amazon Polly", kl.credit_html(bar))
+        self.assertNotIn("Amazon Polly", kl.credit_html(kl.bar_html("/k.json", "k", 9)))
+        self.assertEqual(listen.web("JHN", "john", 3, self.TEXT), "")
+
+    def test_john_1_reuses_the_painted_readers_recording(self) -> None:
+        text = json.loads(gzip.decompress((ROOT / "data/bibles/web.json.gz").read_bytes()))["books"]["John"]["1"]
+        listen = kl.Listen(self.dir / "dist", None, None, base="https://a", web_dir=self.dir)
+        self.assertIn('data-web-audio="https://a/web/JHN/1.30bc924078.mp3"', listen.web("JHN", "john", 1, text))
+        self.assertEqual(listen.pending, [])  # john_page already lists it for R2
+
+    def test_every_shipped_record_matches_the_web_text(self) -> None:
+        books = json.loads(gzip.decompress((ROOT / "data/bibles/web.json.gz").read_bytes()))["books"]
+        for path in sorted(kl.WEB_DATA.glob("john/*.json")):
+            with self.subTest(path.name):
+                self.assertTrue(kl.web_reading(path, books["John"][path.stem]))
 
 
 if __name__ == "__main__":

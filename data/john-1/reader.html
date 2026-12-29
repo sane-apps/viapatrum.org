@@ -289,7 +289,11 @@ $('#read').innerHTML=S.map((s,i)=>`<section class="pas" id="p${i}" aria-labelled
  $('h1').textContent=`The Gospel of John, chapter 1, ${T[n].name}`;$('#voice strong').textContent=T[n].label;$('#credit').innerHTML=`${T[n].name}. ${T[n].credit}`;
  $$('#version button').forEach(b=>b.setAttribute('aria-pressed',b.value===n));
 }
-load(new URLSearchParams(location.search).get('version')==='web'?'web':'kjv');
+// The chapter pages keep the reader's version as vp-bible (site.js): start in it, and leave with the one being read.
+let saved;try{saved=localStorage.getItem('vp-bible')}catch{}
+const keep=()=>{try{localStorage.setItem('vp-bible',ver)}catch{}};
+load((new URLSearchParams(location.search).get('version')||saved)==='web'?'web':'kjv');
+for(const e of ['click','auxclick'])document.addEventListener(e,x=>{if(x.target.closest('a[href^="/scripture/"]'))keep()},true);
 const inUrl=()=>{const u=new URL(location.href);ver==='kjv'?u.searchParams.delete('version'):u.searchParams.set('version',ver);return u.pathname+u.search};
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 
@@ -395,7 +399,7 @@ if('mediaSession'in navigator)for(const[a,f]of[['play',()=>play()],['pause',()=>
 $('#version').onclick=e=>{
  const n=e.target.value;if(!n||n===ver)return;
  const playing=!audio.paused,at=active()?verseAt(clock()+.04):0,k=Math.max(0,sel&&vis(verEl[sel-1])?sel-1:verEl.findIndex(vis)),y=verEl[k].getBoundingClientRect().top;
- audio.pause();mark(null);from=null;load(n);$$('.wait').forEach(h=>h.classList.remove('wait'));paintSel();
+ audio.pause();mark(null);from=null;load(n);keep();$$('.wait').forEach(h=>h.classList.remove('wait'));paintSel();
  quiet=performance.now()+400;jump(scrollY+verEl[k].getBoundingClientRect().top-y);frame();address();
  if(playing)play(at);else if(at)seekTo(V[at-1].s);
  if(openAs==='study')fillStudy();dock();

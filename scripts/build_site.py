@@ -11977,11 +11977,13 @@ def build() -> None:
         + "".join(f'<option value="{k}" data-yv="{i}" title="{escape(name)}">{escape(short)}</option>' for k, i, short, name in yv_more)
         + "</select>" if yv_key else "")
     tr_credit = " · ".join(f"{escape(v['name'])} ({escape(v['short'])}): {escape(v['license'])}" for v in bibles.values())
-    # Listen bar (owner sketch 2026-11-08): only the KJV is ever played or highlighted.
+    # Listen bar (owner sketch 2026-11-08): only the KJV and our own World English Bible readings are ever played or highlighted.
     listen = kjv_listen.Listen(DIST, *kjv_listen.folders())
     kjv_books = (bibles.get("kjv") or {}).get("books") or {}
     # john_page builds the painted reader only when John 1 has narration; the indexes link to it on the same terms.
-    john_bar = listen.chapter("JHN", "john", 1, (kjv_books.get("John") or {}).get("1"))
+    web_books = (bibles.get("web") or {}).get("books") or {}
+    john_bar = listen.chapter("JHN", "john", 1, (kjv_books.get("John") or {}).get("1"),
+                              (web_books.get("John") or {}).get("1"))
     painted_link = (f'<p><a class="btn primary" href="{john_page.URL}#john-1-1-18">Open the painted John 1 reader and listen</a></p>'
                     if john_bar else "")
 
@@ -12086,7 +12088,7 @@ def build() -> None:
                 spans.append(scripture_verse_html(vnum, vtext, len(by_first.get(str(vnum), [])), vmax,
                                                   comments=len(cm_here.get(str(vnum), []))))
             # Verses cited but missing from the base text (versification differences).
-            extra = [v for v in by_first if not any(str(vn) == v for vn, _ in verses)]
+            extra = [v for v in by_first if v not in text_vnums]
             desk_sections = []
             for v in sorted(set(by_first) | set(cm_here), key=lambda x: int(x)):
                 items = "".join(sc_item(r) for r in sorted(by_first.get(v, []), key=lambda r: (r["year"], r["who"])))
@@ -12104,7 +12106,7 @@ def build() -> None:
             writers = {r["author"] for r in rows}
             summary = (
                 f'<div class="desk-stats"><p><b>{len(rows)}</b> passage{"s" if len(rows) != 1 else ""}</p>'
-                + (f'<p><b>{len(by_first)}</b> of {len(verses)} verses cited</p>' if verses else
+                + (f'<p><b data-cited="{" ".join(sorted(by_first, key=int))}">{len(by_first) - len(extra)}</b> of <span data-verses>{len(verses)}</span> verses cited</p>' if verses else
                    f'<p><b>{len(by_first)}</b> verse{"s" if len(by_first) != 1 else ""} cited</p>')
                 + f'<p><b>{len(writers)}</b> writer{"s" if len(writers) != 1 else ""}</p></div>'
                 if rows else '<p class="desk-count">No passage in the library cites this chapter yet.</p>'
@@ -12115,7 +12117,7 @@ def build() -> None:
                 + (f'<h3>Most cited verses</h3><ul class="desk-bars">{bars}</ul>' if bars else "")
                 + (f'<h3>On the chapter as a whole</h3><ul class="sc-list">{"".join(sc_item(r) for r in sorted(whole, key=lambda r: (r["year"], r["who"])))}</ul>' if whole else "")
                 + (f'<p class="desk-hint">Select a {"verse above" if (book, c) in EXTRA_CANON else "marked verse"} to see who cites it.</p>' if bars else "")
-                + (f'<p class="desk-hint">Also cited: verse{"s" if len(extra) > 1 else ""} {escape(", ".join(sorted(extra, key=int)))} (numbered differently in this translation).</p>' if extra and (book, c) not in EXTRA_CANON else "")
+                + (f'<p class="desk-hint" data-also="{" ".join(extra)}">Also cited: verse{"s" if len(extra) > 1 else ""} {escape(", ".join(sorted(extra, key=int)))} (numbered differently in this translation).</p>' if extra and (book, c) not in EXTRA_CANON else "")
                 + "</section>"
             )
             _at = sc_at[(book, c)]
@@ -12127,10 +12129,11 @@ def build() -> None:
                 + "</nav>"
             )
             listen_bar = "" if not spans else john_bar if (book, c) == ("John", 1) else listen.chapter(
-                USFM_ORDER[BIBLE_ORDER.index(book)], bslug, c, (kjv_books.get(book) or {}).get(str(c)))
+                USFM_ORDER[BIBLE_ORDER.index(book)], bslug, c, (kjv_books.get(book) or {}).get(str(c)),
+                (web_books.get(book) or {}).get(str(c)))
             text_html = (
                 f'<div class="bx-text" lang="en" data-book="{bslug}" data-booknum="{BIBLE_ORDER.index(book) + 1}" data-usfm="{USFM_ORDER[BIBLE_ORDER.index(book)]}" data-chap="{c}">'
-                f'{listen_bar}<p>{"".join(spans)}</p>{kjv_listen.credit_html() if listen_bar else ""}</div>'
+                f'{listen_bar}<p>{"".join(spans)}</p>{kjv_listen.credit_html(listen_bar) if listen_bar else ""}</div>'
                 if spans else (
                     '<div class="bx-text"><p class="desk-hint">This chapter is in the Greek Old Testament only, '
                     'so the Bibles here do not have its text.</p></div>' if (book, c) in EXTRA_CANON

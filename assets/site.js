@@ -340,12 +340,60 @@
     };
     const original = text ? Array.from(text.querySelectorAll(".v")).map((el) => [el.dataset.v, el.querySelector(".vt").textContent]) : [];
     const originalMap = new Map(original);
+    // Count citations only for verses in the displayed text.
+    const cited = desk && desk.querySelector("[data-cited]");
+    const total = desk && desk.querySelector("[data-verses]");
+    const also = desk && desk.querySelector("[data-also]");
+    const count = (map) => {
+      if (cited && total) {
+        cited.textContent = cited.dataset.cited.split(" ").filter((v) => map.has(v)).length;
+        total.textContent = map.size;
+      }
+      if (also) also.hidden = also.dataset.also.split(" ").every((v) => map.has(v));
+    };
     // Start from the BSB each time so no verse keeps a third version's words.
-    const paint = (rows) => {
+    // `whole` (the versions read aloud): exactly that version's verses. One the BSB
+    // leaves out (John 5:4) can still have commentary in the desk.
+    const paint = (rows, whole = false) => {
       const map = new Map(rows.map(([v, t]) => [String(v), t]));
+      text.querySelectorAll(".v-added").forEach((el) => el.remove());
       text.querySelectorAll(".v").forEach((el) => {
-        const t = map.get(el.dataset.v) || originalMap.get(el.dataset.v);
+        const t = map.get(el.dataset.v) || (whole ? "" : originalMap.get(el.dataset.v));
+        el.hidden = whole && !t;
         if (t) el.querySelector(".vt").textContent = t;
+      });
+      count(whole ? map : originalMap);
+      if (!whole) return;
+      let last = null;
+      rows.forEach(([v, t]) => {
+        let el = text.querySelector(`.v[data-v="${v}"]`);
+        if (!el) {
+          el = document.createElement("span");
+          el.className = "v v-added";
+          el.id = `v${v}`;
+          el.dataset.v = v;
+          const num = document.createElement("sup");
+          num.textContent = v;
+          const words = document.createElement("span");
+          words.className = "vt";
+          words.textContent = t;
+          el.append(num, words);
+          const section = sections.find((sec) => sec.dataset.for === String(v));
+          if (section) {
+            el.classList.add("cited");
+            el.classList.toggle("is-on", !section.hidden);
+            const open = document.createElement("button");
+            open.type = "button";
+            open.className = "v-open vh";
+            open.dataset.v = v;
+            open.setAttribute("aria-controls", "desk");
+            open.textContent = `Verse ${v}: read what the Fathers said`;
+            el.append(open);
+          }
+          if (last) last.after(el);
+          else text.querySelector(".v").before(el);
+        }
+        last = el;
       });
     };
     // Latest click wins: a slow earlier fetch must not repaint over a later pick.
@@ -419,7 +467,7 @@
           if (!r.ok) throw new Error("missing");
           const rows = await r.json();
           if (my !== trSeq) return;
-          paint(rows);
+          paint(rows, key === "kjv" || key === "web");
         }
         delete bx.dataset.loading;
         bx.dataset.tr = key;

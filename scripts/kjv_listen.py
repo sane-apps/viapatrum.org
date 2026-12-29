@@ -12,8 +12,14 @@ lights as a whole; a null start means no light for that verse. Larry's own
 files (lower-case words, no punctuation) load the same way.
 
 Verse i of the list is verse number i + 1. The bar only ever plays and
-highlights the KJV: licensed texts (NIV, NASB from YouVersion) are never
+highlights the KJV and, where data/listen-web/<book-slug>/<ch>.json exists, the
+World English Bible: licensed texts (NIV, NASB from YouVersion) are never
 timed, aligned or highlighted.
+
+A listen-web file is our own reading's one record: the sha256 and size of its
+mp3 (kept on R2, not in git), the sha256 of the exact page text it was read
+from, and its word times in the /data/listen shape below. The build refuses it
+when the text on the page has changed. John 1 uses the painted reader's record.
 
 The build reads both from local folders and skips any chapter missing either,
 so a ship never fails for missing audio. Nothing happens unless KJV_AUDIO_DIR
@@ -39,6 +45,7 @@ plays with no highlight.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -55,6 +62,31 @@ CREDIT_HTML = (
     'Audio: the King James Version read aloud, from Larry Sanger\'s '
     '<a href="https://deepdivebible.org/" rel="noopener">Deep Dive Bible</a> (public domain).'
 )
+
+
+WEB_CREDIT_HTML = (
+    '<br>The World English Bible (public domain) read for Via Patrum by Spencer, a synthetic voice from Amazon Polly.'
+)
+WEB_DATA = Path(__file__).resolve().parents[1] / "data" / "listen-web"
+WEB_JOHN_1 = WEB_DATA.parent / "john-1" / "john1-web-spencer.timings.json"  # the painted reader's; john_page lists its mp3
+
+
+def web_reading(path: Path, verses: list) -> dict | None:
+    """Our World English Bible reading of a chapter, or None when it has none.
+
+    verses: the chapter as the build stores it in data/bible/web. A changed
+    text, or a word without a rising time, stops the build."""
+    if not path.is_file():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    raw = json.dumps(verses, ensure_ascii=False, separators=(",", ":")).encode()
+    assert d["text"] == hashlib.sha256(raw).hexdigest(), f"{path}: the text changed; the recording no longer matches"
+    assert [r["v"] for r in d["verses"]] == [int(v) for v, _ in verses], f"{path}: a verse has no time"
+    assert all(len(r["w"]) == len(tokens(t)) for r, (_, t) in zip(d["verses"], verses)), f"{path}: a word has no time"
+    times = [x for r in d["verses"] for x in r["w"]]
+    assert all(a < b for a, b in zip(times, times[1:])), f"{path}: word times run backwards"
+    assert all(r["s"] == r["w"][0] and r["w"][-1] <= r["e"] <= d["dur"] + .01 for r in d["verses"]), f"{path}: verse times"
+    return d
 
 
 def norm(token: str) -> str:
@@ -267,12 +299,13 @@ class Listen:
     lists their mp3s for the R2 upload (only for the build that ships)."""
 
     def __init__(self, dist: Path, audio_dir: Path | None, timings_dir: Path | None,
-                 base: str | None = None, key_fn=None):
+                 base: str | None = None, key_fn=None, web_dir: Path = WEB_DATA):
         self.dist = dist
         self.audio_dir = audio_dir
         self.timings_dir = timings_dir
         self.base = (base or os.environ.get("AUDIO_BASE") or DEFAULT_BASE).rstrip("/")
         self._key_fn = key_fn
+        self.web_dir = web_dir
         self.pending: list[dict] = []
         self.skipped = {"no_mp3": 0, "no_timings": 0, "no_verse_times": 0}
         self.made = 0
@@ -287,7 +320,24 @@ class Listen:
         from audio_r2 import file_key
         return file_key(src, f"{AUDIO_SITE}/{usfm}", str(chap))
 
-    def chapter(self, usfm: str, bslug: str, chap: int, kjv_verses: list | None) -> str:
+    def web(self, usfm: str, bslug: str, chap: int, verses: list | None) -> str:
+        """The bar's data-web-* attributes when our WEB reading of the chapter exists, else ""."""
+        path = WEB_JOHN_1 if (bslug, chap) == ("john", 1) else self.web_dir / bslug / f"{chap}.json"
+        d = web_reading(path, verses) if verses else None
+        if not d:
+            return ""
+        key = f"web/{usfm}/{chap}.{d['audio'][:10]}.mp3"
+        if path != WEB_JOHN_1:
+            self.pending.append({"key": key, "size": d["size"]})  # uploaded before the ship, which only checks it
+        rel = f"data/listen/web/{bslug}/{chap}.json"
+        dest = self.dist / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps({"dur": d["dur"], "verses": d["verses"]}, separators=(",", ":")), encoding="utf-8")
+        return (f' data-web-listen="/{escape(rel)}" data-web-audio="{escape(self.base)}/{escape(key)}" '
+                f'data-web-dur="{d["dur"]:.2f}"')
+
+    def chapter(self, usfm: str, bslug: str, chap: int, kjv_verses: list | None,
+                web_verses: list | None = None) -> str:
         """Bar HTML for one chapter page, or "" (and the page is unchanged)."""
         if not self.on or not kjv_verses:
             return ""
@@ -310,7 +360,7 @@ class Listen:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
         self.made += 1
-        return bar_html(f"/{rel}", f"{self.base}/{key}", data["dur"])
+        return bar_html(f"/{rel}", f"{self.base}/{key}", data["dur"], self.web(usfm, bslug, chap, web_verses))
 
     def write_pending(self, pending_file: Path) -> int:
         """Append this build's mp3s to the R2 upload list (after inject_audio reset it)."""
@@ -335,11 +385,11 @@ def _fmt(sec: float) -> str:
     return f"{sec // 60}:{sec % 60:02d}"
 
 
-def bar_html(listen_url: str, audio_url: str, dur: float) -> str:
+def bar_html(listen_url: str, audio_url: str, dur: float, web: str = "") -> str:
     """The Listen bar: the read-along player's look (rdl-* classes), one row."""
     return (
         f'<div class="rdl-player bx-listen" data-listen="{escape(listen_url)}" '
-        f'data-audio="{escape(audio_url)}" data-dur="{dur:.2f}">'
+        f'data-audio="{escape(audio_url)}" data-dur="{dur:.2f}"{web}>'
         '<button class="rdl-play bx-listen-play" type="button">'
         '<span aria-hidden="true">▶</span> Listen<span class="vh"> to the King James Version</span></button>'
         '<div class="rdl-bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" '
@@ -351,5 +401,5 @@ def bar_html(listen_url: str, audio_url: str, dur: float) -> str:
     )
 
 
-def credit_html() -> str:
-    return f'<p class="bx-listen-credit">{CREDIT_HTML}</p>'
+def credit_html(bar: str = "") -> str:
+    return f'<p class="bx-listen-credit">{CREDIT_HTML}{WEB_CREDIT_HTML if "data-web-audio" in bar else ""}</p>'

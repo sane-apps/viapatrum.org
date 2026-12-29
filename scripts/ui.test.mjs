@@ -648,6 +648,40 @@ test('scripture: verse text stays readable; the opener is a real button; closing
   dom.window.close();
 });
 
+// The recordings read every verse of their own version, so the page must show exactly those (29 Dec 2026: John 5:4 was read with no words on screen).
+test('scripture: KJV and WEB show their own verses, no more and no fewer; the BSB comes back whole', async ()=>{
+  const json=(p)=>JSON.parse(readFileSync(new URL(p.slice(1),DIST),'utf8'));
+  for(const [chapter,added] of [['john/5',['4']],['mark/9',['44','46']],['romans/14',['24','25','26']],['romans/16',['24']],['john/3',[]]]){
+    const dom=mount(readFileSync(new URL(`scripture/${chapter}/index.html`,DIST),'utf8'),`/scripture/${chapter}/`,async(u)=>({ok:true,json:async()=>json(String(u))}));
+    const doc=dom.window.document,page=()=>[...doc.querySelectorAll('.bx-text .v')].filter((el)=>!el.hidden);
+    const rows=()=>page().map((el)=>[el.dataset.v,el.querySelector('sup').textContent,el.querySelector('.vt').textContent]);
+    const pick=async(key)=>{doc.querySelector(`button[data-tr="${key}"]`).click();for(let i=0;i<20&&doc.querySelector('[data-bx]').dataset.tr!==key;i++)await settle();};
+    const summary=()=>[...doc.querySelectorAll('.desk-stats p')].find((p)=>/verses cited/.test(p.textContent)).textContent;
+    const hint=()=>{const p=[...doc.querySelectorAll('.desk-home .desk-hint')].find((p)=>/^Also cited/.test(p.textContent));return !!p&&!p.hidden;};
+    const cited=doc.querySelector('[data-cited]').dataset.cited.split(' '),was=[summary(),hint()];
+    const bsb=rows(),openers=doc.querySelectorAll('.bx-text .v-open').length;
+    for(const key of ['web','kjv','web','web','bsb']){
+      await pick(key);
+      const want=key==='bsb'?bsb:json(`/data/bible/${key}/${chapter}.json`).map(([v,t])=>[String(v),String(v),t]);
+      assert.deepEqual(rows(),want,`${chapter} ${key}`);
+      assert.equal(doc.querySelectorAll('.bx-text .v:not(.v-added) .v-open').length,openers,`${chapter} ${key} keeps its commentary buttons`);
+      if(key==='bsb')assert.deepEqual([summary(),hint()],was,`${chapter} BSB summary comes back`);
+      assert.equal(summary(),`${cited.filter((v)=>want.some((r)=>r[0]===v)).length} of ${want.length} verses cited`,`${chapter} ${key}`);
+      if(chapter==='john/5')assert.equal(hint(),key==='bsb','verse 4 is "also cited" only where the page lacks it');
+      if(chapter==='john/5'&&key!=='bsb'){
+        const open=doc.querySelector('#v4 button.v-open'),panel=doc.querySelector('.desk-verse[data-for="4"]');
+        assert.ok(open,'John 5:4 opens the commentary in both narrated versions');
+        open.click();
+        assert.equal(panel.hidden,false);
+        panel.querySelector('.desk-back').click();
+        assert.equal(panel.hidden,true);
+      }
+      if(key==='web')assert.deepEqual([...doc.querySelectorAll('.v-added')].map((el)=>el.dataset.v),added,chapter);
+    }
+    dom.window.close();
+  }
+});
+
 // Fixture mirrors commentary_view.desk_verse_html (commentary_view_test.py checks that side).
 const cmFixture = bxFixture.replace(/<section class="desk-verse"[\s\S]*?<\/section>/, `<section class="desk-verse has-cm" data-for="1" hidden><p class="eyebrow">Verse</p><h2>Isaiah 1:1</h2><p class="desk-count">2 comments from the Fathers, 2 passages citing this verse</p>
 <div class="cm-tabs" role="tablist" aria-label="Isaiah 1:1: commentary and passages"><button type="button" role="tab" class="cm-tab" id="cm1-sel-tab" aria-controls="cm1-sel" aria-selected="true">Selected (1)</button><button type="button" role="tab" class="cm-tab" id="cm1-all-c-tab" aria-controls="cm1-all-c" aria-selected="false" tabindex="-1">Complete (2)</button><button type="button" role="tab" class="cm-tab" id="cm1-p-tab" aria-controls="cm1-p" aria-selected="false" tabindex="-1">All 2 passages</button></div>

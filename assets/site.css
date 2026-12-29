@@ -2723,6 +2723,9 @@ a.tl-pt:hover, a.tl-pt:focus-visible { background: color-mix(in srgb, var(--lapi
 /* Listen bar on a chapter (kjv_listen.py, bx-listen.js): the read-along
    player's look (.rdl-*), one row at the top of the text column. */
 .bx-listen { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.2rem; padding: 0.55rem 0.8rem; border: 1px solid var(--rule); border-radius: 0.6rem; background: var(--paper-2); }
+/* Once playing, the bar stays in reach under the header (which scrolls away on phones). */
+.bx-listen.is-on { position: sticky; top: 4.5rem; z-index: 3; }
+@media (max-width: 800px) { .bx-listen.is-on { top: 0.5rem; } }
 .bx-listen .rdl-play { flex: 0 0 auto; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 0.45rem; padding: 0.3rem 0.8rem; min-height: 36px; cursor: pointer; font: inherit; font-weight: 650; white-space: nowrap; }
 .bx-listen .rdl-bar { flex: 1 1 auto; min-width: 3rem; height: 0.55rem; background: var(--rule); border-radius: 0.3rem; cursor: pointer; position: relative; }
 .bx-listen .rdl-bar::before { content: ""; position: absolute; inset: -0.6rem 0; }

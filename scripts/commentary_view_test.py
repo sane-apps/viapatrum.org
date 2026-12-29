@@ -47,8 +47,10 @@ class LoadTest(unittest.TestCase):
         self.assertEqual(cv.load_commentary(Path("/nonexistent/commentary")), {})
 
     def test_repo_john_file_loads(self) -> None:
-        data = cv.load_commentary()
-        self.assertEqual(len(data.get("John", [])), 605)
+        source = json.loads((cv.COMMENTARY_DIR / "john.json").read_text(encoding="utf-8"))
+        loaded = cv.load_commentary()["John"]
+        self.assertEqual(len(loaded), source["comment_count"])
+        self.assertEqual(loaded, source["comments"])
 
 
 class WriteLiveTest(unittest.TestCase):
