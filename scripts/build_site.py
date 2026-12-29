@@ -11982,7 +11982,7 @@ def build() -> None:
     kjv_books = (bibles.get("kjv") or {}).get("books") or {}
     # john_page builds the painted reader only when John 1 has narration; the indexes link to it on the same terms.
     john_bar = listen.chapter("JHN", "john", 1, (kjv_books.get("John") or {}).get("1"))
-    painted_link = (f'<p><a class="btn primary" href="{john_page.URL}">Open the painted John 1 reader and listen</a></p>'
+    painted_link = (f'<p><a class="btn primary" href="{john_page.URL}#john-1-1-18">Open the painted John 1 reader and listen</a></p>'
                     if john_bar else "")
 
     # Previous and next chapter run on across books, as in a printed Bible
@@ -12183,7 +12183,7 @@ def build() -> None:
   <h1>{escape(ref_name(book))} {c}{lxx_head} <span class="bx-h-sub">with the Church Fathers</span></h1>
   {ch_label_html}
   <p class="lede">{lede}</p>
-  {f'<p><a class="btn primary" href="{john_page.URL}">Open the painted reader and listen</a></p>' if listen_bar and (book, c) == ("John", 1) else ''}
+  {f'<p><a class="btn primary" href="{john_page.URL}#john-1-1-18">Open the painted reader and listen</a></p>' if listen_bar and (book, c) == ("John", 1) else ''}
   {psalm_note}
   <div class="bx-tools"{f' data-yv-key="{escape(yv_key)}"' if yv_key else ''}><div class="bx-tr" role="group" aria-label="Bible translation">{chap_tr_buttons}</div>{nav}</div>
   <p class="bx-tr-credit" aria-live="polite" hidden></p>

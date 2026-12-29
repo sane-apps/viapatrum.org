@@ -393,7 +393,7 @@ test('scripture: the painted John 1 reader opens from Scripture, John and John 1
   const { existsSync } = await import('node:fs');
   const url='/scripture/john/1/read/', built=existsSync(new URL(url.slice(1)+'index.html',DIST));
   for(const p of ['scripture/','scripture/john/','scripture/john/1/'])
-    assert.equal(page(p+'index.html').querySelectorAll(`main a.btn[href="${url}"]`).length,built?1:0,p);
+    assert.equal(page(p+'index.html').querySelectorAll(`main a.btn[href="${url}#john-1-1-18"]`).length,built?1:0,p); // the bare route opens at verse 29
   const hrefs=(p,sel)=>[...page(p).querySelectorAll(sel)].map(a=>a.getAttribute('href'));
   const books=hrefs('scripture/index.html','.sc-books a');
   assert.equal(books.length,66);
