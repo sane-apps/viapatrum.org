@@ -11980,6 +11980,10 @@ def build() -> None:
     # Listen bar (owner sketch 2026-11-08): only the KJV is ever played or highlighted.
     listen = kjv_listen.Listen(DIST, *kjv_listen.folders())
     kjv_books = (bibles.get("kjv") or {}).get("books") or {}
+    # john_page builds the painted reader only when John 1 has narration; the indexes link to it on the same terms.
+    john_bar = listen.chapter("JHN", "john", 1, (kjv_books.get("John") or {}).get("1"))
+    painted_link = (f'<p><a class="btn primary" href="{john_page.URL}">Open the painted John 1 reader and listen</a></p>'
+                    if john_bar else "")
 
     # Previous and next chapter run on across books, as in a printed Bible
     # (Genesis 50 -> Exodus 1; owner 14 Nov 2026). Same chapter set as the pages below.
@@ -12049,6 +12053,7 @@ def build() -> None:
                 f"""<p class="eyebrow"><a href="/scripture/">Scripture</a></p>
 <h1>{escape(book_name(book))} in the Church Fathers</h1>
 <p class="lede">{lede}</p>
+{painted_link if book == "John" else ''}
 <div class="sc-chaps">{chip_html}</div>
 {f'<h2>Most cited</h2><ul class="sc-top">{top_html}</ul>' if top_html else ''}""",
                 crumb=[("Home", "/"), ("Scripture", "/scripture/"), (book_name(book), "")],
@@ -12121,8 +12126,8 @@ def build() -> None:
                 + sc_step(sc_seq[_at + 1] if _at + 1 < len(sc_seq) else None, book, "next")
                 + "</nav>"
             )
-            listen_bar = listen.chapter(USFM_ORDER[BIBLE_ORDER.index(book)], bslug, c,
-                                        (kjv_books.get(book) or {}).get(str(c))) if spans else ""
+            listen_bar = "" if not spans else john_bar if (book, c) == ("John", 1) else listen.chapter(
+                USFM_ORDER[BIBLE_ORDER.index(book)], bslug, c, (kjv_books.get(book) or {}).get(str(c)))
             text_html = (
                 f'<div class="bx-text" lang="en" data-book="{bslug}" data-booknum="{BIBLE_ORDER.index(book) + 1}" data-usfm="{USFM_ORDER[BIBLE_ORDER.index(book)]}" data-chap="{c}">'
                 f'{listen_bar}<p>{"".join(spans)}</p>{kjv_listen.credit_html() if listen_bar else ""}</div>'
@@ -12240,6 +12245,7 @@ def build() -> None:
             f"""<p class="eyebrow">Scripture</p>
 <h1>The Bible, through the Fathers' eyes</h1>
 <p class="lede">Pick a book and a chapter to see every passage in this library that cites it: {sc_total:,} references to {len(sc_books)} of the 66 books, earliest writers first.</p>
+{painted_link}
 <h2>Old Testament</h2>
 <div class="sc-books">{sc_shelf(BIBLE_ORDER[:NT_START])}</div>
 <h2>New Testament</h2>

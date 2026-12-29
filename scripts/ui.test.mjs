@@ -389,6 +389,18 @@ test('scripture: no gift link beside licensed Bible text; YouVersion versions ar
   assert.ok(opts.includes('NASB 1995')&&!opts.some(o=>/TPT|Passion/.test(o)),'More menu: established versions only');
 });
 
+test('scripture: the painted John 1 reader opens from Scripture, John and John 1', async ()=>{
+  const { existsSync } = await import('node:fs');
+  const url='/scripture/john/1/read/', built=existsSync(new URL(url.slice(1)+'index.html',DIST));
+  for(const p of ['scripture/','scripture/john/','scripture/john/1/'])
+    assert.equal(page(p+'index.html').querySelectorAll(`main a.btn[href="${url}"]`).length,built?1:0,p);
+  const hrefs=(p,sel)=>[...page(p).querySelectorAll(sel)].map(a=>a.getAttribute('href'));
+  const books=hrefs('scripture/index.html','.sc-books a');
+  assert.equal(books.length,66);
+  assert.ok(books.includes('/scripture/john/'));
+  assert.deepEqual(hrefs('scripture/john/index.html','.sc-chaps a'),Array.from({length:21},(_,i)=>`/scripture/john/${i+1}/`));
+});
+
 test('scripture: only real chapters get pages; Greek Psalm numbers are refiled (audit 2026-10-06)', async ()=>{
   const { readdirSync, existsSync } = await import('node:fs');
   const { gunzipSync } = await import('node:zlib');
