@@ -1189,3 +1189,124 @@ button.pl-term[aria-expanded="true"]:not(.pl-rail-term) {
     text-indent: -1rem;
   }
 }
+
+/* Book I. Leave the full printed edition intact without scripting. */
+.pl-immersive { isolation: isolate; padding-bottom: 6rem; }
+.pl-immersive .site-header { position: relative; }
+.pl-immersive .crumbs, .pl-immersive .pl-audio-bar,
+.pl-immersive .pl-book-meta, .pl-immersive .pl-reading-sec > .pl-sec-head { display: none; }
+.pl-art, .pl-art img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pl-art { z-index: -1; }
+.pl-immersive .main {
+  max-width: 45rem;
+  padding: clamp(2rem,5vw,4rem) clamp(.65rem,4vw,3.5rem) 6rem;
+  background: linear-gradient(90deg,transparent,color-mix(in srgb,var(--paper) 43%,transparent) 17% 83%,transparent),color-mix(in srgb,var(--paper) 74%,transparent);
+  backdrop-filter: blur(28px) saturate(1.35);
+}
+.pl-immersive .pl-grid { display: block; }
+.pl-immersive .pl-book-head { text-align: center; border: 0; margin-bottom: 1.2rem; }
+.pl-immersive .pl-book-head h1 { font-weight: 500; text-wrap: balance; }
+.pl-immersive .pl-book-num {
+  display: block; margin: 1.7rem 0 .7rem; font: 600 .8rem var(--font-body);
+  letter-spacing: .23em; text-transform: uppercase;
+}
+.pl-immersive .pl-reading-sec { background: transparent; border: none; padding: 0; }
+.pl-immersive .pl-line { font-size: clamp(1.06rem,1.55vw,1.29rem); padding-block: .06rem; scroll-margin-block: 20vh; }
+.pl-immersive .pl-lnum { scroll-margin-top: 25vh; opacity: 1; }
+
+.pl-dock, .pl-guide {
+  color: var(--ink); background: var(--leaf); border: 1px solid var(--rule);
+  box-shadow: 0 8px 36px #160e0733; border-radius: 1rem;
+}
+.pl-dock {
+  position: fixed; z-index: 39; bottom: max(1rem,env(safe-area-inset-bottom)); left: 50%;
+  transform: translateX(-50%); display: flex; align-items: center; gap: .6rem;
+  width: min(48rem,96%); padding: .4rem .65rem; border-radius: 2rem;
+  background: color-mix(in srgb,var(--leaf) 91%,transparent); backdrop-filter: blur(20px);
+}
+.pl-dock audio { min-width: 0; flex: 1; height: 44px; }
+.pl-dock span { font: 1rem var(--font-read); white-space: nowrap; }
+.pl-dock button, .pl-guide form[method] button {
+  cursor: pointer; border: none; border-radius: 2rem; color: var(--paper);
+  background: var(--ink); padding: .5rem .9rem; min-height: 44px; font: 600 .88rem var(--font-body);
+}
+.pl-guide { width: min(42rem,96%); max-height: 85dvh; padding: 0 1rem 1rem; }
+.pl-guide::backdrop { background: #160e0766; }
+body:has(.pl-guide[open]) { overflow: hidden; }
+.pl-guide form[method] {
+  display: flex; align-items: center; justify-content: space-between; position: sticky;
+  top: 0; background: var(--leaf); padding: .75rem 0; z-index: 2;
+}
+.pl-guide > details { border-top: 1px solid var(--rule); }
+.pl-guide > details > summary { padding: .9rem 0; cursor: pointer; }
+.pl-guide .pl-rail, .pl-guide .pl-jumpbar { position: static; }
+.pl-guide .pl-jumpbar, .pl-guide .pl-jlist { flex-wrap: wrap; }
+@media (max-width: 800px) {
+  .pl-dock span { display: none; }
+  .pl-immersive .pl-line { grid-template-columns: 1.5rem minmax(0,1fr); gap: .45rem; padding-inline: 0; }
+}
+.pl-dock audio::-webkit-media-controls-panel { background: var(--leaf); }
+.pl-immersive .pl-line:target { background: var(--paper-2); }
+.pl-immersive footer { background: var(--paper); }
+.pl-immersive :focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+
+.pl-immersive .pl-book-head { margin: 0 auto 1.3rem; padding: 0; }
+.pl-immersive .pl-book-head a, .pl-immersive .pl-book-head p, .pl-passage small {
+  display: block; margin: 0; font: 600 .8rem var(--font-body); letter-spacing: .3em;
+  text-transform: uppercase; text-decoration: none; color: var(--gold);
+}
+.pl-immersive .pl-book-head a:hover { text-decoration: underline; }
+.pl-immersive .pl-book-head h1 {
+  font: 500 clamp(3rem,15vw,6.6rem)/1 var(--font-display); letter-spacing: -.055em; margin: .4rem 0 .9rem;
+}
+.pl-immersive .pl-book-head h1 em { color: var(--rubric); font-style: italic; }
+.pl-sun { display: flex; align-items: center; justify-content: center; gap: .8rem; color: var(--gold); margin: 0 0 1rem; }
+.pl-sun::before,.pl-sun::after { content: ""; height: 1px; width: 22%; background: linear-gradient(90deg,transparent,currentColor); }
+.pl-sun::after { transform: rotate(180deg); }
+.pl-immersive .pl-book-head h2, .pl-passage { margin: .45rem 0 0; font: 500 clamp(1.6rem,3vw,2.2rem)/1.1 var(--font-display); text-wrap: balance; }
+.pl-spoken { font: clamp(1.07rem,1.52vw,1.24rem)/1.75 var(--font-read); margin: 2rem auto; max-width: 30em; }
+.pl-spoken p { margin: .65em 0; }
+.pl-spoken p:first-child { font-style: italic; font-size: 1.12em; }
+.pl-passage { grid-column: 1/-1; text-align: center; margin: 3rem 0 1.4rem; }
+.pl-passage small { margin-bottom: .65rem; }
+.pl-passage img { display: none; }
+.pl-immersive .pl-line.is-speaking { background: transparent; }
+.pl-spoken p, .pl-immersive .pl-ltxt {
+  border-radius: 5px;
+  background: linear-gradient(#d68e1a2b,#d68e1a2b) left center / 0% 100% no-repeat;
+  transition: background-size .7s cubic-bezier(.2,.7,.2,1);
+}
+.pl-spoken .is-speaking, .pl-immersive .is-speaking .pl-ltxt { background-size: 100% 100%; }
+.pl-spoken span, .pl-immersive .pl-ltxt span { border-radius: 3px; transition: background .18s,box-shadow .18s; }
+.pl-immersive .pl-now { background: #d68e1a80; box-shadow: 0 0 0 3px #d68e1a80; }
+.pl-dock button.pl-next { background: var(--paper-2); color: var(--ink); white-space: nowrap; }
+.pl-art { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .pl-art img { animation: pl-drift 26s ease-in-out infinite alternate; }
+  @keyframes pl-drift { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+}
+@media (min-width: 801px) {
+  .pl-immersive .main { mask-image: linear-gradient(90deg,transparent,#000 3rem calc(100% - 3rem),transparent); }
+}
+@media (max-width: 800px) {
+  .pl-immersive .pl-line { scroll-margin-block: 6vh; }
+  .pl-passage img {
+    display: block; width: calc(100% + 1.4rem); height: auto; aspect-ratio: 16/9; object-fit: cover; margin: 0 -.7rem -.35rem;
+    border-radius: 1rem 1rem 0 0; mask-image: linear-gradient(#000 62%,transparent);
+  }
+  .pl-immersive .main { width: 92%; padding-inline: 3%; margin-top: 12vh; border-radius: 1.5rem 1.5rem 0 0; }
+  .pl-dock { padding: .25rem; gap: .18rem; }
+  .pl-dock button { padding-inline: .65rem; }
+}
+@media (max-width: 540px) {
+  .pl-dock { flex-wrap: wrap; border-radius: 1.45rem; }
+  .pl-dock audio { flex-basis: 100%; }
+  .pl-dock span { display: block; flex: 1; padding-left: .75rem; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 430px) {
+  .pl-dock { justify-content: space-between; }
+  .pl-dock:has(button:not([hidden]) + .pl-next) span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-spoken p, .pl-spoken span, .pl-immersive .pl-ltxt, .pl-immersive .pl-ltxt span { transition: none; }
+}
