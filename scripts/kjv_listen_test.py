@@ -324,7 +324,9 @@ class WebReadingTest(unittest.TestCase):
     def test_john_1_reuses_the_painted_readers_recording(self) -> None:
         text = json.loads(gzip.decompress((ROOT / "data/bibles/web.json.gz").read_bytes()))["books"]["John"]["1"]
         listen = kl.Listen(self.dir / "dist", None, None, base="https://a", web_dir=self.dir)
-        self.assertIn('data-web-audio="https://a/web/JHN/1.30bc924078.mp3"', listen.web("JHN", "john", 1, text))
+        audio = ROOT / "data/john-1/john1-web-spencer.mp3"
+        digest = hashlib.sha256(audio.read_bytes()).hexdigest()[:10]
+        self.assertIn(f'data-web-audio="https://a/web/JHN/1.{digest}.mp3"', listen.web("JHN", "john", 1, text))
         self.assertEqual(listen.pending, [])  # john_page already lists it for R2
 
     def test_every_shipped_record_matches_the_web_text(self) -> None:
