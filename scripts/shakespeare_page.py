@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -41,9 +42,41 @@ def load() -> list[dict]:
     return sorted(items, key=lambda d: d["n"])
 
 
+def shelf_item(items: list[dict]) -> str:
+    return (
+        f'<li><a href="{URL}"><span class="t">{escape(TITLE)}</span>'
+        f'<span class="s">William Shakespeare · 1564–1616 AD · {len(items)} sonnets</span>'
+        '</a></li>'
+    )
+
+
+def _recording(n: int) -> tuple[Path, Path]:
+    stem = DATA / "audio" / f"sonnet-{n:03d}"
+    return stem.with_suffix(".mp3"), stem.with_suffix(".timings.json")
+
+
+def source_days(items: list[dict]) -> dict[str, str]:
+    """Date the shared text and each published recording, never the rebuilt HTML."""
+    if not items:
+        return {}
+    text = (DATA / "sonnets.json").stat().st_mtime
+    hero = DATA / "art" / "hero.webp"
+    latest = max(text, hero.stat().st_mtime) if hero.is_file() else text
+    days = {}
+    for item in items:
+        n = item["n"]
+        mp3, tim = _recording(n)
+        modified = text
+        if mp3.is_file() and tim.is_file():
+            modified = max(text, mp3.stat().st_mtime, tim.stat().st_mtime)
+        days[f"{URL}{n}/"] = date.fromtimestamp(modified).isoformat()
+        latest = max(latest, modified)
+    days[URL] = date.fromtimestamp(latest).isoformat()
+    return days
+
+
 def _audio(n: int) -> tuple[str, str]:
-    mp3 = DATA / "audio" / ("sonnet-%03d.mp3" % n)
-    tim = DATA / "audio" / ("sonnet-%03d.timings.json" % n)
+    mp3, tim = _recording(n)
     if mp3.is_file() and tim.is_file():
         base = "/assets/shakespeare/audio/"
         version = hashlib.sha256(mp3.read_bytes() + tim.read_bytes()).hexdigest()[:12]
@@ -148,8 +181,9 @@ def page(d: dict, items: list[dict], layout) -> str:
                   canonical=f"{URL}{n}/")
 
 
-def build(dist: Path, layout, write) -> dict:
-    items = load()
+def build(dist: Path, layout, write, items: list[dict] | None = None) -> dict:
+    if items is None:
+        items = load()
     if not items:
         return {"pages": 0}
     adir = dist / "assets" / "shakespeare"

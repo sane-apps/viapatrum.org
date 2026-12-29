@@ -30,6 +30,7 @@ import games_page  # noqa: E402  (/games/: every game, owner 2026-10-06)
 import ask_page  # noqa: E402  (/ask/: answers in the writers' own sentences, owner 2026-10-06)
 import creeds_page  # noqa: E402  (/creeds/: creeds timeline + church cards, owner 2026-10-06)
 import paradise_lost_page  # noqa: E402  (/paradise-lost/: Milton in modern English, Finished Edition Standard)
+import sitemaps  # noqa: E402
 import shakespeare_page  # noqa: E402  (/shakespeare/: Shakespeare sonnets in modern English)
 import history_page  # noqa: E402  (/history/christ-died-for-all/: history of the question, owner 2026-10-27; preview first)
 import timeline_page  # noqa: E402  (/explore/: 100 reader questions from checked dossiers, owner 2026-10-13)
@@ -10383,7 +10384,10 @@ def build() -> None:
         '<span class="s">John Milton · AD 1674 · 12 books &amp; 73 paintings</span>'
         '<span class="au-mark">watch</span></a></li>'
     ]
-    for w in shelf[:5]:
+    sonnets = shakespeare_page.load()
+    if sonnets:
+        shelf_items.append(shakespeare_page.shelf_item(sonnets))
+    for w in shelf[:6 - len(shelf_items)]:
         au = '<span class="au-mark">listen</span>' if w.get("has_audio") else ""
         shelf_items.append(
             f'<li><a href="/works/{escape(w["slug"])}/">'
@@ -12904,7 +12908,7 @@ def build() -> None:
     print(f"history: {history_page.build(DIST, layout, write)} quotes on {history_page.URL}", flush=True)
     pl_res = paradise_lost_page.build(DIST, layout, write)
     print(f"paradise-lost: {pl_res['pages']} pages ({pl_res['glossary']} glossary, {pl_res['live_videos']}/12 videos) on {paradise_lost_page.URL}", flush=True)
-    sh_res = shakespeare_page.build(DIST, layout, write)
+    sh_res = shakespeare_page.build(DIST, layout, write, sonnets)
     print(f"shakespeare: {sh_res['pages']} pages on {shakespeare_page.URL}", flush=True)
     print(f"charts: {charts_page.build(DIST, layout, write, author_links, works, sys.modules[__name__])} "
           f"Fathers on {charts_page.URL}", flush=True)
@@ -13066,58 +13070,11 @@ def build() -> None:
         + logos_redirect,
         encoding="utf-8",
     )
-    # One sitemap per section, joined by an index, all on the canonical host.
-    import datetime as _dt
-
-    url_files: dict[str, Path] = {}
-    for p in DIST.rglob("*.html"):
-        if p.name == "404.html" or p.relative_to(DIST).as_posix().startswith("assets/"):
-            continue
-        url_files["/" + p.relative_to(DIST).as_posix().removesuffix("index.html")] = p
-    urls = sorted(url_files)
-
-    # lastmod is the day a work's English files last changed. The build writes
-    # every page fresh, so a page's own mtime was always the build day (16,108
-    # URLs dated 2026-10-23), and crawlers ignore a lastmod that always moves.
-    # Pages with no source files to date carry no lastmod.
-    _src_days: dict[str, str] = {}
-    _work_sources = (_json_load(DIST / "data" / "work-sources.json", {}) or {}).get("works") or {}
-
-    def _lastmod(u: str) -> str:
-        parts = u.strip("/").split("/")
-        if len(parts) < 2 or parts[0] != "works":
-            return ""
-        slug = parts[1]
-        if slug not in _src_days:
-            _src_days[slug] = source_lastmod(slug, _work_sources)
-        return _src_days[slug]
-
-    def _lastmod_tag(day: str) -> str:
-        return f"<lastmod>{day}</lastmod>" if day else ""
-    groups: dict[str, list[str]] = defaultdict(list)
-    noindex_routes = set(NONCANONICAL_ROUTES)
-    for page in DIST.rglob("index.html"):
-        if '<meta name="robots" content="noindex' in page.read_text(encoding="utf-8")[:6000]:
-            noindex_routes.add("/" + page.relative_to(DIST).as_posix().removesuffix("index.html"))
-    urls = [u for u in urls if u not in noindex_routes]
-    for u in urls:
-        head = u.strip("/").split("/", 1)[0] or "pages"
-        groups[head if head in {"works", "e", "scripture", "topics", "authors"} else "pages"].append(u)
-    names = {"e": "passages"}
-    for g, us in groups.items():
-        (DIST / f"sitemap-{names.get(g, g)}.xml").write_text(
-            '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join(f"  <url><loc>{SITE_ORIGIN}{escape(u)}</loc>{_lastmod_tag(_lastmod(u))}</url>\n" for u in us)
-            + "</urlset>\n",
-            encoding="utf-8",
-        )
-    (DIST / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-{names.get(g, g)}.xml</loc>{_lastmod_tag(max((d for d in map(_lastmod, groups[g]) if d), default=''))}</sitemap>\n" for g in sorted(groups))
-        + "</sitemapindex>\n",
-        encoding="utf-8",
+    work_sources = (_json_load(DIST / "data" / "work-sources.json", {}) or {}).get("works") or {}
+    sitemaps.write_sitemaps(
+        DIST, SITE_ORIGIN, NONCANONICAL_ROUTES,
+        work_day=lambda slug: source_lastmod(slug, work_sources),
+        page_days=shakespeare_page.source_days(sonnets),
     )
 
     _attach_players()
