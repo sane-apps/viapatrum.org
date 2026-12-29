@@ -29,6 +29,7 @@ import editions  # noqa: E402  (edition date per work, /changes/ + feed, owner-a
 import games_page  # noqa: E402  (/games/: every game, owner 2026-10-06)
 import ask_page  # noqa: E402  (/ask/: answers in the writers' own sentences, owner 2026-10-06)
 import creeds_page  # noqa: E402  (/creeds/: creeds timeline + church cards, owner 2026-10-06)
+import john_page  # noqa: E402  (/scripture/john/1/read/: the painted John 1 reader)
 import paradise_lost_page  # noqa: E402  (/paradise-lost/: Milton in modern English, Finished Edition Standard)
 import sitemaps  # noqa: E402
 import shakespeare_page  # noqa: E402  (/shakespeare/: Shakespeare sonnets in modern English)
@@ -9530,6 +9531,8 @@ def _list_kjv_audio() -> None:
         if listen.pending and inject_audio._labels_on():
             n = listen.write_pending(inject_audio.R2_PENDING)
             print(f"kjv listen: {n} mp3s listed for the R2 upload", flush=True)
+    if john_page.AUDIO_PENDING and inject_audio._labels_on():
+        print(f"painted john 1: {john_page.write_pending(inject_audio.R2_PENDING)} mp3 listed for the R2 upload", flush=True)
     if paradise_lost_page.AUDIO_PENDING and inject_audio._labels_on():
         n = paradise_lost_page.write_pending(inject_audio.R2_PENDING)
         print(f"paradise-lost: {n} audiobook mp3s listed for the R2 upload", flush=True)
@@ -12175,6 +12178,7 @@ def build() -> None:
   <h1>{escape(ref_name(book))} {c}{lxx_head} <span class="bx-h-sub">with the Church Fathers</span></h1>
   {ch_label_html}
   <p class="lede">{lede}</p>
+  {f'<p><a class="btn primary" href="{john_page.URL}">Open the painted reader and listen</a></p>' if listen_bar and (book, c) == ("John", 1) else ''}
   {psalm_note}
   <div class="bx-tools"{f' data-yv-key="{escape(yv_key)}"' if yv_key else ''}><div class="bx-tr" role="group" aria-label="Bible translation">{chap_tr_buttons}</div>{nav}</div>
   <p class="bx-tr-credit" aria-live="polite" hidden></p>
@@ -12910,6 +12914,7 @@ def build() -> None:
     print(f"paradise-lost: {pl_res['pages']} pages ({pl_res['glossary']} glossary, {pl_res['live_videos']}/12 videos) on {paradise_lost_page.URL}", flush=True)
     sh_res = shakespeare_page.build(DIST, layout, write, sonnets)
     print(f"shakespeare: {sh_res['pages']} pages on {shakespeare_page.URL}", flush=True)
+    print(f"painted john 1: {john_page.build(DIST, write)} verses on {john_page.URL}", flush=True)
     print(f"charts: {charts_page.build(DIST, layout, write, author_links, works, sys.modules[__name__])} "
           f"Fathers on {charts_page.URL}", flush=True)
 

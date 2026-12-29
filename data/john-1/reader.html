@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>John 1, read and heard · Via Patrum</title>
+<meta name="description" content="Read John 1 over five painted scenes and hear it read aloud, each word lit as it is spoken, in the King James Version or the World English Bible, with the Church Fathers beside it.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Via Patrum">
+<meta property="og:title" content="John 1, read and heard · Via Patrum">
+<meta property="og:description" content="Five painted scenes, the text read aloud word by word, and the Church Fathers beside it.">
+<meta property="og:url" content="https://viapatrum.org/__ROUTE__">
+<meta property="og:image" content="https://viapatrum.org/assets/og/scripture.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://viapatrum.org/assets/og/scripture.png">
+<link rel="canonical" href="https://viapatrum.org/__ROUTE__">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<!--
+Fonts served under the SIL Open Font License 1.1 (full text in /assets/fonts/john-1/OFL.txt, https://openfontlicense.org):
+DM Mono, Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+Gentium Book Plus, Copyright (c) 2003-2022 SIL International
+Instrument Sans, Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+Instrument Serif, Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+Commentary: Via Patrum (viapatrum.org), CC BY 4.0. Paintings made for Via Patrum.
+-->
+<style>
+@fonts@
+:root{--ink:#1c1b17;--soft:rgba(28,27,23,.76);--rule:rgba(28,27,23,.24);--paper:#fbf3ea;--lapis:#24427c;--gold:#765812;--rust:#a3261b;--amber:214,142,26;--ease:cubic-bezier(.2,.7,.2,1);--fill:.34;--panel:0px;--read:1;--col:min(860px,68vw,100%);
+--serif:"Instrument Serif",serif;--text:"Gentium Book Plus",serif;--mono:"DM Mono",monospace;--sans:"Instrument Sans",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:hidden}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;border-radius:0}
+button,summary,.v{cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p{margin:0;font-weight:400}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px;border-radius:4px}
+h2:focus-visible{outline:0}
+.lab{font:400 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* scene */
+#bg{position:fixed;inset:0;overflow:hidden;z-index:-2}
+#bg i{position:absolute;inset:0;opacity:0;transition:opacity 1.8s;background-size:100% 100%;animation:breathe 26s ease-in-out infinite alternate}
+#bg i.on{opacity:1}
+#bg .s2{background-image:url(@jordan@)}
+#bg .s0,#bg .s1,#bg .s3,#bg .s4{background-image:url(@illumination@);background-size:201% 201%}
+#bg .s1{background-position:100% 0}#bg .s3{background-position:0 100%}#bg .s4{background-position:100% 100%}
+@keyframes breathe{to{transform:scale(1.018)}}
+#glass{position:fixed;z-index:-1;top:0;bottom:0;left:0;width:calc(100% - var(--panel));display:flex;justify-content:center}
+#glass::before{content:"";width:var(--col);background:rgba(255,249,240,var(--fill));-webkit-backdrop-filter:blur(10px) saturate(1.12);backdrop-filter:blur(10px) saturate(1.12);transition:background 1.8s}
+
+/* reading column */
+main{width:calc(100% - var(--panel))}
+.pas{width:var(--col);margin:auto;padding:0 min(7vw,89.6px) 150px}
+.read-head{padding:72px 0 44px;text-align:center;border-bottom:1px solid var(--rule);margin-bottom:44px}
+.read-head>*{transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.read-head.wait>*{opacity:0;transform:translateY(44px)}
+.read-head h2{font:400 clamp(34px,3.6vw,52px)/1.05 var(--serif);line-height:round(1.05em,1px);letter-spacing:-.01em;margin:14px 0 20px;text-wrap:balance}
+.read-head .ref{font:400 12px/16px var(--mono);letter-spacing:.1em;color:var(--soft)}
+.txt{font:400 calc(clamp(19px,1.5vw,22px)*var(--read))/1.74 var(--text);line-height:round(1.74em,1px);text-wrap:pretty} /* whole pixels: with 33.408px, repainted words jumped by a pixel */
+.v sup{font:400 .5em/1 var(--mono);vertical-align:.72em;margin-right:4.8px;color:var(--soft)}
+.v sup button{position:relative;font:inherit}
+.v sup button::after{content:"";position:absolute;inset:-9px -7px}
+.vt{background:linear-gradient(rgba(var(--amber),.17),rgba(var(--amber),.17)) no-repeat 0 0/0 100%;padding:.12em 0}
+@media(hover:hover){.v:hover .vt{background-size:100% 100%}}
+.v.sel .vt{background-size:100% 100%}
+.v.reading .vt{background-size:100% 100%;transition:background-size .7s var(--ease)}
+.w{border-radius:3px;transition:background .18s,box-shadow .18s}
+.w.now{background:rgba(var(--amber),.5);box-shadow:0 0 0 3px rgba(var(--amber),.5)}
+.line-only .w.now{background:none;box-shadow:none}
+.end{text-align:center;padding:30px 20px 190px;width:min(860px,100%);margin:auto}
+.end a{font:400 28px/1.2 var(--serif);text-decoration:none}
+.end a:hover{color:var(--rust)}
+.end .lab{display:block;margin-bottom:10px;color:var(--soft)}
+
+/* brand */
+#brand{position:fixed;z-index:4;top:23px;left:24px;transition:transform .5s var(--ease)}
+#brand>button{display:grid;justify-items:center;gap:3px;width:104px;height:50px;align-content:center;border-radius:10px;color:var(--lapis);background:rgba(248,246,240,.92);box-shadow:inset 0 0 0 1px #76581245;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}
+#brand svg{height:20px;display:block;color:var(--gold)}
+#brand b span{color:var(--rust)}
+#brand b{font:400 13px/1 var(--serif);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+#dock .lab{color:var(--gold)}
+#dock #scrub.live .lab{color:var(--rust)}
+#menu{color:var(--lapis);position:absolute;top:58px;left:0;width:210px;padding:10px;border-radius:12px;background:rgba(255,252,246,.96);box-shadow:0 12px 40px rgba(60,40,20,.16)}
+#menu a{display:block;padding:7px 12px;font:400 20px/1.25 var(--serif);text-decoration:none;border-radius:7px}
+#menu a:hover{background:rgba(var(--amber),.16)}
+
+/* dock */
+#dock{position:fixed;z-index:5;bottom:22px;left:calc((100% - var(--panel))/2);transform:translateX(-50%);width:min(94%,1204px);display:grid;grid-template-columns:42fr 58fr;gap:10px;transition:left .9s var(--ease)}
+.grp{height:71px;padding:8px;border-radius:12px;background:rgba(248,246,240,.9);color:var(--lapis);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 10px 34px rgba(60,40,20,.10);display:flex;align-items:center;min-width:0}
+.sq{flex:none;width:50px;height:50px;border-radius:8px;background:var(--lapis);color:#fffefa;display:grid;place-items:center;transition:background .2s}
+.sq:hover{background:var(--rust)}.sq svg{width:20px;height:20px;fill:currentColor}
+#scrub{position:relative;flex:none;width:114px;margin:0 32px 0 17px}
+#scrub .lab{display:block;height:16px;white-space:nowrap}
+#wave{display:block;width:114px;height:22px;margin-top:3px}
+#seek{position:absolute;left:0;bottom:-8px;width:100%;height:36px;opacity:0;cursor:ew-resize;margin:0}
+#scrub:has(:focus-visible){outline:2px solid var(--rust);outline-offset:5px;border-radius:4px}
+.cell{display:block;text-align:left;min-width:0;white-space:nowrap;transition:color .2s}
+.cell .lab{display:block;margin-bottom:3px}
+.cell strong{display:block;font:400 21px/1.2 var(--serif);overflow:hidden;text-overflow:ellipsis}
+.cell:hover{color:var(--rust)}
+#place{flex:1;display:flex;align-items:center;height:55px;padding-right:15px}
+#place>span{flex:1;min-width:0}
+.chev{width:9px;height:9px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(-45deg);flex:none;margin-left:10px}
+.chev.r{transform:rotate(45deg)}
+#more-body{padding-left:22px}
+#voice{margin-right:34px}
+#study-b{display:flex;align-items:center;margin-right:32px}
+#find{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+#find label{flex:1;min-width:0}
+#find .lab{display:block;margin-bottom:3px;white-space:nowrap}
+#q{width:100%;font:400 21px/1.2 var(--serif);height:25px;outline:0;text-overflow:ellipsis}
+#q::placeholder{color:var(--soft);opacity:1}
+#find:has(#q:focus-visible) .lab{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+#more{display:none}
+body.study #more-body{display:none}
+body.study #dock{width:min(506px,calc(100% - var(--panel) - 40px));grid-template-columns:minmax(0,1fr)}
+
+/* popovers above the dock */
+.pop{position:absolute;bottom:81px;right:0;width:min(440px,100%);max-height:min(460px,60vh);overflow:auto;padding:20px 22px;border-radius:12px;background:rgba(255,252,246,.99);box-shadow:0 14px 50px rgba(60,40,20,.18)}
+#voice-pop{right:auto;left:43%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--rule)}
+.row>span:first-child{font:400 20px/1.2 var(--serif)}
+.opts{display:flex;gap:3px}
+.opts button{min-width:40px;height:34px;padding:0 9px;border-radius:7px;font:400 14px var(--sans)}
+.opts button[aria-pressed=true]{background:var(--lapis);color:#fffefa}
+.note{font:400 15px/1.45 var(--sans);color:var(--soft);padding:2px 0 14px}
+.hit{display:block;width:100%;text-align:left;padding:11px 8px;border-top:1px solid var(--rule);text-decoration:none;font:400 17px/1.5 var(--text)}
+.hit:hover{background:rgba(var(--amber),.13)}
+.hit .lab{display:block;color:var(--soft)}
+mark{background:rgba(var(--amber),.4);color:inherit;border-radius:2px}
+
+/* drawers */
+.drawer{position:fixed;z-index:6;top:0;bottom:0;overflow:auto;overscroll-behavior:contain;padding:28px 30px 60px;background:rgba(255,249,240,.72);-webkit-backdrop-filter:blur(34px) saturate(1.4);backdrop-filter:blur(34px) saturate(1.4);visibility:hidden;transition:transform .9s var(--ease),visibility 0s .9s}
+.drawer.open{visibility:visible;transform:none;transition:transform .9s var(--ease)}
+#study{right:0;width:min(620px,100%);transform:translateX(100%)}
+#contents{left:0;width:min(470px,100%);transform:translateX(-100%);background:rgba(255,249,240,.88)}
+#study.open,#contents.open{transform:none}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top h2{color:var(--lapis);font:400 34px/1.15 var(--serif)}
+.x{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
+.x svg{width:16px;stroke:currentColor;stroke-width:1.8}
+.x:hover{background:rgba(28,27,23,.07)}
+[role=tablist]{display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:10px;background:rgba(255,252,246,.55);margin-bottom:30px}
+[role=tab]{height:44px;border-radius:7px;font:400 20px var(--serif);color:var(--soft);transition:background .3s,color .3s}
+[role=tab][aria-selected=true]{background:var(--lapis);color:#fffefa;box-shadow:0 5px 16px rgba(60,40,20,.12)}
+.scope{display:flex;gap:16px;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.scope button{font:400 15px var(--sans);color:var(--rust);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+details.c{border-top:1px solid var(--rule)}
+details.c summary{list-style:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;padding:14px 2px}
+summary::-webkit-details-marker{display:none}
+details.c summary strong{color:var(--lapis);font:400 22px/1.2 var(--serif)}
+details.c summary .lab{grid-column:1;color:var(--soft);text-transform:none;letter-spacing:.02em;font-size:13px}
+details.c summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg);grid-column:2;grid-row:1/3;transition:transform .3s;margin-right:4px}
+details.c[open] summary::after{transform:rotate(225deg)}
+details.c summary:hover strong{color:var(--rust)}
+.c .cap{font:400 20px/1.55 var(--text);margin:4px 0 20px}
+.c .body p{font:400 18px/1.68 var(--text);margin-bottom:14px}
+.c .src{color:var(--lapis);display:inline-block;margin:2px 0 24px;font:400 15px/1.4 var(--sans)}
+.credit{font:400 14px/1.5 var(--sans);color:var(--soft)}
+.card{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;margin:24px 0;border-radius:10px;background:rgba(255,252,246,.8);box-shadow:0 8px 26px rgba(60,40,20,.09);text-decoration:none}
+.card strong{display:block;font:400 24px/1.2 var(--serif)}.card:hover strong{color:var(--rust)}
+.tr{border-top:1px solid var(--rule);padding:16px 0 4px}
+.tr h3{font:400 22px var(--serif);margin-bottom:12px}
+.tr .lab{color:var(--soft)}
+.tr p{font:400 19px/1.62 var(--text);margin:3px 0 15px}
+.act{display:flex;width:100%;padding:15px 2px;border-top:1px solid var(--rule);font:400 22px/1.2 var(--serif);text-align:left;text-decoration:none}
+.act:hover{color:var(--rust)}.act:disabled{opacity:.4}
+.passage{display:block;width:calc(100% + 24px);text-align:left;padding:13px 12px;margin:0 -12px;border-radius:8px}
+.passage:hover{background:rgba(var(--amber),.13)}
+.passage[aria-current]{background:#24427c12;color:var(--lapis);box-shadow:inset 3px 0 var(--rust)}
+.passage strong{display:block;font:400 25px/1.15 var(--serif)}
+.passage .lab{color:var(--soft);text-transform:none}
+.sub{margin:30px 0 12px;color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;padding:2px 0 12px}
+.nums a,.nums button{height:42px;display:grid;place-items:center;border-radius:7px;font:400 15px var(--mono);text-decoration:none}
+.nums a:hover,.nums button:hover{background:rgba(var(--amber),.2)}
+.nums [aria-current]{background:var(--lapis);color:#fffefa}
+#books details{border-top:1px solid var(--rule)}
+#books summary{list-style:none;padding:9px 2px;font:400 20px/1.25 var(--serif)}
+#books summary:hover{color:var(--rust)}
+#toast{position:fixed;z-index:9;left:50%;bottom:112px;transform:translateX(-50%);background:var(--lapis);color:#fffefa;padding:11px 18px;border-radius:9px;font:400 15px/1.4 var(--sans);max-width:90vw}
+#toast:empty{display:none}
+
+@media(max-width:1180px){
+ #brand.away:not(:focus-within){transform:translateY(-90px)}
+ #voice{margin-right:22px}#study-b{margin-right:20px}#more-body{padding-left:16px}
+ #scrub{margin-right:20px}
+}
+@media(max-width:1000px) and (min-width:761px){
+ #dock{grid-template-columns:38fr 62fr}#study-b .chev,#find .sq{display:none}#scrub,#wave{width:84px}#voice-pop{left:auto;right:0}
+}
+/* phone: plain paper, compact dock */
+@media(max-width:760px){
+ #bg,#glass{display:none}:root{--col:100%}
+ .pas{padding:0 22px 96px}
+ .read-head{margin-bottom:30px}
+ .txt{font-size:calc(19px*var(--read))}
+ #brand{top:0;left:0;right:0;padding:14px 14px 8px;background:linear-gradient(var(--paper) 90%,transparent);pointer-events:none}
+ #brand>*{pointer-events:auto}
+ #menu{top:72px;left:14px}
+ #dock,body.study #dock{width:calc(100% - 24px);bottom:max(14px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr)}
+ .grp{background:rgba(255,253,248,.96)}
+ .grp.one{display:grid;grid-template:21px 28px/50px 1fr 50px;column-gap:12px;align-content:center}
+ .one #play{grid-area:1/1/3/2}
+ #scrub{grid-area:1/2;width:auto;margin:0;display:flex;align-items:center;gap:14px}
+ #scrub .lab{min-width:62px}#wave{flex:1;width:0;margin:0}
+ #place{grid-area:2/2;height:28px;padding:0}#place .lab,#place .chev{display:none}
+ #place strong{font-size:20px;line-height:28px}
+ #more{display:grid;grid-area:1/3/3/4;background:#24427c12;color:var(--lapis)}
+ #more:hover{background:rgba(28,27,23,.16)}
+ #more svg{transition:transform .3s}#more[aria-expanded=true] svg{transform:rotate(45deg)}
+ #more-body{display:none;order:-1;height:auto;grid-template-columns:1fr 1fr;padding:16px;gap:16px}
+ .more #more-body{display:grid}
+ #voice,#study-b{margin:0}#find{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px}
+ .pop,#voice-pop{left:0;right:0;width:100%;bottom:81px}
+ .drawer{padding:20px 22px 60px;background:rgba(251,243,234,.98)}
+ .top h2{font-size:30px}
+ body.locked{overflow:hidden}body.study #dock{display:none}
+}
+@media(max-width:420px){.row{gap:6px}.opts button{min-width:36px;padding:0 7px}}
+@media(max-height:480px) and (min-width:761px){.read-head{padding:36px 0 24px;margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div><div id="glass" aria-hidden="true"></div>
+<nav id="brand" aria-label="Via Patrum">
+ <button aria-expanded="false" aria-controls="menu" aria-label="Via Patrum menu"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M19 1h2v6h6v2h-6v13h-2V9h-6V7h6Z" fill="currentColor"/><path d="M16 4l-3-3m11 3 3-3M16 12l-3 3m11-3 3 3M4 6l2 2-2 2-2-2zm32 0 2 2-2 2-2-2z" fill="none" stroke="currentColor"/></svg><b>Via <span>Patrum</span></b></button>
+ <div id="menu" hidden>
+  <a href="/">Home</a><a href="/works/">Works</a><a href="/authors/">Fathers</a><a href="/scripture/">Scripture</a><a href="/explore/">Timeline</a><a href="/listen/">Listen</a><a href="/games/">Games</a>
+ </div>
+</nav>
+<main><h1 class="sr">The Gospel of John, chapter 1</h1><noscript><p class="end">This reader needs JavaScript. <a href="/scripture/john/1/">Read John 1 on the standard page</a></p></noscript><div id="read"></div>
+<p class="end"><a href="/scripture/john/2/"><span class="lab">Continue on Via Patrum</span>John 2</a></p></main>
+
+<div id="dock" role="region" aria-label="Reader controls">
+ <div class="grp one">
+  <button class="sq" id="play" aria-label="Listen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15L17.5 10z"/></svg></button>
+  <div id="scrub"><span class="lab" id="at">Listen</span><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" step="0.1" aria-label="Place in the narration"></div>
+  <button class="cell" id="place" aria-haspopup="dialog"><span><span class="lab">John</span><strong></strong></span><i class="chev" aria-hidden="true"></i></button>
+  <button class="sq" id="more" aria-label="More controls" aria-expanded="false" aria-controls="more-body"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9.2 2h1.6v7.2H18v1.6h-7.2V18H9.2v-7.2H2V9.2h7.2z"/></svg></button>
+ </div>
+ <div class="grp" id="more-body">
+  <button class="cell" id="voice" aria-expanded="false" aria-controls="voice-pop"><span class="lab">Text and voice</span><strong></strong></button>
+  <button class="cell" id="study-b" aria-haspopup="dialog"><span><span class="lab">Study</span><strong>Commentary</strong></span><i class="chev r" aria-hidden="true"></i></button>
+  <form id="find" role="search"><label><span class="lab">Search John 1</span><input id="q" autocomplete="off" enterkeyhint="search" placeholder="Find a word or go to a passage"></label>
+  <button class="sq" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9.2 18V5l-4.6 4.6-1.1-1.1L10 2l6.5 6.5-1.1 1.1L10.8 5v13z"/></svg></button></form>
+ </div>
+ <div class="pop" id="voice-pop" role="group" aria-label="Text and voice" hidden>
+  <div class="row" style="flex-wrap:wrap;border:0;padding-top:0"><span>Version</span><span class="opts" id="version"><button value="kjv">King James</button><button value="web">World English</button></span></div>
+  <p class="note" id="credit"></p>
+  <div class="row"><span>Speed</span><span class="opts" data-set="speed"><button value="0.75">0.75×</button><button value="1">1×</button><button value="1.25">1.25×</button><button value="1.5">1.5×</button></span></div>
+  <div class="row"><span>Highlight</span><span class="opts" data-set="mark"><button value="word">Word</button><button value="verse">Verse</button></span></div>
+  <div class="row"><span>Follow the voice</span><span class="opts" data-set="follow"><button value="on">On</button><button value="off">Off</button></span></div>
+  <div class="row"><span>Text size</span><span class="opts" data-set="size"><button value="1" aria-label="Regular">A</button><button value="1.14" aria-label="Large" style="font-size:17px">A</button><button value="1.3" aria-label="Largest" style="font-size:21px">A</button></span></div>
+ </div>
+ <div class="pop" id="hits" role="region" aria-label="Search results" aria-live="polite" hidden></div>
+</div>
+
+<aside class="drawer" id="contents" role="dialog" aria-label="Contents" inert></aside>
+<aside class="drawer" id="study" role="dialog" aria-labelledby="study-h" inert>
+ <div class="top"><h2 id="study-h" tabindex="-1"></h2><button class="x" aria-label="Close study"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+ <div role="tablist" aria-label="Study"><button role="tab" id="t-commentary" aria-controls="pane">Commentary</button><button role="tab" id="t-translation" aria-controls="pane">Translation</button><button role="tab" id="t-verse" aria-controls="pane">Verse</button></div>
+ <div id="pane" role="tabpanel"></div>
+</aside>
+<div id="toast" role="status"></div>
+<audio id="audio" preload="none"></audio>
+<script id="data" type="application/json">@data@</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],D=JSON.parse($('#data').textContent);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S=D.sections,V=D.verses,audio=$('#audio'),calm=matchMedia('(prefers-reduced-motion:reduce)'),phone=matchMedia('(max-width:760px)');
+const ref=s=>`John 1:${s.a}-${s.b}`,secOf=v=>S.findIndex(s=>v>=s.a&&v<=s.b),site='/scripture/';
+history.scrollRestoration='manual';
+
+/* text */
+const T={kjv:{name:'King James Version',tag:'KJV',label:'King James',credit:'A synthetic voice reads it, from Larry Sanger’s <a href="https://deepdivebible.org/" rel="noopener">Deep Dive Bible</a> (public domain).'},
+ web:{name:'World English Bible',tag:'WEB',label:'World English',credit:'Read for Via Patrum by Spencer, a synthetic voice from Amazon Polly. The text is in the public domain.'}};
+let ver,secEl,verEl,W;
+function load(n){ // one version at a time: text, word times and recording change together
+ ver=n;V.forEach(v=>Object.assign(v,v.times[n],{text:v[n]}));audio.src=D.audio[n];
+$('#read').innerHTML=S.map((s,i)=>`<section class="pas" id="p${i}" aria-labelledby="h${i}"><header class="read-head wait"><p class="lab">John</p><h2 id="h${i}" tabindex="-1">${s.t}</h2><p class="ref">${ref(s)}</p></header><p class="txt">${V.slice(s.a-1,s.b).map(v=>`<span class="v" id="v${v.v}" data-v="${v.v}"><sup><button aria-label="Study John 1:${v.v}">${v.v}</button></sup><span class="vt">${v.text.split(/\s+/).map(w=>`<span class="w">${esc(w)}</span>`).join(' ')}</span></span>`).join(' ')}</p></section>`).join('');
+ secEl=$$('.pas');verEl=$$('.v');W=[];
+ verEl.forEach((el,i)=>el.querySelectorAll('.w').forEach((w,k)=>W.push({el:w,s:V[i].w[k],v:i+1})));
+ $('h1').textContent=`The Gospel of John, chapter 1, ${T[n].name}`;$('#voice strong').textContent=T[n].label;$('#credit').innerHTML=`${T[n].name}. ${T[n].credit}`;
+ $$('#version button').forEach(b=>b.setAttribute('aria-pressed',b.value===n));
+}
+load(new URLSearchParams(location.search).get('version')==='web'?'web':'kjv');
+const inUrl=()=>{const u=new URL(location.href);ver==='kjv'?u.searchParams.delete('version'):u.searchParams.set('version',ver);return u.pathname+u.search};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+
+/* passage in view: painting, dock, title, address */
+let cur=-1,lastY=0,ticking=false,sel=0,fresh=false,moved=0,quiet=0;
+function scene(i){
+ const bg=$('#bg'),el=document.createElement('i');el.className='s'+i;bg.append(el);
+ document.documentElement.style.setProperty('--fill',S[i].fill);
+ if(bg.children.length===1){el.style.transition='none';el.classList.add('on');el.offsetWidth;el.style.transition='';return}
+ el.offsetWidth;el.classList.add('on');
+ setTimeout(()=>{while(el.parentNode&&el.previousSibling)el.previousSibling.remove()},2000);
+}
+function address(){
+ const st=history.state||{},v=st.panel==='study'&&sel;
+ history.replaceState(st,'',inUrl()+(v?`#john-1-${v}`:`#john-1-${S[cur].a}-${S[cur].b}`));
+}
+function frame(){
+ ticking=false;
+ const y=innerHeight*.4;let i=secEl.findIndex(e=>e.getBoundingClientRect().bottom>y);if(i<0)i=S.length-1;
+ if(i!==cur){cur=i;scene(i);$('#place strong').textContent=S[i].t;$('#place').setAttribute('aria-label',`Contents. Now at ${S[i].t}, ${ref(S[i])}`);
+  document.title=`${S[i].t} (${ref(S[i])}) · Via Patrum`;address();if(audio.paused)dock();
+  if(openAs==='study'&&!sel)fillStudy()}
+ if(Math.abs(scrollY-lastY)>3){
+  const automatic=performance.now()<=quiet;
+  const hide=automatic?phone.matches&&secEl[i].getBoundingClientRect().top < -8:scrollY>lastY&&scrollY>60;
+  $('#brand').classList.toggle('away',hide);lastY=scrollY
+ }
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',()=>{frame();sizeWave()});
+for(const e of ['wheel','touchmove'])addEventListener(e,()=>moved=performance.now(),{passive:true});
+const jump=(y,smooth)=>scrollTo({top:Math.max(0,y),behavior:smooth&&!calm.matches?'smooth':'instant'});
+function go(v,head){ // head: land on the passage title rather than on the verse
+ const el=head?secEl[secOf(v)]:verEl[v-1];quiet=performance.now()+400;
+ jump(scrollY+el.getBoundingClientRect().top-(head?0:innerHeight*.34));frame();
+}
+
+/* narration */
+let from=null,readV=0,nowW=null,raf=0,drag=false,waveOn=0;
+const clock=()=>from??audio.currentTime;
+function wordAt(t){let a=0,b=W.length-1,r=0;while(a<=b){const m=a+b>>1;if(W[m].s<=t){r=m;a=m+1}else b=m-1}return W[r]}
+const verseAt=t=>wordAt(t).v;
+const here=()=>clock()>0&&!audio.ended&&secOf(verseAt(clock()))===cur; // the voice is waiting in the passage on screen
+const active=()=>!audio.paused||here();
+function mark(w){
+ if(w===nowW)return;nowW?.el.classList.remove('now');nowW=w;w?.el.classList.add('now');
+ const v=w?.v||0;if(v===readV)return;verEl[readV-1]?.classList.remove('reading');verEl[v-1]?.classList.add('reading');readV=v;
+ if(v&&!audio.paused){follow(v);media()}
+}
+function follow(v){
+ if(set.follow==='off'||moved&&performance.now()-moved<3500)return;
+ const r=verEl[v-1].getBoundingClientRect();
+ if(r.top<innerHeight*.16||r.bottom>innerHeight*.68){quiet=performance.now()+1200;jump(scrollY+r.top-innerHeight*.34,true)}
+}
+function dock(preview){
+ const live=active(),s=S[live?secOf(verseAt(clock())):cur],lo=V[s.a-1].s,hi=V[s.b-1].e,k=$('#seek');
+ if(+k.min!==lo||+k.max!==hi){k.min=lo;k.max=hi}
+ const t=preview??(live?clock():lo),v=Math.min(s.b,Math.max(s.a,verseAt(t+.04)));
+ if(preview===undefined)k.value=t;
+ $('#at').textContent=preview!==undefined?`From 1:${v}`:audio.dataset.wait?'Loading':live?`1:${v}`:'Listen';
+ k.setAttribute('aria-valuetext',`John 1:${v}`);$('#scrub').classList.toggle('live',live||preview!==undefined);
+ draw((t-lo)/(hi-lo));
+}
+function loop(){
+ raf=0;if(audio.paused)return;
+ if(from===null){mark(wordAt(audio.currentTime+.04));if(!drag)dock()}
+ raf=requestAnimationFrame(loop);
+}
+const seekTo=t=>{from=t;audio.currentTime=t};
+const landed=()=>{if(from!==null&&!audio.seeking&&Math.abs(audio.currentTime-from)<1)from=null};
+audio.addEventListener('seeked',()=>{landed();if(!drag)dock()});
+async function play(v){
+ fresh=false;if(!openAs){sel=0;paintSel()}
+ if(v){seekTo(V[v-1].s);moved=0}else if(!here())seekTo(V[S[cur].a-1].s);
+ audio.dataset.wait='1';
+ const p=audio.play();dock();
+ try{await p}catch(e){
+  if(e.name==='AbortError')return;
+  delete audio.dataset.wait;say('The narration could not load. Check your connection and press Listen again.');
+  if(audio.error){const t=clock();audio.load();seekTo(t)}button();dock();
+ }
+}
+audio.addEventListener('loadedmetadata',()=>{audio.playbackRate=+set.speed;if(from!==null&&Math.abs(audio.currentTime-from)>.5)audio.currentTime=from});
+audio.addEventListener('playing',()=>{delete audio.dataset.wait;landed();button();if(!raf)loop()});
+audio.addEventListener('waiting',()=>audio.dataset.wait='1');
+audio.addEventListener('pause',()=>{delete audio.dataset.wait;button();dock()});
+audio.addEventListener('ended',()=>{mark(null);audio.currentTime=0;button();dock()});
+function button(){const p=!audio.paused;$('#play').setAttribute('aria-label',p?'Pause':'Listen');$('#play path').setAttribute('d',p?'M4.5 3h4v14h-4zM11.5 3h4v14h-4z':'M5 2.5v15L17.5 10z')}
+const toggle=()=>audio.paused?play(fresh?sel:0):audio.pause();
+$('#play').onclick=toggle;
+$('#seek').oninput=e=>{drag=true;dock(+e.target.value)};
+$('#seek').onchange=e=>{drag=false;const w=wordAt(+e.target.value);fresh=false;moved=0;seekTo(w.s);mark(w);follow(w.v);dock()};
+$('#seek').onkeydown=e=>{ // arrow keys step by verse
+ const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();
+ const v=Math.min(51,Math.max(1,verseAt((active()?clock():V[S[cur].a-1].s)+.04)+d));fresh=false;moved=0;seekTo(V[v-1].s);mark(wordAt(V[v-1].s));follow(v);dock()};
+$('#seek').onpointermove=e=>{const k=e.target,r=k.getBoundingClientRect();k.title=`From 1:${verseAt(+k.min+(k.max-k.min)*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))}`};
+function media(){
+ if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:S[secOf(readV)].t,artist:`John 1:${readV} · ${T[ver].name}`,album:'Via Patrum'});
+}
+if('mediaSession'in navigator)for(const[a,f]of[['play',()=>play()],['pause',()=>audio.pause()],['previoustrack',()=>play(Math.max(1,(readV||S[cur].a)-1))],['nexttrack',()=>play(Math.min(51,(readV||S[cur].a)+1))]])navigator.mediaSession.setActionHandler(a,f);
+
+/* version: keep the verse on screen, the open panel and the voice's place */
+$('#version').onclick=e=>{
+ const n=e.target.value;if(!n||n===ver)return;
+ const playing=!audio.paused,at=active()?verseAt(clock()+.04):0,k=Math.max(0,sel&&vis(verEl[sel-1])?sel-1:verEl.findIndex(vis)),y=verEl[k].getBoundingClientRect().top;
+ audio.pause();mark(null);from=null;load(n);$$('.wait').forEach(h=>h.classList.remove('wait'));paintSel();
+ quiet=performance.now()+400;jump(scrollY+verEl[k].getBoundingClientRect().top-y);frame();address();
+ if(playing)play(at);else if(at)seekTo(V[at-1].s);
+ if(openAs==='study')fillStudy();dock();
+};
+
+/* decorative wave: moves while the voice does, not a level meter */
+const cv=$('#wave'),cx=cv.getContext('2d');
+function sizeWave(){const r=devicePixelRatio||1,w=cv.clientWidth;cv.width=w*r;cv.height=22*r;cx.setTransform(r,0,0,r,0,0);dock()}
+function draw(p){
+ const w=cv.clientWidth,t=performance.now()/1000,x=Math.max(1.5,Math.min(w-1.5,p*w));cx.clearRect(0,0,w,22);
+ waveOn=audio.paused||calm.matches?0:waveOn+(1-waveOn)*.06;
+ cx.lineWidth=1.4;cx.strokeStyle='rgba(28,27,23,.26)';cx.beginPath();cx.moveTo(0,11);cx.lineTo(w,11);cx.stroke();
+ if(waveOn)['#a3261b','#b48936','#24427c'].forEach((c,i)=>{cx.strokeStyle=c;cx.globalAlpha=waveOn*.85;cx.beginPath();
+  for(let q=0;q<=w;q+=2)cx.lineTo(q,11+Math.sin(q*(.07+i*.018)+t*(1.7+i*.5)+i*2)*7*Math.sin(Math.PI*q/w)*waveOn);cx.stroke()});
+ cx.globalAlpha=1;cx.strokeStyle='#24427c';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,11);cx.lineTo(x,11);cx.stroke();cx.lineWidth=3;cx.beginPath();cx.moveTo(x,3);cx.lineTo(x,19);cx.stroke();
+}
+
+/* settings */
+const set={speed:'1',mark:'word',follow:'on',size:'1'};
+try{const o=JSON.parse(localStorage.getItem('vp-john'))||{};for(const k in set)if($$(`[data-set=${k}] button`).some(b=>b.value===o[k]))set[k]=o[k]}catch{}
+function apply(){
+ audio.playbackRate=+set.speed;document.body.classList.toggle('line-only',set.mark==='verse');document.documentElement.style.setProperty('--read',set.size);
+ $$('.opts[data-set]').forEach(o=>[...o.children].forEach(b=>b.setAttribute('aria-pressed',b.value===set[o.dataset.set])));
+}
+$$('.opts[data-set]').forEach(o=>o.onclick=e=>{if(!e.target.value)return;hold(()=>{set[o.dataset.set]=e.target.value;apply()});if(o.dataset.set==='follow')moved=0;try{localStorage.setItem('vp-john',JSON.stringify(set))}catch{}});
+
+/* keep the same line in place while the column changes width */
+const vis=e=>{const r=e.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-100};
+function hold(change){
+ const probe=sel&&vis(verEl[sel-1])?verEl[sel-1]:verEl.find(vis),y=probe?.getBoundingClientRect().top;
+ change();if(probe){quiet=performance.now()+400;jump(scrollY+probe.getBoundingClientRect().top-y)}
+}
+
+/* drawers */
+let back=null,openAs=null;
+const paintSel=()=>verEl.forEach((e,i)=>e.classList.toggle('sel',i+1===sel));
+function panel(on){ // reflow once, then ease the column across
+ const parts=[$('main'),$('#glass')],mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2},a=parts.map(mid);
+ hold(()=>{document.documentElement.style.setProperty('--panel',on&&innerWidth>=1100?'620px':'0px');document.body.classList.toggle('study',on)});
+ if(!calm.matches)parts.forEach((e,i)=>{const d=a[i]-mid(e);if(d)e.animate([{transform:`translateX(${d}px)`},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'})});
+}
+function open(which,push=true){
+ closePops();shutMore();const had=!!openAs,el=$('#'+which);
+ if(had)shut(false);
+ back={y:scrollY,focus:document.activeElement};openAs=which;
+ if(push)history[had?'replaceState':'pushState']({panel:which,v:sel},'',location.hash);
+ if(which==='study'){tab='commentary';fillStudy();panel(true)}else fillContents();
+ back.y2=scrollY;el.inert=false;el.scrollTop=0;el.classList.add('open');
+ if(innerWidth<1100)$('main').inert=true;document.body.classList.toggle('locked',phone.matches);
+ el.querySelector('h2').focus({preventScroll:true});address();
+}
+function shut(restore=true){
+ if(!openAs)return;const el=$('#'+openAs),was=openAs,same=Math.abs(scrollY-back.y2)<2;openAs=null;
+ el.classList.remove('open');el.inert=true;$('main').inert=false;document.body.classList.remove('locked');
+ if(was==='study')panel(false);
+ if(!restore)return;
+ if(same){quiet=performance.now()+400;jump(back.y)}sel=0;fresh=false;paintSel();
+ if(back.focus&&back.focus!==document.body)back.focus.focus({preventScroll:true});
+}
+const leave=()=>history.state?.panel?history.back():shut();
+function study(v){
+ sel=v;fresh=!!v;paintSel();
+ if(openAs!=='study')return open('study');
+ history.replaceState({panel:'study',v},'');fillStudy();$('#study').scrollTop=0;address();
+}
+$('#read').onclick=e=>{const v=e.target.closest('.v');if(v&&getSelection().isCollapsed)study(+v.dataset.v)};
+$('#study-b').onclick=()=>study(0);$('#place').onclick=()=>openAs==='contents'?leave():open('contents');
+document.addEventListener('click',e=>{if(e.target.closest('.x'))leave()});
+addEventListener('popstate',e=>{
+ history.replaceState(e.state,'',inUrl()+location.hash); // an older entry may name the other version
+ const p=e.state?.panel;
+ if(p){sel=p==='study'?e.state.v||0:0;fresh=!!sel;paintSel();openAs===p?p==='study'&&fillStudy():open(p,false);return}
+ const h=hash();if(openAs)shut();else if(h){audio.pause();sel=0;paintSel();go(h.v,h.head)}
+ address();
+});
+
+/* study */
+let tab='commentary';
+const range=(a,b)=>a===b?`John 1:${a}`:`John 1:${a}-${b}`;
+function fillStudy(){
+ const s=S[sel?secOf(sel):cur],a=sel||s.a,b=sel||s.b;
+ $('#study-h').textContent=range(a,b);
+ $$('[role=tab]').forEach(t=>{const on=t.id==='t-'+tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+ $('#t-verse').textContent=sel?'Verse':'Passage';$('#pane').setAttribute('aria-labelledby','t-'+tab);
+ let h=`<div class="scope"><p class="lab">${s.t}</p>${sel?'<button data-do="all">All verses</button>':''}</div>`;
+ if(tab==='commentary'){
+  let list=D.comments.filter(c=>c.a<=b&&c.b>=a);
+  if(!list.length){h+=`<p class="note">There is no comment on verse ${sel} in this collection. These are on the rest of the passage.</p>`;list=D.comments.filter(c=>c.a<=s.b&&c.b>=s.a)}
+  h+=list.map((c,i)=>`<details class="c"${i?'':' open'}><summary><strong>${esc(c.author)}</strong><span class="lab">${esc(c.dates)} · ${range(c.a,c.b)}</span></summary><p class="cap">${esc(c.capsule)}</p><div class="body">${c.text.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</div><a class="src" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.work)}</a></details>`).join('');
+  h+=`<a class="card" href="${site}john/1/" target="_blank" rel="noopener"><span><span class="lab">The whole chapter</span><strong>John 1 in the Church Fathers</strong></span><i class="chev r"></i></a><p class="credit">Translated by <a href="https://viapatrum.org/">Via Patrum</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The larger opening sentence is Via Patrum’s summary, not the writer’s own words.</p>`;
+ }else if(tab==='translation'){
+  h+=V.slice(a-1,b).map(v=>`<div class="tr">${sel?'':`<h3>Verse ${v.v}</h3>`}<span class="lab">King James Version</span><p>${esc(v.kjv)}</p><span class="lab">World English Bible</span><p>${esc(v.web)}</p><span class="lab">Latin Vulgate</span><p lang="la">${esc(v.vul)}</p></div>`).join('');
+ }else{
+  h+=`<button class="act" data-do="play">Play from verse ${a}</button><button class="act" data-do="copy">Copy ${sel?'this verse':'this passage'}</button><button class="act" data-do="link">Copy a link to this place</button>`;
+  if(sel)h+=`<button class="act" data-do="prev"${sel<2?' disabled':''}>Previous verse</button><button class="act" data-do="next"${sel>50?' disabled':''}>Next verse</button>`;
+  h+=`<a class="act" href="${site}john/1/#v${a}" target="_blank" rel="noopener">Open on Via Patrum</a>`;
+ }
+ $('#pane').innerHTML=h;
+}
+$('[role=tablist]').onclick=e=>{if(e.target.matches('[role=tab]')){tab=e.target.id.slice(2);fillStudy()}};
+$('[role=tablist]').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const t=$$('[role=tab]'),n=t[(t.indexOf(document.activeElement)+d+3)%3];n.click();n.focus()};
+$('#pane').onclick=e=>{
+ const b=e.target.closest('[data-do]');if(!b)return;const s=S[sel?secOf(sel):cur],a=sel||s.a,z=sel||s.b,what=b.dataset.do;
+ if(what==='all'){study(0);$('#study-h').focus()}
+ if(what==='play'){play(a);if(innerWidth<1100)leave()}
+ if(what==='prev'||what==='next'){study(sel+(what==='next'?1:-1));if(!vis(verEl[sel-1]))go(sel);$(`[data-do=${what}]`)?.focus()}
+ if(what==='copy')copy(`${V.slice(a-1,z).map(v=>v.text).join(' ')} (${range(a,z)}, ${T[ver].tag})`,'Copied');
+ if(what==='link')copy(location.href.split('#')[0]+(sel?`#john-1-${sel}`:`#john-1-${s.a}-${s.b}`),'Link copied');
+};
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);say(ok)}catch{say('This browser blocked copying.')}}
+let sayT;function say(t){$('#toast').textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>$('#toast').textContent='',4200)}
+
+/* contents */
+const nums=(b,n,i=1)=>Array.from({length:n-i+1},(_,k)=>`<a href="${site}${b}/${k+i}/">${k+i}</a>`).join('');
+function fillContents(){
+ $('#contents').innerHTML=`<div class="top"><h2 tabindex="-1">John</h2><button class="x" aria-label="Close contents"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+ <p class="lab sub" style="margin-top:0">Chapter 1</p>${S.map((s,i)=>`<button class="passage" data-p="${i}"${i===cur?' aria-current="true"':''}><strong>${s.t}</strong><span class="lab">${ref(s)}</span></button>`).join('')}
+ <p class="lab sub">Chapters</p><div class="nums"><button data-p="0" aria-current="true" aria-label="John 1">1</button>${nums('john',21,2)}</div>
+ <p class="lab sub">The rest of the Bible</p><p class="note">Other chapters open on viapatrum.org.</p><div id="books">${D.books.map(([slug,name,n])=>`<details data-b="${slug}" data-n="${n}"><summary>${name}</summary></details>`).join('')}</div>`;
+}
+$('#contents').addEventListener('toggle',e=>{const d=e.target;if(d.open&&!d.querySelector('.nums'))d.insertAdjacentHTML('beforeend',`<div class="nums">${nums(d.dataset.b,+d.dataset.n)}</div>`)},true);
+$('#contents').onclick=e=>{const b=e.target.closest('[data-p]');if(b)visit(S[+b.dataset.p].a,true)};
+function visit(v,head){ // go somewhere on purpose: the next Listen starts there
+ const playing=!audio.paused,had=!!openAs;closePops();shutMore();shut(false);
+ history[had?'replaceState':'pushState'](null,'',location.hash);
+ sel=head?0:v;fresh=!head;paintSel();mark(null);go(v,head);address();
+ if(playing)play(v);else{seekTo(V[v-1].s);dock()}
+ (head?$('#h'+secOf(v)):verEl[v-1].querySelector('button')).focus({preventScroll:true});
+}
+
+/* search */
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const bookOf=slug=>D.books.find(b=>b[0]===slug);
+function parse(q){ // "John 1:31", "1:31", "31", "Romans 8", "1 Cor 13:4"
+ const m=q.match(/^(?:((?:[123]\s*)?[a-z][a-z .]*?)\.?\s*)?(\d+)(?:\s*[:.]\s*(\d+))?(?:\s*[-–]\s*\d+)?$/i);if(!m)return null;
+ let book=bookOf('john'),c=+m[2],v=+m[3]||0;
+ if(m[1]){const n=norm(m[1]).replace(/^([123])(?=[a-z])/,'$1 ');
+  book={jn:book,jhn:book,ps:bookOf('psalms'),psalm:bookOf('psalms'),mt:bookOf('matthew'),mk:bookOf('mark'),lk:bookOf('luke')}[n]||D.books.find(b=>norm(b[1])===n)||n.length>1&&D.books.find(b=>norm(b[1]).startsWith(n));
+  if(!book)return null;
+ }else if(!v){v=c;c=1}
+ return{book,c,v};
+}
+$('#find').onsubmit=e=>{
+ e.preventDefault();const q=$('#q').value.trim(),box=$('#hits');closePops();if(!q)return $('#q').focus();
+ const p=parse(q),john=p?.book[0]==='john'&&p.c===1;let h='';
+ if(john&&p.v<=51)return visit(p.v||1,!p.v);
+ if(john)h='<p class="note">John 1 has 51 verses.</p>';
+ else if(p&&(p.c<1||p.c>p.book[2]))h=`<p class="note">${p.book[1]} has ${p.book[2]} chapter${p.book[2]>1?'s':''}.</p>`;
+ else if(p)h=`<p class="note">This reader holds John 1.</p><a class="hit" href="${site}${p.book[0]}/${p.c}/${p.v?'#v'+p.v:''}"><span class="lab">Open on Via Patrum</span>${p.book[1]} ${p.c}${p.v?':'+p.v:''}</a>`;
+ else{
+  const terms=norm(q).split(' ').filter(Boolean),hits=terms.length?V.filter(v=>terms.every(t=>(' '+norm(v.text)).includes(' '+t))):[];
+  h=`<p class="note">${hits.length?`${hits.length} verse${hits.length>1?'s':''} in John 1`:`Nothing in John 1 matches “${esc(q)}”.`}</p>`+hits.map(v=>`<button class="hit" data-v="${v.v}"><span class="lab">John 1:${v.v}</span>${v.text.split(' ').map(w=>terms.some(t=>norm(w).startsWith(t))?`<mark>${esc(w)}</mark>`:esc(w)).join(' ')}</button>`).join('');
+ }
+ box.innerHTML=h;box.hidden=false;box.scrollTop=0;box.querySelector('.hit')?.focus();
+};
+$('#hits').onclick=e=>{const b=e.target.closest('[data-v]');if(b)visit(+b.dataset.v)};
+
+/* menus */
+function closePops(){$$('.pop,#menu').forEach(p=>p.hidden=true);for(const b of ['#voice','#brand>button'])$(b).setAttribute('aria-expanded','false')}
+function shutMore(){document.body.classList.remove('more');$('#more').setAttribute('aria-expanded','false')}
+const flip=(btn,box)=>{const o=$(box).hidden;closePops();$(box).hidden=!o;$(btn).setAttribute('aria-expanded',o)};
+$('#voice').onclick=()=>{flip('#voice','#voice-pop');shutMore()};$('#brand>button').onclick=()=>flip('#brand>button','#menu');
+$('#more').onclick=()=>{closePops();$('#more').setAttribute('aria-expanded',document.body.classList.toggle('more'))};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#dock,#brand')){closePops();shutMore()}});
+addEventListener('keydown',e=>{
+ if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)&&e.target.id!=='seek')moved=performance.now();
+ if(e.key==='Escape'){
+  const p=$$('.pop,#menu').find(x=>!x.hidden);
+  if(p){closePops();$(p.id==='menu'?'#brand>button':phone.matches?'#more':p.id==='hits'?'#q':'#voice').focus()}
+  else if(document.body.classList.contains('more')){shutMore();$('#more').focus()}else if(openAs)leave();
+ }
+ if(e.key===' '&&!e.target.closest('button,input,a,summary')){e.preventDefault();toggle()}
+});
+
+/* start: a link such as #john-1-31 or #john-1-35-42, otherwise John 1:29 */
+function hash(){const m=decodeURIComponent(location.hash).match(/^#(?:john[-\s]*)?(?:1[-:.])?v?(\d+)(?:-(\d+))?$/i),v=+m?.[1];return v>0&&v<52?{v,head:!!m[2]&&S.some(s=>s.a===v)}:null}
+apply();const h0=hash()||{v:29,head:true};
+history.replaceState(null,'',location.hash||'#john-1-29-34');
+const start=()=>{go(h0.v,h0.head);lastY=scrollY};
+if(!h0.head){sel=h0.v;fresh=true;paintSel()}
+start();sizeWave();document.fonts.ready.then(()=>{if(!moved&&!openAs)start();$$('.read-head').forEach(e=>seen.observe(e))});
+</script>
+</body>
+</html>
