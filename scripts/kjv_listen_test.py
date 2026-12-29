@@ -328,10 +328,16 @@ class WebReadingTest(unittest.TestCase):
         self.assertEqual(listen.pending, [])  # john_page already lists it for R2
 
     def test_every_shipped_record_matches_the_web_text(self) -> None:
+        from build_site import BIBLE_PUBLIC, slugify
         books = json.loads(gzip.decompress((ROOT / "data/bibles/web.json.gz").read_bytes()))["books"]
-        for path in sorted(kl.WEB_DATA.glob("john/*.json")):
-            with self.subTest(path.name):
-                self.assertTrue(kl.web_reading(path, books["John"][path.stem]))
+        by_slug = {slugify(BIBLE_PUBLIC.get(b, b)): chapters for b, chapters in books.items()}
+        paths = sorted(p for p in kl.WEB_DATA.rglob("*") if p.is_file())
+        self.assertTrue(paths)
+        for path in paths:
+            rel = path.relative_to(kl.WEB_DATA).as_posix()
+            with self.subTest(rel):  # a folder or chapter the site has no page for fails here
+                self.assertRegex(rel, r"^[a-z0-9-]+/[1-9]\d*\.json$")
+                self.assertTrue(kl.web_reading(path, by_slug[path.parent.name][path.stem]))
 
 
 if __name__ == "__main__":
