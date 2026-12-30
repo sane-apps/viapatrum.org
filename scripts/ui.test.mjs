@@ -975,6 +975,30 @@ test('home: the printed fallback stays out of view while the calendar is in flig
   assert.equal(section.hasAttribute('aria-busy'),false);
   assert.equal(section.querySelector('.vp-sc-r').textContent,cal.days.find(day=>day.date==='12-30').sr);
 });
+test('home: the printed picture stays hidden until the day\'s painting is ready, then gives way at once', async t=>{
+  const day=JSON.parse(readFileSync(new URL('data/reading-calendar.json',DIST),'utf8')).days.find(d=>d.date==='12-30');
+  for(const blocked of [false,true]){
+    const {window:w}=new JSDOM(readFileSync(new URL('index.html',DIST),'utf8'),{url:'https://viapatrum.org/',runScripts:'outside-only',pretendToBeVisual:true});
+    t.after(()=>w.close());
+    const art=w.document.querySelector('.vp-art'), srcs=()=>[...art.querySelectorAll('.vp-view img')].map(i=>i.getAttribute('src'));
+    const printed=srcs()[0], own=JSON.parse(art.dataset.dailyArt)[day.sh][0];
+    let ready;
+    w.matchMedia=()=>({matches:false});
+    w.Image.prototype.decode=function(){
+      return this.getAttribute('src')===own?new Promise((yes,no)=>{ready=blocked?()=>no(Error('offline')):yes;}):Promise.resolve();
+    };
+    w.fetch=async()=>({ok:true,json:async()=>({days:Array.from({length:366},()=>({...day}))})});
+    w.eval('{const Real=Date;Date=class extends Real{constructor(...a){a.length?super(...a):super(2026,11,30,12)}};}');
+    w.eval(script);
+    await new Promise(r=>setImmediate(r));
+    assert.ok(art.classList.contains('is-waiting'),'nothing unrelated shows while the painting loads');
+    ready();
+    await new Promise(r=>setImmediate(r));
+    assert.ok(!art.classList.contains('is-waiting'));
+    assert.deepEqual(srcs(),[blocked?printed:own],'no dissolve from the printed picture; offline keeps it');
+    assert.notEqual(printed,own);
+  }
+});
 test('home: all 366 days show their own verse, Father, source and chapters (owner 2026-12-29)', async ()=>{
   const cal=JSON.parse(readFileSync(new URL('data/reading-calendar.json',DIST),'utf8'));
   assert.equal(cal.days.length,366);

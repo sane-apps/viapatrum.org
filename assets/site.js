@@ -28,7 +28,7 @@
       for (const frame of frames) {
         const previous = frame.lastElementChild;
         if (previous.getAttribute("src") === src) continue;
-        if (!moving()) frame.replaceChildren(next.cloneNode());
+        if (!moving() || art.classList.contains("is-waiting")) frame.replaceChildren(next.cloneNode());
         else {
           frame.append(next.cloneNode());
           setTimeout(() => previous.remove(), 1900);
@@ -63,10 +63,12 @@
 
     if (art.dataset.dailyArt) {
       const daily = JSON.parse(art.dataset.dailyArt);
+      // The printed picture belongs to no day. Keep it out of sight until the day's own is ready.
+      art.classList.add("is-waiting");
       showDailyArt = (ref) => {
         const [src, side] = daily[ref] || [opening, ""];
         art.dataset.side = side;
-        paint(src);
+        paint(src).then(() => { art.classList.remove("is-waiting"); });
       };
     }
     if (art.dataset.stops) {

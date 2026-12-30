@@ -2216,6 +2216,7 @@ h1, h2, h3,
 
 /* The day's verse, then the Father who quotes it. */
 :is(.vp-pending .vp-daily, .vp-daily[aria-busy="true"]) .vp-today-card > :not(.vp-seal) { visibility: hidden; }
+.vp-pending .vp-art img, .vp-art.is-waiting img { visibility: hidden; }
 .vp-daily { width: 100%; max-width: 43rem; margin-inline: auto; text-align: center;
   font: 400 clamp(1.28rem, 2.2vw, 1.75rem)/1.37 var(--font-read); color: var(--ink); }
 .vp-sc { display: grid; gap: 0.55rem; }
