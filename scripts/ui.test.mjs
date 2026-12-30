@@ -59,8 +59,8 @@ test('line links settle again after the type loads unless the reader has moved',
   assert.equal(calls.length,count);
 });
 test('paintings wait for decode, keep the last good frame, and respect saved pause, reduced motion and data saver',async t=>{
-  const html=reader.match(/<div class="vp-art"[\s\S]*?<\/button><\/div>/)?.[0];
-  assert.ok(html,'shared artwork on work pages');
+  const html=catalog.match(/<div class="vp-art"[\s\S]*?<\/button><\/div>/)?.[0];
+  assert.ok(html,'shared artwork on the catalogue');
   for(const pref of ['normal','pause','reduce','save']){
     const {window:w}=new JSDOM(html,{url:'https://viapatrum.org/',runScripts:'outside-only',pretendToBeVisual:true});
     t.after(()=>w.close());
@@ -92,6 +92,41 @@ test('paintings wait for decode, keep the last good frame, and respect saved pau
     assert.equal(button.getAttribute('aria-label'),'Resume artwork');
     assert.ok(!w.document.querySelector('.is-moving'));
   }
+});
+test('scene changes follow the reading, including a jump back while the next image is decoding', async t=>{
+  const {window:w}=new JSDOM(`<div class="vp-art" data-views="" data-stops='{"v1":"/dawn","v3":"/run","v5":"/tomb"}'>
+    <div class="vp-view"><img src="/dawn"></div><button hidden></button></div>
+    <main><span id="v1" class="v"></span><span id="v3" class="v"></span><span id="v4" class="v"></span><span id="v5" class="v"></span></main>`,
+    {url:'https://viapatrum.org/scripture/john/20/#v4',runScripts:'outside-only',pretendToBeVisual:true});
+  t.after(()=>w.close());
+  const doc=w.document, src=()=>doc.querySelector('.vp-view img').getAttribute('src');
+  const later=()=>new Promise(resolve=>setImmediate(resolve));
+  let done;
+  w.matchMedia=()=>({matches:true});
+  w.Image.prototype.decode=async function(){ if(this.getAttribute("src")==='/tomb') await new Promise(resolve=>{done=resolve;}); };
+  w.eval(script);
+  await later();
+  assert.equal(src(),'/run','direct link starts at the preceding scene, even with motion off');
+  doc.getElementById('v5').classList.add('lv-on');
+  await later();
+  assert.ok(done);
+  doc.getElementById('v1').classList.add('lv-on');
+  await later();
+  done();
+  await later();
+  assert.equal(src(),'/dawn','a slow decode must not replace the latest narration cue');
+  assert.equal(doc.querySelectorAll('.vp-view img').length,1);
+  doc.getElementById('v1').getBoundingClientRect=()=>({top:10,bottom:50});
+  doc.getElementById('v5').getBoundingClientRect=()=>({top:800,bottom:840});
+  w.dispatchEvent(new w.Event('scroll'));
+  await new Promise(resolve=>w.requestAnimationFrame(resolve));
+  await later();
+  assert.equal(src(),'/dawn','the programmatic scroll preserves the narration cue');
+  w.dispatchEvent(new w.Event('wheel'));
+  w.dispatchEvent(new w.Event('scroll'));
+  await new Promise(resolve=>w.requestAnimationFrame(resolve));
+  await later();
+  assert.equal(src(),'/run','manual scroll follows the visible text');
 });
 test('seeking within one verse shows the current word immediately, normal playback keeps smooth scrolling', async t => {
   const {window:w} = new JSDOM(`<div data-bx data-tr="web"><div class="bx-text" data-book="john" data-chap="6">
@@ -274,6 +309,9 @@ test('home: favicon, today passage, deduped daily pool, one focus row, each link
   assert.equal(doc.querySelector('.vp-home').firstElementChild,card.parentElement,'daily pair comes first');
   assert.deepEqual([...card.children].map(e=>e.className),['vp-sc','vp-seal','vp-byline','vp-quote','vp-source','vp-daily-more']);
   assert.ok(card.querySelector('h2.vp-byline > .vp-daily-a + .vp-daily-d'),'dates sit with the author');
+  const citation=card.querySelector('.vp-sc-q + .vp-sc-ref .vp-sc-h');
+  assert.match(citation.textContent,/\S+ · BSB$/,'the verse is followed by its reference and translation');
+  assert.equal(citation.querySelector('abbr').title,'Berean Standard Bible');
   assert.match(card.querySelector('.vp-sc-h').getAttribute('href'),/^\/scripture\/[^/]+\/\d+\//,'reference opens its chapter without scripts');
   assert.match(card.querySelector('.vp-daily-h').getAttribute('href'),/^\/(works|e)\//,'source opens the text without scripts');
   const pool=JSON.parse(readFileSync(new URL('data/daily.json',DIST),'utf8'));
@@ -488,7 +526,13 @@ test('link hover system ships in built CSS', ()=>{
   assert.match(css,/\.site-nav a:hover/,'nav hover missing');
   assert.match(css,/prefers-reduced-motion/,'reduced-motion handling missing');
   assert.ok(!/purple|indigo|violet/i.test(css),'forbidden hue in CSS');
-  assert.ok(!/scale\(/.test(css),'scale transform in CSS');
+  // Only the painting can zoom. Links and the reading must stay still.
+  const drift = /@keyframes vp-drift\s*\{\s*from\s*\{[^{}]*\}\s*to\s*\{[^{}]*\}\s*\}/;
+  assert.match(css,drift);
+  for (const [,selector,body] of css.replace(drift,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (/^\.vp-art img(?: \+ img)?$/.test(selector.trim())) continue;
+    assert.doesNotMatch(body,/\bscale\s*[:(]|\bvp-drift\b/i,selector.trim());
+  }
 });
 
 test('free library: /downloads/ and Keep this book link only uploaded files (owner 2026-10-22)', ()=>{
@@ -650,10 +694,12 @@ test('starting a search resets the era filter to All',async()=>{
   dom.window.close();
 });
 
-test('ask: /ask/ page, home hero asks there, answer/thin/error states (owner 2026-10-06)', async ()=>{
+test('ask: /ask/ page, the top field asks there, answer/thin/error states (owner 2026-10-06)', async ()=>{
   const home=page('index.html');
-  const form=home.querySelector('.vp-hero form.vp-ask');
-  assert.equal(form.getAttribute('action'),'/ask/','home hero search goes to Ask');
+  const form=home.querySelector('main > form.vp-ask');
+  assert.equal(form.nextElementSibling,home.querySelector('.vp-home'),'Ask is immediately above the reading');
+  assert.equal(home.querySelectorAll('#home-q').length,1);
+  assert.equal(form.getAttribute('action'),'/ask/','home search goes to Ask');
   assert.equal(form.querySelector('input').getAttribute('name'),'q');
   const html=readFileSync(new URL('ask/index.html',DIST),'utf8');
   const doc=new JSDOM(html).window.document;
@@ -916,6 +962,19 @@ function dailyDom(fetcher,start){
   w.eval(script);
   return dom;
 }
+test('home: the printed fallback stays out of view while the calendar is in flight', async t=>{
+  let resolve;
+  const dom=dailyDom(()=>new Promise(done=>{resolve=done;}),new Date(2026,11,30,12).getTime());
+  t.after(()=>dom.window.close());
+  const doc=dom.window.document, section=doc.querySelector('.vp-daily');
+  assert.equal(section.getAttribute('aria-busy'),'true');
+  assert.ok(doc.querySelector('link[rel="preload"][href="/data/reading-calendar.json"]'));
+  const cal=JSON.parse(readFileSync(new URL('data/reading-calendar.json',DIST),'utf8'));
+  resolve({ok:true,json:async()=>cal});
+  await new Promise(done=>setImmediate(done));
+  assert.equal(section.hasAttribute('aria-busy'),false);
+  assert.equal(section.querySelector('.vp-sc-r').textContent,cal.days.find(day=>day.date==='12-30').sr);
+});
 test('home: all 366 days show their own verse, Father, source and chapters (owner 2026-12-29)', async ()=>{
   const cal=JSON.parse(readFileSync(new URL('data/reading-calendar.json',DIST),'utf8'));
   assert.equal(cal.days.length,366);
@@ -954,7 +1013,7 @@ test('home: no calendar falls back to the daily list, no network keeps the shipp
   const {sr,sv,sh,...bare}=r;
   dom=dailyDom(only([bare]),now);await settle();
   card=dom.window.document.querySelector('[data-daily]');
-  assert.deepEqual([card.querySelector('h1').textContent,card.querySelector('.vp-sc-h').getAttribute('href'),card.querySelector('.vp-sc-q').hidden],['Scripture','/scripture/',true]);
+  assert.deepEqual([card.querySelector('h1 .vp-sc-r').textContent,card.querySelector('.vp-sc-h').getAttribute('href'),card.querySelector('.vp-sc-q').hidden,card.querySelector('.vp-bsb').hidden],['Scripture','/scripture/',true,true]);
   dom.window.close();
   dom=dailyDom(async()=>{throw new Error('offline');},now);
   const shipped=dom.window.document.querySelector('[data-daily]').outerHTML;await settle();

@@ -127,12 +127,12 @@ body:has(> .vp-art) { isolation: isolate; }
 .vp-art img {
   display: block;
   position: absolute;
-  /* Keep the focal point still as the crop grows beyond the 1.2% drift margin. */
-  --crop: calc(1.024 * (var(--framing, 1) - 1));
-  left: calc(-1.2% - var(--crop) * var(--focus-x));
-  top: calc(-1.2% - var(--crop) * var(--focus-y));
-  width: calc(102.4% * var(--framing, 1));
-  height: calc(102.4% * var(--framing, 1));
+  /* Keep the subject in view as we move closer. */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  scale: var(--framing, 1);
+  transform-origin: var(--focus-x) var(--focus-y);
   max-width: none;
   object-fit: cover;
   object-position: var(--focus-x) var(--focus-y);
@@ -150,8 +150,8 @@ body:has(> .vp-art) { isolation: isolate; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .vp-view::after {
     background: linear-gradient(90deg, transparent, var(--sheen) 18% 82%, transparent), var(--glass);
-    -webkit-backdrop-filter: blur(6px) saturate(1.12);
-    backdrop-filter: blur(6px) saturate(1.12);
+    -webkit-backdrop-filter: blur(10px) saturate(1.18);
+    backdrop-filter: blur(10px) saturate(1.18);
   }
 }
 .vp-panorama { display: none; }
@@ -194,16 +194,25 @@ body:has(> .vp-art) { isolation: isolate; }
   .vp-panorama::after { content: ""; position: absolute; inset: 0; background: var(--art-shade, transparent); }
   .vp-art-toggle { position: absolute; inset: 0.65rem 0.8rem auto auto; }
   .vp-view::after { max-width: none; }
+  /* Behind phone text, fit both sides of the scene instead of cropping to its empty middle. */
+  .vp-art[data-stops] .vp-view img {
+    inset: 35% 0 auto;
+    translate: 0 -50%;
+    height: 61vw;
+    mask-image: linear-gradient(transparent, #000 23% 72%, transparent);
+  }
+  .vp-art[data-stops] .vp-view::after {
+    -webkit-backdrop-filter: blur(1.5px);
+    backdrop-filter: blur(1.5px);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .vp-art img { animation: vp-drift 28s ease-in-out infinite alternate paused; }
+  .vp-art img { animation: vp-drift 26s ease-in-out infinite alternate paused; }
   .vp-art.is-moving img { animation-play-state: running; }
-  .vp-art img + img { animation-name: vp-drift, vp-dissolve; animation-duration: 28s, 1.8s; animation-iteration-count: infinite, 1; }
+  .vp-art img + img { animation-name: vp-drift, vp-dissolve; animation-duration: 26s, 1.8s; animation-timing-function: ease-in-out, cubic-bezier(.2,.7,.2,1); animation-iteration-count: infinite, 1; }
   .vp-art:not(.is-moving) img + img { animation-play-state: paused, running; }
-  .vp-daily { animation: vp-unfold 1.1s cubic-bezier(.2,.7,.2,1); }
-  @keyframes vp-drift { to { translate: 0.8% -0.6%; } }
+  @keyframes vp-drift { from { transform: scale(1.02); } to { transform: scale(1.09); } }
   @keyframes vp-dissolve { from { opacity: 0; } }
-  @keyframes vp-unfold { from { opacity: 0.4; translate: 0 0.6rem; } }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -2189,23 +2198,41 @@ h1, h2, h3,
 /* ---- Home ---------------------------------------------------------------- */
 /* Home's column. .main and .vp-home stay transparent: the page's scene sits behind them. */
 .home { --max: 54rem; }
+.home .vp-art { --art-shade: light-dark(transparent, #04132938); }
+.home .main { padding-top: 1.25rem; }
+@media (min-width: 981px) {
+  .home { --max: min(53vw, 45rem); }
+  .home .main { padding-inline: clamp(1.5rem, 3vw, 3rem); }
+  /* Keep the composition open on the side where the subject stands. */
+  .home:has(.vp-art[data-side="left"]) { --pane: calc(58% - var(--max) / 2); }
+  .home:has(.vp-art[data-side="right"]) { --pane: calc(42% - var(--max) / 2); }
+  .home .vp-view::after, .home .main { margin-left: var(--pane, auto); }
+}
+@media (max-width: 980px) {
+  .home .main { padding-top: 0; margin-top: -1rem; }
+  .home .vp-panorama img { object-position: center 14%; }
+}
 .vp-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: 0.75rem; }
 
 /* The day's verse, then the Father who quotes it. */
+:is(.vp-pending .vp-daily, .vp-daily[aria-busy="true"]) .vp-today-card > :not(.vp-seal) { visibility: hidden; }
 .vp-daily { width: 100%; max-width: 43rem; margin-inline: auto; text-align: center;
-  font: 400 clamp(1.25rem, 2.1vw, 1.8rem)/1.4 var(--font-read); color: var(--ink); }
-.vp-daily .eyebrow { color: var(--gold); font-weight: 600; margin: 0; }
-.vp-sc-ref { font: 400 clamp(2.8rem, 6.5vw, 5.4rem)/1.05 var(--font-display); letter-spacing: -0.02em; margin: 0.35em 0 0.3em; }
-.vp-sc-ref a { color: var(--lapis); text-decoration: none; }
+  font: 400 clamp(1.28rem, 2.2vw, 1.75rem)/1.37 var(--font-read); color: var(--ink); }
+.vp-sc { display: grid; gap: 0.55rem; }
+.vp-daily .eyebrow { color: var(--gold); font-size: clamp(0.7rem, 1vw, 0.78rem); font-weight: 600; margin: 0; }
+.vp-sc-ref { font: 500 clamp(1.05rem, 1.5vw, 1.25rem)/1.35 var(--font-body); letter-spacing: 0; margin: 0; }
+.vp-sc .vp-sc-q:not(.vp-long) p { text-wrap: balance; }
+.vp-sc-ref a { display: inline-block; padding: 0.3rem; margin: -0.3rem; color: var(--lapis); text-decoration: none; }
 .vp-sc-ref a:hover, .vp-sc-ref a:focus-visible { color: var(--rubric); }
 .vp-quote, .vp-quote p { margin: 0; text-wrap: pretty; overflow-wrap: break-word; }
-.vp-bsb { font: 500 0.8rem var(--font-body); letter-spacing: 0.1em; color: var(--ink-soft); text-decoration: none; }
-.vp-seal { display: flex; align-items: center; gap: 0.6rem; width: 44%; margin: 2.2rem auto; color: var(--gold); }
-.vp-seal .vp-cross { width: clamp(2rem, 4.2vw, 3.4rem); height: auto; flex: none; }
+.vp-bsb { white-space: nowrap; font-size: 0.82em; letter-spacing: 0.07em; }
+.vp-bsb abbr { text-decoration: none; }
+.vp-seal { display: flex; align-items: center; gap: 0.6rem; width: 38%; margin: 1rem auto; color: var(--gold); }
+.vp-seal .vp-cross { width: 2.1rem; height: auto; flex: none; }
 .vp-seal::before, .vp-seal::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: 0.55; }
-.vp-byline { font: 400 clamp(2rem, 3.4vw, 2.8rem)/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--rubric); margin: 0 0 0.35em; }
+.vp-byline { font: 400 clamp(1.75rem, 2.8vw, 2.15rem)/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--rubric); margin: 0 0 0.35em; }
 .vp-daily-d { display: block; font: 500 0.95rem/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-soft); }
-.vp-byline + .vp-quote { font-size: 0.92em; }
+.vp-byline + .vp-quote { font-size: clamp(1.14rem, 1.87vw, 1.45rem); line-height: 1.45; }
 .vp-daily .vp-long { font-size: 0.82em; line-height: 1.48; text-align: left; }
 .vp-source, .vp-daily-more { font: 500 1rem/1.5 var(--font-body); color: var(--ink-soft); }
 .vp-source { margin: 0.9rem 0 0; }
@@ -2252,6 +2279,17 @@ h1, h2, h3,
   background: var(--leaf);
   margin-top: 0.4rem;
 }
+.home .vp-ask {
+  position: relative;
+  width: min(31rem, 100%);
+  margin: 0 auto 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 62%, transparent);
+  padding: 0.25rem 0.3rem 0.25rem 1rem;
+  background: color-mix(in srgb, var(--leaf) 90%, transparent);
+  line-height: 1.25;
+}
+.home .vp-ask svg { flex: none; color: var(--gold); }
+.home .vp-ask input::placeholder { color: var(--ink-soft); opacity: 1; }
 .vp-ask input {
   flex: 1 1 auto;
   min-width: 0;
@@ -2437,6 +2475,12 @@ h1, h2, h3,
   .btn.primary { background-color: var(--ink); color: var(--paper); }
   .mission .lede, .mission p { color: var(--ink); }
   .vp-home { gap: 2.4rem; }
+  .home .vp-ask { margin-bottom: 0.4rem; }
+  .home .vp-ask input { font-size: 1rem; }
+  .vp-daily .eyebrow { letter-spacing: 0.085em; }
+  .vp-seal { margin-block: 0.85rem; }
+  .vp-seal .vp-cross { width: 1.75rem; }
+  .vp-source { font-size: 0.94rem; }
 }
 @media (max-width: 420px) {
   .header-search input { width: 6.2rem; font-size: 0.85rem; padding-inline: 0.7rem; }

@@ -10342,10 +10342,11 @@ def build() -> None:
             f'<div class="vp-today-card" data-daily>'
             f'<div class="vp-sc" data-daily-sc>'
             f'<p class="eyebrow vp-sc-label">Today&rsquo;s Scripture</p>'
-            f'<h1 class="vp-sc-ref"><a class="vp-sc-r vp-sc-h" href="{escape(r.get("sh") or "/scripture/")}">'
-            f'{escape(r.get("sr") or "Scripture")}</a></h1>'
             f'<blockquote class="vp-quote vp-sc-q"{"" if has_sc else " hidden"}>'
-            f'<p>{daily_quote_html("vp-sc-v", r.get("sv", ""))} <abbr class="vp-bsb" title="Berean Standard Bible">BSB</abbr></p></blockquote>'
+            f'<p>{daily_quote_html("vp-sc-v", r.get("sv", ""))}</p></blockquote>'
+            f'<h1 class="vp-sc-ref"><a class="vp-sc-h" href="{escape(r.get("sh") or "/scripture/")}">'
+            f'<span class="vp-sc-r">{escape(r.get("sr") or "Scripture")}</span>'
+            f'<span class="vp-bsb"{"" if has_sc else " hidden"}> &middot; <abbr title="Berean Standard Bible">BSB</abbr></span></a></h1>'
             f'</div>'
             f'<div class="vp-seal">{CROSS}</div>'
             f'<h2 class="vp-byline"><span class="vp-daily-a">{escape(r["a"])}</span> '
@@ -10435,21 +10436,22 @@ def build() -> None:
     (DIST / "data").mkdir(exist_ok=True)
     (DIST / "data" / "daily.json").write_text(json.dumps(daily[:400], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # The day's verse and the Father who answers it come first (owner 2026-12-29); everything else sits below.
+    # Ask stays above the daily reading, including when the saved reading bar is present.
     # One focus (owner 2026-10-18): listen, YouTube, the app, games, each its own way in. Since 2026-11-04 they are
     # one row of four badges, one link each (owner: "make it all look cohesive"). Every other way in
     # (Works, Fathers, Scripture, Timeline, Downloads) is in the menu once; Topics is in the footer.
     home = f"""
+  <form class="vp-ask" action="/ask/" method="get" role="search" aria-label="Ask the Fathers">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+    <input id="home-q" name="q" type="search" maxlength="300" aria-label="Ask what the Fathers said" placeholder="{escape(hint_first)}" data-hints="{escape(json.dumps(hints, ensure_ascii=False))}" autocomplete="off">
+    <button type="submit">Ask</button>
+  </form>
 <div class="vp-home">
 <section class="vp-daily" aria-label="Today’s reading">{daily_card(first_daily)}</section>
 
 <section class="vp-hero">
   <h2>The Way of the Fathers</h2>
   <p class="vp-verse">Stand by the roads, and look, and ask for the ancient paths, where the good way is; and walk in it. <cite class="vp-verse-ref">Jeremiah 6:16</cite></p>
-  <form class="vp-ask" action="/ask/" method="get" role="search">
-    <input id="home-q" name="q" type="search" maxlength="300" aria-label="Ask what the Fathers said" placeholder="{escape(hint_first)}" data-hints="{escape(json.dumps(hints, ensure_ascii=False))}" autocomplete="off">
-    <button type="submit">Ask</button>
-  </form>
   <ul class="vp-focus" aria-label="Listen, YouTube, the app and games">
     <li>{LISTEN_BADGE}</li>
     <li>{YOUTUBE_BADGE}</li>
@@ -10477,6 +10479,13 @@ def build() -> None:
             home,
             active="",
             body_class="home",
+            # Reserve the reading's space before the browser can paint the offline verse.
+            # If site.js never arrives the load handler restores the printed reading.
+            head_extra="""<link rel="preload" href="/data/reading-calendar.json" as="fetch" crossorigin>
+<script>
+document.documentElement.classList.add("vp-pending");
+addEventListener("load", () => document.documentElement.classList.remove("vp-pending"));
+</script>""",
             jsonld=[
                 VIA_PATRUM_ORG,
                 {

@@ -1,13 +1,15 @@
 """Art for the shared page. The two immersive readers already follow the passage."""
 import hashlib
+import json
+from html import escape
 import re
 from functools import cache
 from pathlib import Path
 
 SCENES = Path(__file__).resolve().parents[1] / "assets" / "scenes"
-# Opening view, then companion views. The daily reading begins at sunrise.
+# Opening view, then companion views on the indexes.
 FRONTS = {
-    "": "first-light pastures vineyard watch",
+    "": "quill",
     "scripture": "galilee sinai garden",
     "works": "library scriptorium desert",
     "authors": "alexandria council desert",
@@ -28,7 +30,7 @@ FRONTS = {
     "e": "scriptorium desert library",
     "about": "pastures desert first-light",
     "contribute": "vineyard pastures scriptorium",
-    "changes": "quill scriptorium library",
+    "changes": "first-light quill library",
     "methodology": "translators scriptorium alexandria",
     "privacy": "watch library desert",
     "404.html": "desert pastures first-light",
@@ -94,6 +96,31 @@ def image(name):
     return f"/assets/scenes/{path.name}?v={hashlib.sha256(path.read_bytes()).hexdigest()[:10]}"
 
 
+# Each stop names the first verse, line or section where a painting belongs.
+ILLUSTRATIONS = json.loads(Path(__file__).with_name("illustrations.json").read_text(encoding="utf-8"))
+DAILY = ILLUSTRATIONS.pop("/")
+
+
+def stops_for(route):
+    stops = ILLUSTRATIONS.get(route, {})
+    # A section has both a permanent link and a place in its full book.
+    if route.startswith("/works/") and route.count("/") == 4:
+        book, section = route.rstrip("/").rsplit("/", 1)
+        stops = {k: v for k, v in ILLUSTRATIONS.get(book + "/", {}).items()
+                 if k.partition(":")[0] == "s" + section}
+    return {key: image(name) for key, name in stops.items()}
+
+
+def daily_art():
+    # Exact references only. A nearby scene can tell a different story.
+    return {ref: [image(name), side] for ref, (name, side) in DAILY.items()}
+
+
+def attribute(name, entries):
+    value = escape(json.dumps(entries, separators=(",", ":")))
+    return f' data-{name}="{value}"'
+
+
 def scene(route, html=""):
     if route in ("/scripture/john/1/read/", "/paradise-lost/book-1/"):
         return ""
@@ -140,19 +167,31 @@ def scene(route, html=""):
             views = names.split()
             offset = seed[0] % len(views)
             names = " ".join(views[offset:] + views[:offset])
-    # Use the existing plates of this book, never an unrelated illustration.
-    plates = re.findall(r'src="(/assets/paradise-lost/book-\d+/scene-[\w.-]+)"', html) if section == "paradise-lost" else []
-    urls = list(dict.fromkeys(plates)) if len(set(plates)) > 1 else [image(n) for n in names.split()]
+    stops = stops_for(route)
+    extra = ""
+    if route == "/":
+        extra = attribute("daily-art", daily_art())
+    if section == "paradise-lost":
+        stops = dict(re.findall(r'<figure class="pl-scene-fig" id="(plate-\d+)"><img src="(/assets/paradise-lost/book-\d+/scene-[\w.-]+)"', html))
+    if stops:
+        extra = attribute("stops", stops)
+    # A reader can linger at a passage. Only browse pages cycle on a timer.
+    reading = len(parts) > 1 and section in ("works", "scripture", "shakespeare", "paradise-lost", "e")
+    urls = [image(n) for n in names.split()[:1 if reading else None]]
+    if stops:
+        first = next(iter(stops))
+        if first in {"v1", "l1", "plate-1", "s1", "s1:1"} or (section == "works" and len(parts) > 2 and first.endswith(":1")):
+            urls = [stops[first]]
     x = 15 + int.from_bytes(seed[1:5], 'big') * 70 / 2**32
     y = 20 + int.from_bytes(seed[5:9], 'big') * 60 / 2**32
     focus = f"--focus-x:{x:.4f}%;--focus-y:{y:.4f}%"
-    if len(parts) > 1:
+    if len(parts) > 1 and not stops:
         # Vary the frame even when a screen matches the painting's aspect ratio.
         focus += f";--framing:{1.04 + seed[9] * 0.10 / 255:.4f}"
     else:
         focus = "--focus-x:50%;--focus-y:50%"
     img = f'<img src="{urls[0]}" alt="" decoding="async" fetchpriority="high">'
-    return (f'<div class="vp-art" style="{focus}" data-views="{" ".join(urls[1:])}">'
+    return (f'<div class="vp-art" style="{focus}" data-views="{" ".join(urls[1:])}"{extra}>'
             f'<div class="vp-view" aria-hidden="true">{img}</div>'
             f'<div class="vp-panorama" aria-hidden="true">{img}</div>'
             '<button type="button" class="vp-art-toggle" hidden aria-label="Pause artwork" title="Pause artwork">'

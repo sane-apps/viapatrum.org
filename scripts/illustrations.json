@@ -1,0 +1,173 @@
+{
+  "/": {
+    "/scripture/john/20/#v8": [
+      "john-20-08",
+      "left"
+    ],
+    "/scripture/malachi/4/#v2": [
+      "malachi-4-02",
+      "left"
+    ],
+    "/scripture/acts/2/#v13": [
+      "acts-2-13",
+      "left"
+    ],
+    "/scripture/genesis/3/#v22": [
+      "genesis-3-22",
+      "left"
+    ],
+    "/scripture/matthew/4/#v17": [
+      "matthew-4-17",
+      "right"
+    ],
+    "/scripture/matthew/5/#v9": [
+      "matthew-5-09",
+      "left"
+    ],
+    "/scripture/acts/6/#v3": [
+      "acts-6-03",
+      "left"
+    ],
+    "/scripture/psalms/115/#v4": [
+      "psalms-115-04",
+      "left"
+    ],
+    "/scripture/matthew/7/#v21": [
+      "matthew-7-21",
+      "right"
+    ],
+    "/scripture/matthew/8/#v20": [
+      "matthew-8-20",
+      "right"
+    ],
+    "/scripture/matthew/9/#v20": [
+      "matthew-9-20",
+      "left"
+    ],
+    "/scripture/matthew/10/#v34": [
+      "matthew-10-34",
+      "right"
+    ],
+    "/scripture/matthew/11/#v29": [
+      "matthew-11-29",
+      "right"
+    ],
+    "/scripture/matthew/12/#v37": [
+      "matthew-12-37",
+      "right"
+    ],
+    "/scripture/matthew/13/#v19": [
+      "matthew-13-19",
+      "left"
+    ],
+    "/scripture/acts/14/#v22": [
+      "acts-14-22",
+      "left"
+    ],
+    "/scripture/matthew/15/#v22": [
+      "matthew-15-22",
+      "left"
+    ],
+    "/scripture/genesis/1/#v27": [
+      "genesis-1-26",
+      "right"
+    ]
+  },
+  "/scripture/genesis/1/": {
+    "v1": "genesis-1-01",
+    "v3": "genesis-1-03",
+    "v6": "genesis-1-06",
+    "v9": "genesis-1-09",
+    "v11": "genesis-1-11",
+    "v14": "genesis-1-14",
+    "v20": "genesis-1-20",
+    "v24": "genesis-1-24",
+    "v26": "genesis-1-26",
+    "v29": "genesis-1-29"
+  },
+  "/scripture/luke/19/": {
+    "v1": "luke-19-gate",
+    "v5": "luke-19-01",
+    "v8": "luke-19-08",
+    "v11": "luke-19-call",
+    "v15": "luke-19-11",
+    "v20": "luke-19-20",
+    "v28": "luke-19-28",
+    "v35": "luke-19-35",
+    "v41": "luke-19-41",
+    "v45": "luke-19-45",
+    "v47": "luke-19-47"
+  },
+  "/works/hermas-shepherd/": {
+    "s3:2": "hermas-3-2",
+    "s3:3": "hermas-3-3",
+    "s3:6": "hermas-3-6"
+  },
+  "/scripture/john/20/": {
+    "v1": "john-20-01",
+    "v2": "john-20-02",
+    "v3": "john-20-03",
+    "v5": "john-20-05",
+    "v6": "john-20-06",
+    "v8": "john-20-08",
+    "v10": "john-20-10",
+    "v11": "john-20-11",
+    "v14": "john-20-14",
+    "v16": "john-20-16",
+    "v18": "john-20-18",
+    "v19": "john-20-19",
+    "v22": "john-20-22",
+    "v24": "john-20-24",
+    "v26": "john-20-26",
+    "v28": "john-20-28",
+    "v30": "john-20-30"
+  },
+  "/scripture/malachi/4/": {
+    "v2": "malachi-4-02"
+  },
+  "/scripture/acts/2/": {
+    "v13": "acts-2-13"
+  },
+  "/scripture/genesis/3/": {
+    "v22": "genesis-3-22"
+  },
+  "/scripture/matthew/4/": {
+    "v17": "matthew-4-17"
+  },
+  "/scripture/matthew/5/": {
+    "v9": "matthew-5-09"
+  },
+  "/scripture/acts/6/": {
+    "v3": "acts-6-03"
+  },
+  "/scripture/psalms/115/": {
+    "v4": "psalms-115-04"
+  },
+  "/scripture/matthew/7/": {
+    "v21": "matthew-7-21"
+  },
+  "/scripture/matthew/8/": {
+    "v20": "matthew-8-20"
+  },
+  "/scripture/matthew/9/": {
+    "v20": "matthew-9-20"
+  },
+  "/scripture/matthew/10/": {
+    "v34": "matthew-10-34"
+  },
+  "/scripture/matthew/11/": {
+    "v29": "matthew-11-29"
+  },
+  "/scripture/matthew/12/": {
+    "v37": "matthew-12-37"
+  },
+  "/scripture/matthew/13/": {
+    "v19": "matthew-13-19"
+  },
+  "/scripture/acts/14/": {
+    "v22": "acts-14-22"
+  },
+  "/scripture/matthew/15/": {
+    "v22": "matthew-15-22"
+  }
+}

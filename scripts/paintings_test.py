@@ -16,10 +16,33 @@ class PaintingsTest(unittest.TestCase):
             url = re.search(r'<img src="([^"]+)"', scene)[1]
             self.assertNotIn(url, openings, route)
             openings.add(url)
+            if not section:
+                continue
             others = re.search(r'data-views="([^"]+)"', scene)[1].split()
             self.assertNotIn(url, others)
             self.assertGreaterEqual(len(set(others)), 2)
-        self.assertIn(paintings.image("first-light"), openings)
+        self.assertIn(paintings.image("quill"), openings)
+
+    def test_daily_pictures_and_reader_stops(self):
+        refs = paintings.daily_art()
+        self.assertEqual(refs["/scripture/john/20/#v8"], [paintings.image("john-20-08"), "left"])
+        self.assertNotEqual(refs["/scripture/malachi/4/#v2"], refs["/scripture/john/20/#v8"])
+        self.assertIn('data-views="" data-daily-art=', paintings.scene("/"))
+        for ref, (url, side) in refs.items():
+            route, _, verse = ref.partition("#")
+            self.assertIn(url, paintings.stops_for(route).values(), ref)
+            self.assertIn(side, ("left", "right"))
+            self.assertRegex(verse, r"^v[1-9]\d*$")
+        for route in paintings.ILLUSTRATIONS:
+            keys = paintings.stops_for(route)
+            if route.startswith("/scripture/"):
+                verses = [int(key[1:]) for key in keys]
+                self.assertEqual(verses, sorted(set(verses)), route)
+            self.assertIn('data-views="" data-stops=', paintings.scene(route), route)
+        work = "/works/hermas-shepherd/"
+        self.assertIn("s3:3", paintings.stops_for(work))
+        self.assertIn("s3:3", paintings.stops_for(work + "3/"))
+        self.assertNotIn("s3:3", paintings.stops_for(work + "4/"))
 
     def test_same_chapter_keeps_its_view_across_visits(self):
         scene = paintings.scene("/scripture/matthew/5/")
@@ -59,9 +82,12 @@ class PaintingsTest(unittest.TestCase):
         for route in ("/scripture/john/1/read/", "/paradise-lost/book-1/"):
             self.assertEqual(paintings.scene(route), "")
         a, b = (f"/assets/paradise-lost/book-2/scene-{n}.webp" for n in (1, 2))
-        scene = paintings.scene("/paradise-lost/book-2/", f'<img src="{a}"><img src="{a}"><img src="{b}">')
+        figures = "".join(f'<figure class="pl-scene-fig" id="plate-{i}"><img src="{src}"></figure>'
+                          for i, src in enumerate((a, b), 1))
+        scene = paintings.scene("/paradise-lost/book-2/", figures)
         self.assertIn(f'<img src="{a}"', scene)
-        self.assertIn(f'data-views="{b}"', scene)
+        self.assertIn('data-views="" data-stops=', scene)
+        self.assertIn(b, scene)
 
 
 if __name__ == "__main__":

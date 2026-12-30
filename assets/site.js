@@ -1,39 +1,51 @@
 (() => {
   const art = document.querySelector(".vp-art");
-  if (art && window.matchMedia && !navigator.connection?.saveData && "decode" in Image.prototype) {
+  let showDailyArt;
+  if (art && window.matchMedia && "decode" in Image.prototype) {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const button = art.querySelector("button");
     const frames = art.querySelectorAll(".vp-view, .vp-panorama");
-    const views = [frames[0].firstElementChild.src, ...art.dataset.views.split(" ")];
-    let index = 0, timer, paused = false;
+    const opening = frames[0].firstElementChild.getAttribute("src");
+    const views = [opening, ...art.dataset.views.split(" ").filter(Boolean)];
+    let index = 0, timer, paused = false, wanted = opening;
     try { paused = localStorage.getItem("vp-art-paused") === "yes"; } catch {}
-    const moving = () => !document.hidden && !motion.matches && !paused;
-    const schedule = () => {
-      clearTimeout(timer);
-      if (moving()) timer = setTimeout(rotate, 36000);
-    };
-    async function rotate() {
+    const still = () => motion.matches || navigator.connection?.saveData;
+    const moving = () => !document.hidden && !still() && !paused;
+    async function paint(src, automatic = false) {
+      if (src === wanted) return;
+      wanted = src;
       const next = new Image();
       next.alt = "";
-      index = (index + 1) % views.length;
-      next.src = views[index];
+      next.src = src;
       try {
         await next.decode();
-        if (!moving()) return;
-        // Keep the old picture in place until the new one is ready and fully visible.
-        for (const frame of frames) {
-          const previous = frame.firstElementChild;
+      } catch {
+        // Leave a readable page even offline. A previous day's scene is misleading.
+        if (wanted === src && art.dataset.dailyArt && src !== opening) return paint(opening);
+        return;
+      }
+      if (src !== wanted || (automatic && !moving())) return;
+      for (const frame of frames) {
+        const previous = frame.lastElementChild;
+        if (previous.getAttribute("src") === src) continue;
+        if (!moving()) frame.replaceChildren(next.cloneNode());
+        else {
           frame.append(next.cloneNode());
           setTimeout(() => previous.remove(), 1900);
         }
-      } catch {
-        // A missing picture must never blank the reading page.
-      } finally {
-        schedule();
       }
     }
+    const schedule = () => {
+      clearTimeout(timer);
+      if (views.length > 1 && moving()) timer = setTimeout(rotate, 36000);
+    };
+    async function rotate() {
+      index = (index + 1) % views.length;
+      await paint(views[index], true);
+      schedule();
+    }
     const refreshArt = () => {
-      button.hidden = motion.matches;
+      button.hidden = !!still();
       button.title = paused ? "Resume artwork" : "Pause artwork";
       button.setAttribute("aria-label", button.title);
       art.classList.toggle("is-paused", paused);
@@ -48,6 +60,78 @@
     motion.addEventListener?.("change", refreshArt);
     document.addEventListener("visibilitychange", refreshArt);
     refreshArt();
+
+    if (art.dataset.dailyArt) {
+      const daily = JSON.parse(art.dataset.dailyArt);
+      showDailyArt = (ref) => {
+        const [src, side] = daily[ref] || [opening, ""];
+        art.dataset.side = side;
+        paint(src);
+      };
+    }
+    if (art.dataset.stops) {
+      // A work's section number can name several paragraphs on the same page.
+      const stops = [];
+      for (const [key, src] of Object.entries(JSON.parse(art.dataset.stops))) {
+        const [id, paragraph] = key.split(":");
+        let el = document.getElementById(id);
+        if (paragraph) {
+          el = el?.closest("p") || document.querySelector(".sec-main > .body > p");
+          for (let i = 1; el && i < Number(paragraph); i++) el = el.nextElementSibling;
+        }
+        if (el) stops.push({ el, src });
+      }
+      // Direct links, narration and selections can land below the scroll threshold.
+      let pinned, pending = false;
+      function pointTo(target) {
+        pinned = target;
+        let src = opening;
+        for (const stop of stops) {
+          if (stop.el !== target && !(stop.el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+          src = stop.src;
+        }
+        paint(src);
+      }
+      function onScroll() {
+        pending = false;
+        if (pinned) {
+          const box = pinned.getBoundingClientRect();
+          if (box.bottom > 0 && box.top < innerHeight) return;
+          pinned = null;
+        }
+        let src = opening;
+        for (const stop of stops) {
+          if (stop.el.getBoundingClientRect().top > innerHeight * 0.35) break;
+          src = stop.src;
+        }
+        paint(src);
+      }
+      const queue = () => {
+        if (!pending) requestAnimationFrame(onScroll);
+        pending = true;
+      };
+      const jump = () => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) pointTo(target);
+        else { pinned = null; queue(); }
+      };
+      const release = () => { pinned = null; };
+      window.addEventListener("wheel", release, { passive: true });
+      window.addEventListener("touchmove", release, { passive: true });
+      window.addEventListener("keydown", (event) => {
+        if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) release();
+      });
+      window.addEventListener("hashchange", jump);
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      jump();
+      // Each reader already marks the exact word, verse or line it is playing.
+      new MutationObserver((changes) => {
+        for (const { target } of changes) {
+          if (target.matches(".v.lv-on, .v.is-on, .rdl-on, .pl-line.is-speaking, .sh-w.is-now, .book-find-here")) pointTo(target);
+        }
+      }).observe(document.querySelector("main"), { subtree: true, attributeFilter: ["class"] });
+    }
   }
 
   const toggle = document.querySelector(".nav-toggle");
@@ -192,6 +276,8 @@
       link(".vp-sc-h", r.sh || "/scripture/");
       quote(".vp-sc-v", r.sv || "");
       hide(".vp-sc-q", !r.sr || !r.sv);
+      hide(".vp-bsb", !r.sr || !r.sv);
+      showDailyArt?.(r.sh);
       set(".vp-daily-a", r.a);
       quote(".vp-daily-q", r.q);
       set(".vp-daily-h", r.c);
@@ -241,7 +327,13 @@
     const fillDaily = () => fetch("/data/reading-calendar.json").then((r) => (r.ok ? r.json() : null)).then((cal) => {
       if (!fromCalendar(cal)) return fromDaily();
     }).catch(fromDaily);
-    fillDaily();
+    const region = dailyCard.closest(".vp-daily");
+    region?.setAttribute("aria-busy", "true");
+    document.documentElement.classList.remove("vp-pending");
+    fillDaily().finally(() => {
+      region?.removeAttribute("aria-busy");
+      if (!shown) showDailyArt?.(dailyCard.querySelector(".vp-sc-h")?.getAttribute("href"));
+    });
     // A tab left open overnight turns to the new day when the reader comes back to it.
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && shown !== dayKey(new Date())) fillDaily();
