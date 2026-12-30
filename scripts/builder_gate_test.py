@@ -756,7 +756,7 @@ class BookFindTest(unittest.TestCase):
         root = Path(build_site.__file__).resolve().parents[1]
         js = (root / "assets" / "site.js").read_text(encoding="utf-8")
         body = js[js.index("const landOnPassage"):js.index("landOnPassage();")]
-        for needle in ('el.closest(".reader-sec")', 'behavior: "instant"', "document.fonts.ready.then(land)",
+        for needle in ('el.closest(".reader-sec, .pl-line")', 'behavior: "instant"', "document.fonts.ready.then(land)",
                        '"load", settled', "!touched"):
             self.assertIn(needle, body)
 

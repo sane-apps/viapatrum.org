@@ -93,6 +93,7 @@
     media.addEventListener("playing", function () { if (!raf) loop(); });
     media.addEventListener("pause", function () { label(false); });
     media.addEventListener("timeupdate", function () { onTime(position()); });
+    media.addEventListener("seeked", function () { onTime(position(), true); });
     media.addEventListener("ended", function () {
       clearLight();
       box.classList.remove("is-on");
@@ -238,7 +239,7 @@
     if (litVerse) litVerse.classList.remove("lv-on");
     lit = litVerse = null;
   }
-  function light(t) {
+  function light(t, jumped) {
     t += 0.04;           // the frame shows a moment later
     // The last target that has started; lit while it is being read (plus a breath).
     var lo = 0, hi = items.length - 1, at = -1;
@@ -248,27 +249,40 @@
     }
     var it = at >= 0 && t <= items[at].end + 0.6 ? items[at] : null;
     var el = it ? it.el : null, verse = it ? it.verse : null;
-    if (el !== lit) {
+    var wordChanged = el !== lit;
+    if (wordChanged) {
       if (lit) lit.classList.remove("lw-on");
       if (el) el.classList.add("lw-on");
       lit = el;
     }
-    if (verse !== litVerse) {
+    var changed = verse !== litVerse;
+    if (changed) {
       if (litVerse) litVerse.classList.remove("lv-on");
-      if (verse) {
-        verse.classList.add("lv-on");
-        var r = verse.getBoundingClientRect();
-        if (r.top < Math.max(80, box.getBoundingClientRect().bottom + 8) || r.bottom > window.innerHeight - 20) {
-          verse.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-        }
-      }
+      if (verse) verse.classList.add("lv-on");
       litVerse = verse;
     }
+    if (verse && (changed || jumped || wordChanged)) {
+      // A seek may stay inside the same verse, well past the visible words.
+      var target = jumped && el ? el : verse;
+      var r = target.getBoundingClientRect();
+      var notes = bx.querySelector(".bx-desk.is-open");
+      var panel = notes && notes.getBoundingClientRect();
+      var top = Math.max(80, box.getBoundingClientRect().bottom + 8);
+      var bottom = (panel && panel.left < r.right ? panel.top : window.innerHeight) - 20;
+      // A long verse may not fit between the player and the notes.
+      if (!jumped && el && r.height > bottom - top) {
+        target = el;
+        r = el.getBoundingClientRect();
+      } else if (!changed && !jumped) return;
+      if (r.top < top || r.bottom > bottom) {
+        target.scrollIntoView({ block: "center", behavior: jumped || reduce ? "instant" : "smooth" });
+      }
+    }
   }
-  function onTime(t) {
+  function onTime(t, jumped) {
     if (held) return;
     showTime(t);
-    if (items.length && bx.dataset.tr === cur) light(t);
+    if (items.length && bx.dataset.tr === cur) light(t, jumped);
   }
   // timeupdate comes about four times a second, too seldom for short words; this runs every frame while playing.
   function loop() {
@@ -287,7 +301,7 @@
       resumeAt = pos;
     }
     showTime(pos);
-    if (items.length) light(pos);
+    if (items.length) light(pos, true);
   }
   function position() {
     return media && media.readyState >= 1 ? media.currentTime : resumeAt;

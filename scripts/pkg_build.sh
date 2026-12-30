@@ -1,5 +1,5 @@
 #!/bin/bash
-# One full build_site.py at a time on the Mini (8 GB RAM; 2026-10-06 disk-full crash).
+# One full build_site.py at a time. Check the volume that holds the package.
 # Usage: scripts/pkg_build.sh <ROOT/outputs/pkg-NAME/dist> <log-file>
 # Agents and test runs build here, never into dist/ (ship.sh owns that).
 # Waits up to 45 min for outputs/build.lock (held via scripts/ship_lock.py until this
@@ -14,7 +14,7 @@ until out="$(python3 "$ROOT/scripts/ship_lock.py" "$ROOT/outputs/build.lock" "$$
   [ "$SECONDS" -ge "$deadline" ] && { echo "BUILD LOCK TIMEOUT after 45 min: $out"; exit 2; }
   sleep 15
 done
-free_gb() { python3 -c 'import shutil; print(shutil.disk_usage("/System/Volumes/Data").free // 2**30)' 2>/dev/null; }
+free_gb() { python3 -c 'import shutil, sys; print(shutil.disk_usage(sys.argv[1]).free // 2**30)' "$ROOT/outputs" 2>/dev/null; }
 gb="$(free_gb)"
 # Space that cannot be read counts as low (same floor as build_site.py and ship.sh).
 if ! [[ "$gb" =~ ^[0-9]+$ ]] || [ "$gb" -lt 15 ]; then echo "DISK LOW: ${gb:-unknown} GB free. Stop and tell the parent."; exit 3; fi

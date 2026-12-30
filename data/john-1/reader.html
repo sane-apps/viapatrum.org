@@ -45,7 +45,8 @@ h2:focus-visible{outline:0}
 #bg i{position:absolute;inset:0;opacity:0;transition:opacity 1.8s;background-size:100% 100%;animation:breathe 26s ease-in-out infinite alternate}
 #bg i.on{opacity:1}
 #bg .s2{background-image:url(@jordan@)}
-#bg .s0,#bg .s1,#bg .s3,#bg .s4{background-image:url(@illumination@);background-size:201% 201%}
+:root{--illumination:url(@illumination@)}
+#bg .s0,#bg .s1,#bg .s3,#bg .s4{background-image:var(--illumination);background-size:201% 201%}
 #bg .s1{background-position:100% 0}#bg .s3{background-position:0 100%}#bg .s4{background-position:100% 100%}
 @keyframes breathe{to{transform:scale(1.018)}}
 #glass{position:fixed;z-index:-1;top:0;bottom:0;left:0;width:calc(100% - var(--panel));display:flex;justify-content:center}
@@ -192,9 +193,15 @@ details.c summary:hover strong{color:var(--rust)}
 @media(max-width:1000px) and (min-width:761px){
  #dock{grid-template-columns:38fr 62fr}#study-b .chev,#find .sq{display:none}#scrub,#wave{width:84px}#voice-pop{left:auto;right:0}
 }
-/* phone: plain paper, compact dock */
+/* On a phone, the panorama opens above the reading and continues under the text. */
 @media(max-width:760px){
- #bg,#glass{display:none}:root{--col:100%}
+ :root{--col:100%}
+ #bg{top:48px;height:100%;overflow:hidden}
+ #bg i{top:0;height:100%;background-size:cover;background-position:center}
+ #bg .s0,#bg .s1,#bg .s3,#bg .s4{background-size:auto 201%}
+ #glass::before{background:rgba(255,249,240,.71)}
+ main::before{content:"";display:block;margin-top:52px;height:min(52vw,28svh);background:var(--illumination) 0 0/201% 201%;mask-image:linear-gradient(#000 56%,transparent)}
+ .pas:first-of-type .read-head{padding-top:12px}
  .pas{padding:0 22px 96px}
  .read-head{margin-bottom:30px}
  .txt{font-size:calc(19px*var(--read))}

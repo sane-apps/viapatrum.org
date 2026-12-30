@@ -30,6 +30,7 @@ import games_page  # noqa: E402  (/games/: every game, owner 2026-10-06)
 import ask_page  # noqa: E402  (/ask/: answers in the writers' own sentences, owner 2026-10-06)
 import creeds_page  # noqa: E402  (/creeds/: creeds timeline + church cards, owner 2026-10-06)
 import john_page  # noqa: E402  (/scripture/john/1/read/: the painted John 1 reader)
+import paintings  # noqa: E402
 import paradise_lost_page  # noqa: E402  (/paradise-lost/: Milton in modern English, Finished Edition Standard)
 import sitemaps  # noqa: E402
 import shakespeare_page  # noqa: E402  (/shakespeare/: Shakespeare sonnets in modern English)
@@ -319,6 +320,11 @@ ICON_GAMES = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true
 YOUTUBE_BADGE = vp_badge(YOUTUBE_URL, ICON_YOUTUBE, "Watch on", "YouTube", cls="yt-badge", external=True)
 LISTEN_BADGE = vp_badge("/listen/", ICON_LISTEN, "Read aloud", "Listen")
 GAMES_BADGE = vp_badge("/games/", ICON_GAMES, "Play", "Games")
+# The gold cross of the John 1 page: the wordmark in the header, and the seal between the day's verse and its Father.
+CROSS = ('<svg class="vp-cross" viewBox="0 0 40 24" aria-hidden="true" focusable="false">'
+         '<path d="M19 1h2v6h6v2h-6v13h-2V9h-6V7h6Z" fill="currentColor"/>'
+         '<path d="M16 4l-3-3m11 3 3-3M16 12l-3 3m11-3 3 3M4 6l2 2-2 2-2-2zm32 0 2 2-2 2-2-2z" '
+         'fill="none" stroke="currentColor"/></svg>')
 SITE_TAG = "The way of the Church Fathers, in their own words. Modern English translations, free to read and hear."
 BASE = ""
 
@@ -892,10 +898,9 @@ def daily_rows_in_library(rows: list[dict]) -> list[dict]:
 
 
 def daily_read_button(r: dict) -> str:
-    """The home card's first button: into the book at the passage when it is in the library."""
-    if r.get("rh"):
-        return f'<a class="btn primary vp-daily-h" href="{escape(r["rh"])}">Keep reading this book</a>'
-    return f'<a class="btn primary vp-daily-h" href="{escape(r["h"])}">Read the passage</a>'
+    """The home card's source line: the citation, linked into the book at the passage when it is in the library."""
+    label = r.get("c") or ("Keep reading this book" if r.get("rh") else "Read the passage")
+    return f'<a class="vp-daily-h vp-daily-c" href="{escape(r.get("rh") or r["h"])}">{escape(label)}</a>'
 
 
 def daily_quote_html(cls: str, text: str) -> str:
@@ -7200,7 +7205,7 @@ VIA_PATRUM_ORG = {
 
 # The main navigation, in order. A page can leave out a link its own body
 # already gives (the home page shows Listen and Games up front, owner 2026-10-18).
-NAV_LINKS = (("works", "Works"), ("authors", "Fathers"), ("scripture", "Scripture"),
+NAV_LINKS = (("scripture", "Scripture"), ("works", "Works"), ("authors", "Fathers"),
              ("explore", "Timeline"), ("listen", "Listen"), ("games", "Games"))
 
 
@@ -7348,9 +7353,8 @@ def layout(
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">
 {jsonld_html(crumb, jsonld)}
-<link rel="preload" href="/assets/fonts/literata-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/source-sans-3-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/cormorant-garamond-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/john-1/instrumentserif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/john-1/instrumentsans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v={ASSET_VER}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_VER}">
 <link rel="icon" href="/assets/favicon.svg?v={ASSET_VER}" type="image/svg+xml">
@@ -7360,7 +7364,7 @@ def layout(
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Via Patrum home">Via <span class="brand-p">Patrum</span></a>
+    <a class="brand" href="/" aria-label="Via Patrum home">{CROSS}<span>Via <span class="brand-p">Patrum</span></span></a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
       {"".join(f'<a href="/{k}/"{nav_cls(k)}>{lbl}</a>' for k, lbl in NAV_LINKS if k not in nav_omit)}
@@ -7378,6 +7382,7 @@ def layout(
     </div>
   </div>
 </header>
+<!--VP_SCENE-->
 {crumbs}
 <main id="main" class="main" tabindex="-1">
 {body}
@@ -7390,7 +7395,7 @@ def layout(
     </div>
     <nav aria-label="Read">
       <h2>Read</h2>
-      <ul><li><a href="/works/">Works</a></li><li><a href="/authors/">Fathers</a></li><li><a href="/scripture/">Scripture</a></li><li><a href="/explore/">Timeline</a></li><li><a href="/listen/">Listen</a></li><li><a href="/games/">Games</a></li><li><a href="/paradise-lost/">Paradise Lost</a></li><li><a href="/shakespeare/">Shakespeare</a></li>{'<li><a href="/downloads/">Downloads</a></li>' if LIBRARY else ''}</ul>
+      <ul>{"".join(f'<li><a href="/{k}/">{lbl}</a></li>' for k, lbl in NAV_LINKS)}<li><a href="/topics/">Topics</a></li><li><a href="/paradise-lost/">Paradise Lost</a></li><li><a href="/shakespeare/">Shakespeare</a></li>{'<li><a href="/downloads/">Downloads</a></li>' if LIBRARY else ''}</ul>
     </nav>
     <nav aria-label="About the library">
       <h2>About</h2>
@@ -7450,6 +7455,8 @@ def write(path: Path, html: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".html" and path.is_relative_to(DIST):
         route = "/" + path.relative_to(DIST).as_posix().removesuffix("index.html")
+        if "<!--VP_SCENE-->" in html:
+            html = html.replace("<!--VP_SCENE-->", paintings.scene(route, html), 1)
         html = html.replace(f"{SITE_ORIGIN}/__ROUTE__", f"{SITE_ORIGIN}{escape(route)}")
         if path.name == "404.html":
             # An error page has no address of its own to claim.
@@ -9419,6 +9426,9 @@ def pages_headers() -> str:
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+/assets/scenes/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /assets/covers/*
   Cache-Control: public, max-age=604800
 
@@ -10325,25 +10335,27 @@ def build() -> None:
 
     def daily_card(r: dict | None) -> str:
         if not r:
-            return ""
+            return '<h1 class="vh">Via Patrum</h1>'
+        has_sc = bool(r.get("sr") and r.get("sv"))
+        # site.js turns the label into the reader's own date once it has that day's pair.
         return (
             f'<div class="vp-today-card" data-daily>'
-            f'<p class="eyebrow">Today · <span class="vp-daily-topic">{escape(r["t"])}</span></p>'
-            f'<blockquote class="vp-quote"><p>{daily_quote_html("vp-daily-q", r["q"])}</p></blockquote>'
-            f'<p class="vp-who"><strong class="vp-daily-a">{escape(r["a"])}</strong>'
-            f' · <span class="vp-daily-d">{escape(r["d"])}</span> · <span class="vp-daily-c">{escape(r["c"])}</span></p>'
-            f'<div class="vp-actions">{daily_read_button(r)}'
-            f'<a class="btn vp-daily-th" href="{escape(r["th"])}">What other Fathers said</a></div>'
-            # Today's Scripture (owner 2026-10-23): a way into the Scripture reader from the home page.
-            f'<div class="vp-sc" data-daily-sc{"" if r.get("sr") else " hidden"}>'
+            f'<div class="vp-sc" data-daily-sc>'
             f'<p class="eyebrow vp-sc-label">Today&rsquo;s Scripture</p>'
-            f'<blockquote class="vp-quote vp-sc-q"><p>{daily_quote_html("vp-sc-v", r.get("sv", ""))}</p></blockquote>'
-            f'<p class="vp-who"><span class="vp-sc-r">{escape(r.get("sr", ""))}</span> · BSB</p>'
+            f'<h1 class="vp-sc-ref"><a class="vp-sc-r vp-sc-h" href="{escape(r.get("sh") or "/scripture/")}">'
+            f'{escape(r.get("sr") or "Scripture")}</a></h1>'
+            f'<blockquote class="vp-quote vp-sc-q"{"" if has_sc else " hidden"}>'
+            f'<p>{daily_quote_html("vp-sc-v", r.get("sv", ""))} <abbr class="vp-bsb" title="Berean Standard Bible">BSB</abbr></p></blockquote>'
+            f'</div>'
+            f'<div class="vp-seal">{CROSS}</div>'
+            f'<h2 class="vp-byline"><span class="vp-daily-a">{escape(r["a"])}</span> '
+            f'<span class="vp-daily-d">{escape(r["d"])}</span></h2>'
+            f'<blockquote class="vp-quote"><p>{daily_quote_html("vp-daily-q", r["q"])}</p></blockquote>'
+            f'<p class="vp-source">{daily_read_button(r)}</p>'
+            f'<div class="vp-daily-more"><p><span class="vp-daily-topic">{escape(r["t"])}</span> '
+            f'<a class="vp-daily-th" href="{escape(r["th"])}">What other Fathers said</a></p>'
             # The day's chapters from the reading calendar (site.js fills it; empty and hidden without it).
-            f'<div class="vp-actions vp-rd" data-daily-rd hidden></div>'
-            f'<div class="vp-actions"><a class="btn vp-sc-h" href="{escape(r.get("sh", "/scripture/"))}">'
-            f'Read <span class="vp-sc-ch">{escape(r.get("sch", ""))}</span> with the Fathers &rarr;</a></div>'
-            f"</div>"
+            f'<ul class="vp-rd" data-daily-rd hidden></ul></div>'
             f"</div>"
         )
 
@@ -10423,13 +10435,16 @@ def build() -> None:
     (DIST / "data").mkdir(exist_ok=True)
     (DIST / "data" / "daily.json").write_text(json.dumps(daily[:400], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+    # The day's verse and the Father who answers it come first (owner 2026-12-29); everything else sits below.
     # One focus (owner 2026-10-18): listen, YouTube, the app, games, each its own way in. Since 2026-11-04 they are
     # one row of four badges, one link each (owner: "make it all look cohesive"). Every other way in
-    # (Works, Fathers, Topics, Scripture, Timeline, Downloads) is in the menu once.
+    # (Works, Fathers, Scripture, Timeline, Downloads) is in the menu once; Topics is in the footer.
     home = f"""
 <div class="vp-home">
+<section class="vp-daily" aria-label="Today’s reading">{daily_card(first_daily)}</section>
+
 <section class="vp-hero">
-  <h1>The Way of the Fathers</h1>
+  <h2>The Way of the Fathers</h2>
   <p class="vp-verse">Stand by the roads, and look, and ask for the ancient paths, where the good way is; and walk in it. <cite class="vp-verse-ref">Jeremiah 6:16</cite></p>
   <form class="vp-ask" action="/ask/" method="get" role="search">
     <input id="home-q" name="q" type="search" maxlength="300" aria-label="Ask what the Fathers said" placeholder="{escape(hint_first)}" data-hints="{escape(json.dumps(hints, ensure_ascii=False))}" autocomplete="off">
@@ -10443,12 +10458,9 @@ def build() -> None:
   </ul>
 </section>
 
-<section class="vp-today" aria-label="Start reading">
-  <div>{daily_card(first_daily)}</div>
-  <div class="vp-shelf">
-    <h2 class="vp-section-label">Start with these</h2>
-    <ol>{''.join(shelf_items)}</ol>
-  </div>
+<section class="vp-shelf">
+  <h2 class="vp-section-label">Start with these</h2>
+  <ol>{''.join(shelf_items)}</ol>
 </section>
 
 <section class="vp-mission">
@@ -12153,9 +12165,9 @@ def build() -> None:
                     f'Psalm&nbsp;{c} is our {_ours_txt}. See also '
                     f'{", ".join(_links[:-1]) + " and " + _links[-1] if len(_links) > 1 else _links[0]}.</p>'
                 )
-            lede = (
-                f"{plural(len(rows), 'passage')} by {plural(len(writers), 'writer')} {'comments' if len(rows) == 1 else 'comment'} on this chapter. Marked verses are the ones they cite; select one to read what they said."
-                if rows else "No passage in the library cites this chapter yet."
+            study = (
+                '<button type="button" class="bx-study" aria-controls="desk" aria-expanded="false" hidden>Commentary</button>'
+                if spans and rows else ""
             )
             for key, tb in bibles.items():
                 if key == "bsb":
@@ -12182,13 +12194,11 @@ def build() -> None:
                     f"{ref_name(book)} {c} in the Church Fathers",
                     f"""<div class="bx" data-bx>
 <header class="bx-head">
-  <p class="eyebrow"><a href="/scripture/{bslug}/">{escape(book_name(book))}</a></p>
-  <h1>{escape(ref_name(book))} {c}{lxx_head} <span class="bx-h-sub">with the Church Fathers</span></h1>
+  <h1>{escape(ref_name(book))} {c}{lxx_head} <span class="vh">with the Church Fathers</span></h1>
   {ch_label_html}
-  <p class="lede">{lede}</p>
   {f'<p><a class="btn primary" href="{john_page.URL}#john-1-1-18">Open the painted reader and listen</a></p>' if listen_bar and (book, c) == ("John", 1) else ''}
   {psalm_note}
-  <div class="bx-tools"{f' data-yv-key="{escape(yv_key)}"' if yv_key else ''}><div class="bx-tr" role="group" aria-label="Bible translation">{chap_tr_buttons}</div>{nav}</div>
+  <div class="bx-tools"{f' data-yv-key="{escape(yv_key)}"' if yv_key else ''}><div class="bx-tr" role="group" aria-label="Bible translation">{chap_tr_buttons}</div>{study}{nav}</div>
   <p class="bx-tr-credit" aria-live="polite" hidden></p>
 </header>
 <div class="bx-grid">

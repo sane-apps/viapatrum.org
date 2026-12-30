@@ -3,8 +3,25 @@
    would rubricate, lapis blue for anything you can click, gold for § marks.
    Old token names (--navy, --cream, --gold-*) stay as aliases so older rules
    keep working in both themes. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url(/assets/fonts/john-1/instrumentserif.ttf) format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url(/assets/fonts/john-1/instrumentsans.ttf) format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gentium Book Plus";
+  src: url(/assets/fonts/john-1/gentiumbookplus.ttf) format("truetype");
+  font-display: swap;
+}
 :root {
   color-scheme: light dark;
+  --glass: rgba(255, 249, 239, .66);
+  --sheen: rgba(255, 251, 243, .045);
   --paper: #f8f6f0;
   --leaf: #fffefa;
   --paper-2: #f0ebdf;
@@ -26,15 +43,18 @@
   --gold-bright: var(--rubric);
   --gold-soft: var(--gold);
   --stage: var(--leaf);
-  --font-display: "Cormorant Garamond", "Cormorant Fallback", "EB Garamond", Garamond, Georgia, serif;
-  --font-read: "Literata", Georgia, "Times New Roman", serif;
-  --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-read: "Gentium Book Plus", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
   --max: 72rem;
   --measure: 40rem;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
+    --glass: rgba(13, 21, 34, .8);
+    --art-shade: #04132952;
+    --sheen: rgba(13, 21, 34, .05);
     --paper: #15120e; --leaf: #1d1914; --paper-2: #2a241c;
     --ink: #ece4d4; --ink-soft: #bcb09b; --rule: #3a3329;
     --gold: #d8b45f; --gold-deep: #93b2ef; --rubric: #e2685a; --lapis: #93b2ef;
@@ -44,6 +64,9 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --glass: rgba(13, 21, 34, .8);
+  --art-shade: #04132952;
+  --sheen: rgba(13, 21, 34, .05);
   --paper: #15120e; --leaf: #1d1914; --paper-2: #2a241c;
   --ink: #ece4d4; --ink-soft: #bcb09b; --rule: #3a3329;
   --gold: #d8b45f; --gold-deep: #93b2ef; --rubric: #e2685a; --lapis: #93b2ef;
@@ -75,6 +98,121 @@ body {
   min-height: 100vh;
 }
 
+/* A sharp view at the edges, one fixed sheet of glass behind the reading.
+   Keep the filter off the scrolling text, sticky commentary and audio controls. */
+body:has(> .vp-art) { isolation: isolate; }
+/* Keep small print legible even over the darkest and lightest edges of a painting. */
+@supports (color: light-dark(black, white)) {
+  .vp-art ~ :is(.main, .crumbs) {
+    --gold: light-dark(#49320c, #dab75d);
+    --lapis: light-dark(#133571, #9dc4ff);
+    --rubric: light-dark(#720f0b, #ffa394);
+    --ink-soft: light-dark(#42362a, #d0bda1);
+    --verified: light-dark(#123f26, #84d6b2);
+    --gold-deep: var(--lapis);
+    --affirm: var(--lapis);
+    --partly: var(--gold);
+    --deny: var(--rubric);
+  }
+}
+.vp-art { height: 0; position: relative; }
+.vp-view {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--paper);
+}
+.vp-art img {
+  display: block;
+  position: absolute;
+  /* Keep the focal point still as the crop grows beyond the 1.2% drift margin. */
+  --crop: calc(1.024 * (var(--framing, 1) - 1));
+  left: calc(-1.2% - var(--crop) * var(--focus-x));
+  top: calc(-1.2% - var(--crop) * var(--focus-y));
+  width: calc(102.4% * var(--framing, 1));
+  height: calc(102.4% * var(--framing, 1));
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--focus-x) var(--focus-y);
+}
+.vp-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  max-width: var(--max);
+  margin-inline: auto;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  /* Dim the edges at night without hiding the scene behind the text. */
+  box-shadow: inset 1px 0 #fff5, inset -1px 0 #fff5, 0 0 2rem #20150c14, 0 0 0 50vw var(--art-shade, transparent);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vp-view::after {
+    background: linear-gradient(90deg, transparent, var(--sheen) 18% 82%, transparent), var(--glass);
+    -webkit-backdrop-filter: blur(6px) saturate(1.12);
+    backdrop-filter: blur(6px) saturate(1.12);
+  }
+}
+.vp-panorama { display: none; }
+.vp-art-toggle {
+  position: fixed;
+  left: max(0.5rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #fff8;
+  background: #17284ac9;
+  color: #fffbf2;
+  cursor: pointer;
+  line-height: 0;
+  transition: background 0.3s;
+}
+.vp-art-toggle:hover, .vp-art-toggle:focus-visible { background: #17284a; }
+.vp-art-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.vp-art:not(.is-paused) path:last-child, .vp-art.is-paused path:first-child { display: none; }
+@media (min-width: 981px) {
+  body:has(> .vp-art):not(.home) { --max: min(72rem, 80vw); }
+  body:has(> .vp-art):has(.excerpt-page) { --max: 48rem; }
+  body:has(> .vp-art):has(.bx) { --max: min(54rem, 84vw); }
+  body:has(> .vp-art) > :is(.main,.crumbs) { padding-inline: clamp(2rem, 4vw, 4.5rem); }
+}
+@media (max-width: 980px) {
+  /* The whole composition fits above the text. It fades into the enlarged view below. */
+  .vp-art { height: clamp(6rem, 32vw, 12rem); }
+  .home .vp-art { height: min(51vw, 30svh, 17rem); }
+  .vp-panorama {
+    display: block;
+    position: absolute;
+    inset: 0 0 -1rem;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+  .vp-panorama::after { content: ""; position: absolute; inset: 0; background: var(--art-shade, transparent); }
+  .vp-art-toggle { position: absolute; inset: 0.65rem 0.8rem auto auto; }
+  .vp-view::after { max-width: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vp-art img { animation: vp-drift 28s ease-in-out infinite alternate paused; }
+  .vp-art.is-moving img { animation-play-state: running; }
+  .vp-art img + img { animation-name: vp-drift, vp-dissolve; animation-duration: 28s, 1.8s; animation-iteration-count: infinite, 1; }
+  .vp-art:not(.is-moving) img + img { animation-play-state: paused, running; }
+  .vp-daily { animation: vp-unfold 1.1s cubic-bezier(.2,.7,.2,1); }
+  @keyframes vp-drift { to { translate: 0.8% -0.6%; } }
+  @keyframes vp-dissolve { from { opacity: 0; } }
+  @keyframes vp-unfold { from { opacity: 0.4; translate: 0 0.6rem; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vp-art-toggle { display: none; }
+}
+@media print, (forced-colors: active) {
+  .vp-art { display: none; }
+}
+
 .skip {
   position: absolute;
   left: -999px;
@@ -104,24 +242,6 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-}
-.brand {
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: 1.35rem;
-  color: var(--gold-bright);
-  text-decoration: none;
-  letter-spacing: -0.02em;
-}
-.brand small {
-  display: block;
-  font-family: var(--font-body);
-  font-weight: 550;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--cream);
-  opacity: 0.85;
 }
 .site-nav {
   display: flex;
@@ -689,7 +809,7 @@ details summary { cursor: pointer; font-weight: 650; }
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: -0.01em;
-  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  color: var(--ink-soft);
 }
 .reader-mast .meta {
   margin: 0;
@@ -1494,13 +1614,10 @@ details.toc-group .toc {
     background: var(--navy);
     backdrop-filter: none;
   }
-  .site-nav a { color: var(--cream); }
-  .site-nav a.is-active { color: var(--gold-bright); }
   .site-nav .support {
     color: var(--navy);
     background: var(--gold-bright);
   }
-  .brand { color: var(--gold-bright); }
   .eyebrow,
   .help-option .n,
   .crumbs a {
@@ -1917,7 +2034,7 @@ h1, h2, h3,
 .main > h1, .hero h1, .split h2, .main > section > h2,
 .reader-mast h1, .excerpt-page h1, .work-section h1, .help-option h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -1933,20 +2050,25 @@ h1, h2, h3,
   border-bottom: 1px solid var(--rule);
   backdrop-filter: saturate(1.2) blur(6px);
 }
-.header-inner { padding: 0.65rem 1.25rem; gap: 0.75rem 1.05rem; flex-wrap: nowrap; align-items: center; }
+/* The header and footer keep the full width on Home, where --max is the reading column's. */
+.site-header, .site-footer { --max: 72rem; }
+.header-inner { max-width: 90rem; padding: 0.65rem clamp(1rem, 3vw, 3.5rem); gap: 0.75rem 1.05rem; flex-wrap: nowrap; align-items: center; }
+/* The John 1 wordmark: gold cross, lapis Via, rubric Patrum. */
 .brand {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: 0.01em;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  flex: none;
+  white-space: nowrap;
+  color: var(--lapis);
+  font: 400 clamp(1.6rem, 2.1vw, 2.1rem)/1 var(--font-display);
+  text-decoration: none;
 }
 .brand .brand-p { color: var(--rubric); }
-.brand small { display: none; }
+.brand .vp-cross { width: 1.15em; height: auto; flex: none; color: var(--gold); }
 .brand:hover, .brand:focus-visible { color: var(--ink); }
-.site-nav { gap: 0.2rem 0.95rem; flex: 0 1 auto; flex-wrap: nowrap; white-space: nowrap; }
-.site-nav a { color: var(--ink); font-weight: 600; font-size: 0.97rem; }
+.site-nav { gap: 0.2rem clamp(0.95rem, 1.7vw, 2rem); flex: 0 1 auto; flex-wrap: nowrap; white-space: nowrap; margin-left: auto; }
+.site-nav a { color: var(--lapis); font-weight: 500; font-size: 0.97rem; }
 .site-nav a.is-active, .site-nav a[aria-current="page"] {
   color: var(--rubric);
   text-decoration: none;
@@ -1979,15 +2101,14 @@ h1, h2, h3,
   cursor: pointer;
 }
 .theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--ink); }
-/* Downloads (free), always in reach: a button beside
+/* Downloads (free), always in reach: a plain link beside
    search, not a nav section. The current page gets a ring, never an underline. */
-.dl-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.85rem; border-radius: 999px;
-  font-size: 0.85rem; font-weight: 650; white-space: nowrap; text-decoration: none;
-  background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
-.dl-btn:hover, .dl-btn:focus-visible { background: var(--paper); color: var(--ink); }
+.dl-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.4rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 500; white-space: nowrap; text-decoration: none; color: var(--rubric); }
+.dl-btn:hover, .dl-btn:focus-visible { color: var(--ink); }
 .dl-btn.is-active { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--rubric); }
-/* Donate (GitHub Sponsors): the site's primary button, solid ink like
-   .dl-btn, and the last item in the header tools so it sits at the far
+/* Donate (GitHub Sponsors): the site's primary button, solid ink,
+   and the last item in the header tools so it sits at the far
    right of the header (restored 2026-11-09; restyled the same day, the
    first restore's rubric fill read as a sticker, not a button). On
    phones it rides in the Menu as .nav-donate with the same ink look. */
@@ -2046,11 +2167,11 @@ h1, h2, h3,
   margin: 0 0 0.5rem;
 }
 .footer-inner ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
-.footer-mark { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: 0 0 0.3rem; }
+.footer-mark { font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; color: var(--lapis); margin: 0 0 0.3rem; }
 .footer-mark span { color: var(--rubric); }
 .footer-fine { max-width: var(--max); margin: 1.5rem auto 0; font-size: 0.85rem; }
 
-/* Reading text: Literata, generous leading. */
+/* Reading text */
 .reader p, .body p, .excerpt-page .body p, .work-section .body p {
   font-family: var(--font-read);
   font-size: 1.08rem;
@@ -2059,25 +2180,45 @@ h1, h2, h3,
 .reader .vnum { color: var(--gold); }
 
 .reader-head .reader-title { font-family: var(--font-display); font-weight: 600; }
-.topic-lead, .vp-quote { font-family: var(--font-read); }
+.topic-lead { font-family: var(--font-read); }
 .reader-mast { text-align: left; }
 .reader-mast .meta { color: var(--ink-soft); }
 .au-mark { color: var(--lapis); font-weight: 650; white-space: nowrap; }
 .au-mark::before { content: "♪ "; }
 
 /* ---- Home ---------------------------------------------------------------- */
-.vp-home { display: grid; gap: 2.25rem; padding-top: 0.75rem; }
-.vp-hero { text-align: center; display: grid; gap: 0.85rem; justify-items: center; padding: 1.15rem 0 0.25rem; }
-.vp-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.6vw, 3.55rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  margin: 0;
-  max-width: none;
-  text-wrap: balance;
-}
+/* Home's column. .main and .vp-home stay transparent: the page's scene sits behind them. */
+.home { --max: 54rem; }
+.vp-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: 0.75rem; }
+
+/* The day's verse, then the Father who quotes it. */
+.vp-daily { width: 100%; max-width: 43rem; margin-inline: auto; text-align: center;
+  font: 400 clamp(1.25rem, 2.1vw, 1.8rem)/1.4 var(--font-read); color: var(--ink); }
+.vp-daily .eyebrow { color: var(--gold); font-weight: 600; margin: 0; }
+.vp-sc-ref { font: 400 clamp(2.8rem, 6.5vw, 5.4rem)/1.05 var(--font-display); letter-spacing: -0.02em; margin: 0.35em 0 0.3em; }
+.vp-sc-ref a { color: var(--lapis); text-decoration: none; }
+.vp-sc-ref a:hover, .vp-sc-ref a:focus-visible { color: var(--rubric); }
+.vp-quote, .vp-quote p { margin: 0; text-wrap: pretty; overflow-wrap: break-word; }
+.vp-bsb { font: 500 0.8rem var(--font-body); letter-spacing: 0.1em; color: var(--ink-soft); text-decoration: none; }
+.vp-seal { display: flex; align-items: center; gap: 0.6rem; width: 44%; margin: 2.2rem auto; color: var(--gold); }
+.vp-seal .vp-cross { width: clamp(2rem, 4.2vw, 3.4rem); height: auto; flex: none; }
+.vp-seal::before, .vp-seal::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: 0.55; }
+.vp-byline { font: 400 clamp(2rem, 3.4vw, 2.8rem)/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--rubric); margin: 0 0 0.35em; }
+.vp-daily-d { display: block; font: 500 0.95rem/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-soft); }
+.vp-byline + .vp-quote { font-size: 0.92em; }
+.vp-daily .vp-long { font-size: 0.82em; line-height: 1.48; text-align: left; }
+.vp-source, .vp-daily-more { font: 500 1rem/1.5 var(--font-body); color: var(--ink-soft); }
+.vp-source { margin: 0.9rem 0 0; }
+.vp-source a, .vp-daily-more a { color: var(--lapis); text-underline-offset: 0.25em; }
+.vp-source a:hover, .vp-source a:focus-visible, .vp-daily-more a:hover, .vp-daily-more a:focus-visible { color: var(--rubric); }
+.vp-daily-more { margin-top: 1.8rem; font-size: 0.92rem; }
+.vp-daily-more p { margin: 0; }
+.vp-daily-th { margin-left: 0.4rem; }
+.vp-rd { list-style: none; margin: 0.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem; }
+.vp-rd a, .vp-rd span { display: inline-flex; align-items: center; min-height: 44px; }
+
+.vp-hero { text-align: center; display: grid; gap: 0.75rem; justify-items: center; padding-top: 2.2rem; border-top: 1px solid var(--rule); }
+.vp-hero h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 400; line-height: 1.08; margin: 0; }
 .vp-hero .vp-verse {
   font-family: var(--font-read);
   font-style: normal;
@@ -2145,33 +2286,11 @@ h1, h2, h3,
   text-decoration: none;
 }
 .vp-chips a:hover, .vp-chips a:focus-visible { border-color: var(--ink); text-decoration: none; }
-/* App Store link under the hero chips, and in the footer (owner 2026-10-16). Apple's badge, unaltered. */
-.vp-app { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.8rem;
-  margin: 1.1rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+/* App Store link on Home and in the footer (owner 2026-10-16). Apple's badge, unaltered. */
 .app-badge { display: inline-block; line-height: 0; border-radius: 7px; }
 .app-badge img { display: block; width: 120px; height: 40px; }
 .app-badge:focus-visible { outline: 2px solid var(--lapis); outline-offset: 3px; }
 .footer-inner .app-badge { margin-top: 0.6rem; }
-.vp-doors {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 1px;
-  background: var(--rule);
-  border: 1px solid var(--rule);
-}
-.vp-doors a {
-  display: grid;
-  gap: 0.25rem;
-  align-content: start;
-  background: var(--paper);
-  padding: 1.2rem 1.25rem 1.3rem;
-  color: var(--ink);
-  text-decoration: none;
-}
-.vp-doors a:hover, .vp-doors a:focus-visible { background: var(--leaf); text-decoration: none; }
-.vp-doors h2 { font-size: 1.6rem; margin: 0; }
-.vp-doors p { margin: 0; color: var(--ink-soft); }
-.vp-doors .go { color: var(--lapis); font-weight: 650; margin-top: 0.35rem; }
 .vp-section-label {
   font-family: var(--font-body);
   font-size: 0.78rem;
@@ -2181,19 +2300,7 @@ h1, h2, h3,
   font-weight: 700;
   margin: 0 0 0.7rem;
 }
-.vp-today { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-.vp-today-card { border-left: 3px solid var(--rubric); padding: 0.1rem 0 0.1rem 1.3rem; }
-.vp-quote { font-size: 1.32rem; line-height: 1.55; margin: 0.4rem 0 0.7rem; color: var(--ink); }
-.vp-who { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
-.vp-who strong { color: var(--ink); }
-.vp-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-.vp-actions .btn { padding: 0.4rem 1rem; font-size: 0.92rem; }
-.vp-sc { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
-.vp-sc[hidden], .vp-sc [hidden], .vp-today-card .btn[hidden] { display: none; }
-.vp-rd { flex-wrap: wrap; }
-.vp-rd .vp-rd-plain { padding: 0.5rem 0.2rem; color: var(--ink-soft); }
-.vp-quote.vp-sc-q { font-size: 1.15rem; margin: 0.4rem 0 0.6rem; }
-.vp-shelf ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.vp-shelf ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 2rem; }
 .vp-shelf li { border-bottom: 1px dotted var(--rule); }
 .vp-shelf a {
   display: grid;
@@ -2207,49 +2314,15 @@ h1, h2, h3,
 .vp-shelf .t { font-family: var(--font-display); font-size: 1.22rem; font-weight: 600; line-height: 1.15; }
 .vp-shelf .s { grid-column: 1; color: var(--ink-soft); font-size: 0.85rem; }
 .vp-shelf .au-mark { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 0.8rem; }
-.vp-more { margin: 0.8rem 0 0; }
-
-/* The road: Fathers in date order. Scrolls sideways inside itself on phones. */
-.vp-road-wrap { overflow-x: auto; padding-bottom: 0.4rem; }
-.vp-road {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(6.6rem, 1fr);
-  position: relative;
-  min-width: 100%;
-}
-.vp-road::before {
-  content: "";
-  position: absolute;
-  left: 0; right: 0;
-  top: 1.05rem;
-  height: 2px;
-  background: var(--rule);
-}
-.vp-road li { position: relative; text-align: center; padding: 0 0.25rem; }
-.vp-road a { display: grid; justify-items: center; gap: 0.15rem; color: var(--ink); text-decoration: none; padding-top: 0.3rem; }
-.vp-road .dot {
-  width: 1.05rem; height: 1.05rem; border-radius: 50%;
-  background: var(--paper); border: 2px solid var(--ink);
-  position: relative; z-index: 1;
-}
-.vp-road li.has-works .dot { background: var(--rubric); border-color: var(--rubric); }
-.vp-road .n { font-weight: 650; font-size: 0.86rem; line-height: 1.2; margin-top: 0.3rem; }
-.vp-road .d { font-size: 0.75rem; color: var(--ink-soft); }
-.vp-road a:hover .n, .vp-road a:focus-visible .n { color: var(--lapis); }
-.vp-road-note { font-size: 0.85rem; color: var(--ink-soft); margin: 0.5rem 0 0; }
-.vp-road-note .dot-key { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--rubric); vertical-align: -0.05rem; margin-right: 0.3rem; }
 .vp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2.5rem; }
-.play-promo, .vp-mission {
+.play-promo {
   background: var(--paper-2);
   padding: 1.4rem 1.5rem;
 }
 .play-promo h2, .vp-mission h2 { margin: 0 0 0.4rem; font-size: 1.7rem; }
 .play-promo p, .vp-mission p { margin: 0 0 0.9rem; }
-.vp-mission { border-left: 3px solid var(--rubric); }
+.vp-mission { border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+.vp-mission h2 { font-weight: 400; }
 
 /* ---- Father pages ---------------------------------------------------------- */
 .fa-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 2.5rem; align-items: start; }
@@ -2351,26 +2424,22 @@ h1, h2, h3,
 .fa-q-more { margin: 0 0 0.9rem 1rem; font-size: 0.92rem; }
 
 @media (max-width: 860px) {
-  .vp-today, .fa-page { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .fa-page { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 @media (max-width: 800px) {
   .site-header { position: relative; }
   .header-inner { padding: 0.6rem 1rem; }
   .site-nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 0 1rem; padding-top: 0; }
-  .site-nav a { color: var(--ink); white-space: nowrap; }
+  .site-nav a { white-space: nowrap; }
   .site-nav a.is-active, .site-nav a[aria-current="page"] { color: var(--rubric); }
   .header-tools { margin-left: auto; }
   .header-search input { width: 9.5rem; }
-  .brand { color: var(--ink); font-size: 1.45rem; }
   .btn.primary { background-color: var(--ink); color: var(--paper); }
   .mission .lede, .mission p { color: var(--ink); }
   .vp-home { gap: 2.4rem; }
-  .vp-hero { padding-top: 0.5rem; }
 }
 @media (max-width: 420px) {
   .header-search input { width: 6.2rem; font-size: 0.85rem; padding-inline: 0.7rem; }
-  .dl-btn { padding: 0 0.7rem; font-size: 0.8rem; }
-  .brand { font-size: 1.3rem; }
 }
 @media print {
   .site-header, .site-footer, .reader-rail, .reader-top, .theme-toggle { display: none !important; }
@@ -2594,31 +2663,39 @@ a.tl-pt:hover, a.tl-pt:focus-visible { background: color-mix(in srgb, var(--lapi
 .ls-list a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; color: var(--ink); text-decoration: none; }
 .ls-list a .c { color: var(--ink-soft); font-size: 0.82rem; white-space: nowrap; }
 .ls-list a:hover .t, .ls-list a:focus-visible .t { color: var(--lapis); }
-.vp-doors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 
 /* ---- Scripture reader: chapter text with the Fathers beside it ------------ */
 .sc-chap.quiet { background: var(--leaf); border-style: dashed; }
 .sc-chap.quiet .n { color: var(--ink-soft); font-weight: 500; }
-.bx-head { max-width: 60rem; }
-.bx-head h1 { margin: 0 0 0.3rem; }
-.bx-h-sub { font-size: 0.55em; color: var(--ink-soft); font-weight: 500; display: inline-block; }
-.bx-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.4rem; margin: 0.6rem 0 0; }
-.bx-tools .section-nav { margin: 0; flex: 1 1 22rem; }
-.bx-tr { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
-.bx-tr button { font: inherit; font-size: 0.85rem; font-weight: 650; padding: 0.35rem 0.85rem; border: 0; background: var(--leaf); color: var(--ink); cursor: pointer; min-height: 36px; }
-.bx-tr button + button { border-left: 1px solid var(--rule); }
-.bx-tr button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.bx-tr button:hover { background: var(--paper-2); }
-.bx-tr button[aria-pressed="true"]:hover { background: var(--ink); }
-.bx-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.2rem; align-items: start; margin: 1.6rem 0; }
-.bx-text { background: var(--leaf); border: 1px solid var(--rule); padding: 1.8rem 2rem; }
-.bx-text p { font-family: var(--font-read); font-size: 1.12rem; line-height: 1.8; margin: 0; }
+.bx { max-width: 42.5rem; margin-inline: auto; }
+.bx-head { text-align: center; }
+.bx-head h1 { margin: 0 0 0.3rem; font: 400 clamp(2.6rem, 5vw, 4.2rem)/1.08 var(--font-display); }
+.bx-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.65rem 1rem; margin-top: 1rem; }
+.bx-tools .section-nav { margin: 0; width: 100%; }
+.bx-tr { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+.bx-tr button, .bx-tr .bx-more, .bx-study {
+  font: 600 0.85rem var(--font-body);
+  padding: 0.35rem 0.55rem;
+  min-height: 38px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--lapis);
+  cursor: pointer;
+}
+.bx-tr button[aria-pressed="true"], .bx-tr .bx-more.is-on { border-bottom-color: var(--rubric); color: var(--rubric); }
+.bx-tr button:hover, .bx-tr .bx-more:hover, .bx-study:hover { background: var(--paper-2); }
+.bx-study { border: 1px solid var(--rule); border-radius: 2rem; padding-inline: 1rem; }
+.bx-study[aria-expanded="true"] { color: var(--paper); background: var(--lapis); }
+.bx-grid { margin: 1rem 0; }
+.bx-text { min-width: 0; padding: 0.6rem 0 1.8rem; }
+.bx-text p { font-family: var(--font-read); font-size: clamp(1.2rem, 1.55vw, 1.35rem); line-height: 1.8; margin: 0; }
 /* Sketch 9 (2026-10-06): one verse per line, text hangs past the number; a cited verse shows a
    filled badge on its number (darker = cited more), never an underline wall. */
 .bx-text .v { --hang: 2.15rem; display: block; padding: 0.05rem 0.3rem 0.05rem var(--hang); text-indent: calc(-1 * var(--hang) + 0.3rem); margin: 0 -0.3rem 0.3rem; border-radius: 4px; scroll-margin-top: 30vh; }
 .bx-text sup { display: inline-block; box-sizing: border-box; width: calc(var(--hang, 2.15rem) - 0.75rem); margin-right: 0.45rem; text-indent: 0; text-align: center; vertical-align: 0.12em; font-family: var(--font-body); font-size: 0.72rem; line-height: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gold); border-radius: 999px; }
 .bx-text .v.cited { cursor: pointer; }
-.bx-text .v.cited sup { color: var(--ink); background: color-mix(in srgb, var(--rubric) calc(14% + var(--heat, 0.5) * 46%), var(--leaf)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rubric) 55%, transparent); }
+.bx-text .v.cited sup { color: var(--ink); background: color-mix(in srgb, var(--rubric) calc(5% + var(--heat, 0.5) * 17%), transparent); }
 .bx-text .v.cited:hover { background: color-mix(in srgb, var(--rubric) 8%, transparent); outline: none; }
 .bx-text .v.cited:hover .vt { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--rubric) 70%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; }
 /* Kept apart from :hover: a browser without :has() drops the whole rule, not just this selector. */
@@ -2629,7 +2706,7 @@ a.tl-pt:hover, a.tl-pt:focus-visible { background: color-mix(in srgb, var(--lapi
 .bx-text .v-open { -webkit-user-select: none; user-select: none; }
 .bx-text .v.is-on { background: color-mix(in srgb, var(--rubric) 14%, transparent); }
 .bx-text .v.is-on sup { background: var(--rubric); color: var(--leaf); box-shadow: none; }
-.bx-desk { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow: auto; background: var(--leaf); border: 1px solid var(--rule); padding: 1.2rem 1.3rem; overscroll-behavior: contain; }
+.bx-desk { background: var(--leaf); border: 1px solid var(--rule); padding: 1.2rem 1.3rem; }
 .bx-desk h2 { font-size: 1.6rem; margin: 0 0 0.4rem; }
 .bx-desk h3 { font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 1.2rem 0 0.4rem; }
 .bx-desk .eyebrow { margin: 0 0 0.2rem; }
@@ -2666,63 +2743,61 @@ a.tl-pt:hover, a.tl-pt:focus-visible { background: color-mix(in srgb, var(--lapi
 .cm-src { font-size: 0.85rem; margin: 0.2rem 0 0; }
 .cm-src a { font-weight: 600; }
 .bx-credit { margin-top: 1rem; }
+.bx-desk.is-open {
+  position: fixed;
+  z-index: 60;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--leaf) 95%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px #18100b24;
+}
+.bx-desk.is-open .desk-close {
+  display: grid;
+  place-items: center;
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: -0.4rem -0.4rem 0 0;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--leaf);
+  color: var(--ink);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+@media (min-width: 1100px) {
+  body:has(.bx-desk.is-open) { --notes-space: min(36vw, 31rem); }
+  body:has(.bx-desk.is-open) > :is(.main,.crumbs), body:has(.bx-desk.is-open) .vp-view::after {
+    max-width: min(var(--max), 100% - var(--notes-space));
+    margin-inline: max(0px, (100% - var(--notes-space) - var(--max)) / 2) auto;
+  }
+  .bx-desk.is-open { inset: 5rem 1rem auto auto; width: calc(var(--notes-space) - 2rem); max-height: calc(100dvh - 6rem); border-radius: 1rem; }
+}
+@media (max-width: 1099px) {
+  html:has(.bx-desk.is-open) { --notes-height: 58dvh; scroll-padding-bottom: calc(var(--notes-height) + 1rem); }
+  body:has(.bx-desk.is-open) { padding-bottom: var(--notes-height); }
+  .bx-desk.is-open { inset: auto 0 0; max-height: var(--notes-height, 58dvh); border-radius: 14px 14px 0 0; padding-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px)); }
+  .bx:has(.bx-desk.is-open) .v { scroll-margin-top: var(--header-offset); }
+  .bx:has(.bx-desk.is-open):has(.bx-listen.is-on) :is(.v, .lw-on) { scroll-margin-top: calc(var(--header-offset) + 4.5rem); }
+}
 @media (max-width: 900px) {
-  .bx-grid { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
-  .bx-text { padding: 1.2rem 1.1rem; }
-  .bx-text p { font-size: 1.05rem; line-height: 1.75; }
-  .bx-desk { position: static; max-height: none; }
-  .bx-desk.is-verse {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: auto;
-    max-height: 62vh;
-    z-index: 60;
-    border-radius: 14px 14px 0 0;
-    border-bottom: 0;
-    padding-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -12px 32px -12px color-mix(in srgb, var(--ink) 45%, transparent);
-  }
-  .bx-desk.is-verse .desk-close {
-    display: grid;
-    place-items: center;
-    position: sticky;
-    top: 0;
-    float: right;
-    width: 2.4rem;
-    height: 2.4rem;
-    margin: -0.4rem -0.4rem 0 0;
-    border-radius: 50%;
-    border: 1px solid var(--rule);
-    background: var(--leaf);
-    color: var(--ink);
-    font-size: 1.4rem;
-    cursor: pointer;
-  }
+  .bx-text { padding: 0.6rem 0; }
+  .bx-text p { font-size: 1.15rem; line-height: 1.75; }
 }
 
 /* Works catalogue rows align with the page text; hover wash keeps its inset. */
 .author-catalog .author-link { padding: 0.9rem 0.5rem; }
 .works-empty { padding: 1rem 1.1rem; background: var(--paper-2); border-radius: 6px; margin: 1rem 0; }
 
-/* Unified 6-link bar stays strictly on one row on desktop (> 980px). */
-.brand { flex: none; white-space: nowrap; }
-
-.bx-tr { flex-wrap: wrap; }
 .bx-tr-credit { font-size: 0.8rem; color: var(--ink-soft); margin: 1.2rem 0 0; max-width: 46rem; }
-
-/* Eight translations: separate pills that wrap cleanly on small screens. */
-.bx-tr { border: 0; overflow: visible; gap: 0.3rem; }
-.bx-tr button { border: 1px solid var(--rule); border-radius: 999px; }
-.bx-tr button + button { border-left: 1px solid var(--rule); }
-/* More: the rest of the licensed translations, styled as one more pill. */
-.bx-tr .bx-more { font: inherit; font-size: 0.85rem; font-weight: 650; padding: 0.35rem 0.7rem; min-height: 36px; border: 1px solid var(--rule); border-radius: 999px; background: var(--leaf); color: var(--ink); cursor: pointer; }
-.bx-tr .bx-more.is-on { background: var(--ink); color: var(--paper); }
 
 /* Listen bar on a chapter (kjv_listen.py, bx-listen.js): the read-along
    player's look (.rdl-*), one row at the top of the text column. */
-.bx-listen { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.2rem; padding: 0.55rem 0.8rem; border: 1px solid var(--rule); border-radius: 0.6rem; background: var(--paper-2); }
+.bx-listen { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.2rem; padding: 0.55rem 0.8rem; border: 1px solid var(--rule); border-radius: 1rem; background: color-mix(in srgb, var(--leaf) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 /* Once playing, the bar stays in reach under the header (which scrolls away on phones). */
 .bx-listen.is-on { position: sticky; top: 4.5rem; z-index: 3; }
 @media (max-width: 800px) { .bx-listen.is-on { top: 0.5rem; } }
@@ -2807,13 +2882,6 @@ a.tl-pt:hover, a.tl-pt:focus-visible { background: color-mix(in srgb, var(--lapi
 .changes-what { display: block; color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.1rem; }
 .changes-empty, .changes-older { color: var(--ink-soft); }
 
-.vp-keep { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; margin: 1.2rem 0 0; padding: 1rem 1.2rem;
-  border: 1px solid var(--rule); border-radius: 12px; background: color-mix(in srgb, var(--gold) 7%, var(--leaf)); color: var(--ink); text-decoration: none; }
-.vp-keep-k { font: 650 0.78rem var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
-.vp-keep-t { font-family: var(--font-read); font-size: 1.02rem; flex: 1 1 22rem; }
-.vp-keep .go { font-weight: 650; color: var(--lapis); }
-.vp-keep:hover, .vp-keep:focus-visible { border-color: var(--ink-soft); text-decoration: none; }
-
 /* ---- Reading comfort on phones: tap targets, labels, short chrome ---------- */
 /* <button class="btn"> matches the <a class="btn"> next to it. */
 button.btn { font: inherit; font-weight: 650; cursor: pointer; }
@@ -2829,16 +2897,8 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
   .footer-inner ul { gap: 0; }
 }
 @media (max-width: 640px) {
-  /* Scripture chapter: get to the text sooner. The breadcrumb names the book,
-     and the chapter links repeat under the text. */
-  .bx-head .eyebrow { display: none; }
-  /* No line clamp: on a phone it cut the summary mid-word ("chapte…"). */
-  .bx-head .lede { font-size: 1rem; margin-bottom: 0.6rem; }
+  /* The chapter links repeat below the text. */
   .bx-tools .section-nav { display: none; }
-  /* Pills wrap to a second line: a hidden-scrollbar row hid CSB and NASB off
-     screen, and the browser gate fails on off-screen text (2026-10-06). */
-  .bx-tr { gap: 0.3rem 0.25rem; }
-  .bx-tr button { flex: 0 0 auto; padding: 0.35rem 0.7rem; }
   .sc-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc-book { padding: 0.65rem 0.75rem; }
   .sc-book .t { font-size: 1.15rem; }
@@ -2886,12 +2946,6 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
   margin-top: 1rem; padding-top: 0; border-top: 0;
 }
 
-/* ---- Home doors: six cards, 3 x 2 on desktop, 2 x 3 on tablets, one per row on phones */
-.vp-home .vp-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 52rem) { .vp-home .vp-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 34rem) { .vp-home .vp-doors { grid-template-columns: minmax(0, 1fr); } }
-.vp-home .vp-doors a { grid-template-rows: auto 1fr auto; }
-
 /* ---- Fathers page (/authors/): era groups, three to a line on desktop (P18 sketch 4) */
 .au-era { margin-top: 2.2rem; scroll-margin-top: 5rem; }
 .au-era-h {
@@ -2929,24 +2983,29 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
   .au-grid > li:nth-last-child(-n + 3):nth-child(3n + 1) ~ li { border-bottom: 0; }
 }
 
-/* Home road: stops with the Fathers; one line under it for later writers. */
-.vp-road-later { margin: 0.55rem 0 0; font-size: 0.92rem; }
-.vp-road-later a { color: var(--lapis); text-decoration: none; font-weight: 600; }
-.vp-road-later .k { color: var(--ink-soft); font-weight: 500; }
-.vp-road-later a:hover, .vp-road-later a:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
-
 
 /* ── Home + phone header, decluttered (owner 2026-10-18) ──────────────────
    Phones: one header row (brand, Menu, search, theme); the links open under
-   Menu. Home: the Ask box is the search, so the header search hides there. */
+   Menu. */
 .nav-dl { display: none; }
 .nav-donate { display: none; }
-@media (max-width: 980px) {
+@media (min-width: 801px) and (max-width: 980px) {
+  .header-inner { padding-inline: 0.7rem; gap: 0.65rem; }
+  .brand { font-size: 1.35rem; }
+  .site-nav { gap: 0.65rem; }
+  .site-nav a { font-size: 0.88rem; }
+  .header-tools { gap: 0.35rem; }
+  .header-search input { width: 6.75rem; }
+  .donate-btn { padding-inline: 0.5rem; }
+}
+@media (max-width: 800px) {
   .header-inner { flex-wrap: nowrap; align-items: center; gap: 0.5rem; position: relative; }
   .nav-toggle { display: inline-flex !important; align-items: center; min-height: 40px; padding: 0 0.85rem;
     border: 1px solid var(--rule, currentColor); border-radius: 999px; background: none; color: var(--ink);
     font: 650 0.9rem var(--font-body); order: 2; margin-left: auto; cursor: pointer; }
   .header-tools { order: 3; margin-left: 0; gap: 0.4rem; }
+  .home .header-search { display: none; }
+  .brand { font-size: clamp(1.05rem, 5.4vw, 1.5rem); }
   .dl-btn { display: none; }
   .donate-btn { display: none; }
   .site-nav, .site-nav.is-open { display: none; }
@@ -2968,8 +3027,6 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
   .header-tools { gap: 0.2rem; }
 }
 
-.home .vp-hero { gap: 0.75rem; padding: 1.2rem 0 0.4rem; }
-.home .vp-hero h1 { margin: 0; }
 .vp-focus { list-style: none; margin: 0.5rem 0 0; padding: 0; width: 100%; max-width: 60rem;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 0.75rem; }
 .vp-focus li { display: flex; }
@@ -2986,11 +3043,7 @@ button.btn { font: inherit; font-weight: 650; cursor: pointer; }
 .vp-badge:hover { background: #1a1a1a; color: #fff; }
 .vp-badge:focus-visible { outline: 2px solid var(--lapis); outline-offset: 3px; }
 .vp-focus .app-badge img { display: block; width: 132px; height: 44px; }
-.home .vp-mission { margin-top: 2.5rem; }
 @media (max-width: 640px) {
-  .home .vp-hero { padding-top: 0.6rem; gap: 0.6rem; }
-  .home .vp-hero h1 { font-size: clamp(1.9rem, 8.4vw, 2.3rem); line-height: 1.08; }
-  .home .vp-sub { font-size: 1rem; }
   .vp-focus { display: grid; grid-template-columns: repeat(2, 132px); justify-content: center; gap: 0.55rem; }
 }
 

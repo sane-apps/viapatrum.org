@@ -326,16 +326,17 @@ def _find_and_stage_audio(book_num: int, roots: list[Path], dist: Path) -> str |
         ):
             ap = base / rel
             if ap.is_file():
+                # The word timings belong to one recording. Keep its fingerprint in both URLs.
+                from audio_r2 import file_key
+                key = file_key(ap, "paradise-lost", f"book-{book_num:02d}")
                 audio_base = os.environ.get("AUDIO_BASE", "").rstrip("/")
                 if audio_base:
-                    from audio_r2 import file_key
-                    key = file_key(ap, "paradise-lost", f"book-{book_num:02d}")
                     AUDIO_PENDING.append({"src": str(ap), "key": key})
                     return f"{audio_base}/{key}"
-                dest = dist / "assets" / "paradise-lost" / "audio" / f"book-{book_num:02d}.mp3"
+                dest = dist / "assets" / "paradise-lost" / "audio" / Path(key).name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ap, dest)
-                return f"/assets/paradise-lost/audio/book-{book_num:02d}.mp3"
+                return f"/assets/paradise-lost/audio/{dest.name}"
     return None
 
 

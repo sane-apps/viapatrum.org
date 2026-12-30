@@ -43,6 +43,113 @@ function query(dom, value) {
   const input=dom.window.document.querySelector('#works-q');
   input.value=value;input.dispatchEvent(new dom.window.Event('input'));
 }
+test('line links settle again after the type loads unless the reader has moved',async t=>{
+  const {window:w}=new JSDOM('<ol><li id="l201" class="pl-line">Here</li></ol>',{url:'https://viapatrum.org/paradise-lost/book-1/#l201',runScripts:'outside-only'});
+  t.after(()=>w.close());
+  const calls=[];
+  w.HTMLElement.prototype.scrollIntoView=function(options){calls.push([this.id,options.behavior]);};
+  w.document.fonts={ready:Promise.resolve()};
+  w.eval(script);
+  await w.document.fonts.ready;
+  assert.ok(calls.length>=2);
+  assert.deepEqual(calls.at(-1),['l201','instant']);
+  w.dispatchEvent(new w.Event('wheel'));
+  const count=calls.length;
+  w.dispatchEvent(new w.Event('load'));
+  assert.equal(calls.length,count);
+});
+test('paintings wait for decode, keep the last good frame, and respect saved pause, reduced motion and data saver',async t=>{
+  const html=reader.match(/<div class="vp-art"[\s\S]*?<\/button><\/div>/)?.[0];
+  assert.ok(html,'shared artwork on work pages');
+  for(const pref of ['normal','pause','reduce','save']){
+    const {window:w}=new JSDOM(html,{url:'https://viapatrum.org/',runScripts:'outside-only',pretendToBeVisual:true});
+    t.after(()=>w.close());
+    const frames=[...w.document.querySelectorAll('.vp-view,.vp-panorama')];
+    const button=w.document.querySelector('button');
+    const timers=new Map();
+    w.setTimeout=(fn,ms)=>{timers.set(fn,ms);return fn;};
+    w.clearTimeout=fn=>timers.delete(fn);
+    const cycle=()=>[...timers].find(([,ms])=>ms===36000)?.[0];
+    w.matchMedia=()=>({matches:pref==='reduce'});
+    w.navigator.connection={saveData:pref==='save'};
+    if(pref==='pause') w.localStorage.setItem('vp-art-paused','yes');
+    w.Image.prototype.decode=async()=>{throw Error('offline');};
+    w.eval(script);
+    assert.equal(Boolean(cycle()),pref==='normal');
+    assert.equal(button.hidden,pref==='reduce'||pref==='save');
+    if(pref!=='normal') continue;
+    await cycle()();
+    assert.ok(frames.every(frame=>frame.children.length===1));
+    w.Image.prototype.decode=async()=>{};
+    const loaded=cycle()();
+    assert.ok(frames.every(frame=>frame.children.length===1));
+    await loaded;
+    assert.ok(frames.every(frame=>frame.children.length===2&&frame.firstChild.src!==frame.lastChild.src));
+    for(const [fn,ms] of timers) if(ms===1900) fn();
+    assert.ok(frames.every(frame=>frame.children.length===1));
+    button.click();
+    assert.equal(w.localStorage.getItem('vp-art-paused'),'yes');
+    assert.equal(button.getAttribute('aria-label'),'Resume artwork');
+    assert.ok(!w.document.querySelector('.is-moving'));
+  }
+});
+test('seeking within one verse shows the current word immediately, normal playback keeps smooth scrolling', async t => {
+  const {window:w} = new JSDOM(`<div data-bx data-tr="web"><div class="bx-text" data-book="john" data-chap="6">
+    <div class="bx-listen" data-web-audio="voice.mp3" data-web-listen="/times" data-web-dur="20">
+      <button class="bx-listen-play"></button><button class="bx-listen-rate"></button>
+      <div class="rdl-bar"><span class="rdl-fill"></span></div><span class="rdl-time"></span>
+    </div>
+    <div class="v" data-v="1"><span class="vt">First second</span></div>
+    <div class="v" data-v="2"><span class="vt">Third</span></div>
+  </div></div>`, { runScripts:'outside-only' });
+  t.after(() => w.close());
+  const media = new w.EventTarget(), scrolls = [];
+  Object.assign(media, { currentTime:0, paused:true, duration:20, readyState:4, play(){ this.paused=false; } });
+  w.Audio = function(){ return media; };
+  w.fetch = async url => ({ok:true, json:async () => url === '/times'
+    ? {verses:[{v:1,w:[0,4],e:10},{v:2,w:[10],e:20}]}
+    : [[1,'First second'],[2,'Third']]});
+  w.HTMLElement.prototype.scrollIntoView = function(opts){ scrolls.push([this.textContent,opts.behavior]); };
+  w.eval(readFileSync(new URL('../assets/bx-listen.js',import.meta.url),'utf8'));
+  w.document.querySelector('.bx-listen-play').click();
+  await new Promise(resolve => setImmediate(resolve));
+  const bar=w.document.querySelector('.rdl-bar');
+  bar.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight'}));
+  assert.equal(w.document.querySelector('.lw-on').textContent,'second');
+  assert.deepEqual(scrolls.at(-1),['second','instant']);
+  media.currentTime=1;
+  media.dispatchEvent(new w.Event('seeked'));
+  assert.deepEqual(scrolls.at(-1),['First','instant']);
+  media.currentTime=11;
+  media.dispatchEvent(new w.Event('timeupdate'));
+  assert.deepEqual(scrolls.at(-1),['Third','smooth']);
+  const desk=w.document.createElement('aside');
+  desk.className='bx-desk is-open';
+  w.document.querySelector('[data-bx]').append(desk);
+  desk.getBoundingClientRect=()=>({left:0,top:300});
+  w.document.querySelector('.lw-on').getBoundingClientRect=()=>({right:220,top:400,bottom:425});
+  const before=scrolls.length;
+  media.dispatchEvent(new w.Event('seeked'));
+  assert.equal(scrolls.length,before+1,'the current word is below the commentary edge');
+  desk.getBoundingClientRect=()=>({left:650,top:80});
+  media.dispatchEvent(new w.Event('seeked'));
+  assert.equal(scrolls.length,before+1,'a side panel leaves the current word in view');
+  desk.getBoundingClientRect=()=>({left:0,top:300});
+  const first=w.document.querySelector('[data-v="1"]');
+  first.getBoundingClientRect=()=>({right:255,top:110,bottom:440,height:330});
+  const words=first.querySelectorAll('.lw');
+  words[0].getBoundingClientRect=()=>({right:220,top:118,bottom:143});
+  words[1].getBoundingClientRect=()=>({right:220,top:400,bottom:425});
+  media.currentTime=1;
+  media.dispatchEvent(new w.Event('timeupdate'));
+  assert.equal(scrolls.length,before+1,'the start of a long verse is already visible');
+  media.currentTime=5;
+  media.dispatchEvent(new w.Event('timeupdate'));
+  assert.deepEqual(scrolls.at(-1),['second','smooth'],'stay with the words of a long verse above the notes');
+  media.dispatchEvent(new w.Event('timeupdate'));
+  assert.equal(scrolls.length,before+2,'only scroll when the word changes');
+});
+
 test('work passages are searchable, including words beyond 400 characters',async()=>{
   const dom=mount(catalog);await settle();
   const row=index.find(r=>r.kind==='work'&&(r.text||'').length>600);
@@ -149,6 +256,13 @@ test('home: favicon, today passage, deduped daily pool, one focus row, each link
   const card=doc.querySelector('[data-daily]');
   assert.ok(card,'today passage card');
   assert.ok(card.querySelector('.vp-daily-q').textContent.split(/\s+/).length>=14);
+  // The day's pair opens the page (owner 2026-12-29): the verse is the h1, then the cross, then its Father; the rest follows.
+  assert.deepEqual([...doc.querySelectorAll('h1')],[card.querySelector('.vp-sc-ref')],'the Scripture reference is the one h1');
+  assert.equal(doc.querySelector('.vp-home').firstElementChild,card.parentElement,'daily pair comes first');
+  assert.deepEqual([...card.children].map(e=>e.className),['vp-sc','vp-seal','vp-byline','vp-quote','vp-source','vp-daily-more']);
+  assert.ok(card.querySelector('h2.vp-byline > .vp-daily-a + .vp-daily-d'),'dates sit with the author');
+  assert.match(card.querySelector('.vp-sc-h').getAttribute('href'),/^\/scripture\/[^/]+\/\d+\//,'reference opens its chapter without scripts');
+  assert.match(card.querySelector('.vp-daily-h').getAttribute('href'),/^\/(works|e)\//,'source opens the text without scripts');
   const pool=JSON.parse(readFileSync(new URL('data/daily.json',DIST),'utf8'));
   assert.ok(pool.length>=30,'daily pool too small: '+pool.length);
   const roman={i:'1',ii:'2',iii:'3',iv:'4',v:'5',vi:'6',vii:'7',viii:'8',ix:'9',x:'10'};
@@ -197,7 +311,10 @@ test('home: favicon, today passage, deduped daily pool, one focus row, each link
   const works=page('works/index.html');
   const worksNav=[...works.querySelectorAll('#site-nav a[href]')].map(a=>norm(a.getAttribute('href')));
   assert.deepEqual(homeNav,worksNav,'home and works keep identical nav links');
-  for(const k of ['works','authors','scripture','explore','listen','games']) assert.ok(works.querySelector(`#site-nav a[href="/${k}/"]`),k+' in the unified menu');
+  assert.deepEqual(worksNav.slice(0,6),['/scripture/','/works/','/authors/','/explore/','/listen/','/games/'],'menu order (owner 2026-12-29)');
+  assert.ok(works.querySelector('.site-footer a[href="/topics/"]'),'Topics stays one tap away, in the footer');
+  assert.ok(works.querySelector('.brand svg.vp-cross[aria-hidden="true"]'),'gold cross in the wordmark');
+  assert.equal(works.querySelector('.brand').textContent,'Via Patrum');
 });
 
 const page=(p)=>new JSDOM(readFileSync(new URL(''+p,DIST),'utf8'),{url:'https://viapatrum.org/'+p.replace(/index\.html$/,'')}).window.document;
@@ -596,7 +713,9 @@ test('word index finds what a text scan finds, without the text shards', async (
 });
 
 // Fixture mirrors scripture_verse_html + the desk in build_site.py (scripture_a11y_test.py checks that side).
-const bxFixture = `<!doctype html><html><body><main><div class="bx" data-bx><div class="bx-grid">
+const bxFixture = `<!doctype html><html><body><input type="search"><main tabindex="-1"><div class="bx" data-bx>
+<button type="button" class="bx-study" aria-controls="desk" aria-expanded="false" hidden>Commentary</button>
+<div class="bx-grid">
 <div class="bx-text" data-book="isaiah" data-chap="1"><p>
 <span class="v cited" id="v1" data-v="1" style="--heat:1"><sup>1</sup><span class="vt">This is the vision.</span><button type="button" class="v-open vh" data-v="1" aria-controls="desk">Verse 1: 2 passages in the Fathers</button></span>
 <span class="v" id="v2" data-v="2"><sup>2</sup><span class="vt">Listen, O heavens.</span></span>
@@ -609,6 +728,34 @@ const bxFixture = `<!doctype html><html><body><main><div class="bx" data-bx><div
 <section class="desk-verse" data-for="1" hidden><h2>Isaiah 1:1</h2><p class="desk-count">2 passages in the Fathers, earliest first</p>
 <button type="button" class="desk-back">Back to the chapter</button></section>
 </aside></div></div></main></body></html>`;
+
+test('scripture: the chapter opens without notes and Commentary returns focus on Escape', ()=>{
+  const {window:w}=mount(bxFixture,'/scripture/isaiah/1/');
+  const doc=w.document, study=doc.querySelector('.bx-study'), desk=doc.querySelector('#desk');
+  assert.equal(desk.hidden,true);
+  assert.equal(study.hidden,false);
+  study.focus();study.click();
+  assert.equal(study.getAttribute('aria-expanded'),'true');
+  assert.equal(desk.hidden,false);
+  assert.equal(doc.activeElement,desk.querySelector('.desk-home h2'));
+  doc.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.equal(doc.activeElement,study);
+  assert.equal(study.getAttribute('aria-expanded'),'false');
+  assert.equal(desk.hidden,true);
+  doc.querySelector('.vt').click();
+  assert.equal(desk.hidden,false);
+  doc.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.equal(desk.hidden,true);
+  doc.querySelector('.vt').click();
+  const escape=()=>doc.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  doc.querySelector('input').focus(); escape();
+  assert.equal(desk.hidden,false,'Escape in search leaves commentary open');
+  doc.querySelector('main').focus(); escape();
+  assert.equal(desk.hidden,true,'clicking plain text can put focus on main');
+  assert.equal(w.location.hash,'');
+  assert.equal(doc.activeElement,doc.querySelector('.v-open'));
+  w.close();
+});
 
 test('scripture: verse text stays readable; the opener is a real button; closing the desk returns focus (a11y 2026-10-23)', ()=>{
   const dom=mount(bxFixture,'/scripture/isaiah/1/');const w=dom.window;const doc=w.document;
@@ -632,9 +779,11 @@ test('scripture: verse text stays readable; the opener is a real button; closing
   assert.equal(sec.hidden,false,'a mouse click on the verse still opens the desk');
   assert.equal(doc.querySelector('#desk-status').textContent,'Isaiah 1:1, 2 passages in the Fathers, earliest first','one short status line when focus stays put');
   doc.querySelector('.desk-close').click();
-  w.Element.prototype.scrollIntoView = () => {}; // the jump path scrolls; jsdom has no layout
+  const scrolls=[];
+  verse.scrollIntoView = opts => scrolls.push([opts.block, doc.querySelector('#desk').classList.contains('is-open')]);
   const jump=doc.querySelector('.desk-jump');
   jump.focus();jump.click();
+  assert.deepEqual(scrolls,[['nearest',true]],'bring the verse into view after the commentary has taken its space');
   assert.equal(sec.hidden,false);
   assert.equal(doc.activeElement,sec.querySelector('h2'),'a Most cited jump hides its own list, so focus moves to the verse heading');
   doc.querySelector('.desk-close').click();
@@ -744,6 +893,60 @@ test('home: a quote that opens or ends with its own quote mark gets no second on
   assert.deepEqual(marks2('.vp-daily-q'),[true,true],'passage that ends with its own closing quote: outer marks hidden');
   assert.deepEqual(marks2('.vp-sc-v'),[true,true],'verse that ends with its own closing quote: outer marks hidden');
   dom2.window.close();
+});
+
+// One home page left open through a leap year: each return to the tab shows that local day's own pair.
+function dailyDom(fetcher,start){
+  const dom=new JSDOM(readFileSync(new URL('index.html',DIST),'utf8'),{url:'https://viapatrum.org/',runScripts:'outside-only',pretendToBeVisual:true});
+  const w=dom.window; w.fetch=fetcher; w.clock=start;
+  w.eval('{const Real=Date;Date=class extends Real{constructor(...a){a.length?super(...a):super(window.clock)}};}');
+  w.eval(script);
+  return dom;
+}
+test('home: all 366 days show their own verse, Father, source and chapters (owner 2026-12-29)', async ()=>{
+  const cal=JSON.parse(readFileSync(new URL('data/reading-calendar.json',DIST),'utf8'));
+  assert.equal(cal.days.length,366);
+  const at=(i)=>new Date(2028,0,1+i,23,30).getTime(); // late evening: a UTC date would already be tomorrow in America
+  const dom=dailyDom(async()=>({ok:true,json:async()=>cal}),at(0));
+  const doc=dom.window.document,card=doc.querySelector('[data-daily]');
+  const text=(s)=>card.querySelector(s).textContent, href=(s)=>card.querySelector(s).getAttribute('href');
+  for(let i=0;i<366;i++){
+    dom.window.clock=at(i);
+    doc.dispatchEvent(new dom.window.Event('visibilitychange'));
+    await new Promise(r=>setImmediate(r));
+    const r=cal.days[i];
+    assert.equal(text('.vp-sc-label'),new Date(at(i)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
+    assert.deepEqual([text('.vp-sc-r'),href('.vp-sc-h'),text('.vp-sc-v')],[r.sr,r.sh,r.sv],r.date);
+    assert.deepEqual([text('.vp-daily-a'),text('.vp-daily-q'),text('.vp-daily-c'),href('.vp-daily-h'),text('.vp-daily-d')],[r.a,r.q,r.c,r.rh,r.d],r.date);
+    assert.deepEqual([...card.querySelectorAll('[data-daily-rd] li')].map(li=>li.textContent),r.readings.map(x=>x.ref.replace(/-/g,'\u2013')),r.date);
+    assert.deepEqual([...card.querySelectorAll('[data-daily-rd] a')].map(a=>a.getAttribute('href')),r.readings.filter(x=>x.h).map(x=>x.h),r.date);
+    const links=[...card.querySelectorAll('a')].filter(a=>!a.hidden).map(a=>a.getAttribute('href'));
+    assert.equal(new Set(links).size,links.length,'repeated link on '+r.date);
+  }
+  assert.equal(card.querySelector('[data-daily-rd]').hidden,false);
+  dom.window.close();
+});
+test('home: no calendar falls back to the daily list, no network keeps the shipped pair, no Scripture still leads somewhere', async ()=>{
+  const now=new Date(2027,5,3,12).getTime();
+  const pool=JSON.parse(readFileSync(new URL('data/daily.json',DIST),'utf8'));
+  const r=pool[Math.floor(Date.UTC(2027,5,3)/86400000)%pool.length];
+  const only=(rows)=>async(u)=>String(u)==='/data/daily.json'?{ok:true,json:async()=>rows}:{ok:false};
+  let dom=dailyDom(only(pool),now);await settle();
+  let card=dom.window.document.querySelector('[data-daily]');
+  assert.equal(card.querySelector('.vp-daily-q').textContent,r.q);
+  assert.equal(card.querySelector('.vp-daily-h').getAttribute('href'),r.rh||r.h);
+  assert.equal(card.querySelector('.vp-daily-th').getAttribute('href'),r.th);
+  assert.ok(!card.querySelector('.vp-daily-th').hidden&&card.querySelector('[data-daily-rd]').hidden);
+  dom.window.close();
+  const {sr,sv,sh,...bare}=r;
+  dom=dailyDom(only([bare]),now);await settle();
+  card=dom.window.document.querySelector('[data-daily]');
+  assert.deepEqual([card.querySelector('h1').textContent,card.querySelector('.vp-sc-h').getAttribute('href'),card.querySelector('.vp-sc-q').hidden],['Scripture','/scripture/',true]);
+  dom.window.close();
+  dom=dailyDom(async()=>{throw new Error('offline');},now);
+  const shipped=dom.window.document.querySelector('[data-daily]').outerHTML;await settle();
+  assert.equal(dom.window.document.querySelector('[data-daily]').outerHTML,shipped);
+  dom.window.close();
 });
 
 // Keep reading (owner 14 Nov 2026: a reader who opens a text needs a way on, not only Back).

@@ -428,10 +428,18 @@ def cmd_judge(args):
 # ---------- build and check ----------
 
 def verse_text(bsb, label):
+    """Every BSB verse the label names, whole. None for a chapter-only label or a range the BSB does not have."""
     book, ch, verses = parse_label(label)
     if not verses:
         return None
-    got = [t for v, t in bsb[book][str(ch)] if v in verses[:2]]
+    if re.search(r":\d+\s*[–-]\s*[\d:]+$", label) and "," not in label:   # one range, which may run into the next chapter
+        try:
+            segs = parse_reading(re.sub(r"\s*[–-]\s*", "-", label), bsb)
+        except ValueError:
+            return None
+        got = [t for b, c, v1, v2 in segs for v, t in bsb[b][str(c)] if v1 <= v <= v2]
+    else:
+        got = [t for v, t in bsb[book][str(ch)] if v in verses]
     return " ".join(got) or None
 
 
@@ -603,6 +611,21 @@ def cmd_build(_):
     return 0
 
 
+def refresh_citations(app, rows):
+    """Name each row's section as the site numbers it now. Section ids are stable but their numbers follow the reading
+    order, so a renumbered work must not cost a day its chosen quote. A row whose quote has changed is left alone."""
+    titles = {w["slug"]: w["title"] for w in json.loads((app / "catalog.json").read_text(encoding="utf-8"))["works"]}
+    out, bodies = [], {}
+    for r in rows:
+        if r["work"] in titles and r["work"] not in bodies:
+            bodies[r["work"]] = {s["id"]: s for s in json.loads((app / "works" / (r["work"] + ".json")).read_text(encoding="utf-8"))["sections"]}
+        sec = bodies.get(r["work"], {}).get(r["section"])
+        if sec and r["para"] < len(sec["p"]) and r["q"] in sec["p"][r["para"]]["t"]:
+            r = dict(r, c="%s §%s" % (titles[r["work"]], sec.get("n") or sec["id"]))
+        out.append(r)
+    return out
+
+
 def check(app, rows=None):
     """All problems found in the calendar, as a list of plain sentences, each starting with its date (empty = proven)."""
     bsb = load_bsb()
@@ -730,7 +753,7 @@ def publish(dist, quiet=False):
     dist = pathlib.Path(dist)
     app = dist / "app" / "v1"
     src = json.loads(CAL.read_text(encoding="utf-8"))
-    rows, bad = check(app)
+    rows, bad = check(app, refresh_citations(app, src["days"]))
     healed = sorted({b.split(":")[0] for b in bad if re.match(r"\d\d-\d\d:", b)})
     if bad and not healed:
         raise SystemExit("BLOCKED: reading calendar: " + bad[0])

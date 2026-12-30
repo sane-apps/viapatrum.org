@@ -73,6 +73,15 @@ class QuoteCutter(unittest.TestCase):
         self.assertEqual(R.parse_label("John 3:5,8"), ("John", 3, [5, 8]))
         self.assertEqual(R.parse_label("1 Corinthians 13"), ("1 Corinthians", 13, None))
 
+    def test_the_verse_text_is_every_verse_the_label_names(self):
+        self.assertEqual(R.verse_text(BSB, "Luke 1:5"), "v5")
+        self.assertEqual(R.verse_text(BSB, "Luke 1:5–8"), "v5 v6 v7 v8")
+        self.assertEqual(R.verse_text(BSB, "Luke 1:5–80").split(), ["v%d" % v for v in range(5, 81)])
+        self.assertEqual(R.verse_text(BSB, "Luke 1:5–6,9"), "v5 v6 v9")
+        self.assertEqual(R.verse_text(BSB, "Genesis 9:2–10:1"), "b c")
+        self.assertIsNone(R.verse_text(BSB, "Luke 1:79–90"))
+        self.assertIsNone(R.verse_text(BSB, "Luke 1"))
+
 
 @unittest.skipUnless((R.DATA / "reading-plan-mcheyne.json").exists(), "no plan file")
 class RealData(unittest.TestCase):
@@ -119,6 +128,14 @@ class RealData(unittest.TestCase):
         rows[41] = dict(rows[41], **{k: rows[40][k] for k in keep})
         _rows, bad = R.check(app, rows)
         self.assertTrue(any("same quote as" in b for b in bad), bad[:3])
+
+    def test_a_renumbered_section_keeps_its_quote(self):
+        app = self.app()
+        rows = json.loads(R.CAL.read_text(encoding="utf-8"))["days"]
+        old = dict(rows[40], c="Old Title §999")
+        self.assertEqual(R.refresh_citations(app, [old]), [rows[40]])
+        changed = dict(old, q=old["q"] + " (changed)")
+        self.assertEqual(R.refresh_citations(app, [changed]), [changed])
 
     def test_publish_re_picks_a_day_whose_source_changed(self):
         """A book revision after the calendar was made must not break the site build: the day gets the next proven quote."""

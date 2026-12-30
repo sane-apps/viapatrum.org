@@ -53,6 +53,8 @@ def web_times(raw: bytes, mp3: bytes, times: dict) -> list[dict]:
 
 def build(dist: Path, write) -> int:
     """Write the page; returns its verse count, or 0 when this build has no King James audio."""
+    # The shared reader and catalogues use the same local fonts even without narration.
+    shutil.copytree(DATA / "fonts", dist / "assets/fonts/john-1", dirs_exist_ok=True)
     listen = dist / "data/listen/kjv/john/1.json"
     if not listen.is_file():
         return 0
@@ -88,8 +90,7 @@ def build(dist: Path, write) -> int:
         books.append([slug, slug.replace("-", " ").title().replace(" Of ", " of "), max(chapters)])
     assert len(books) == 66
 
-    art, fonts = dist / "assets/john-1", dist / "assets/fonts/john-1"
-    shutil.copytree(DATA / "fonts", fonts, dirs_exist_ok=True)
+    art = dist / "assets/john-1"
     art.mkdir(parents=True, exist_ok=True)
     fill = {}
     for name in ("jordan", "illumination"):

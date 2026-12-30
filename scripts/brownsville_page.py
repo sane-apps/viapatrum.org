@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from shutil import copyfile
 
+import paintings
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "brownsville"
 FILES = ("index.html", "01.mp3", "03.mp3", "05.mp3", "10.mp3", "sermon.jpg", "worship.jpg",
@@ -248,6 +250,7 @@ def attach_brownsville(dist):
     audio = feature(listen.read_text(), False)
     version = re.search(r"/assets/site.css[?]v=([a-z0-9]+)", html)[1]
     header = html[html.index('<a class="skip"'):html.index('</header>') + 9]
+    header += paintings.scene("/brownsville/")
     footer = html[html.index('<footer class="site-footer">'):html.index('</footer>') + 9]
     footer += f'<script src="/assets/site.js?v={version}" defer></script></body></html>'
     template = render_full((SOURCE / "index.html").read_text(), catalogue())

@@ -1,4 +1,55 @@
 (() => {
+  const art = document.querySelector(".vp-art");
+  if (art && window.matchMedia && !navigator.connection?.saveData && "decode" in Image.prototype) {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const button = art.querySelector("button");
+    const frames = art.querySelectorAll(".vp-view, .vp-panorama");
+    const views = [frames[0].firstElementChild.src, ...art.dataset.views.split(" ")];
+    let index = 0, timer, paused = false;
+    try { paused = localStorage.getItem("vp-art-paused") === "yes"; } catch {}
+    const moving = () => !document.hidden && !motion.matches && !paused;
+    const schedule = () => {
+      clearTimeout(timer);
+      if (moving()) timer = setTimeout(rotate, 36000);
+    };
+    async function rotate() {
+      const next = new Image();
+      next.alt = "";
+      index = (index + 1) % views.length;
+      next.src = views[index];
+      try {
+        await next.decode();
+        if (!moving()) return;
+        // Keep the old picture in place until the new one is ready and fully visible.
+        for (const frame of frames) {
+          const previous = frame.firstElementChild;
+          frame.append(next.cloneNode());
+          setTimeout(() => previous.remove(), 1900);
+        }
+      } catch {
+        // A missing picture must never blank the reading page.
+      } finally {
+        schedule();
+      }
+    }
+    const refreshArt = () => {
+      button.hidden = motion.matches;
+      button.title = paused ? "Resume artwork" : "Pause artwork";
+      button.setAttribute("aria-label", button.title);
+      art.classList.toggle("is-paused", paused);
+      art.classList.toggle("is-moving", moving());
+      schedule();
+    };
+    button.addEventListener("click", () => {
+      paused = !paused;
+      try { localStorage.setItem("vp-art-paused", paused ? "yes" : "no"); } catch {}
+      refreshArt();
+    });
+    motion.addEventListener?.("change", refreshArt);
+    document.addEventListener("visibilitychange", refreshArt);
+    refreshArt();
+  }
+
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector("#site-nav");
   if (toggle && nav) {
@@ -40,7 +91,7 @@
   const landOnPassage = () => {
     let el = null;
     try { el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { el = null; }
-    if (!el || !el.scrollIntoView || !el.closest(".reader-sec")) return;
+    if (!el || !el.scrollIntoView || !el.closest(".reader-sec, .pl-line")) return;
     const hash = location.hash;
     let touched = false;
     ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) =>
@@ -110,111 +161,98 @@
     paint();
   }
 
-  // Home: the day's passage. The page ships one at rest; swap in today's.
+  // Home: the day's verse and the Father who quotes it. The page ships one pair at rest; swap in today's.
   const dailyCard = document.querySelector("[data-daily]");
   if (dailyCard) {
     const set = (sel, text) => {
       const el = dailyCard.querySelector(sel);
       if (el) el.textContent = text;
     };
+    const link = (sel, href) => {
+      const el = dailyCard.querySelector(sel);
+      if (el) el.setAttribute("href", href);
+    };
+    const hide = (sel, off) => {
+      const el = dailyCard.querySelector(sel);
+      if (el) el.hidden = off;
+    };
     // Text that opens or ends with its own quote mark drops both outer marks (as the builder does).
     const quote = (sel, text) => {
       set(sel, text);
       const el = dailyCard.querySelector(sel);
       const own = /^\s*["“‘]|["”’]\s*$/.test(text || "");
+      el?.closest(".vp-quote")?.classList.toggle("vp-long", (text || "").length > 440);
       if (el) el.parentElement.querySelectorAll(".vp-qm").forEach((m) => (m.hidden = own));
+    };
+    let shown = "";
+    const dayKey = (d) => String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const show = (r, now) => {
+      set(".vp-sc-label", now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
+      set(".vp-sc-r", r.sr || "Scripture");
+      link(".vp-sc-h", r.sh || "/scripture/");
+      quote(".vp-sc-v", r.sv || "");
+      hide(".vp-sc-q", !r.sr || !r.sv);
+      set(".vp-daily-a", r.a);
+      quote(".vp-daily-q", r.q);
+      set(".vp-daily-h", r.c);
+      link(".vp-daily-h", r.rh || r.h); // into the whole book at the passage when it is in the library
+      set(".vp-daily-d", r.d);
+      shown = dayKey(now);
     };
     // The reading calendar (scripts/reading_calendar.py): today's Bible reading from the one-year plan and a
     // quote from the Fathers that cites a verse of it, by the reader's own month and day. The app shows the same row.
     const fromCalendar = (cal) => {
       const now = new Date();
-      const key = String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-      const r = cal && Array.isArray(cal.days) && cal.days.length === 366 ? cal.days.find((d) => d.date === key) : null;
-      if (!r) return false;
-      quote(".vp-daily-q", r.q);
-      set(".vp-daily-a", r.a);
-      set(".vp-daily-d", r.d);
-      set(".vp-daily-c", r.c);
-      set(".vp-daily-topic", r.day ? "Day " + r.day + " of " + cal.plan_days : "29 February");
-      const read = dailyCard.querySelector(".vp-daily-h");
-      if (read) {
-        read.hidden = !r.rh;
-        if (r.rh) {
-          read.setAttribute("href", r.rh);
-          read.textContent = "Keep reading this book";
-        }
-      }
-      dailyCard.querySelectorAll(".vp-daily-th").forEach((a) => {
-        a.hidden = !r.sh;
-        if (r.sh) a.setAttribute("href", r.sh);
-      });
-      const sc = dailyCard.querySelector("[data-daily-sc]");
-      if (sc) {
-        set(".vp-sc-label", "Today\u2019s reading \u00b7 " + cal.plan);
-        const q = sc.querySelector(".vp-sc-q");
-        if (q) q.hidden = !r.sv;
-        if (r.sv) quote(".vp-sc-v", r.sv);
-        set(".vp-sc-r", r.sr);
-        const go = sc.querySelector(".vp-sc-h");
-        if (go) go.hidden = true;
-        const list = sc.querySelector("[data-daily-rd]");
-        if (list) {
-          list.textContent = "";
-          r.readings.forEach((x) => {
-            const el = document.createElement(x.h ? "a" : "span");
-            if (x.h) el.setAttribute("href", x.h);
-            el.className = x.h ? "btn" : "vp-rd-plain";
-            el.textContent = x.ref.replace(/-/g, "\u2013");
-            list.appendChild(el);
-          });
-          list.hidden = false;
-        }
-        sc.hidden = false;
+      const r = cal && Array.isArray(cal.days) && cal.days.length === 366 ? cal.days.find((d) => d.date === dayKey(now)) : null;
+      if (!r || !r.rh) return false;
+      show(r, now);
+      set(".vp-daily-topic", r.day
+        ? "Today\u2019s chapters, with the Fathers \u00b7 " + cal.plan + ", day " + r.day + " of " + cal.plan_days
+        : "Today\u2019s chapter, with the Fathers");
+      // The verse above already opens what the other Fathers said about it.
+      hide(".vp-daily-th", true);
+      const list = dailyCard.querySelector("[data-daily-rd]");
+      if (list) {
+        list.replaceChildren(...r.readings.map((x) => {
+          const li = document.createElement("li");
+          const el = document.createElement(x.h ? "a" : "span");
+          if (x.h) el.setAttribute("href", x.h);
+          el.textContent = x.ref.replace(/-/g, "\u2013");
+          li.appendChild(el);
+          return li;
+        }));
+        list.hidden = false;
       }
       return true;
     };
     const fromDaily = () => fetch("/data/daily.json").then((r) => (r.ok ? r.json() : [])).then((rows) => {
-      if (rows.length) {
-        const now = new Date();
-        const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-        const r = rows[day % rows.length];
-        quote(".vp-daily-q", r.q);
-        set(".vp-daily-a", r.a);
-        set(".vp-daily-d", r.d);
-        set(".vp-daily-c", r.c);
-        set(".vp-daily-topic", r.t);
-        dailyCard.querySelectorAll(".vp-daily-th").forEach((a) => a.setAttribute("href", r.th));
-        const read = dailyCard.querySelector(".vp-daily-h");
-        if (read) {
-          // Into the whole book at the passage when it is in the library (daily row "rh").
-          read.setAttribute("href", r.rh || r.h);
-          read.textContent = r.rh ? "Keep reading this book" : "Read the passage";
-        }
-        // Today's Scripture: the verse the passage cites, or the topic's most-cited chapter.
-        const sc = dailyCard.querySelector("[data-daily-sc]");
-        if (sc) {
-          if (r.sr) {
-            quote(".vp-sc-v", r.sv);
-            set(".vp-sc-r", r.sr);
-            set(".vp-sc-ch", r.sch);
-            const go = sc.querySelector(".vp-sc-h");
-            if (go) go.setAttribute("href", r.sh);
-          }
-          sc.hidden = !r.sr;
-        }
-      }
+      if (!rows.length) return;
+      const now = new Date();
+      const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const r = rows[day % rows.length];
+      show(r, now);
+      set(".vp-daily-topic", r.t);
+      link(".vp-daily-th", r.th);
+      hide(".vp-daily-th", false);
+      hide("[data-daily-rd]", true);
     }).catch(() => {
       /* keep the passage the page shipped with */
     });
-    fetch("/data/reading-calendar.json").then((r) => (r.ok ? r.json() : null)).then((cal) => {
-      if (!fromCalendar(cal)) fromDaily();
+    const fillDaily = () => fetch("/data/reading-calendar.json").then((r) => (r.ok ? r.json() : null)).then((cal) => {
+      if (!fromCalendar(cal)) return fromDaily();
     }).catch(fromDaily);
+    fillDaily();
+    // A tab left open overnight turns to the new day when the reader comes back to it.
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && shown !== dayKey(new Date())) fillDaily();
+    });
   }
 
   // Scripture reader: select a verse to open what the Fathers said about it.
   const bx = document.querySelector("[data-bx]");
   if (bx) {
     const desk = bx.querySelector(".bx-desk");
+    const study = bx.querySelector(".bx-study");
     const home = desk && desk.querySelector('[data-for="chapter"]');
     const sections = desk ? Array.from(desk.querySelectorAll(".desk-verse")) : [];
     const text = bx.querySelector(".bx-text");
@@ -224,33 +262,55 @@
     const show = (v, opts = {}) => {
       if (!desk) return;
       const target = v ? sections.find((sec) => sec.dataset.for === String(v)) : null;
-      const wasOpen = !!desk.querySelector(".desk-verse:not([hidden])");
+      const wasOpen = desk.classList.contains("is-open");
+      const open = !!target || !!opts.chapter;
+      if (study) {
+        desk.hidden = !open;
+        study.setAttribute("aria-expanded", String(open));
+      }
       sections.forEach((sec) => (sec.hidden = sec !== target));
       if (home) home.hidden = !!target;
-      desk.classList.toggle("is-verse", !!target);
+      desk.classList.toggle("is-open", open);
       bx.querySelectorAll(".v.is-on").forEach((el) => el.classList.remove("is-on"));
       if (target) {
         lastV = String(v);
         const verse = bx.querySelector(`.v[data-v="${v}"]`);
-        if (verse) verse.classList.add("is-on");
-        desk.scrollTop = 0;
+        if (verse) {
+          verse.classList.add("is-on");
+          // The new panel may cover the verse or narrow the reading column.
+          verse.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+        }
         if (opts.push !== false) history.replaceState(null, "", `#v${v}`);
-        const h2 = target.querySelector("h2");
-        if (opts.focus && h2) {
-          h2.setAttribute("tabindex", "-1");
-          h2.focus({ preventScroll: true });
-        } else if (status && opts.push !== false) {
+        if (!opts.focus && status && opts.push !== false) {
+          const h2 = target.querySelector("h2");
           const count = target.querySelector(".desk-count");
           status.textContent = [h2 && h2.textContent, count && count.textContent].filter(Boolean).join(", ");
         }
       } else {
         if (status) status.textContent = "";
         if (opts.push !== false) history.replaceState(null, "", location.pathname + location.search);
-        // Closing hides the focused heading: put focus back on the verse the reader left.
-        const lost = document.activeElement === document.body || desk.contains(document.activeElement);
-        if (wasOpen && lost && lastV) bx.querySelector(`.v-open[data-v="${lastV}"]`)?.focus();
+        // Return to the control that opened the commentary.
+        const lost = document.activeElement?.contains(bx) || desk.contains(document.activeElement);
+        if (wasOpen && !open && lost) {
+          const origin = lastV ? bx.querySelector(`.v-open[data-v="${lastV}"]`) : study;
+          origin?.focus({ preventScroll: true });
+        }
+        lastV = null;
+      }
+      if (open) {
+        desk.scrollTop = 0;
+        const heading = (target || home)?.querySelector("h2");
+        if (opts.focus && heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
       }
     };
+    if (study && desk) {
+      study.hidden = false;
+      desk.hidden = true;
+      study.addEventListener("click", () => show(null, { chapter: desk.hidden, focus: true }));
+    }
     bx.addEventListener("click", (e) => {
       const open = e.target.closest(".v-open");
       if (open) return show(open.dataset.v, { focus: true });
@@ -258,8 +318,6 @@
       if (verse) return show(verse.dataset.v);
       const jump = e.target.closest(".desk-jump");
       if (jump) {
-        const el = bx.querySelector(`.v[data-v="${jump.dataset.v}"]`);
-        if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
         // The jump button sits in the chapter list that show() hides: move focus with it.
         return show(jump.dataset.v, { focus: true });
       }
@@ -291,7 +349,10 @@
         e.preventDefault();
         return pickTab(tabs[next], true);
       }
-      if (e.key === "Escape") show(null);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && desk?.classList.contains("is-open") &&
+          (e.target.contains(bx) || bx.contains(e.target))) show(null);
     });
     const fromHash = () => {
       const m = location.hash.match(/^#v(\d+)/);
@@ -1476,7 +1537,7 @@
 
     // 2. Home and /works/: show compact Continue Reading + Bookmarks + Backup bar when non-empty.
     const homeRoot = document.querySelector(".vp-home");
-    const worksAnchor = document.querySelector(".vp-today") || document.querySelector(".works-browse");
+    const worksAnchor = document.querySelector(".vp-shelf") || document.querySelector(".works-browse");
     const mountParent = homeRoot ? homeRoot : worksAnchor?.parentElement;
     if (mountParent && (homeRoot || location.pathname === "/works/" || location.pathname === "/works")) {
       const bar = document.createElement("section");

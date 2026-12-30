@@ -19,7 +19,7 @@
 .dl-go {
   display: inline-flex; align-items: center; gap: 0.9rem; border: 0; cursor: pointer;
   font: 650 1.05rem/1 var(--font-body); letter-spacing: 0.01em; text-decoration: none;
-  color: #fffaf0; background: linear-gradient(180deg, color-mix(in srgb, var(--rubric) 88%, #fff) 0%, var(--rubric) 100%);
+  color: #fffaf0; background: linear-gradient(180deg, #ae4036, #a3261b);
   padding: 1rem 1.5rem; border-radius: 999px;
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 10px 24px -10px color-mix(in srgb, var(--rubric) 80%, transparent);
   transition: transform 0.15s ease, box-shadow 0.15s ease;

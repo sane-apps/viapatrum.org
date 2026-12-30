@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -131,7 +132,8 @@ class ParadiseLostPageTest(unittest.TestCase):
             (stage / "art" / "book1" / "scene-01-burning-lake.png").write_bytes(b"SCENEDATA")
             (stage / "audio" / "book01.mp3").write_bytes(b"MP3DATA")
 
-            res = PL.build(dist, fake_layout, fake_write, stage_dir=stage)
+            with patch("audio_r2._sha256", return_value="ab" * 32):
+                res = PL.build(dist, fake_layout, fake_write, stage_dir=stage)
             self.assertEqual(res["books_with_text"], 1)
             self.assertEqual(res["books_with_art"], 1)
             self.assertEqual(res["books_with_audio"], 1)
@@ -147,10 +149,10 @@ class ParadiseLostPageTest(unittest.TestCase):
             self.assertIn("pl-toggle-marks", b1)
             self.assertIn("/assets/paradise-lost/book-1/cover.png", b1)
             self.assertIn("/assets/paradise-lost/book-1/scene-01-burning-lake.png", b1)
-            self.assertIn("/assets/paradise-lost/audio/book-01.mp3", b1)
+            self.assertIn("/assets/paradise-lost/audio/book-01.ababababab.mp3", b1)
             self.assertIn('data-term="beelzebub"', b1)
             self.assertTrue((dist / "assets" / "paradise-lost" / "book-1" / "cover.png").is_file())
-            self.assertTrue((dist / "assets" / "paradise-lost" / "audio" / "book-01.mp3").is_file())
+            self.assertEqual((dist / "assets" / "paradise-lost" / "audio" / "book-01.ababababab.mp3").read_bytes(), b"MP3DATA")
             tjson = json.loads((dist / "data" / "paradise-lost" / "book-01-timings.json").read_text(encoding="utf-8"))
             self.assertEqual(len(tjson), 2)
             self.assertEqual(tjson[1]["line_end"], 25)

@@ -123,18 +123,25 @@
 .over-time .tl-claim-text { font-size: 16pt; }
 .over-time .tl-tally,
 .over-time .tl-legend { font-size: 13pt; }
-.over-time .tl-eras { height: 1.8rem; }
-.over-time .tl-eras .tl-era-name { font-size: 13pt; letter-spacing: 0.03em; }
+.over-time .tl-eras { container: eras / inline-size; height: auto; }
+.over-time .tl-eras .tl-back { position: relative; height: 3.25rem; }
+.over-time .tl-eras .tl-era-name {
+  inset: 0; display: grid; place-items: center; text-align: center;
+  font-size: 13pt; line-height: 1.15; letter-spacing: normal; text-transform: none; white-space: normal;
+}
+/* A caption beside the chart can make a tablet's timeline narrower than a phone's. */
+@container eras (max-width: 46rem) {
+  .tl-era-name .full { display: none; }
+  .tl-era-name .short { display: inline; }
+}
+@container eras (max-width: 40rem) {
+  .over-time .tl-eras .tl-back { height: 8rem; }
+  .over-time .tl-eras .tl-era-name { writing-mode: vertical-rl; rotate: 180deg; }
+}
 .over-time .tl-pt { height: 26px; margin-top: -13px; }
 .over-time .tl-pt .nm { font-size: 13pt; }
 .over-time .tl-tick { font-size: 13pt; }
 .over-time .tl-axis { height: 1.8rem; }
-@media (max-width: 600px) {
-  .over-time .tl-eras { height: 2.7rem; }
-  .over-time .tl-eras .tl-era-name { font-size: 13pt; letter-spacing: 0.02em; line-height: 1.15; white-space: normal; }
-  .over-time .tl-tick { font-size: 13pt; }
-  .over-time .tl-pt .nm { font-size: 13pt; }
-}
 
 /* Phone cards: every tally on its own line, so rows in one card line up. */
 @media (max-width: 640px) {
