@@ -22,6 +22,18 @@ BSB = {
 }
 
 
+class ReadingLink(unittest.TestCase):
+    def test_open_quoted_paragraph_in_split_work(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            page = dist / "works/book/part-2/index.html"
+            page.parent.mkdir(parents=True)
+            page.write_text('<p><a id="su06">24</a>First</p><p id="pu06:2">Quoted</p>')
+            self.assertEqual(R.section_href(dist, "book", "u06", 1), "/works/book/part-2/#pu06:2")
+            for para in (0, 3):
+                self.assertEqual(R.section_href(dist, "book", "u06", para), "/works/book/part-2/#su06")
+
+
 class PlanReader(unittest.TestCase):
     def test_every_form_the_plan_uses(self):
         self.assertEqual(R.parse_reading("Genesis 9", BSB), [("Genesis", 9, 1, 2)])

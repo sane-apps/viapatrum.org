@@ -180,7 +180,16 @@ def scene(route, html=""):
     urls = [image(n) for n in names.split()[:1 if reading else None]]
     if stops:
         first = next(iter(stops))
-        if first in {"v1", "l1", "plate-1", "s1", "s1:1"} or (section == "works" and len(parts) > 2 and first.endswith(":1")):
+        opening = first in {"v1", "l1", "plate-1"}
+        if section == "works":
+            # Some works open with a preface or use non-numeric section ids.
+            if len(parts) > 2:
+                start = "s" + parts[2]
+            else:
+                marker = re.search(r'<a class="vnum" id="([^"]+)"', html)
+                start = marker[1] if marker else ""
+            opening = first in (start, start + ":1")
+        if opening:
             urls = [stops[first]]
     x = 15 + int.from_bytes(seed[1:5], 'big') * 70 / 2**32
     y = 20 + int.from_bytes(seed[5:9], 'big') * 60 / 2**32

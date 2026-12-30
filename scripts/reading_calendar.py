@@ -737,13 +737,18 @@ def chapter_href(dist, book, chapter, verse=None):
     return "/%s/" % path
 
 
-def section_href(dist, work, section):
-    """The reader page that holds this section (a long work is split into books), only if this build wrote it."""
+def section_href(dist, work, section, para=0):
+    """Link to the quoted paragraph in the right volume, keeping the section as a fallback."""
     base = dist / "works" / work
-    mark = 'id="s%s"' % section
+    anchor = f"s{section}"
+    paragraph = f"p{section}:{para + 1}"
     for page in [base / "index.html"] + sorted(base.glob("*/index.html")):
-        if page.exists() and mark in page.read_text(encoding="utf-8"):
-            return "/%s/#s%s" % (page.parent.relative_to(dist).as_posix(), section)
+        if not page.exists():
+            continue
+        html = page.read_text(encoding="utf-8")
+        if f'id="{anchor}"' in html:
+            target = paragraph if para and f'id="{paragraph}"' in html else anchor
+            return f"/{page.parent.relative_to(dist).as_posix()}/#{target}"
     return "/works/%s/" % work if (base / "index.html").exists() else None
 
 
@@ -782,7 +787,7 @@ def publish(dist, quiet=False):
     for r in rows:
         d = dict({k: r[k] for k in PUBLIC}, q=r["qd"])
         d["readings"] = [dict(x, **({"h": h} if h else {})) for x in r["readings"] for h in [chapter_href(dist, x["book"], x["chapter"])]]
-        rh = section_href(dist, r["work"], r["section"])
+        rh = section_href(dist, r["work"], r["section"], r["para"])
         ref = parse_label(r["sr"])
         sh = chapter_href(dist, ref[0], ref[1], ref[2][0] if ref[2] else None)
         if rh:

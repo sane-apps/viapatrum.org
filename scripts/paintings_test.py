@@ -44,6 +44,16 @@ class PaintingsTest(unittest.TestCase):
         self.assertIn("s3:3", paintings.stops_for(work + "3/"))
         self.assertNotIn("s3:3", paintings.stops_for(work + "4/"))
 
+    def test_opening_painting_follows_the_first_section_on_the_page(self):
+        route = "/works/fragment/"
+        self.addCleanup(paintings.ILLUSTRATIONS.pop, route)
+        paintings.ILLUSTRATIONS[route] = {"sintro:1": "harp", "s1:1": "quill"}
+        first = '<a class="vnum" id="sintro"></a>'
+        opening = f'<img src="{paintings.image("harp")}"'
+        self.assertIn(opening, paintings.scene(route, first))
+        self.assertNotIn(opening, paintings.scene(route, '<a class="vnum" id="spreface"></a>' + first))
+        self.assertIn(opening, paintings.scene(route + "intro/"))
+
     def test_same_chapter_keeps_its_view_across_visits(self):
         scene = paintings.scene("/scripture/matthew/5/")
         self.assertEqual(scene, paintings.scene("/scripture/matthew/5/"))
@@ -64,7 +74,8 @@ class PaintingsTest(unittest.TestCase):
             ("topics/heaven-hell-intermediate", "watch"),
             ("scripture/1-samuel/16", "harp"),
             ("scripture/2-samuel/5", "jerusalem"),
-            ("scripture/psalms/23", "pastures"),
+            ("scripture/psalms/23", "psalms-23-01"),
+            ("scripture/psalms/65", "pastures"),
         ):
             self.assertIn(f'<img src="{paintings.image(first)}"', paintings.scene(f"/{slug}/"), slug)
         overview = paintings.scene("/explore/", '<link href="/assets/beliefs.css?v=234">')

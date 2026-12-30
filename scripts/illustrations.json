@@ -71,6 +71,70 @@
     "/scripture/genesis/1/#v27": [
       "genesis-1-26",
       "right"
+    ],
+    "/scripture/genesis/17/#v1": [
+      "genesis-17-01",
+      "left"
+    ],
+    "/scripture/acts/17/#v28": [
+      "acts-17-28",
+      "right"
+    ],
+    "/scripture/matthew/18/#v23": [
+      "matthew-18-23",
+      "left"
+    ],
+    "/scripture/matthew/19/#v21": [
+      "matthew-19-21",
+      "left"
+    ],
+    "/scripture/matthew/20/#v28": [
+      "matthew-20-28",
+      "right"
+    ],
+    "/scripture/genesis/22/#v17": [
+      "genesis-22-17",
+      "left"
+    ],
+    "/scripture/matthew/22/#v11": [
+      "matthew-22-11",
+      "right"
+    ],
+    "/scripture/genesis/24/#v16": [
+      "genesis-24-16",
+      "left"
+    ],
+    "/scripture/matthew/24/#v28": [
+      "matthew-24-28",
+      "right"
+    ],
+    "/scripture/matthew/25/#v34": [
+      "matthew-25-34",
+      "right"
+    ],
+    "/scripture/matthew/26/#v26": [
+      "matthew-26-26",
+      "left"
+    ],
+    "/scripture/matthew/27/#v46": [
+      "matthew-27-46",
+      "left"
+    ],
+    "/scripture/matthew/28/#v20": [
+      "matthew-28-20",
+      "left"
+    ],
+    "/scripture/romans/1/#v25": [
+      "romans-1-25",
+      "left"
+    ],
+    "/scripture/romans/2/#v14": [
+      "romans-2-14",
+      "right"
+    ],
+    "/scripture/romans/3/#v23": [
+      "romans-3-23",
+      "right"
     ]
   },
   "/scripture/genesis/1/": {
@@ -169,5 +233,231 @@
   },
   "/scripture/matthew/15/": {
     "v22": "matthew-15-22"
+  },
+  "/scripture/genesis/17/": {
+    "v1": "genesis-17-01"
+  },
+  "/scripture/acts/17/": {
+    "v28": "acts-17-28"
+  },
+  "/scripture/matthew/18/": {
+    "v23": "matthew-18-23"
+  },
+  "/scripture/matthew/19/": {
+    "v21": "matthew-19-21"
+  },
+  "/scripture/matthew/20/": {
+    "v28": "matthew-20-28"
+  },
+  "/scripture/genesis/22/": {
+    "v17": "genesis-22-17"
+  },
+  "/scripture/matthew/22/": {
+    "v11": "matthew-22-11"
+  },
+  "/scripture/genesis/24/": {
+    "v16": "genesis-24-16"
+  },
+  "/scripture/matthew/24/": {
+    "v28": "matthew-24-28"
+  },
+  "/scripture/matthew/25/": {
+    "v34": "matthew-25-34"
+  },
+  "/scripture/matthew/26/": {
+    "v26": "matthew-26-26"
+  },
+  "/scripture/matthew/27/": {
+    "v46": "matthew-27-46"
+  },
+  "/scripture/matthew/28/": {
+    "v20": "matthew-28-20"
+  },
+  "/scripture/romans/1/": {
+    "v25": "romans-1-25"
+  },
+  "/scripture/romans/2/": {
+    "v14": "romans-2-14"
+  },
+  "/scripture/romans/3/": {
+    "v23": "romans-3-23"
+  },
+  "/scripture/psalms/23/": {
+    "v1": "psalms-23-01",
+    "v2": "psalms-23-02",
+    "v4": "psalms-23-04",
+    "v5": "psalms-23-05",
+    "v6": "psalms-23-06"
+  },
+  "/scripture/mark/1/": {
+    "v1": "mark-1-01",
+    "v9": "mark-1-09",
+    "v12": "mark-1-12",
+    "v14": "mark-1-14",
+    "v16": "mark-1-16",
+    "v19": "mark-1-19",
+    "v21": "mark-1-21",
+    "v23": "mark-1-23",
+    "v29": "mark-1-29",
+    "v32": "mark-1-32",
+    "v35": "mark-1-35",
+    "v40": "mark-1-40"
+  },
+  "/scripture/john/19/": {
+    "v30": "john-19-30"
+  },
+  "/scripture/john/21/": {
+    "v17": "john-21-17"
+  },
+  "/works/photius-commentarii-joannem/": {
+    "su06-rem-close:1": "john-19-30",
+    "su06-rem-close:2": "john-20-08",
+    "su06-rem-close:3": "john-20-16",
+    "su06-rem-close:4": "john-21-17"
+  },
+  "/works/origen-exhortation-to-martyrdom/": {
+    "s12:3": "genesis-1-26",
+    "s13:1": "quill"
+  },
+  "/works/severianus-in-1cor/": {
+    "su05-rem-mid:12": "acts-2-13",
+    "su05-rem-mid:13": "quill"
+  },
+  "/works/severianus-de-caeco-nato/": {
+    "su01-rem-mid:2": "genesis-3-22",
+    "su01-rem-mid:3": "quill"
+  },
+  "/works/didymus-fragmenta-proverbia/": {
+    "su02-rem-close:3": "matthew-4-17",
+    "su02-rem-close:4": "quill"
+  },
+  "/works/cyprian-on-the-unity-of-the-church/": {
+    "s24:1": "matthew-5-09",
+    "s25:1": "quill"
+  },
+  "/works/chrysostom-in-principium-actorum/": {
+    "s16:1": "acts-6-03",
+    "s17:1": "quill"
+  },
+  "/works/didymus-commentarii-psalmos/": {
+    "su35-rem-mid:5": "matthew-7-21",
+    "su35-rem-mid:6": "quill",
+    "su41-rem-close:2": "matthew-11-29",
+    "su41-rem-close:3": "quill"
+  },
+  "/works/amphilochius-in-zacchaeum/": {
+    "su01-rem-close:4": "matthew-8-20"
+  },
+  "/works/cyril-matthew-fragments/": {
+    "s34:1": "matthew-5-09",
+    "s35:1": "quill",
+    "s91:1": "matthew-9-20",
+    "s92:1": "quill",
+    "s146:1": "matthew-13-19",
+    "s146:2": "quill",
+    "s241:1": "matthew-24-28",
+    "s242:1": "quill",
+    "s260:2": "matthew-26-26",
+    "s261:1": "quill",
+    "s281:1": "matthew-27-46",
+    "s282:1": "quill"
+  },
+  "/works/didymus-de-trinitate/": {
+    "su13-rem-close:4": "matthew-10-34",
+    "su13-rem-close:5": "quill"
+  },
+  "/works/origen-homilies-jeremiah/": {
+    "s5.11:2": "matthew-12-37",
+    "s5.11:3": "quill"
+  },
+  "/works/basil-homilia-ad-baptisma/": {
+    "s4:1": "matthew-18-23",
+    "s4:2": "quill",
+    "s7:2": "acts-14-22",
+    "s7:3": "quill"
+  },
+  "/works/severianus-de-caeco-zacchaeo/": {
+    "su02-open:4": "matthew-15-22",
+    "su02-rem-early:1": "quill"
+  },
+  "/works/didymus-commentarii-job/": {
+    "su14-rem-mid:7": "genesis-17-01",
+    "su14-rem-mid:8": "quill"
+  },
+  "/works/gregory-nyssa-de-oratione-dominica/": {
+    "s1.3:2": "acts-17-28",
+    "s1.3:3": "quill"
+  },
+  "/works/basil-homilia-in-divites/": {
+    "s3:1": "matthew-19-21",
+    "s4:1": "quill"
+  },
+  "/works/cyril-fragmenta-romanos/": {
+    "su01-rem-mid:1": "romans-3-23",
+    "su01-rem-mid:2": "quill",
+    "su11-rem-mid:2": "matthew-20-28",
+    "su11-rem-mid:3": "quill"
+  },
+  "/works/clement-rome-corinthians/": {
+    "s32:2": "genesis-22-17",
+    "s32:3": "quill"
+  },
+  "/works/evagrius-scholia-proverbia/": {
+    "su06-rem-close:13": "matthew-22-11",
+    "su06-rem-close:14": "quill"
+  },
+  "/works/didymus-in-genesim/": {
+    "su15-rem-mid:3": "genesis-24-16",
+    "su15-rem-mid:4": "quill"
+  },
+  "/works/cyril-fragmenta-2-corinthios/": {
+    "su01-rem-early:2": "matthew-25-34",
+    "su01-rem-early:3": "quill"
+  },
+  "/works/origen-contra-celsum-book-5/": {
+    "s12:1": "matthew-28-20",
+    "s12:2": "quill"
+  },
+  "/works/diodorus-fragmenta-romanos/": {
+    "su01-open:1": "romans-2-14",
+    "su01-open:2": "quill",
+    "su02-rem-early:3": "romans-1-25",
+    "su02-rem-early:4": "quill"
+  },
+  "/works/chrysostom-in-diem-natalem/": {
+    "s1:1": "malachi-4-02",
+    "s2:1": "quill"
+  },
+  "/works/didache/": {
+    "s1:1": "didache-01",
+    "s2:1": "didache-02",
+    "s3:1": "didache-03",
+    "s4:1": "didache-04",
+    "s5:1": "didache-05",
+    "s6:1": "didache-06",
+    "s7:1": "didache-07",
+    "s8:1": "didache-08",
+    "s9:1": "didache-09",
+    "s10:1": "didache-10",
+    "s11:1": "didache-11",
+    "s12:1": "didache-12",
+    "s13:1": "didache-13",
+    "s14:1": "didache-14",
+    "s15:1": "didache-15",
+    "s16:1": "didache-16"
+  },
+  "/works/diognetus-epistle/": {
+    "s1:1": "diognetus-01",
+    "s2:1": "diognetus-02",
+    "s3:1": "diognetus-03",
+    "s4:1": "diognetus-04",
+    "s5:1": "diognetus-05",
+    "s6:1": "diognetus-06",
+    "s7:1": "diognetus-07",
+    "s8:1": "diognetus-08",
+    "s9:1": "diognetus-09",
+    "s10:1": "diognetus-10",
+    "s11:1": "diognetus-11",
+    "s12:1": "diognetus-12"
   }
 }

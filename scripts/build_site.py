@@ -11584,7 +11584,9 @@ addEventListener("load", () => document.documentElement.classList.remove("vp-pen
                             f'<a class="vnum" id="s{escape(sid)}" href="/works/{escape(w["slug"])}/{escape(sid)}/" '
                             f'title="Section {escape(shown_section(sid, ordinals))} — page for citing and sharing">{escape(shown_section(sid, ordinals))}</a>'
                         )
-                    paras.append(f"<p>{marker}{render_reader_html(p)}</p>")
+                    # The first paragraph already has the section link. Later quotations need their own target.
+                    target = f' id="p{escape(sid)}:{i + 1}"' if i else ""
+                    paras.append(f"<p{target}>{marker}{render_reader_html(p)}</p>")
                 scholar = (s.get("scholar_label") or "").strip()
                 if scholar:
                     paras.append(f'<p class="meta scholar">{scripture_html(clean_reader_notation(scholar))}</p>')

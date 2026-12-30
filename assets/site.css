@@ -1672,7 +1672,7 @@ details.toc-group .toc {
 }
 :where(h1, h2, h3, .meta, .crumbs, .body, .intro) { overflow-wrap: anywhere; }
 :where(main, section, aside, .split > div) { min-width: 0; }
-:where(#main, #contents, .reader-sec, .reader .vnum, .explore-chrome, .work-series, #filed-more) {
+:where(#main, #contents, .reader-sec, .reader .vnum, .reader-sec p[id], .explore-chrome, .work-series, #filed-more) {
   scroll-margin-top: var(--header-offset);
 }
 .reader-sec .reader-head, .reader-sec .body { color: var(--ink); }
@@ -2220,7 +2220,7 @@ h1, h2, h3,
   font: 400 clamp(1.28rem, 2.2vw, 1.75rem)/1.37 var(--font-read); color: var(--ink); }
 .vp-sc { display: grid; gap: 0.55rem; }
 .vp-daily .eyebrow { color: var(--gold); font-size: clamp(0.7rem, 1vw, 0.78rem); font-weight: 600; margin: 0; }
-.vp-sc-ref { font: 500 clamp(1.05rem, 1.5vw, 1.25rem)/1.35 var(--font-body); letter-spacing: 0; margin: 0; }
+.vp-sc-ref { font: 500 clamp(1rem, 1.5vw, 1.25rem)/1.35 var(--font-body); letter-spacing: 0; margin: 0; }
 .vp-sc .vp-sc-q:not(.vp-long) p { text-wrap: balance; }
 .vp-sc-ref a { display: inline-block; padding: 0.3rem; margin: -0.3rem; color: var(--lapis); text-decoration: none; }
 .vp-sc-ref a:hover, .vp-sc-ref a:focus-visible { color: var(--rubric); }

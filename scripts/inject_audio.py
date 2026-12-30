@@ -1160,8 +1160,8 @@ def _wrap_reader_chunk(body: str, texts: list[str], manifest_url: str, where: st
         if not piece.startswith("<p"):
             out.append(piece)
             continue
-        matched = re.match(r"(<p(?:\s[^>]*)?>)(.*)</p>$", piece, re.S)
-        if not matched or matched.group(1) != "<p>":
+        matched = re.match(r'(<p(?: id="p[^"]+:\d+")?>)(.*)</p>$', piece, re.S)
+        if not matched:
             out.append(piece)
             continue
         inner = matched.group(2)
@@ -1178,7 +1178,7 @@ def _wrap_reader_chunk(body: str, texts: list[str], manifest_url: str, where: st
         indices = None if offsets is None else [idx + off for off in offsets]
         wrapped = wrap_sentences(inner, sentences, expected, idx, where, indices)
         idx += used
-        out.append("<p>" + anchor + wrapped + "</p>")
+        out.append(matched.group(1) + anchor + wrapped + "</p>")
     if rows_left(texts, idx):
         raise AssertionError("span count %d != %d in %s" % (idx, len(texts), where))
     player = player_html(manifest_url, 0, max(0, len(texts) - 1), attrs)

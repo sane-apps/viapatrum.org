@@ -10,6 +10,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inject_audio as ia
 
 
+class DailyPassage(unittest.TestCase):
+    def test_audio_preserves_paragraph_target_and_skips_editorial_notes(self):
+        html = '<p><a class="vnum" id="s3">3</a>One.</p><p class="meta">Aside</p><p id="p3:2">Two.</p>'
+        wrapped = ia._wrap_reader_chunk(html, ["One.", "Two."], "/audio", "book", {"audio": "book.mp3", "t0": 0, "dur": 2})
+        self.assertIn('<p class="meta">Aside</p>', wrapped)
+        self.assertIn('<p id="p3:2"><span class="rdl" data-i="1">Two.</span>', wrapped)
+
+
 class LeadingSentence(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
