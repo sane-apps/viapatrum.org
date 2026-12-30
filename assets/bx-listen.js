@@ -135,10 +135,15 @@
     return it.rows;
   }
 
+  // The time to match words and verses to. While the voice plays, the frame shows a moment later.
+  // Otherwise only a hair is added: a browser can report a seek to 4.18 as 4.179998.
+  function heard(t) {
+    return t + (media && !media.paused && !media.ended ? 0.04 : 0.001);
+  }
   // The verse the loaded recording has reached, or null before it has started.
   function verseNow() {
     var t = position(), v = null;
-    if (t > 0 && SRC[cur].data) SRC[cur].data.verses.forEach(function (r) { if (r.s <= t + 0.04) v = r.v; });
+    if (t > 0 && SRC[cur].data) SRC[cur].data.verses.forEach(function (r) { if (r.s <= heard(t)) v = r.v; });
     return v;
   }
   // Go to the verse the last recording had reached, by verse number: the versions number some verses differently.
@@ -240,7 +245,7 @@
     lit = litVerse = null;
   }
   function light(t, jumped) {
-    t += 0.04;           // the frame shows a moment later
+    t = heard(t);
     // The last target that has started; lit while it is being read (plus a breath).
     var lo = 0, hi = items.length - 1, at = -1;
     while (lo <= hi) {

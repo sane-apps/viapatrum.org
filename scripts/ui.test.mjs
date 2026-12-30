@@ -148,6 +148,19 @@ test('seeking within one verse shows the current word immediately, normal playba
   assert.deepEqual(scrolls.at(-1),['second','smooth'],'stay with the words of a long verse above the notes');
   media.dispatchEvent(new w.Event('timeupdate'));
   assert.equal(scrolls.length,before+2,'only scroll when the word changes');
+
+  media.currentTime=3.98;
+  media.dispatchEvent(new w.Event('timeupdate'));
+  assert.equal(w.document.querySelector('.lw-on').textContent,'second','allow for the next frame during playback');
+  media.paused=true;
+  media.dispatchEvent(new w.Event('seeked'));
+  assert.equal(w.document.querySelector('.lw-on').textContent,'First','a paused seek must not advance a short word');
+  media.currentTime=3.999998;
+  media.dispatchEvent(new w.Event('seeked'));
+  assert.equal(w.document.querySelector('.lw-on').textContent,'second','Chrome can report a seek a few microseconds early');
+  media.currentTime=4;
+  media.dispatchEvent(new w.Event('seeked'));
+  assert.equal(w.document.querySelector('.lw-on').textContent,'second','switch at the exact word boundary');
 });
 
 test('work passages are searchable, including words beyond 400 characters',async()=>{
