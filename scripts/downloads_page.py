@@ -25,12 +25,6 @@ import logos_guide
 
 SPONSORS = "https://github.com/sponsors/MrSaneApps"
 
-FORMATS = [
-    ("epub", "EPUB", "For Apple Books, Kobo, Google Play Books, and Kindle (send it with Send to Kindle)."),
-    ("pdf", "PDF", "A printed-book layout, 6 by 9 inches, with contents and page numbers. Good for study and printing."),
-    ("word", "Word for Logos", "Ready to build as Logos Personal Books, with covers, descriptions and Scripture links."),
-    ("audio", "Audiobook", "One file per work with chapters, for Apple Books, BookPlayer and VLC."),
-]
 LABEL = {"epub": "EPUB", "pdf": "PDF", "word": "Word", "audio": "Audiobook"}
 NAME = {"epub": "EPUB", "pdf": "PDF", "word": "Word for Logos", "audio": "audiobooks"}
 KINDS = ("epub", "pdf", "word", "audio")
@@ -40,22 +34,12 @@ ICONS = {
     "pdf": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15h5M10 18h3"/>',
     "word": '<path d="M4 6l8-3 8 3v12l-8 3-8-3z"/><path d="M8 9l1.5 6L12 10l2.5 5L16 9"/>',
     "audio": '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
-    "down": '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',
 }
 
 
 def icon(name: str, cls: str = "dl-ic") -> str:
     return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
-
-
-# The shelf's down arrow is drawn once and reused by every file link: inline
-# copies were about 300 KB of the page, and a hidden padlock beside each one
-# (from the retired pass) another 320 KB (2026-10-23 review).
-ARROW_SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'
-                '<symbol id="dl-dn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" '
-                f'stroke-linecap="round" stroke-linejoin="round">{ICONS["down"]}</g></symbol></svg>')
-ARROW = '<svg class="dl-dn" aria-hidden="true" focusable="false"><use href="#dl-dn"/></svg>'
 
 
 def size(n: int) -> str:
@@ -211,9 +195,11 @@ class Library:
                 f'<p><a href="/downloads/">See the whole shelf.</a></p></section>')
 
 
-def _row(w: dict, author_dates, show_author: bool = True) -> str:
+def _row(w: dict, who: str = "") -> str:
+    """One work, one row. who: the writer's name and dates, when this is the
+    writer's only work and the row stands in for the whole group."""
     files = []
-    for k in ("epub", "pdf", "word", "audio"):
+    for k in KINDS:
         f = w["files"].get(k)
         if not f:
             continue
@@ -221,24 +207,17 @@ def _row(w: dict, author_dates, show_author: bool = True) -> str:
         part = ""
         if k == "audio" and short_audio(f) and not f.get("older_text"):
             part = f' title="Narrated: {f["narrated"]} of {f["sections"]} sections"'
-        if k == "audio":
-            part += f' data-bytes="{int(f["bytes"])}"'
         files.append(f'<a class="dl-f" href="/dl/{escape(f["key"])}" data-kind="{k}"{part}>'
-                     f'{ARROW}<span class="dl-fk">{LABEL[k]}</span>'
-                     f'<span class="dl-fm">{escape(meta)}</span></a>')
-    dates = w.get("author_dates") or author_dates(w.get("author"), None) or ""
-    byline = f'<p>{escape(w.get("author") or "")}{" · " + escape(dates) if dates else ""}</p>'
-    part = part_only(w)
-    scope = f'<span class="dl-scope">Part only: {escape(part)}</span>' if part else ""
-    gap = short_audio(w["files"].get("audio") or {})
-    if gap:
-        scope += ("<br>" if scope else "") + f'<span class="dl-scope">Audiobook: {escape(gap)}</span>'
-    thumb = (f'<img src="/assets/covers/{escape(w["thumb"])}" alt="" width="64" height="96" loading="lazy" decoding="async">'
-             if w.get("thumb") else '<span class="dl-nocover"></span>')
+                     f'{LABEL[k]} <span>{escape(meta)}</span></a>')
+    notes = []
+    if part_only(w):
+        notes.append(f"Part only: {part_only(w)}")
+    if short_audio(w["files"].get("audio") or {}):
+        notes.append(f'Audiobook: {short_audio(w["files"]["audio"])}')
+    scope = "".join(f'<span class="dl-scope">{escape(t)}</span>' for t in notes)
     q = f'{w["title"]} {w.get("subtitle") or ""} {w.get("author") or ""}'.lower()
-    return (f'<li class="dl-w" data-q="{escape(q)}"{" data-audio" if "audio" in w["files"] else ""}>'
-            f'{thumb}<div class="dl-wt"><h4><a href="/works/{escape(w["slug"])}/">{escape(w["title"])}</a></h4>'
-            f'{byline if show_author else ""}{scope}</div>'
+    return (f'<li class="dl-w{" dl-solo" if who else ""}" data-q="{escape(q)}"{" data-audio" if "audio" in w["files"] else ""}>'
+            f'<div class="dl-wt">{who}<a class="dl-title" href="/works/{escape(w["slug"])}/">{escape(w["title"])}</a>{scope}</div>'
             f'<div class="dl-files">{"".join(files)}</div></li>')
 
 
@@ -256,8 +235,9 @@ def era_of(year) -> str:
 
 
 def shelf(works: list[dict], author_dates, year_of) -> str:
-    """One closed <details> per writer, earliest first, under era headings.
-    downloads.js opens them on wide screens and opens the ones a search matches."""
+    """Era headings, then writers, earliest first. A writer with several works
+    is a closed <details>; a writer with one work is that work's row.
+    downloads.js opens the writers a search matches."""
     groups: list[tuple[str, str, list[dict]]] = []  # (era, author, works), works already in order
     for w in works:
         who = w.get("author") or "Unknown writer"
@@ -265,25 +245,61 @@ def shelf(works: list[dict], author_dates, year_of) -> str:
             groups[-1][2].append(w)
         else:
             groups.append((era_of(year_of(w)), who, [w]))
-    out, era = [], None
-    for g_era, who, ws in groups:
-        if g_era != era:
-            if era is not None:
-                out.append("</section>")
-            span = next(s for _, n, s in ERAS if n == g_era)
-            out.append(f'<section class="dl-era" aria-label="{escape(g_era)}"><h3 class="dl-era-h">{escape(g_era)} '
-                       f'<span>{escape(span)}</span></h3>')
-            era = g_era
-        dates = ws[0].get("author_dates") or author_dates(who, None) or ""
-        n_audio = sum(1 for w in ws if "audio" in w["files"])
-        dates_html = f'<span class="dl-gd">{escape(dates)}</span>' if dates else ""
-        count = plural(len(ws), "work") + (" · " + plural(n_audio, "audiobook") if n_audio else "")
-        rows = "".join(_row(w, author_dates, show_author=False) for w in ws)  # the group names the writer
-        out.append(f'<details class="dl-g"><summary><span class="dl-gn">{escape(who)}</span>{dates_html}'
-                   f'<span class="dl-gc">{count}</span></summary><ol class="dl-list">{rows}</ol></details>')
-    if era is not None:
-        out.append("</section>")
+    out = []
+    for i, (_, era, span) in enumerate(ERAS):
+        rows = []
+        for g_era, who, ws in groups:
+            if g_era != era:
+                continue
+            dates = ws[0].get("author_dates") or author_dates(who, None) or ""
+            name = f'<span class="dl-gn">{escape(who)}</span>' + (f' <span class="dl-gd">{escape(dates)}</span>' if dates else "")
+            if len(ws) == 1:
+                rows.append(_row(ws[0], f'<span class="dl-who">{name}</span>'))
+            else:
+                rows.append(f'<li class="dl-g"><details><summary>{name} <span class="dl-gc">{plural(len(ws), "work")}</span></summary>'
+                            f'<ul class="dl-list">{"".join(_row(w) for w in ws)}</ul></details></li>')
+        if rows:
+            out.append(f'<section class="dl-era" data-era="{i}" aria-labelledby="era-{i}"><h3 id="era-{i}">{escape(era)} '
+                       f'<span>{escape(span)}</span></h3><ul class="dl-list">{"".join(rows)}</ul></section>')
     return "".join(out)
+
+
+# Era zips: (first year in the zip, what follows "Other writers" or "All
+# writers" in the table). Every other audiobook zip holds one writer and sits
+# in that writer's era under its own label.
+ERA_ZIPS = {"before-nicaea": (0, ""), "nicaea-to-chalcedon": (325, ", 325 to 400 AD"),
+            "nicaea-to-chalcedon-late": (400, ", 400 to 451 AD"), "after-chalcedon": (451, ""), "later-writers": (1500, "")}
+
+
+def audio_zip_table(zips: list[dict], works: list[dict], year_of) -> str:
+    """The audiobook zips in time order, grouped by the shelf's eras. A zip
+    whose writer is not on the shelf still gets its row, in a last group."""
+    years = {w["author"]: year_of(w) for w in works if w.get("author")}
+    groups: dict[str, list[tuple]] = {name: [] for _, name, _ in ERAS} | {"More audiobooks": []}
+    for i, b in enumerate(zips):
+        label = b.get("label") or "Audiobooks"
+        if b.get("era") in ERA_ZIPS:
+            year = ERA_ZIPS[b["era"]][0]
+        else:
+            year = next((y for who, y in years.items() if label.startswith(who.split(" (")[0])), None)
+            if b.get("era") == "cyril-alexandria":  # his On Worship is the next row
+                label += ", other works"
+        groups["More audiobooks" if year is None else era_of(year)].append((year or 0, i, label, b))
+    out = []
+    for era, rows in groups.items():
+        if not rows:
+            continue
+        split = any(b.get("era") not in ERA_ZIPS for *_, b in rows)
+        trs = []
+        for _, _, label, b in sorted(rows, key=lambda r: r[:2]):
+            if b.get("era") in ERA_ZIPS:
+                label = ("Other writers" if split else "All writers") + ERA_ZIPS[b["era"]][1]
+            trs.append(f'<tr><td><a href="/dl/{escape(b["key"])}" data-kind="audio">{escape(label)}</a></td>'
+                       f'<td>{b["count"]}</td><td>{size(b["bytes"])}</td></tr>')
+        out.append(f'<tbody><tr><th scope="rowgroup" colspan="3">{escape(era)}</th></tr>{"".join(trs)}</tbody>')
+    return ('<table class="dl-zips"><caption>Audiobooks, one zip per row. Large files, best on Wi-Fi.</caption>'
+            '<thead><tr><th scope="col">Writers</th><th scope="col">Audiobooks</th><th scope="col">Size</th></tr></thead>'
+            + "".join(out) + "</table>") if out else ""
 
 
 def lede(works: list[dict], n: dict[str, int], total_h: int, site_works: int = 0) -> str:
@@ -318,7 +334,7 @@ def lede(works: list[dict], n: dict[str, int], total_h: int, site_works: int = 0
 
 def build(dist: Path, lib: Library, layout, write, *, covers_dir: Path, sort_key, author_dates,
           published=None) -> int:
-    """Write /downloads/ and copy the cover thumbnails. Returns the number of works listed.
+    """Write /downloads/ and the Logos guide. Returns the number of works listed.
 
     published: the slugs this site build put on /works/ (a set, or a dict
     slug -> title). A work held or retired after the last library_sync
@@ -329,116 +345,91 @@ def build(dist: Path, lib: Library, layout, write, *, covers_dir: Path, sort_key
     works = sorted((w for w in lib.by_slug.values() if published is None or w["slug"] in published), key=sort_key)
     if not works:
         return 0
-    dest = dist / "assets" / "covers"
-    dest.mkdir(parents=True, exist_ok=True)
-    for w in works:
-        if w.get("thumb") and (covers_dir / w["thumb"]).is_file():
-            shutil.copy2(covers_dir / w["thumb"], dest / w["thumb"])
     # Image for search results: a fan of sample book covers.
     product_img = covers_dir.parent / "marketing" / "ls-product.jpg"
     image = "https://viapatrum.org/assets/og/home.png"
     if product_img.is_file():
+        (dist / "assets").mkdir(parents=True, exist_ok=True)
         shutil.copy2(product_img, dist / "assets" / "downloads-covers.jpg")
         image = "https://viapatrum.org/assets/downloads-covers.jpg"
     # File names for Content-Disposition (functions/dl reads this map).
-    (dist / "data").mkdir(exist_ok=True)
+    (dist / "data").mkdir(parents=True, exist_ok=True)
     (dist / "data" / "library-files.json").write_text(json.dumps(
         {f["key"]: f["name"] for w in works for f in w["files"].values()}
         | {b["key"]: b["name"] for b in lib.bundles()}, ensure_ascii=False), encoding="utf-8")
     n = counts(works)
     total_h = round(sum(w["files"]["audio"].get("duration_s", 0) for w in works if "audio" in w["files"]) / 3600)
     site_works = len(published) if published is not None else 0
-    # Cover fan: audiobook covers first, then any cover, so the hero is never half empty.
-    covered = sorted((w for w in works if w.get("thumb")), key=lambda w: "audio" not in w["files"])
-    stack = "".join(f'<img src="/assets/covers/{escape(w["thumb"])}" alt="" width="200" height="300">' for w in covered[:5])
     bundles = lib.bundles()
 
     def bundle_label(b: dict) -> str:
         name = NAME.get(b["kind"], b["kind"])
         if b["kind"] == "word":
-            return "Every book for Logos (Word)" if b["count"] >= len(works) else f"All {b['count']} Word books for Logos"
+            if b["count"] >= len(works):
+                return "Every book for Logos (Word)"
+            # The page's first line already counts the Word files.
+            return "All Word books for Logos" if b["count"] == n["word"] else f"All {b['count']} Word books for Logos"
         return f"Every book as {name}" if b["count"] >= len(works) else f"All {b['count']} books as {name}"
 
-    bundle_html = "".join(
-        f'<a class="dl-b" href="/dl/{escape(b["key"])}" data-kind="{escape(b["kind"])}">{icon(b["kind"])}'
-        f'<span class="dl-bt">{escape(bundle_label(b))}</span><span class="dl-bm">{b["count"]} files · {size(b["bytes"])} · one zip</span></a>'
-        for b in bundles if b["kind"] != "audio")
-    # Audiobooks as a few era zips (sketch item 8), only the ones uploaded.
-    # Until they are, the shelf's per-book audio links are the way to get them.
-    era_zips = [b for b in bundles if b["kind"] == "audio"]
-    zips_html = ("" if not era_zips else
-                 '<div class="dl-zips"><h3 class="dl-era-h">Audiobooks, one zip per era</h3><div class="dl-bundles">'
-                 + "".join(f'<a class="dl-b" href="/dl/{escape(b["key"])}" data-kind="audio">{icon("audio")}'
-                           f'<span class="dl-bt">{escape(b.get("label") or "Audiobooks")}</span>'
-                           f'<span class="dl-bm">{plural(b["count"], "audiobook")} · {size(b["bytes"])} · one zip'
-                           f'{" · " + escape(b["note"]) if b.get("note") else ""}</span></a>' for b in era_zips)
-                 + '</div><p class="dl-zips-note">Large files: best on Wi-Fi.</p></div>')
-    fmt_cards = "".join(
-        f'<li class="dl-fmt">{icon(k, "dl-fic")}<h3>{name}</h3><p>{escape(text)}</p>'
-        f'<p class="dl-fmt-n">{plural(n[k], "audiobook" if k == "audio" else "book")}</p></li>'
-        for k, name, text in FORMATS if n[k])
+    book_zips = "".join(
+        f'<li><a href="/dl/{escape(b["key"])}" data-kind="{escape(b["kind"])}">{escape(bundle_label(b))}</a> '
+        f'<span>{size(b["bytes"])}</span></li>' for b in bundles if b["kind"] != "audio")
+
     def year_of(w: dict):
         # build_site's sort_key starts with author_sort_year (the site's
         # chronology); library.json's own year can lag until the next assemble.
         k = sort_key(w)
         return k[0] if isinstance(k, tuple) and k and isinstance(k[0], int) else w.get("year")
 
-    groups = shelf(works, author_dates, year_of)
+    audio_zips = audio_zip_table([b for b in bundles if b["kind"] == "audio"], works, year_of)
+    everything = "" if not (book_zips or audio_zips) else f"""
+<section class="dl-all" id="everything" aria-labelledby="dl-all-h">
+  <h2 id="dl-all-h">Download everything</h2>
+  {f'<ul class="dl-books">{book_zips}</ul>' if book_zips else ""}
+  {audio_zips}
+</section>"""
+    older = any((w["files"].get("audio") or {}).get("older_text") for w in works)
+    formats = "".join(f"<div><dt>{name}</dt><dd>{text}</dd></div>" for k, name, text in (
+        ("epub", "EPUB", "For Apple Books, Kobo, Google Play Books and Kindle. To put one on a Kindle, use Amazon's Send to Kindle "
+                         "(the app, the website, or email)."),
+        ("pdf", "PDF", "A printed-book layout, 6 by 9 inches, with contents and page numbers. Good for study and printing."),
+        ("word", "Word for Logos", "Unzip a book, then in Logos open Tools, Personal Books, Add book, and choose the Word file. The cover, "
+                 'description and Scripture links are included. <a href="/downloads/logos/">The Logos guide</a> covers adding the whole '
+                 "collection, or letting an AI assistant do it."
+                 + (" A work has no Word file until it has a linked Bible reference, because Logos needs at least one." if n["word"] < len(works) else "")),
+        ("audio", "Audiobook", "One file per work with chapters, for Apple Books, BookPlayer and VLC."
+                  + (" A few audiobooks were narrated from an earlier wording; the shelf marks each one." if older else ""))) if n[k])
+    era_options = "".join(f'<option value="{i}">{escape(name.split(" who ")[0])}</option>' for i, (_, name, _) in enumerate(ERAS))
     body = f"""
-<div class="dl-page">{ARROW_SPRITE}
-<section class="dl-hero">
-  <div class="dl-hero-copy">
-    <p class="eyebrow">Downloads</p>
-    <h1>{"Books and recordings" if n["audio"] else "The books"}, <em>yours to keep.</em></h1>
-    <p class="dl-lede">{lede(works, n, total_h, site_works)}. Free to download. New books land here too.</p>
-    <div class="dl-cta">
-      <a class="dl-go" href="#shelf">Go to the shelf</a>
-      <a class="dl-textbtn" href="{SPONSORS}" rel="noopener">Give on GitHub Sponsors</a>
-    </div>
-    <p class="dl-fine">Reading, listening and downloads are free for everyone. Gifts go to SaneApps LLC and fund Via Patrum, SaneCite and SaneApps development.</p>
-  </div>
-  <div class="dl-stack" aria-hidden="true">{stack}</div>
-</section>
-
-<ul class="dl-stats" aria-label="What is in the library">
-  <li><strong>{len(works)}</strong><span>works on the shelf</span></li>
-  {f'<li><strong>{n["audio"]}</strong><span>audiobooks</span></li><li><strong>{total_h:,}</strong><span>hours of narration</span></li>' if n['audio'] else ''}
-  <li><strong>{sum(1 for v in n.values() if v)}</strong><span>formats</span></li>
-</ul>
-
-<section class="dl-formats" aria-labelledby="dl-formats-h">
-  <h2 id="dl-formats-h">{"Read and listen anywhere" if n["audio"] else "Read anywhere"}</h2>
-  <ul>{fmt_cards}</ul>
-</section>
-
-<section class="dl-faq" aria-labelledby="dl-faq-h">
-  <h2 id="dl-faq-h">Questions</h2>
-  <details><summary>Is everything free?</summary><p>Yes. Every work, every Scripture link, every read-along recording and every file on this shelf is free, on this site and in the <a href="https://apps.apple.com/app/via-patrum/id6818696772">app</a>. If the library helps you, you can <a href="{SPONSORS}" rel="noopener">give on GitHub Sponsors</a>.</p></details>
-  <details><summary>What happens when you add books?</summary><p>New works{" and new recordings" if n["audio"] else ""} appear on the shelf as they are finished. Come back and download them.</p></details>
-  {"<details><summary>How do I open these on a Kindle?</summary><p>Send the EPUB with Amazon's Send to Kindle (the app, the website, or email). Kindle converts it for you.</p></details>" if n["epub"] else ""}
-  {f"<details><summary>How do I add the Word files to Logos?</summary><p>Unzip a book, then in Logos open Tools, Personal Books, Add book, and choose the Word file. The cover and description are included. <a href='/downloads/logos/'>The Logos guide</a> covers adding the whole collection, or letting an AI assistant do it.{f" {n['word']} of the {len(works)} works have a Word file: a Logos book needs at least one linked Bible reference, so works with none linked yet come as EPUB and PDF only." if n['word'] < len(works) else ""}</p></details>" if n["word"] else ""}
-  <details><summary>How do I know my copy is the newest?</summary><p>We correct our texts as we find errors. Each file names its edition date on its title page (an audiobook, in its description) and links to its page here, and each work page shows the date of its newest edition. <a href="/changes/">What changed</a> lists every correction, day by day.</p></details>
-  <details><summary>Is this the same English as the site?</summary><p>Yes. Each file is made from the modern English translations on this site, from the Greek and Latin with AI help and checked against the source. When we correct a text here, we rebuild its files, so a fresh download has the latest wording. Each file names its source edition and links back to its page here.{" A few audiobooks were narrated from an earlier wording; the shelf marks each one." if any((w["files"].get("audio") or {}).get("older_text") for w in works) else ""}</p></details>
-</section>
+<div class="dl-page">
+<header class="dl-top">
+  <h1>{"Books and audiobooks" if n["audio"] else "Books"} to keep</h1>
+  <p>{lede(works, n, total_h, site_works)}. All of it is free.{' <a href="#everything">Download everything at once</a>' if everything else ""}</p>
+</header>
 
 <section class="dl-shelf" id="shelf" aria-labelledby="dl-shelf-h">
-  <div class="dl-shelf-head">
-    <h2 id="dl-shelf-h">The shelf</h2>
-    <p class="dl-shelf-sub">Select any format to download it. Files carry no copy protection. Covers and titles link to the reading page.</p>
-  </div>
-  <div class="dl-bundles" aria-label="Download everything">{bundle_html}</div>
-  {zips_html}
-  <div class="dl-tools">
-    <label class="vh" for="dl-q">Find a work</label>
-    <input id="dl-q" type="search" placeholder="Find a work or writer" autocomplete="off">
-    {"""<div class="dl-chips" role="group" aria-label="Show">
-      <button type="button" class="dl-chip" data-filter="" aria-pressed="true">All</button>
-      <button type="button" class="dl-chip" data-filter="audio" aria-pressed="false">With audiobook</button>
-    </div>""" if n["audio"] else ""}
-    <p class="dl-count" aria-live="polite" data-count></p>
-  </div>
-  <div class="dl-eras">{groups}</div>
-  <p class="dl-empty" hidden>No work matches that search.</p>
+  <h2 class="vh" id="dl-shelf-h">The shelf</h2>
+  <form class="dl-tools" role="search" aria-label="The shelf">
+    <label class="vh" for="dl-q">Find a work or writer</label>
+    <input id="dl-q" name="q" type="search" placeholder="Find a work or writer" autocomplete="off">
+    <label class="vh" for="dl-era">Era</label>
+    <select id="dl-era" name="era"><option value="">All eras</option>{era_options}</select>
+    {'<label class="dl-check"><input id="dl-audio" name="audio" type="checkbox" value="1"> With audiobook</label>' if n["audio"] else ""}
+    <p class="dl-count" role="status" data-count></p>
+  </form>
+  {shelf(works, author_dates, year_of)}
+  <p class="dl-empty" hidden>No work matches. Try fewer letters, or <button type="button" class="dl-textbtn" data-clear>show the whole shelf</button>.</p>
+</section>
+{everything}
+
+<section class="dl-help" aria-labelledby="dl-help-h">
+  <h2 id="dl-help-h">Which format do I need?</h2>
+  <dl>{formats}</dl>
+  <div class="dl-qa"><div><h3>Is this the same English as the site?</h3>
+  <p>Yes. Each file is made from the modern English translations on this site, from the Greek and Latin with AI help and checked against the source. It names its source edition and has no copy protection.</p></div>
+  <div><h3>How do I know my copy is the newest?</h3>
+  <p>When we correct a text here, we rebuild its files, so a fresh download has the latest wording. Each file names its edition date on its title page (an audiobook, in its description) and links to its page here, which shows the date of the newest edition. <a href="/changes/">What changed</a> lists every correction, day by day.</p></div></div>
+  <p class="dl-give"><a href="{SPONSORS}" rel="noopener">Give on GitHub Sponsors</a>. Gifts go to SaneApps LLC and fund Via Patrum, SaneCite and SaneApps development.</p>
 </section>
 
 </div>
@@ -447,6 +438,7 @@ def build(dist: Path, lib: Library, layout, write, *, covers_dir: Path, sort_key
     write(dist / "downloads" / "index.html",
           layout("Downloads", body, crumb=[("Home", "/"), ("Downloads", "")], active="downloads",
                  styles=["/assets/downloads.css"], scripts=["/assets/downloads.js"],
+                 head_extra="<noscript><style>.dl-tools{display:none!important}</style></noscript>\n",
                  description=f"{lede(works, n, total_h, site_works)}. Free to download.",
                  jsonld=[{"@type": "Collection", "name": "Via Patrum library",
                           "description": f"{lede(works, n, total_h)}, free to download.",

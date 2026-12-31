@@ -211,7 +211,7 @@ def page_body(n_books: int, bundle: str = "") -> str:
 
 <section aria-labelledby="lg-all">
   <h2 id="lg-all">The whole collection, {books(n_books)}</h2>
-  <p>{f"Download <strong>{e(bundle)}</strong> from the" if bundle else "Download the Word books from the"} <a href="/downloads/#shelf">shelf</a>. By hand it takes
+  <p>{f"Download <strong>{e(bundle)}</strong> from the" if bundle else "Download the Word books from the"} <a href="/downloads/#everything">downloads page</a>. By hand it takes
   about two minutes a book, so most people spread it over several sittings.</p>
   {ol(COLLECTION)}
 </section>

@@ -8,6 +8,7 @@ ledger, and honest copy on /downloads/ (2026-10-06 audits).
 import hashlib
 import io
 import json
+import re
 import os
 import subprocess
 import sys
@@ -1212,18 +1213,18 @@ class Copy(unittest.TestCase):
         full = work("b", ["audio"])
         full["files"]["audio"].update(sections=5, narrated=5, missing=[])
         lib = lib_with([w, full])
-        row = dp._row(lib.by_slug["a"], lambda *a: "")
+        row = dp._row(lib.by_slug["a"])
         self.assertIn('<span class="dl-scope">Audiobook: § 30, 31 and 37 not narrated yet</span>', row)
         self.assertIn('title="Narrated: 37 of 40 sections"', row)
         self.assertIn("Audiobook: § 30, 31 and 37 not narrated yet.", lib.work_block("a"))
-        self.assertNotIn("not narrated", dp._row(lib.by_slug["b"], lambda *a: ""))
+        self.assertNotIn("not narrated", dp._row(lib.by_slug["b"]))
         self.assertNotIn("not narrated", lib.work_block("b"))
 
     def test_audiobook_from_older_wording_says_so(self):
         w = work("a", ["epub", "audio"])
         w["files"]["audio"].update(sections=4, narrated=4, missing=[], older_text=True)
         lib = lib_with([w, work("b", ["epub"])])
-        self.assertIn("Audiobook: narrated from an earlier wording; the text on the site is newer", dp._row(lib.by_slug["a"], lambda *a: ""))
+        self.assertIn("Audiobook: narrated from an earlier wording; the text on the site is newer", dp._row(lib.by_slug["a"]))
         self.assertIn("narrated from an earlier wording", lib.work_block("a"))
         pages = {}
         with tempfile.TemporaryDirectory() as d:
@@ -1253,9 +1254,9 @@ class Copy(unittest.TestCase):
                         work("e", ["epub"], part_only="Homilies 5 and 6 of 50")])
         for slug in "abcd":
             self.assertNotIn("Part only", lib.work_block(slug), slug)
-            self.assertNotIn("Part only", dp._row(lib.by_slug[slug], lambda *a: ""), slug)
+            self.assertNotIn("Part only", dp._row(lib.by_slug[slug]), slug)
         self.assertIn("Part only: Homilies 5 and 6 of 50", lib.work_block("e"))
-        self.assertIn("Part only: Homilies 5 and 6 of 50", dp._row(lib.by_slug["e"], lambda *a: ""))
+        self.assertIn("Part only: Homilies 5 and 6 of 50", dp._row(lib.by_slug["e"]))
 
     def test_logos_faq_clause_only_when_some_lack_word(self):
         def page(works):
@@ -1265,8 +1266,8 @@ class Copy(unittest.TestCase):
                          covers_dir=Path(d), sort_key=lambda w: w["slug"], author_dates=lambda *a: "")
             self.assertIn("lg-prompt-text", pages["logos"])  # the Logos guide is written beside it
             return pages["downloads"]
-        self.assertNotIn("none linked yet", page([work("a", ["epub", "pdf", "word"]), work("b", ["epub", "pdf", "word"])]))
-        self.assertIn("1 of the 2 works have a Word file", page([work("a", ["epub", "pdf", "word"]), work("b", ["epub", "pdf"])]))
+        self.assertNotIn("until it has a linked Bible reference", page([work("a", ["epub", "pdf", "word"]), work("b", ["epub", "pdf", "word"])]))
+        self.assertIn("A work has no Word file until it has a linked Bible reference", page([work("a", ["epub", "pdf", "word"]), work("b", ["epub", "pdf"])]))
 
     def test_build_drops_unpublished_and_audio_bits(self):
         lib = lib_with([work("a", ["epub", "pdf"]), work("b", ["epub", "pdf"])])
@@ -1290,7 +1291,30 @@ class Copy(unittest.TestCase):
         self.assertNotIn("word for word", html)
         self.assertNotIn("epub/b.x", files)
 
-    def test_shelf_has_no_pass_leftovers_and_one_arrow(self):
+    def test_writers_closed_and_single_works_are_one_row(self):
+        works = [dict(work(s, ["epub", "audio"]), author=who, year=y) for s, who, y in
+                 (("a", "Ann", 200), ("b", "Bo", 390), ("c", "Bo", 390))]
+        html = dp.shelf(works, lambda *a: "", lambda w: w["year"])
+        self.assertEqual(html.count("<details>"), 1)  # Bo, closed; Ann's one work is her row
+        self.assertIn('<span class="dl-gc">2 works</span>', html)
+        self.assertEqual(html.count("dl-solo"), 1)
+        self.assertEqual(re.findall(r'data-era="(\d)"', html), ["0", "1"])
+        self.assertEqual(html.count('href="/dl/'), 6)
+
+    def test_audio_zips_in_time_order_under_their_era(self):
+        works = [{"author": "Didymus the Blind", "year": 398}, {"author": "Josué de la Place (Placeus)", "year": 1655}]
+        zips = [{"era": e, "label": l, "key": f"bundles/{e}.zip", "count": 1, "bytes": 10} for e, l in (
+            ("placeus", "Josué de la Place"), ("nicaea-to-chalcedon-late", "400 AD to Chalcedon"), ("new-writer", "Someone New"),
+            ("didymus-psalms", "Didymus the Blind on the Psalms"), ("before-nicaea", "Before Nicaea"))]
+        html = dp.audio_zip_table(zips, works, lambda w: w["year"])
+        self.assertEqual(re.findall(r'rowgroup" colspan="3">([^<]+)|audio">([^<]+)', html), [
+            ("Before Nicaea", ""), ("", "All writers"),
+            ("Nicaea to Chalcedon", ""), ("", "Didymus the Blind on the Psalms"), ("", "Other writers, 400 to 451 AD"),
+            ("Later writers who read the Fathers", ""), ("", "Josué de la Place"),
+            ("More audiobooks", ""), ("", "Someone New")])
+        self.assertEqual(dp.audio_zip_table([], works, lambda w: w["year"]), "")
+
+    def test_shelf_has_no_pass_leftovers(self):
         works = [work("a", ["epub", "pdf", "word"]), work("b", ["epub", "pdf"])]
         lib = lib_with(works, bundles=[{"kind": "word", "key": "bundles/w.zip", "bytes": 10, "count": 1, "name": "w.zip",
                                         "uploaded": True}])
@@ -1304,10 +1328,8 @@ class Copy(unittest.TestCase):
         self.assertNotIn("dl-buy", html)
         self.assertNotIn("new, translated", html)
         self.assertIn("modern English translations", html)
-        self.assertEqual(html.count('<symbol id="dl-dn"'), 1)
-        self.assertEqual(html.count('<use href="#dl-dn"/>'), html.count('class="dl-f"'))
-        self.assertIn("All 1 Word books for Logos", html)
-        self.assertIn("<strong>All 1 Word books for Logos</strong>", pages["logos"])
+        self.assertIn("All Word books for Logos", html)
+        self.assertIn("<strong>All Word books for Logos</strong>", pages["logos"])
         self.assertNotIn("Every book for Logos (Word)", pages["logos"])
         block = lib.work_block("a")
         self.assertIn("See the whole shelf.", block)
