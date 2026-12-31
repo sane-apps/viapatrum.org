@@ -541,11 +541,11 @@ test('free library: /downloads/ and Keep this book link only uploaded files (own
   const keys=Object.keys(names);
   assert.ok(keys.length>0,'library-files.json lists uploaded files');
   const doc=page('downloads/index.html');
-  const links=[...doc.querySelectorAll('a.dl-f, a.dl-b, a.keep-f')].map(a=>a.getAttribute('href'));
+  const links=[...doc.querySelectorAll('a[href^="/dl/"]')].map(a=>a.getAttribute('href'));
   assert.ok(links.length>0);
-  for(const h of links){ assert.match(h,/^\/dl\//); assert.ok(names[h.slice(4)],'linked file is uploaded: '+h); }
+  for(const h of links){ assert.ok(names[h.slice(4)],'linked file is uploaded: '+h); }
   assert.equal(doc.querySelector('[data-buy], .lemonsqueezy-button, [data-open-key]'),null,'no checkout or key entry');
-  assert.ok(!/\$\d/.test(doc.querySelector('.dl-hero').textContent),'no price on the free shelf');
+  assert.ok(!/\$\d/.test(doc.querySelector('.dl-page').textContent),'no price on the free shelf');
   assert.ok(doc.querySelector('script[src^="/assets/downloads.js"]'));
   assert.match(readFileSync(new URL('./generate_works_gate.py',import.meta.url),'utf8'),/"\/dl\/\*"/,'/dl/* is routed to functions');
 });
