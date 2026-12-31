@@ -245,6 +245,8 @@ def shelf(works: list[dict], author_dates, year_of) -> str:
             groups[-1][2].append(w)
         else:
             groups.append((era_of(year_of(w)), who, [w]))
+    for _, _, ws in groups:  # "Against Celsus, Preface" goes before its Book I, on this page only
+        ws.sort(key=lambda w: re.sub(r", (preface|prologue)$", ", ", w["title"].casefold()))
     out = []
     for i, (_, era, span) in enumerate(ERAS):
         rows = []
@@ -264,15 +266,16 @@ def shelf(works: list[dict], author_dates, year_of) -> str:
     return "".join(out)
 
 
-# Era zips: (first year in the zip, what follows "Other writers" or "All
-# writers" in the table). Every other audiobook zip holds one writer and sits
+# Era zips: (first year in the zip, what follows "All other writers" or
+# "All writers" in the table). Every other audiobook zip holds one writer and sits
 # in that writer's era under its own label.
 ERA_ZIPS = {"before-nicaea": (0, ""), "nicaea-to-chalcedon": (325, ", 325 to 400 AD"),
             "nicaea-to-chalcedon-late": (400, ", 400 to 451 AD"), "after-chalcedon": (451, ""), "later-writers": (1500, "")}
 
 
 def audio_zip_table(zips: list[dict], works: list[dict], year_of) -> str:
-    """The audiobook zips in time order, grouped by the shelf's eras. A zip
+    """The audiobook zips under the shelf's eras: named writers in time order,
+    then the zips that hold everyone else. A zip
     whose writer is not on the shelf still gets its row, in a last group."""
     years = {w["author"]: year_of(w) for w in works if w.get("author")}
     groups: dict[str, list[tuple]] = {name: [] for _, name, _ in ERAS} | {"More audiobooks": []}
@@ -291,9 +294,9 @@ def audio_zip_table(zips: list[dict], works: list[dict], year_of) -> str:
             continue
         split = any(b.get("era") not in ERA_ZIPS for *_, b in rows)
         trs = []
-        for _, _, label, b in sorted(rows, key=lambda r: r[:2]):
+        for _, _, label, b in sorted(rows, key=lambda r: (r[3].get("era") in ERA_ZIPS, *r[:2])):
             if b.get("era") in ERA_ZIPS:
-                label = ("Other writers" if split else "All writers") + ERA_ZIPS[b["era"]][1]
+                label = ("All other writers" if split else "All writers") + ERA_ZIPS[b["era"]][1]
             trs.append(f'<tr><td><a href="/dl/{escape(b["key"])}" data-kind="audio">{escape(label)}</a></td>'
                        f'<td>{b["count"]}</td><td>{size(b["bytes"])}</td></tr>')
         out.append(f'<tbody><tr><th scope="rowgroup" colspan="3">{escape(era)}</th></tr>{"".join(trs)}</tbody>')

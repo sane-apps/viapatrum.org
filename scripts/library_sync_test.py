@@ -1301,15 +1301,22 @@ class Copy(unittest.TestCase):
         self.assertEqual(re.findall(r'data-era="(\d)"', html), ["0", "1"])
         self.assertEqual(html.count('href="/dl/'), 6)
 
-    def test_audio_zips_in_time_order_under_their_era(self):
+    def test_preface_comes_before_book_one(self):
+        works = [dict(work(t, ["epub"]), title=t, author="Origen", year=254) for t in
+                 ("Against Celsus, Book I", "Against Celsus, Book II", "Against Celsus, Preface", "On Prayer")]
+        html = dp.shelf(works, lambda *a: "", lambda w: w["year"])
+        self.assertEqual(re.findall(r'dl-title"[^>]*>([^<]+)', html),
+                         ["Against Celsus, Preface", "Against Celsus, Book I", "Against Celsus, Book II", "On Prayer"])
+
+    def test_audio_zips_name_writers_first_under_their_era(self):
         works = [{"author": "Didymus the Blind", "year": 398}, {"author": "Josué de la Place (Placeus)", "year": 1655}]
         zips = [{"era": e, "label": l, "key": f"bundles/{e}.zip", "count": 1, "bytes": 10} for e, l in (
-            ("placeus", "Josué de la Place"), ("nicaea-to-chalcedon-late", "400 AD to Chalcedon"), ("new-writer", "Someone New"),
+            ("placeus", "Josué de la Place"), ("nicaea-to-chalcedon-late", "400 AD to Chalcedon"), ("nicaea-to-chalcedon", "Nicaea to 400 AD"), ("new-writer", "Someone New"),
             ("didymus-psalms", "Didymus the Blind on the Psalms"), ("before-nicaea", "Before Nicaea"))]
         html = dp.audio_zip_table(zips, works, lambda w: w["year"])
         self.assertEqual(re.findall(r'rowgroup" colspan="3">([^<]+)|audio">([^<]+)', html), [
             ("Before Nicaea", ""), ("", "All writers"),
-            ("Nicaea to Chalcedon", ""), ("", "Didymus the Blind on the Psalms"), ("", "Other writers, 400 to 451 AD"),
+            ("Nicaea to Chalcedon", ""), ("", "Didymus the Blind on the Psalms"), ("", "All other writers, 325 to 400 AD"), ("", "All other writers, 400 to 451 AD"),
             ("Later writers who read the Fathers", ""), ("", "Josué de la Place"),
             ("More audiobooks", ""), ("", "Someone New")])
         self.assertEqual(dp.audio_zip_table([], works, lambda w: w["year"]), "")
