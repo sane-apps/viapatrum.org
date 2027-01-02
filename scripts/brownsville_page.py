@@ -1,5 +1,6 @@
 """Build the public recording cards only from the channel's verified catalogue."""
 import json
+import os
 import re
 from html import escape
 import sys
@@ -9,9 +10,40 @@ from shutil import copyfile
 import paintings
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data" / "brownsville"
 FILES = ("index.html", "01.mp3", "03.mp3", "05.mp3", "10.mp3", "sermon.jpg", "worship.jpg",
          "sermon.mp4", "worship.mp4", "sermon.vtt")
+
+
+def resolve_source(root=ROOT):
+    override = os.environ.get("BROWNSVILLE_DATA_DIR")
+    if override:
+        return Path(override)
+    local = Path(root) / "data" / "brownsville"
+    if (local / "index.html").is_file():
+        return local
+    dot_git = Path(root) / ".git"
+    if dot_git.is_file():
+        lines = dot_git.read_text().splitlines()
+        if lines and lines[0].strip().startswith("gitdir:"):
+            raw = lines[0].split(":", 1)[1].strip()
+            gitdir = Path(raw) if Path(raw).is_absolute() else (Path(root) / raw).resolve()
+            commondir_file = gitdir / "commondir"
+            common = gitdir
+            if commondir_file.is_file():
+                rel = commondir_file.read_text().strip()
+                common = Path(rel) if Path(rel).is_absolute() else (gitdir / rel).resolve()
+            shared = common.parent / "data" / "brownsville"
+            if (shared / "index.html").is_file():
+                return shared
+    return local
+
+
+SOURCE = resolve_source()
+
+
+def source_ready(source=None):
+    src = Path(source) if source is not None else SOURCE
+    return all((src / name).is_file() for name in (*FILES, "published.json"))
 FEATURE = """<a class="brownsville-feature" href="/brownsville/"><span class="bv-photo" aria-hidden="true"></span><span class="bv-label"><strong>Brownsville Revival</strong><span>Sermons &amp; worship</span></span><span class="bv-go"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1v14l12-7z"/></svg>Watch videos</span></a>"""
 FEATURE_CSS = """<style id="bv-invitation">
 h1 + a.brownsville-feature{margin-bottom:1.35rem}
@@ -242,7 +274,15 @@ def catalogue():
     return json.loads((SOURCE / "published.json").read_text())
 
 
-def attach_brownsville(dist):
+def attach_brownsville(dist, *, required=True):
+    if not source_ready():
+        if required:
+            raise FileNotFoundError(
+                f"Brownsville source missing or incomplete at {SOURCE} "
+                "(set BROWNSVILLE_DATA_DIR or provide data/brownsville)"
+            )
+        print(f"brownsville: skipped (untracked media missing at {SOURCE})", flush=True)
+        return False
     base = Path(dist)
     target = base / "brownsville"
     home, listen = base / "index.html", base / "listen/index.html"
@@ -261,6 +301,7 @@ def attach_brownsville(dist):
     home.write_text(html)
     listen.write_text(audio)
     (target / "index.html").write_text(rendered)
+    return True
 
 
 PAGES = ("index.html", "listen/index.html", "brownsville/index.html")

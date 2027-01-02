@@ -1,5 +1,7 @@
 # Generated site — rebuild with scripts/build_site.py; never hand-edit
 /dist/
+# Untracked Brownsville media (~39 MB); kept out of git history
+/data/brownsville/
 
 # Generated Pages Function allowlists (scripts/generate_works_gate.py).
 # Both are rewritten on every ship. Tracking them kept auto-ship off.

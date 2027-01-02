@@ -1,5 +1,6 @@
 """Offline publication regression tests. Run with python3 scripts/brownsville_page_test.py."""
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -161,6 +162,36 @@ class Archive(unittest.TestCase):
             first = self.written()
             page.attach_brownsville(self.dist)
             self.assertEqual(self.written(), first)
+
+    def test_resolve_source_finds_worktree_and_env(self):
+        main_repo = self.root / 'main-repo'
+        main_source = main_repo / 'data' / 'brownsville'
+        main_source.mkdir(parents=True)
+        (main_source / 'index.html').write_text('<html></html>')
+        git_common = main_repo / '.git'
+        wt_gitdir = git_common / 'worktrees' / 'feature'
+        wt_gitdir.mkdir(parents=True)
+        (wt_gitdir / 'commondir').write_text('../..\n')
+        wt_root = self.root / 'wt-feature'
+        wt_root.mkdir()
+        (wt_root / '.git').write_text(f'gitdir: {wt_gitdir}\n')
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop('BROWNSVILLE_DATA_DIR', None)
+            self.assertEqual(page.resolve_source(main_repo), main_source)
+            self.assertEqual(page.resolve_source(wt_root), main_source)
+        override = self.root / 'custom-bv'
+        with patch.dict(os.environ, {'BROWNSVILLE_DATA_DIR': str(override)}):
+            self.assertEqual(page.resolve_source(wt_root), override)
+
+    def test_missing_source_skips_when_optional_and_fails_when_required(self):
+        missing = self.root / 'no-such-brownsville'
+        before = self.written()
+        with patch.object(page, 'SOURCE', missing):
+            self.assertFalse(page.source_ready())
+            self.assertFalse(page.attach_brownsville(self.dist, required=False))
+            self.assertEqual(self.written(), before)
+            with self.assertRaises(FileNotFoundError):
+                page.attach_brownsville(self.dist, required=True)
 
 
 if __name__ == '__main__':

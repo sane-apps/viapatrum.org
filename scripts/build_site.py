@@ -12341,7 +12341,7 @@ addEventListener("load", () => document.documentElement.classList.remove("vp-pen
     )
 
     from brownsville_page import attach_brownsville
-    attach_brownsville(DIST)
+    attach_brownsville(DIST, required=os.environ.get("FATHERS_SHIP") == "1")
 
     # --- Authors ---
     author_links = []
